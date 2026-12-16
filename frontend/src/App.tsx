@@ -1,0 +1,97 @@
+import { lazy, Suspense } from "react"
+import { Route, Routes } from "react-router-dom"
+import ErrorBoundary from "./components/common/ErrorBoundary"
+import NotFoundPage from "./components/common/NotFoundPage"
+import PageLoader from "./components/common/PageLoader"
+import Layout from "./components/layout/Layout"
+import RequireAuth from "./features/auth/components/RequireAuth"
+import { TUTORIAL_PAGES } from "./features/tutorials/routes"
+
+// Chaque page est chargée à la demande : le bundle initial reste léger
+const LoginPage = lazy(() => import("./features/auth/pages/LoginPage"))
+const RegisterPage = lazy(() => import("./features/auth/pages/RegisterPage"))
+const ForgotPasswordPage = lazy(() => import("./features/auth/pages/ForgotPasswordPage"))
+const ResetPasswordPage = lazy(() => import("./features/auth/pages/ResetPasswordPage"))
+const VerifyEmailPage = lazy(() => import("./features/auth/pages/VerifyEmailPage"))
+const CoursesPage = lazy(() => import("./features/courses/pages/CoursesPage"))
+const CourseDetailPage = lazy(() => import("./features/courses/pages/CourseDetailPage"))
+const MyEnrollmentsPage = lazy(() => import("./features/enrollments/pages/MyEnrollmentsPage"))
+const CourseAnalyticsPage = lazy(() => import("./features/studio/pages/CourseAnalyticsPage"))
+const LessonPage = lazy(() => import("./features/lessons/pages/LessonPage"))
+const QuizPage = lazy(() => import("./features/quizzes/pages/QuizPage"))
+const CertificatesPage = lazy(() => import("./features/certificates/pages/CertificatesPage"))
+const ProgressPage = lazy(() => import("./features/gamification/pages/ProgressPage"))
+const PaymentsPage = lazy(() => import("./features/payments/pages/PaymentsPage"))
+const HomePage = lazy(() => import("./features/site/pages/HomePage"))
+const AboutPage = lazy(() => import("./features/site/pages/AboutPage"))
+const BlogPage = lazy(() => import("./features/site/pages/BlogPage"))
+const BlogPostPage = lazy(() => import("./features/site/pages/BlogPostPage"))
+const ContactPage = lazy(() => import("./features/site/pages/ContactPage"))
+const AdminSitePage = lazy(() => import("./features/site/pages/AdminSitePage"))
+const AdminPaymentsPage = lazy(() => import("./features/payments/pages/AdminPaymentsPage"))
+const UsersPage = lazy(() => import("./features/users/pages/UsersPage"))
+const StudioPage = lazy(() => import("./features/studio/pages/StudioPage"))
+const CourseEditorPage = lazy(() => import("./features/studio/pages/CourseEditorPage"))
+const QuizEditorPage = lazy(() => import("./features/studio/pages/QuizEditorPage"))
+const TutorialsPage = lazy(() => import("./features/tutorials/pages/TutorialsPage"))
+const SecurityPage = lazy(() => import("./features/auth/pages/SecurityPage"))
+
+const App = () => (
+  <ErrorBoundary>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="blog" element={<BlogPage />} />
+          <Route path="blog/:slug" element={<BlogPostPage />} />
+          <Route path="contact" element={<ContactPage />} />
+
+          {/* Public */}
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+          <Route path="forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="reset-password" element={<ResetPasswordPage />} />
+          <Route path="verify-email" element={<VerifyEmailPage />} />
+          <Route path="courses" element={<CoursesPage />} />
+          <Route path="courses/:courseId" element={<CourseDetailPage />} />
+
+          {/* Connecté */}
+          <Route element={<RequireAuth />}>
+            <Route path="my-learning" element={<MyEnrollmentsPage />} />
+            <Route path="courses/:courseId/lessons/:lessonId" element={<LessonPage />} />
+            <Route path="courses/:courseId/quizzes/:quizId" element={<QuizPage />} />
+            <Route path="certificates" element={<CertificatesPage />} />
+            <Route path="progress" element={<ProgressPage />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="security" element={<SecurityPage />} />
+            {/* Tutoriels interactifs pas à pas (steppers d'arithmétique) */}
+            <Route path="tutoriels" element={<TutorialsPage />} />
+            {Object.entries(TUTORIAL_PAGES).map(([path, Page]) => (
+              <Route key={path} path={`tutoriels/${path}`} element={<Page />} />
+            ))}
+          </Route>
+
+          {/* Formateur et administrateur */}
+          <Route element={<RequireAuth allowedRoles={["instructor", "admin"]} />}>
+            <Route path="studio" element={<StudioPage />} />
+            <Route path="studio/courses/:courseId" element={<CourseEditorPage />} />
+            <Route path="studio/courses/:courseId/analytics" element={<CourseAnalyticsPage />} />
+            <Route path="studio/courses/:courseId/quizzes/:quizId" element={<QuizEditorPage />} />
+          </Route>
+
+          {/* Administrateur */}
+          <Route element={<RequireAuth allowedRoles={["admin"]} />}>
+            <Route path="admin/users" element={<UsersPage />} />
+            <Route path="admin/payments" element={<AdminPaymentsPage />} />
+            <Route path="admin/site" element={<AdminSitePage />} />
+          </Route>
+
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  </ErrorBoundary>
+)
+
+export default App

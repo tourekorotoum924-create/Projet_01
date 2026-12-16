@@ -1,0 +1,18 @@
+export type Role = "student" | "instructor" | "admin"
+
+/** Utilisateur renvoyé par /auth/me, /auth/login et /users/ (SessionUserSchema / UserResponse). */
+export interface User {
+  id: string
+  username: string
+  email: string
+  role: Role
+  roles: string[]
+  active: boolean
+  isVerified?: boolean
+  /** double authentification activée sur le compte */
+  twoFactorEnabled?: boolean
+  /** administrateur connecté sans 2FA alors qu'elle est exigée : droits de formateur seulement */
+  admin2faPending?: boolean
+  createdAt?: string | null
+  updatedAt?: string | null
+}

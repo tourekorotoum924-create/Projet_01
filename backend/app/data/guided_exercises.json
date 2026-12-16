@@ -1,0 +1,4781 @@
+{
+ "algebre/complexes-algebrique": {
+  "path": "algebre/complexes-algebrique",
+  "method": "$i^2=-1$. Pour un quotient, on multiplie haut et bas par le conjugué du dénominateur : $(c+id)(c-id)=c^2+d^2$. Pour une équation en $z$ et $\\bar z$, on pose $z=a+ib$ et on identifie parties réelles et imaginaires.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Calculer $(1+i)^2$ puis $(1+i)^4$.",
+    "steps": [
+     {
+      "prompt": "Calcule $(1+i)^2=1+2i+i^2$.",
+      "answer": {
+       "kind": "complex",
+       "re": "0",
+       "im": "2"
+      },
+      "explain": "$(1+i)^2=1+2i-1=2i$"
+     },
+     {
+      "prompt": "Déduis-en $(1+i)^4=\\left((1+i)^2\\right)^2$.",
+      "answer": {
+       "kind": "complex",
+       "re": "-4",
+       "im": "0"
+      },
+      "explain": "$(1+i)^4=(2i)^2=4i^2=-4$"
+     }
+    ],
+    "conclusion": "$(1+i)^2=2i$ et $(1+i)^4=-4$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Écrire $\\dfrac{3-4i}{1+2i}$ sous forme algébrique, puis donner son module.",
+    "steps": [
+     {
+      "prompt": "Multiplie le numérateur par le conjugué $1-2i$ : $(3-4i)(1-2i)=\\;?$",
+      "answer": {
+       "kind": "complex",
+       "re": "-5",
+       "im": "-10"
+      },
+      "explain": "$(3-4i)(1-2i)=3-6i-4i+8i^2=-5-10i$",
+      "hint": "Développe puis remplace $i^2$ par $-1$."
+     },
+     {
+      "prompt": "Calcule le dénominateur $(1+2i)(1-2i)$.",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "$(1+2i)(1-2i)=1+4=5$"
+     },
+     {
+      "prompt": "Donne la forme algébrique du quotient.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1",
+       "im": "-2"
+      },
+      "explain": "$\\dfrac{-5-10i}{5}=-1-2i$"
+     },
+     {
+      "prompt": "Donne son module.",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(5)"
+      },
+      "explain": "$|-1-2i|=\\sqrt{1+4}=\\sqrt5$",
+      "hint": "$|a+ib|=\\sqrt{a^2+b^2}$ ; tape sqrt(5) ou √5."
+     }
+    ],
+    "conclusion": "$\\dfrac{3-4i}{1+2i}=-1-2i$, de module $\\sqrt5$ (on retrouve $\\frac{|3-4i|}{|1+2i|}=\\frac5{\\sqrt5}$)."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Résoudre dans $\\mathbb C$ : $z+2\\bar z=3+i$.",
+    "steps": [
+     {
+      "prompt": "On pose $z=a+ib$ ($a,b$ réels). Alors $z+2\\bar z=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$3a-ib$",
+        "$3a+3ib$",
+        "$3a+ib$",
+        "$-a+3ib$"
+       ],
+       "correct": 0
+      },
+      "explain": "$z+2\\bar z=a+ib+2a-2ib=3a-ib$"
+     },
+     {
+      "prompt": "Identifie avec $3+i$ : donne $a$ et $b$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "1",
+        "-1"
+       ]
+      },
+      "explain": "$3a=3$ et $-b=1$ : $a=1$, $b=-1$."
+     }
+    ],
+    "conclusion": "$z=1-i$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Résoudre $z^2+z+1=0$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\Delta$.",
+      "answer": {
+       "kind": "number",
+       "value": "-3"
+      },
+      "explain": "$\\Delta=1-4=-3<0$"
+     },
+     {
+      "prompt": "$\\Delta=(i\\sqrt3)^2$ : donne la racine de partie imaginaire positive $\\dfrac{-b+i\\sqrt{|\\Delta|}}{2a}$.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1/2",
+       "im": "sqrt(3)/2"
+      },
+      "explain": "$z_1=\\dfrac{-1+i\\sqrt3}2$",
+      "hint": "Partie réelle −1/2, partie imaginaire √3/2."
+     },
+     {
+      "prompt": "Donne l'autre racine.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1/2",
+       "im": "-sqrt(3)/2"
+      },
+      "explain": "$z_2=\\overline{z_1}=\\dfrac{-1-i\\sqrt3}2$"
+     }
+    ],
+    "conclusion": "$z=\\dfrac{-1\\pm i\\sqrt3}{2}$ (ce sont $j$ et $\\bar j$)."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Trouver les racines carrées de $3+4i$ : les $z$ tels que $z^2=3+4i$.",
+    "steps": [
+     {
+      "prompt": "Avec $z=a+ib$ : $z^2=a^2-b^2+2iab$. Le système à résoudre est…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$a^2-b^2=3$ et $2ab=4$",
+        "$a^2+b^2=3$ et $ab=4$",
+        "$a^2-b^2=4$ et $2ab=3$"
+       ],
+       "correct": 0
+      },
+      "explain": "$a^2-b^2=3$ et $2ab=4$ ; de plus $|z|^2=|3+4i|$ donne $a^2+b^2=5$."
+     },
+     {
+      "prompt": "Avec $a^2-b^2=3$ et $a^2+b^2=5$, calcule $a^2$ et $b^2$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a^2=$",
+        "$b^2=$"
+       ],
+       "values": [
+        "4",
+        "1"
+       ]
+      },
+      "explain": "$2a^2=8$ et $2b^2=2$ : $a^2=4$, $b^2=1$."
+     },
+     {
+      "prompt": "$ab>0$ ($2ab=4$) : donne la racine de partie réelle positive.",
+      "answer": {
+       "kind": "complex",
+       "re": "2",
+       "im": "1"
+      },
+      "explain": "$a=2$ et $b=1$ : $z=2+i$"
+     },
+     {
+      "prompt": "Donne l'autre racine.",
+      "answer": {
+       "kind": "complex",
+       "re": "-2",
+       "im": "-1"
+      },
+      "explain": "$z=-2-i$ (l'opposée)"
+     }
+    ],
+    "conclusion": "Les racines carrées de $3+4i$ sont $2+i$ et $-2-i$ (vérification : $(2+i)^2=4+4i-1=3+4i$ ✓)."
+   }
+  ]
+ },
+ "algebre/complexes-exponentielle": {
+  "path": "algebre/complexes-exponentielle",
+  "method": "$z=re^{i\\theta}$ avec $r=|z|$, $\\cos\\theta=\\frac ar$, $\\sin\\theta=\\frac br$. Puissances : $(re^{i\\theta})^n=r^ne^{in\\theta}$. Équation $z^n=Re^{i\\alpha}$ : $r=R^{1/n}$ et $\\theta=\\frac{\\alpha+2k\\pi}{n}$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Écrire $-1+i\\sqrt3$ sous forme exponentielle.",
+    "steps": [
+     {
+      "prompt": "Calcule le module.",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$|-1+i\\sqrt3|=\\sqrt{1+3}=2$"
+     },
+     {
+      "prompt": "Donne l'argument $\\theta\\in\\,]-\\pi,\\pi]$ (tape par ex. 2pi/3).",
+      "answer": {
+       "kind": "number",
+       "value": "2pi/3"
+      },
+      "explain": "$\\cos\\theta=-\\frac12$ et $\\sin\\theta=\\frac{\\sqrt3}2$ : $\\theta=\\frac{2\\pi}3$",
+      "hint": "$\\cos\\theta=-\\frac12$, $\\sin\\theta=\\frac{\\sqrt3}2$ : deuxième quadrant."
+     }
+    ],
+    "conclusion": "$-1+i\\sqrt3=2e^{2i\\pi/3}$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Calculer $(\\sqrt3+i)^6$.",
+    "steps": [
+     {
+      "prompt": "Écris $\\sqrt3+i=re^{i\\theta}$ : donne $r$ et $\\theta$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$r=$",
+        "$\\theta=$"
+       ],
+       "values": [
+        "2",
+        "pi/6"
+       ]
+      },
+      "explain": "$\\sqrt3+i=2e^{i\\pi/6}$"
+     },
+     {
+      "prompt": "Avec Moivre, $(\\sqrt3+i)^6=r^6e^{6i\\theta}$ : donne $r^6$ et $6\\theta$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$r^6=$",
+        "$6\\theta=$"
+       ],
+       "values": [
+        "64",
+        "pi"
+       ]
+      },
+      "explain": "$(\\sqrt3+i)^6=64e^{i\\pi}$"
+     },
+     {
+      "prompt": "Donne la forme algébrique.",
+      "answer": {
+       "kind": "complex",
+       "re": "-64",
+       "im": "0"
+      },
+      "explain": "$64e^{i\\pi}=64\\times(-1)=-64$"
+     }
+    ],
+    "conclusion": "$(\\sqrt3+i)^6=-64$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Résoudre $z^3=8$.",
+    "steps": [
+     {
+      "prompt": "Avec $z=re^{i\\theta}$ : $r^3=8$. Donne $r$.",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$r=2$"
+     },
+     {
+      "prompt": "Et $3\\theta=2k\\pi$. Les arguments possibles sont…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$0,\\ \\frac{2\\pi}3,\\ -\\frac{2\\pi}3$",
+        "$0,\\ \\frac{\\pi}3,\\ \\frac{2\\pi}3$",
+        "$0,\\ \\frac{\\pi}2,\\ \\pi$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\theta=\\frac{2k\\pi}3$ : $0$, $\\frac{2\\pi}3$ et $-\\frac{2\\pi}3$ (modulo $2\\pi$)."
+     },
+     {
+      "prompt": "Écris $2e^{2i\\pi/3}$ sous forme algébrique.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1",
+       "im": "sqrt(3)"
+      },
+      "explain": "$2e^{2i\\pi/3}=2\\left(-\\frac12+i\\frac{\\sqrt3}2\\right)=-1+i\\sqrt3$"
+     },
+     {
+      "prompt": "Et $2e^{-2i\\pi/3}$.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1",
+       "im": "-sqrt(3)"
+      },
+      "explain": "$2e^{-2i\\pi/3}=-1-i\\sqrt3$"
+     }
+    ],
+    "conclusion": "$\\mathcal S=\\{2\\,;\\,-1+i\\sqrt3\\,;\\,-1-i\\sqrt3\\}$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Que vaut $1+j+j^2$ (avec $j=e^{2i\\pi/3}$) ? Justifier.",
+    "steps": [
+     {
+      "prompt": "Calcule $j^3=e^{2i\\pi}$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$j^3=e^{2i\\pi}=1$"
+     },
+     {
+      "prompt": "On factorise $j^3-1=0$ : $j^3-1=(j-1)\\times\\ldots$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$(1+j+j^2)$",
+        "$(1-j+j^2)$",
+        "$(j^2-1)$",
+        "$(1+j)$"
+       ],
+       "correct": 0
+      },
+      "explain": "$j^3-1=(j-1)(1+j+j^2)=0$"
+     },
+     {
+      "prompt": "Conclus : pourquoi le second facteur est-il nul ?",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "Comme $j\\neq1$, le facteur $j-1$ n'est pas nul, donc $1+j+j^2=0$."
+     }
+    ],
+    "conclusion": "$1+j+j^2=0$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Montrer que $\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta$.",
+    "steps": [
+     {
+      "prompt": "On note $c=\\cos\\theta$, $s=\\sin\\theta$. D'après Moivre, $\\cos3\\theta=\\operatorname{Re}\\left((c+is)^3\\right)=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$c^3-3cs^2$",
+        "$c^3+3cs^2$",
+        "$3c^2s-s^3$",
+        "$c^3-s^3$"
+       ],
+       "correct": 0
+      },
+      "explain": "$(c+is)^3=c^3+3ic^2s-3cs^2-is^3$ : partie réelle $c^3-3cs^2$.",
+      "hint": "Développe avec le binôme, $i^2=-1$ et $i^3=-i$."
+     },
+     {
+      "prompt": "Remplace $s^2$ par $1-c^2$ : exprime $\\cos3\\theta$ en fonction de $c$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "c",
+       "value": "4c^3-3c",
+       "domain": [
+        -1,
+        1
+       ],
+       "label": "$\\cos3\\theta=$"
+      },
+      "explain": "$c^3-3c(1-c^2)=4c^3-3c$"
+     }
+    ],
+    "conclusion": "$\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta$."
+   }
+  ]
+ },
+ "algebre/lois-continues": {
+  "path": "algebre/lois-continues",
+  "method": "Uniforme sur $[a,b]$ : $P(c\\le X\\le d)=\\frac{d-c}{b-a}$, $E=\\frac{a+b}2$. Exponentielle : $P(X\\le t)=1-e^{-\\lambda t}$, $E=\\frac1\\lambda$. Densité : $f\\ge0$ et $\\int f=1$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "$X$ suit la loi uniforme sur $[1,5]$. Calculer $P(X>4)$ et $E(X)$.",
+    "steps": [
+     {
+      "prompt": "$P(X>4)=\\dfrac{5-4}{5-1}$.",
+      "answer": {
+       "kind": "number",
+       "value": "1/4"
+      },
+      "explain": "$P(X>4)=\\frac14$"
+     },
+     {
+      "prompt": "$E(X)=\\dfrac{1+5}2$.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$E(X)=3$"
+     }
+    ],
+    "conclusion": "$P(X>4)=\\frac14$ et $E(X)=3$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "$X$ suit la loi exponentielle de paramètre 2. Calculer $P(X\\le1)$ et $E(X)$.",
+    "steps": [
+     {
+      "prompt": "$P(X\\le1)=1-e^{-2\\times1}$ (exact ou 4 décimales).",
+      "answer": {
+       "kind": "number",
+       "value": "1-e^(-2)"
+      },
+      "explain": "$P(X\\le1)=1-e^{-2}\\approx0{,}8647$"
+     },
+     {
+      "prompt": "$E(X)=\\dfrac1\\lambda$.",
+      "answer": {
+       "kind": "number",
+       "value": "0.5"
+      },
+      "explain": "$E(X)=\\frac12$"
+     }
+    ],
+    "conclusion": "$P(X\\le1)=1-e^{-2}\\approx0{,}8647$ et $E(X)=\\frac12$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Démontrer l'absence de mémoire de la loi exponentielle : $P_{X>s}(X>s+t)=P(X>t)$.",
+    "steps": [
+     {
+      "prompt": "Pour la loi exponentielle, $P(X>t)=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$e^{-\\lambda t}$",
+        "$1-e^{-\\lambda t}$",
+        "$\\lambda e^{-\\lambda t}$"
+       ],
+       "correct": 0
+      },
+      "explain": "$P(X>t)=1-P(X\\le t)=e^{-\\lambda t}$"
+     },
+     {
+      "prompt": "$P_{X>s}(X>s+t)=\\dfrac{P(X>s+t)}{P(X>s)}$ car…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "l'événement $X>s+t$ est inclus dans $X>s$",
+        "les événements sont indépendants",
+        "X est continue"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\{X>s+t\\}\\cap\\{X>s\\}=\\{X>s+t\\}$."
+     },
+     {
+      "prompt": "Termine le calcul.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$\\dfrac{e^{-\\lambda(s+t)}}{e^{-\\lambda s}}=e^{-\\lambda t}=P(X>t)$."
+     }
+    ],
+    "conclusion": "$P_{X>s}(X>s+t)=P(X>t)$ : la loi exponentielle est sans mémoire."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Pour quelle valeur de $k$ la fonction $f(x)=kx$ est-elle une densité sur $[0,2]$ ? Calculer alors $P(X\\le1)$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\int_0^2kx\\,dx$ en fonction de $k$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "k",
+       "value": "2k",
+       "domain": [
+        0.1,
+        3
+       ]
+      },
+      "explain": "$\\left[\\frac{kx^2}2\\right]_0^2=2k$"
+     },
+     {
+      "prompt": "$2k=1$ : donne $k$.",
+      "answer": {
+       "kind": "number",
+       "value": "1/2"
+      },
+      "explain": "$k=\\frac12$"
+     },
+     {
+      "prompt": "Calcule $P(X\\le1)=\\int_0^1\\frac x2\\,dx$.",
+      "answer": {
+       "kind": "number",
+       "value": "1/4"
+      },
+      "explain": "$\\left[\\frac{x^2}4\\right]_0^1=\\frac14$"
+     }
+    ],
+    "conclusion": "$k=\\frac12$ et $P(X\\le1)=\\frac14$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Calculer la médiane $m$ de la loi exponentielle de paramètre $\\lambda$ ($P(X\\le m)=\\frac12$), puis $E(X)$ pour la densité $\\frac x2$ sur $[0,2]$.",
+    "steps": [
+     {
+      "prompt": "$1-e^{-\\lambda m}=\\frac12$ donne $m=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\dfrac{\\ln2}{\\lambda}$",
+        "$\\lambda\\ln2$",
+        "$\\dfrac1{2\\lambda}$",
+        "$\\dfrac{\\ln\\lambda}2$"
+       ],
+       "correct": 0
+      },
+      "explain": "$e^{-\\lambda m}=\\frac12$ donc $\\lambda m=\\ln2$ et $m=\\dfrac{\\ln2}\\lambda$ (inférieure à la moyenne $\\frac1\\lambda$)."
+     },
+     {
+      "prompt": "Calcule $E(X)=\\int_0^2x\\cdot\\frac x2\\,dx$.",
+      "answer": {
+       "kind": "number",
+       "value": "4/3"
+      },
+      "explain": "$\\left[\\frac{x^3}6\\right]_0^2=\\frac86=\\frac43$"
+     }
+    ],
+    "conclusion": "$m=\\dfrac{\\ln2}{\\lambda}$ et $E(X)=\\frac43$."
+   }
+  ]
+ },
+ "algebre/matrices": {
+  "path": "algebre/matrices",
+  "method": "$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ : $\\det A=ad-bc$ ; si $\\det A\\ne0$, $A^{-1}=\\dfrac1{\\det A}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Inverser $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\det A$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$\\det A=2\\times1-1\\times1=1$"
+     },
+     {
+      "prompt": "Donne les coefficients de $A^{-1}=\\dfrac1{\\det A}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$ (ligne par ligne).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "1",
+        "-1",
+        "-1",
+        "2"
+       ]
+      },
+      "explain": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$"
+     }
+    ],
+    "conclusion": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$ (on vérifie $AA^{-1}=I$)."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Résoudre $\\begin{cases}x+2y=4\\\\3x+y=7\\end{cases}$.",
+    "steps": [
+     {
+      "prompt": "Calcule le déterminant du système.",
+      "answer": {
+       "kind": "number",
+       "value": "-5"
+      },
+      "explain": "$\\det=1\\times1-2\\times3=-5\\ne0$"
+     },
+     {
+      "prompt": "Avec Cramer, donne $x$ et $y$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x=$",
+        "$y=$"
+       ],
+       "values": [
+        "2",
+        "1"
+       ]
+      },
+      "explain": "$x=\\dfrac{4\\cdot1-2\\cdot7}{-5}=2$ et $y=\\dfrac{1\\cdot7-4\\cdot3}{-5}=1$"
+     }
+    ],
+    "conclusion": "$(x,y)=(2\\,;1)$. Vérification : $2+2=4$ et $6+1=7$ ✓."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Montrer par récurrence que $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}^n=\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$.",
+    "steps": [
+     {
+      "prompt": "Initialisation : vérifie pour $n=1$.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "Pour $n=1$, les deux matrices sont égales."
+     },
+     {
+      "prompt": "Hérédité : calcule le coefficient en haut à droite de $\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ en fonction de $n$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "n",
+       "value": "n+1",
+       "domain": [
+        0,
+        10
+       ]
+      },
+      "explain": "$\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}=\\begin{pmatrix}1&1+n\\\\0&1\\end{pmatrix}$",
+      "hint": "Ligne 1 × colonne 2 : 1×1 + n×1."
+     }
+    ],
+    "conclusion": "La formule est vraie au rang 1 et héréditaire : elle est vraie pour tout $n\\ge1$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "La matrice $\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ est-elle inversible ?",
+    "steps": [
+     {
+      "prompt": "Calcule son déterminant.",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$\\det=1\\times4-2\\times2=0$"
+     },
+     {
+      "prompt": "Conclusion :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Elle est inversible",
+        "Elle n'est pas inversible"
+       ],
+       "correct": 1
+      },
+      "explain": "Un déterminant nul : pas d'inverse (les colonnes sont proportionnelles)."
+     }
+    ],
+    "conclusion": "Non : $\\det=0$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "$M=\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}$. Calculer $M^5$ et reconnaître les nombres.",
+    "steps": [
+     {
+      "prompt": "Calcule $M^2$ (coefficients ligne par ligne).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "2",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      "explain": "$M^2=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$"
+     },
+     {
+      "prompt": "Continue jusqu'à $M^5$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "8",
+        "5",
+        "5",
+        "3"
+       ]
+      },
+      "explain": "$M^3=\\begin{pmatrix}3&2\\\\2&1\\end{pmatrix}$, $M^4=\\begin{pmatrix}5&3\\\\3&2\\end{pmatrix}$, $M^5=\\begin{pmatrix}8&5\\\\5&3\\end{pmatrix}$",
+      "hint": "$M^{k+1}=M^k\\times M$ : chaque ligne $(a,b)$ devient $(a+b,a)$."
+     },
+     {
+      "prompt": "Les nombres $1,1,2,3,5,8$ sont…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "les termes de la suite de Fibonacci",
+        "des nombres premiers",
+        "des puissances de 2"
+       ],
+       "correct": 0
+      },
+      "explain": "$M^n=\\begin{pmatrix}F_{n+1}&F_n\\\\F_n&F_{n-1}\\end{pmatrix}$ (Fibonacci)."
+     }
+    ],
+    "conclusion": "$M^5=\\begin{pmatrix}8&5\\\\5&3\\end{pmatrix}$ : des termes consécutifs de la suite de Fibonacci."
+   }
+  ]
+ },
+ "algebre/matrices-3x3": {
+  "path": "algebre/matrices-3x3",
+  "method": "Sarrus : $\\det=aei+bfg+cdh-ceg-afh-bdi$. $\\det(kA)=k^3\\det A$ pour une matrice 3×3. Inverse d'une diagonale : inverser chaque coefficient.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Calculer le déterminant de $\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}$. Est-elle inversible ?",
+    "steps": [
+     {
+      "prompt": "Produits descendants $1\\cdot5\\cdot9+2\\cdot6\\cdot7+3\\cdot4\\cdot8$.",
+      "answer": {
+       "kind": "number",
+       "value": "225"
+      },
+      "explain": "$45+84+96=225$"
+     },
+     {
+      "prompt": "Produits montants $3\\cdot5\\cdot7+1\\cdot6\\cdot8+2\\cdot4\\cdot9$.",
+      "answer": {
+       "kind": "number",
+       "value": "225"
+      },
+      "explain": "$105+48+72=225$"
+     },
+     {
+      "prompt": "Déterminant ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$\\det=225-225=0$"
+     },
+     {
+      "prompt": "La matrice est-elle inversible ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "correct": 1
+      },
+      "explain": "$\\det=0$ : non (les lignes vérifient $L_3-L_2=L_2-L_1$)."
+     }
+    ],
+    "conclusion": "$\\det=0$ : la matrice n'est pas inversible."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Résoudre $\\begin{cases}x+y=3\\\\y+z=5\\\\x+z=4\\end{cases}$.",
+    "steps": [
+     {
+      "prompt": "Additionne les trois équations : que vaut $x+y+z$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "$2(x+y+z)=12$ donc $x+y+z=6$."
+     },
+     {
+      "prompt": "Déduis-en $x$, $y$ et $z$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x=$",
+        "$y=$",
+        "$z=$"
+       ],
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      "explain": "$z=6-3=3$, $x=6-5=1$, $y=6-4=2$."
+     }
+    ],
+    "conclusion": "$(x,y,z)=(1\\,;2\\,;3)$. Vérification : $1+2=3$, $2+3=5$, $1+3=4$ ✓."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Montrer que $A=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$ vérifie $A^n=\\begin{pmatrix}1&n&\\frac{n(n-1)}2\\\\0&1&n\\\\0&0&1\\end{pmatrix}$.",
+    "steps": [
+     {
+      "prompt": "On écrit $A=I+N$ avec $N=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$. Calcule $N^2$ : donne sa première ligne.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      "explain": "$N^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$ et $N^3=0$."
+     },
+     {
+      "prompt": "Comme $IN=NI$ et $N^3=0$, le binôme donne $A^n=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$I+nN+\\frac{n(n-1)}2N^2$",
+        "$I+nN+n^2N^2$",
+        "$I+N^n$"
+       ],
+       "correct": 0
+      },
+      "explain": "$A^n=\\sum\\binom nkN^k=I+nN+\\binom n2N^2$"
+     },
+     {
+      "prompt": "Le coefficient en haut à droite de $A^n$ en fonction de $n$ :",
+      "answer": {
+       "kind": "expr",
+       "variable": "n",
+       "value": "n(n-1)/2",
+       "domain": [
+        1,
+        10
+       ]
+      },
+      "explain": "C'est $\\binom n2=\\frac{n(n-1)}2$, d'où la matrice annoncée."
+     }
+    ],
+    "conclusion": "$A^n=\\begin{pmatrix}1&n&\\frac{n(n-1)}2\\\\0&1&n\\\\0&0&1\\end{pmatrix}$ ; pour $n=3$ : $\\begin{pmatrix}1&3&3\\\\0&1&3\\\\0&0&1\\end{pmatrix}$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "$A$ est une matrice 3×3 de déterminant 1. Que vaut $\\det(2A)$ ?",
+    "steps": [
+     {
+      "prompt": "Chaque ligne est multipliée par 2 : $\\det(2A)=2^3\\det A$.",
+      "answer": {
+       "kind": "number",
+       "value": "8"
+      },
+      "explain": "$\\det(2A)=8\\times1=8$"
+     }
+    ],
+    "conclusion": "$\\det(2A)=8$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Calculer l'inverse de $D=\\begin{pmatrix}2&0&0\\\\0&3&0\\\\0&0&4\\end{pmatrix}$ et son déterminant.",
+    "steps": [
+     {
+      "prompt": "Déterminant d'une matrice diagonale : produit des coefficients diagonaux.",
+      "answer": {
+       "kind": "number",
+       "value": "24"
+      },
+      "explain": "$\\det D=2\\times3\\times4=24$"
+     },
+     {
+      "prompt": "Coefficients diagonaux de $D^{-1}$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "1/2",
+        "1/3",
+        "1/4"
+       ]
+      },
+      "explain": "$D^{-1}=\\begin{pmatrix}\\frac12&0&0\\\\0&\\frac13&0\\\\0&0&\\frac14\\end{pmatrix}$"
+     }
+    ],
+    "conclusion": "$\\det D=24$ et $D^{-1}=\\operatorname{diag}\\left(\\frac12,\\frac13,\\frac14\\right)$."
+   }
+  ]
+ },
+ "algebre/second-degre": {
+  "path": "algebre/second-degre",
+  "method": "$\\Delta=b^2-4ac$. Si $\\Delta>0$ : $x_{1,2}=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ ; si $\\Delta=0$ : $x_0=-\\dfrac b{2a}$ ; si $\\Delta<0$ : pas de racine réelle. $S=-\\dfrac ba$, $P=\\dfrac ca$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Résoudre $x^2-7x+12=0$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\Delta$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$\\Delta=(-7)^2-4\\times1\\times12=49-48=1$"
+     },
+     {
+      "prompt": "Donne les deux racines.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_1=$",
+        "$x_2=$"
+       ],
+       "values": [
+        "3",
+        "4"
+       ],
+       "unordered": true
+      },
+      "explain": "$x=\\dfrac{7\\pm1}{2}$ : $3$ et $4$."
+     }
+    ],
+    "conclusion": "Les solutions sont $3$ et $4$ (on vérifie : $3+4=7$ et $3\\times4=12$)."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Soient $x_1,x_2$ les racines de $x^2-3x+1=0$. Calculer $x_1^2+x_2^2$ sans calculer les racines.",
+    "steps": [
+     {
+      "prompt": "Donne la somme $S=x_1+x_2$ et le produit $P=x_1x_2$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$S=$",
+        "$P=$"
+       ],
+       "values": [
+        "3",
+        "1"
+       ]
+      },
+      "explain": "$S=-\\dfrac ba=3$ et $P=\\dfrac ca=1$.",
+      "hint": "$S=-\\dfrac ba$ et $P=\\dfrac ca$."
+     },
+     {
+      "prompt": "Utilise $x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2$.",
+      "answer": {
+       "kind": "number",
+       "value": "7"
+      },
+      "explain": "$x_1^2+x_2^2=S^2-2P=9-2=7$"
+     }
+    ],
+    "conclusion": "$x_1^2+x_2^2=7$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Déterminer $a$ et $b$ pour que $P(x)=x^3+ax^2+bx-6$ soit divisible par $(x-1)(x-2)$.",
+    "steps": [
+     {
+      "prompt": "$P(1)=0$ s'écrit $a+b=\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "$P(1)=1+a+b-6=0$ donc $a+b=5$.",
+      "hint": "Remplace $x$ par 1."
+     },
+     {
+      "prompt": "$P(2)=0$ s'écrit $4a+2b=-2$, soit $2a+b=\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "-1"
+      },
+      "explain": "$P(2)=8+4a+2b-6=0$ donc $2a+b=-1$."
+     },
+     {
+      "prompt": "Résous le système $\\begin{cases}a+b=5\\\\2a+b=-1\\end{cases}$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "-6",
+        "11"
+       ]
+      },
+      "explain": "En soustrayant : $a=-6$, puis $b=5-a=11$.",
+      "hint": "Soustrais la première équation de la seconde."
+     }
+    ],
+    "conclusion": "$a=-6$ et $b=11$ : $P(x)=x^3-6x^2+11x-6=(x-1)(x-2)(x-3)$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Résoudre $x^4-5x^2+4=0$.",
+    "steps": [
+     {
+      "prompt": "On pose $X=x^2$ : résous $X^2-5X+4=0$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$X_1=$",
+        "$X_2=$"
+       ],
+       "values": [
+        "1",
+        "4"
+       ],
+       "unordered": true
+      },
+      "explain": "$\\Delta=25-16=9$ : $X=\\dfrac{5\\pm3}2$, soit $1$ et $4$."
+     },
+     {
+      "prompt": "Reviens à $x$ : $x^2=1$ ou $x^2=4$. Donne les quatre solutions.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+       ],
+       "unordered": true
+      },
+      "explain": "$x^2=1\\iff x=\\pm1$ et $x^2=4\\iff x=\\pm2$."
+     }
+    ],
+    "conclusion": "$\\mathcal S=\\{-2\\,;-1\\,;1\\,;2\\}$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Pour quelles valeurs de $m$ le trinôme $x^2+mx+1$ est-il strictement positif pour tout réel $x$ ?",
+    "steps": [
+     {
+      "prompt": "Le trinôme ($a=1>0$) est strictement positif pour tout $x$ lorsque…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\Delta<0$",
+        "$\\Delta>0$",
+        "$\\Delta=0$",
+        "$\\Delta\\ge0$"
+       ],
+       "correct": 0
+      },
+      "explain": "Avec $a>0$, il faut qu'il n'ait aucune racine : $\\Delta<0$."
+     },
+     {
+      "prompt": "Exprime $\\Delta$ en fonction de $m$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "m",
+       "value": "m^2-4",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$\\Delta=$"
+      },
+      "explain": "$\\Delta=m^2-4$"
+     },
+     {
+      "prompt": "$m^2-4<0\\iff \\alpha<m<\\beta$ : donne $\\alpha$ et $\\beta$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\alpha=$",
+        "$\\beta=$"
+       ],
+       "values": [
+        "-2",
+        "2"
+       ]
+      },
+      "explain": "$m^2<4\\iff -2<m<2$."
+     }
+    ],
+    "conclusion": "Le trinôme est strictement positif pour tout $x$ si et seulement si $-2<m<2$."
+   }
+  ]
+ },
+ "algebre/statistiques": {
+  "path": "algebre/statistiques",
+  "method": "$\\bar x=\\frac1N\\sum x_i$ ; $V=\\frac1N\\sum(x_i-\\bar x)^2$ ; $\\sigma=\\sqrt V$. Si $y=ax+b$ : $\\bar y=a\\bar x+b$ et $\\sigma_y=|a|\\sigma_x$. $r=\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Moyenne et variance de $12,15,18,15,20$.",
+    "steps": [
+     {
+      "prompt": "Calcule la moyenne.",
+      "answer": {
+       "kind": "number",
+       "value": "16"
+      },
+      "explain": "$\\bar x=\\dfrac{80}{5}=16$"
+     },
+     {
+      "prompt": "Calcule $\\sum(x_i-\\bar x)^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "38"
+      },
+      "explain": "$16+1+4+1+16=38$"
+     },
+     {
+      "prompt": "Donne la variance.",
+      "answer": {
+       "kind": "number",
+       "value": "7.6"
+      },
+      "explain": "$V=\\dfrac{38}5=7{,}6$"
+     }
+    ],
+    "conclusion": "Moyenne $16$ et variance $7{,}6$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Une classe a la note 10 (coefficient 2) et la note 14 (coefficient 3). Moyenne pondérée ?",
+    "steps": [
+     {
+      "prompt": "Calcule la somme des notes pondérées.",
+      "answer": {
+       "kind": "number",
+       "value": "62"
+      },
+      "explain": "$10\\times2+14\\times3=20+42=62$"
+     },
+     {
+      "prompt": "Divise par la somme des coefficients.",
+      "answer": {
+       "kind": "number",
+       "value": "12.4"
+      },
+      "explain": "$\\dfrac{62}{5}=12{,}4$"
+     }
+    ],
+    "conclusion": "La moyenne pondérée vaut $12{,}4$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Une série a pour moyenne 8 et pour écart-type 3. On pose $y=2x+3$. Moyenne et écart-type de $y$ ?",
+    "steps": [
+     {
+      "prompt": "Calcule $\\bar y=2\\bar x+3$.",
+      "answer": {
+       "kind": "number",
+       "value": "19"
+      },
+      "explain": "$\\bar y=2\\times8+3=19$"
+     },
+     {
+      "prompt": "Calcule $\\sigma_y=|a|\\sigma_x$.",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "$\\sigma_y=2\\times3=6$ (ajouter 3 ne change pas la dispersion)."
+     }
+    ],
+    "conclusion": "$\\bar y=19$ et $\\sigma_y=6$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Quelle est la médiane de $3,9,4,7,5$ ?",
+    "steps": [
+     {
+      "prompt": "Range la série dans l'ordre croissant.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "3",
+        "4",
+        "5",
+        "7",
+        "9"
+       ]
+      },
+      "explain": "$3,4,5,7,9$"
+     },
+     {
+      "prompt": "Donne la médiane (la valeur du milieu).",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "5 valeurs : la 3ᵉ est la médiane, $5$."
+     }
+    ],
+    "conclusion": "La médiane vaut $5$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Série de l'exemple 2 : $(1,2),(2,3),(3,5),(4,6)$. Calculer $r$ et l'interpréter.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\operatorname{cov}(x,y)=\\frac1N\\sum(x_i-\\bar x)(y_i-\\bar y)$ (avec $\\bar x=2{,}5$, $\\bar y=4$).",
+      "answer": {
+       "kind": "number",
+       "value": "1.75"
+      },
+      "explain": "$\\frac{3+0{,}5+0{,}5+3}{4}=1{,}75$"
+     },
+     {
+      "prompt": "Calcule $V(x)$ et $V(y)$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$V(x)=$",
+        "$V(y)=$"
+       ],
+       "values": [
+        "1.25",
+        "2.5"
+       ]
+      },
+      "explain": "$V(x)=\\frac{5}{4}=1{,}25$ et $V(y)=\\frac{4+1+1+4}4=2{,}5$"
+     },
+     {
+      "prompt": "Déduis-en $r=\\dfrac{\\operatorname{cov}}{\\sqrt{V(x)}\\sqrt{V(y)}}$ (3 décimales).",
+      "answer": {
+       "kind": "number",
+       "value": "1.75/sqrt(1.25*2.5)"
+      },
+      "explain": "$r=\\dfrac{1{,}75}{\\sqrt{1{,}25}\\sqrt{2{,}5}}\\approx0{,}990$"
+     },
+     {
+      "prompt": "Interprétation :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Les points sont presque alignés : excellent ajustement affine",
+        "Il n’y a aucun lien entre x et y",
+        "y diminue quand x augmente"
+       ],
+       "correct": 0
+      },
+      "explain": "$r$ est très proche de 1."
+     }
+    ],
+    "conclusion": "$r\\approx0{,}99$ : les points sont presque alignés, l'ajustement affine est excellent."
+   }
+  ]
+ },
+ "algebre/suites": {
+  "path": "algebre/suites",
+  "method": "Arithmétique : $u_n=u_0+nr$, somme $=\\text{nb de termes}\\times\\frac{\\text{premier}+\\text{dernier}}2$. Géométrique : $u_n=u_0q^n$, somme $=u_0\\frac{1-q^{N}}{1-q}$ ($N$ termes). Récurrence : initialisation, puis hérédité.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Suite arithmétique : $u_0=3$, $r=4$. Calculer $u_{10}$ et $u_0+\\dots+u_{10}$.",
+    "steps": [
+     {
+      "prompt": "Calcule $u_{10}=u_0+10r$.",
+      "answer": {
+       "kind": "number",
+       "value": "43"
+      },
+      "explain": "$u_{10}=3+40=43$"
+     },
+     {
+      "prompt": "Combien de termes de $u_0$ à $u_{10}$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "11"
+      },
+      "explain": "$11$ termes"
+     },
+     {
+      "prompt": "Calcule la somme.",
+      "answer": {
+       "kind": "number",
+       "value": "253"
+      },
+      "explain": "$\\dfrac{11(3+43)}{2}=253$"
+     }
+    ],
+    "conclusion": "$u_{10}=43$ et la somme vaut $253$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Suite géométrique : $u_0=2$, $q=3$. Calculer $u_0+\\dots+u_5$.",
+    "steps": [
+     {
+      "prompt": "Combien de termes ?",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "De $u_0$ à $u_5$ : $6$ termes."
+     },
+     {
+      "prompt": "Calcule $u_0\\dfrac{1-q^6}{1-q}$.",
+      "answer": {
+       "kind": "number",
+       "value": "728"
+      },
+      "explain": "$2\\cdot\\dfrac{1-3^6}{1-3}=2\\cdot\\dfrac{-728}{-2}=728$"
+     }
+    ],
+    "conclusion": "$u_0+\\dots+u_5=728$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Démontrer par récurrence que $3^n\\ge2n+1$ pour tout $n\\in\\mathbb N$.",
+    "steps": [
+     {
+      "prompt": "Initialisation ($n=0$) : calcule les deux membres.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$3^0=$",
+        "$2\\times0+1=$"
+       ],
+       "values": [
+        "1",
+        "1"
+       ]
+      },
+      "explain": "$3^0=1\\ge1$ : la propriété est vraie au rang 0."
+     },
+     {
+      "prompt": "Hérédité : on suppose $3^n\\ge2n+1$. Alors $3^{n+1}=3\\times3^n\\ge\\ldots$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$6n+3$",
+        "$2n+3$",
+        "$3^n+1$"
+       ],
+       "correct": 0
+      },
+      "explain": "$3^{n+1}\\ge3(2n+1)=6n+3$"
+     },
+     {
+      "prompt": "Termine : pourquoi $6n+3\\ge2(n+1)+1$ ?",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$6n+3-(2n+3)=4n\\ge0$, donc $3^{n+1}\\ge2(n+1)+1$ : la propriété est héréditaire."
+     }
+    ],
+    "conclusion": "Initialisée et héréditaire, la propriété $3^n\\ge2n+1$ est vraie pour tout $n$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Montrer que $4^n-1$ est divisible par 3 pour tout $n$.",
+    "steps": [
+     {
+      "prompt": "Initialisation : que vaut $4^0-1$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$4^0-1=0$, divisible par 3."
+     },
+     {
+      "prompt": "Hérédité : $4^{n+1}-1=4(4^n-1)+k$. Que vaut $k$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$4^{n+1}-1=4\\cdot4^n-4+3=4(4^n-1)+3$"
+     },
+     {
+      "prompt": "Conclus.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "Si $3\\mid4^n-1$, alors $3$ divise $4(4^n-1)$ et $3$ : il divise leur somme $4^{n+1}-1$."
+     }
+    ],
+    "conclusion": "$4^n-1$ est divisible par 3 pour tout $n\\in\\mathbb N$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "$u_0=4$ et $u_{n+1}=\\dfrac{u_n+2}3$. Exprimer $u_n$ puis donner sa limite.",
+    "steps": [
+     {
+      "prompt": "Cherche le point fixe $\\ell=\\dfrac{\\ell+2}3$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$3\\ell=\\ell+2$ donc $\\ell=1$."
+     },
+     {
+      "prompt": "On pose $v_n=u_n-1$. Alors $v_{n+1}=q\\,v_n$ : donne $q$ et $v_0$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$q=$",
+        "$v_0=$"
+       ],
+       "values": [
+        "1/3",
+        "3"
+       ]
+      },
+      "explain": "$v_{n+1}=\\dfrac{u_n+2}3-1=\\dfrac{u_n-1}3=\\dfrac{v_n}3$ et $v_0=3$."
+     },
+     {
+      "prompt": "Exprime $u_n$ en fonction de $n$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "n",
+       "value": "1+3*(1/3)^n",
+       "domain": [
+        0,
+        6
+       ],
+       "label": "$u_n=$"
+      },
+      "explain": "$v_n=3\\left(\\frac13\\right)^n$ donc $u_n=1+3^{1-n}$."
+     },
+     {
+      "prompt": "Limite de $u_n$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$\\left(\\frac13\\right)^n\\to0$ car $0<\\frac13<1$ : $u_n\\to1$."
+     }
+    ],
+    "conclusion": "$u_n=1+3^{1-n}$ et $\\lim u_n=1$."
+   }
+  ]
+ },
+ "algebre/variables-aleatoires": {
+  "path": "algebre/variables-aleatoires",
+  "method": "$E(X)=\\sum x_ip_i$, $V(X)=E(X^2)-E(X)^2$, $E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$. Binomiale : $P(X=k)=\\binom nkp^k(1-p)^{n-k}$, $E=np$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "On lance une pièce équilibrée 4 fois. Probabilité d'obtenir exactement 2 piles ?",
+    "steps": [
+     {
+      "prompt": "Calcule $\\binom42$.",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "$\\binom42=6$"
+     },
+     {
+      "prompt": "Calcule $\\binom42\\left(\\frac12\\right)^4$.",
+      "answer": {
+       "kind": "number",
+       "value": "3/8"
+      },
+      "explain": "$\\dfrac{6}{16}=\\dfrac38$"
+     }
+    ],
+    "conclusion": "La probabilité vaut $\\frac38$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "$X$ prend les valeurs $-1,0,2$ avec les probabilités $0{,}2;\\ 0{,}5;\\ 0{,}3$. Calculer $E(X)$ et $V(X)$.",
+    "steps": [
+     {
+      "prompt": "Calcule $E(X)$.",
+      "answer": {
+       "kind": "number",
+       "value": "0.4"
+      },
+      "explain": "$E(X)=-0{,}2+0+0{,}6=0{,}4$"
+     },
+     {
+      "prompt": "Calcule $E(X^2)$.",
+      "answer": {
+       "kind": "number",
+       "value": "1.4"
+      },
+      "explain": "$E(X^2)=1\\times0{,}2+0+4\\times0{,}3=1{,}4$"
+     },
+     {
+      "prompt": "Déduis-en $V(X)=E(X^2)-E(X)^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "1.24"
+      },
+      "explain": "$V(X)=1{,}4-0{,}16=1{,}24$"
+     }
+    ],
+    "conclusion": "$E(X)=0{,}4$ et $V(X)=1{,}24$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Avec la variable précédente, calculer $E(3X+1)$ et $V(3X+1)$.",
+    "steps": [
+     {
+      "prompt": "$E(3X+1)=3E(X)+1$.",
+      "answer": {
+       "kind": "number",
+       "value": "2.2"
+      },
+      "explain": "$3\\times0{,}4+1=2{,}2$"
+     },
+     {
+      "prompt": "$V(3X+1)=9V(X)$.",
+      "answer": {
+       "kind": "number",
+       "value": "11.16"
+      },
+      "explain": "$9\\times1{,}24=11{,}16$"
+     }
+    ],
+    "conclusion": "$E=2{,}2$ et $V=11{,}16$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Quel est le nombre moyen de succès pour $\\mathcal B(20;0{,}5)$ ?",
+    "steps": [
+     {
+      "prompt": "Calcule $E(X)=np$.",
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "explain": "$20\\times0{,}5=10$"
+     }
+    ],
+    "conclusion": "En moyenne, 10 succès."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "On tire 5 fois avec remise dans une urne où la probabilité de succès est $0{,}2$. Probabilité d'au moins un succès ?",
+    "steps": [
+     {
+      "prompt": "Calcule la probabilité de n'avoir aucun succès, $0{,}8^5$.",
+      "answer": {
+       "kind": "number",
+       "value": "0.32768"
+      },
+      "explain": "$0{,}8^5=0{,}32768$"
+     },
+     {
+      "prompt": "Passe à l'événement contraire.",
+      "answer": {
+       "kind": "number",
+       "value": "0.67232"
+      },
+      "explain": "$1-0{,}32768=0{,}67232$"
+     }
+    ],
+    "conclusion": "$P(\\text{au moins un succès})=1-0{,}8^5=0{,}67232$."
+   }
+  ]
+ },
+ "analyse/derivation": {
+  "path": "analyse/derivation",
+  "method": "$\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$ ; $(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$ ; tangente en $a$ : $y=f'(a)(x-a)+f(a)$. Le signe de $f'$ donne les variations.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Dériver $f(x)=\\dfrac{2x+1}{x-3}$.",
+    "steps": [
+     {
+      "prompt": "Avec $u=2x+1$ et $v=x-3$ : donne $u'$ et $v'$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$u'=$",
+        "$v'=$"
+       ],
+       "values": [
+        "2",
+        "1"
+       ]
+      },
+      "explain": "$u'=2$ et $v'=1$"
+     },
+     {
+      "prompt": "Calcule le numérateur $u'v-uv'$ et simplifie.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2(x-3)-(2x+1)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$u'v-uv'=$"
+      },
+      "explain": "$2(x-3)-(2x+1)=-7$"
+     },
+     {
+      "prompt": "Donne $f'(x)$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-7/(x-3)^2",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "explain": "$f'(x)=\\dfrac{-7}{(x-3)^2}$",
+      "hint": "Tape -7/(x-3)^2"
+     }
+    ],
+    "conclusion": "$f'(x)=\\dfrac{-7}{(x-3)^2}$ : $f$ est décroissante sur chaque intervalle de son domaine."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Dériver $f(x)=\\sqrt{x^2+1}$.",
+    "steps": [
+     {
+      "prompt": "Avec $u=x^2+1$, donne $u'$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2x",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$u'=$"
+      },
+      "explain": "$u'=2x$"
+     },
+     {
+      "prompt": "$(\\sqrt u)'=\\dfrac{u'}{2\\sqrt u}$ : donne $f'(x)$ simplifiée.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x/sqrt(x^2+1)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "explain": "$f'(x)=\\dfrac{2x}{2\\sqrt{x^2+1}}=\\dfrac{x}{\\sqrt{x^2+1}}$",
+      "hint": "Tape x/sqrt(x^2+1)"
+     }
+    ],
+    "conclusion": "$f'(x)=\\dfrac{x}{\\sqrt{x^2+1}}$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Équation de la tangente à $f(x)=\\dfrac1x$ en $a=2$.",
+    "steps": [
+     {
+      "prompt": "Calcule $f(2)$ et $f'(2)$ (avec $f'(x)=-\\frac1{x^2}$).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$f(2)=$",
+        "$f'(2)=$"
+       ],
+       "values": [
+        "1/2",
+        "-1/4"
+       ]
+      },
+      "explain": "$f(2)=\\frac12$ et $f'(2)=-\\frac14$"
+     },
+     {
+      "prompt": "Donne l'équation $y=f'(2)(x-2)+f(2)$ en fonction de $x$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-x/4+1",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "explain": "$y=-\\frac14(x-2)+\\frac12=-\\frac x4+1$"
+     }
+    ],
+    "conclusion": "La tangente est $y=-\\dfrac x4+1$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Étudier le signe de $f'(x)$ pour $f(x)=x^2-4x+3$ et en déduire le minimum de $f$.",
+    "steps": [
+     {
+      "prompt": "Calcule $f'(x)$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2x-4",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "explain": "$f'(x)=2x-4$"
+     },
+     {
+      "prompt": "Où $f'$ s'annule-t-elle ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$2x-4=0\\iff x=2$ ; $f'<0$ avant, $f'>0$ après."
+     },
+     {
+      "prompt": "Valeur du minimum $f(2)$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "-1"
+      },
+      "explain": "$f(2)=4-8+3=-1$"
+     }
+    ],
+    "conclusion": "$f$ décroît puis croît : son minimum est $f(2)=-1$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "On découpe quatre carrés de côté $x$ aux coins d'une feuille carrée de 12 cm et on plie pour faire une boîte sans couvercle. Quel $x$ maximise le volume ?",
+    "steps": [
+     {
+      "prompt": "Exprime le volume $V(x)$ ($0<x<6$).",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x(12-2x)^2",
+       "domain": [
+        0,
+        6
+       ],
+       "label": "$V(x)=$"
+      },
+      "explain": "La base est un carré de côté $12-2x$ et la hauteur vaut $x$ : $V(x)=x(12-2x)^2$."
+     },
+     {
+      "prompt": "Développe et dérive : $V'(x)=\\;?$",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "12x^2-96x+144",
+       "domain": [
+        0,
+        6
+       ],
+       "label": "$V'(x)=$"
+      },
+      "explain": "$V(x)=4x^3-48x^2+144x$ donc $V'(x)=12x^2-96x+144=12(x-2)(x-6)$"
+     },
+     {
+      "prompt": "Racines de $V'$ ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "2",
+        "6"
+       ],
+       "unordered": true
+      },
+      "explain": "$x=2$ et $x=6$ (hors de $]0,6[$)."
+     },
+     {
+      "prompt": "Donne le $x$ optimal et le volume maximal (cm³).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x=$",
+        "$V=$"
+       ],
+       "values": [
+        "2",
+        "128"
+       ]
+      },
+      "explain": "$V$ croît puis décroît en 2 : $V(2)=2\\times8^2=128$."
+     }
+    ],
+    "conclusion": "Volume maximal pour $x=2$ cm : $V(2)=128\\ \\text{cm}^3$."
+   }
+  ]
+ },
+ "analyse/equations-differentielles": {
+  "path": "analyse/equations-differentielles",
+  "method": "$y'=ay$ : $y=Ce^{ax}$. $y'=ay+b$ : $y=Ce^{ax}-\\frac ba$. $y''+\\omega^2y=0$ : $y=A\\cos\\omega x+B\\sin\\omega x$. La condition initiale fixe les constantes.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Résoudre $y'-3y=0$ avec $y(1)=e^3$.",
+    "steps": [
+     {
+      "prompt": "Solutions générales de $y'=3y$ :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$y=Ce^{3x}$",
+        "$y=Ce^{-3x}$",
+        "$y=3Ce^{x}$"
+       ],
+       "correct": 0
+      },
+      "explain": "$y=Ce^{3x}$, $C\\in\\mathbb R$"
+     },
+     {
+      "prompt": "$y(1)=Ce^3=e^3$ : donne $C$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$C=1$"
+     },
+     {
+      "prompt": "Donne la solution.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "e^(3x)",
+       "domain": [
+        -1,
+        1
+       ],
+       "label": "$y(x)=$"
+      },
+      "explain": "$y=e^{3x}$"
+     }
+    ],
+    "conclusion": "$y=e^{3x}$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Résoudre $y'+2y=6$ avec $y(0)=0$.",
+    "steps": [
+     {
+      "prompt": "Cherche la solution constante $y=k$.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$2k=6$ donc $k=3$."
+     },
+     {
+      "prompt": "Solutions générales :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$y=Ce^{-2x}+3$",
+        "$y=Ce^{2x}+3$",
+        "$y=Ce^{-2x}+6$"
+       ],
+       "correct": 0
+      },
+      "explain": "$y=Ce^{-2x}+3$"
+     },
+     {
+      "prompt": "$y(0)=0$ : donne $C$.",
+      "answer": {
+       "kind": "number",
+       "value": "-3"
+      },
+      "explain": "$C+3=0$ donc $C=-3$."
+     },
+     {
+      "prompt": "Donne la solution.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "3-3e^(-2x)",
+       "domain": [
+        -1,
+        1
+       ],
+       "label": "$y(x)=$"
+      },
+      "explain": "$y=3-3e^{-2x}$"
+     }
+    ],
+    "conclusion": "$y=3-3e^{-2x}$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Résoudre $y''+9y=0$ avec $y(0)=0$ et $y'(0)=3$.",
+    "steps": [
+     {
+      "prompt": "Solutions générales ($\\omega^2=9$) :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$y=A\\cos3x+B\\sin3x$",
+        "$y=Ae^{3x}+Be^{-3x}$",
+        "$y=A\\cos9x+B\\sin9x$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\omega=3$ : $y=A\\cos3x+B\\sin3x$"
+     },
+     {
+      "prompt": "Avec $y(0)=A$ et $y'(0)=3B$, donne $A$ et $B$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$A=$",
+        "$B=$"
+       ],
+       "values": [
+        "0",
+        "1"
+       ]
+      },
+      "explain": "$A=0$ et $3B=3$ donc $B=1$."
+     },
+     {
+      "prompt": "Donne la solution.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "sin(3x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y(x)=$"
+      },
+      "explain": "$y=\\sin3x$"
+     }
+    ],
+    "conclusion": "$y=\\sin3x$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Vérifier que $y=5e^{-x}$ est solution de $y'+y=0$.",
+    "steps": [
+     {
+      "prompt": "Calcule $y'$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-5e^(-x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y'=$"
+      },
+      "explain": "$y'=-5e^{-x}$"
+     },
+     {
+      "prompt": "Calcule $y'+y$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "0",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y'+y=$"
+      },
+      "explain": "$y'+y=-5e^{-x}+5e^{-x}=0$ ✓"
+     }
+    ],
+    "conclusion": "$y'+y=0$ : $y=5e^{-x}$ est bien solution."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Un objet à 90 °C est placé dans une pièce à 20 °C. Sa température suit $T'=-k(T-20)$. Après 10 minutes, $T=50$. Trouver $k$.",
+    "steps": [
+     {
+      "prompt": "Les solutions sont $T(t)=20+Ce^{-kt}$. Avec $T(0)=90$, donne $C$.",
+      "answer": {
+       "kind": "number",
+       "value": "70"
+      },
+      "explain": "$20+C=90$ donc $C=70$ : $T(t)=20+70e^{-kt}$."
+     },
+     {
+      "prompt": "$T(10)=50$ : calcule $e^{-10k}$.",
+      "answer": {
+       "kind": "number",
+       "value": "3/7"
+      },
+      "explain": "$70e^{-10k}=30$ donc $e^{-10k}=\\frac37$."
+     },
+     {
+      "prompt": "Déduis-en $k$ (exact ou 4 décimales).",
+      "answer": {
+       "kind": "number",
+       "value": "ln(7/3)/10"
+      },
+      "explain": "$-10k=\\ln\\frac37$ donc $k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$."
+     }
+    ],
+    "conclusion": "$k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$ par minute."
+   }
+  ]
+ },
+ "analyse/etude-fonctions": {
+  "path": "analyse/etude-fonctions",
+  "method": "$f''\\ge0$ : $f$ convexe (au-dessus de ses tangentes) ; $f''\\le0$ : concave. Asymptote oblique $y=ax+b$ si $f(x)-(ax+b)\\to0$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Montrer que $\\ln$ est concave sur $]0,+\\infty[$.",
+    "steps": [
+     {
+      "prompt": "Calcule $(\\ln x)''$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-1/x^2",
+       "domain": [
+        0.3,
+        4
+       ],
+       "label": "$(\\ln x)''=$"
+      },
+      "explain": "$(\\ln x)'=\\frac1x$ et $(\\ln x)''=-\\frac1{x^2}$"
+     },
+     {
+      "prompt": "Signe de $-\\frac1{x^2}$ sur $]0,+\\infty[$ :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "strictement négatif",
+        "strictement positif",
+        "change de signe"
+       ],
+       "correct": 0
+      },
+      "explain": "$-\\frac1{x^2}<0$ : $\\ln$ est concave."
+     }
+    ],
+    "conclusion": "$(\\ln x)''<0$ : $\\ln$ est concave sur $]0,+\\infty[$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Donner l'asymptote oblique de $f(x)=\\dfrac{x^2+1}{x}$.",
+    "steps": [
+     {
+      "prompt": "Écris $f(x)-x$ simplement.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "1/x",
+       "domain": [
+        0.3,
+        4
+       ],
+       "label": "$f(x)-x=$"
+      },
+      "explain": "$f(x)=x+\\frac1x$ donc $f(x)-x=\\frac1x$"
+     },
+     {
+      "prompt": "Limite de $\\frac1x$ en $\\pm\\infty$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$\\frac1x\\to0$"
+     }
+    ],
+    "conclusion": "La droite $y=x$ est asymptote oblique."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Montrer que $e^x\\ge1+x$ pour tout réel $x$.",
+    "steps": [
+     {
+      "prompt": "Calcule $(e^x)''$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "e^x",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$(e^x)''=$"
+      },
+      "explain": "$(e^x)''=e^x>0$ : $\\exp$ est convexe."
+     },
+     {
+      "prompt": "Tangente à $e^x$ en 0 : $y=\\;?$",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "1+x",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "explain": "$y=e^0(x-0)+e^0=1+x$"
+     },
+     {
+      "prompt": "Conclus.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "Une fonction convexe est au-dessus de ses tangentes : $e^x\\ge1+x$."
+     }
+    ],
+    "conclusion": "$e^x\\ge1+x$ pour tout réel $x$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Étudier les variations de $f(x)=x^2e^{-x}$.",
+    "steps": [
+     {
+      "prompt": "Calcule $f'(x)$ (dérivée d'un produit).",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "(2x-x^2)e^(-x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "explain": "$f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}$"
+     },
+     {
+      "prompt": "Où $f'$ s'annule-t-elle ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "0",
+        "2"
+       ],
+       "unordered": true
+      },
+      "explain": "$x=0$ et $x=2$ ; $f'<0$ sur $]-\\infty,0[$, $>0$ sur $]0,2[$, $<0$ ensuite."
+     },
+     {
+      "prompt": "Calcule $f(2)$ (exact ou approché).",
+      "answer": {
+       "kind": "number",
+       "value": "4/e^2"
+      },
+      "explain": "$f(2)=\\frac4{e^2}\\approx0{,}541$"
+     },
+     {
+      "prompt": "Limite en $+\\infty$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "Croissances comparées : $\\frac{x^2}{e^x}\\to0$."
+     }
+    ],
+    "conclusion": "$f$ décroît sur $]-\\infty,0]$, croît sur $[0,2]$, décroît sur $[2,+\\infty[$ ; $f(0)=0$, $f(2)=\\frac4{e^2}$, $\\lim_{+\\infty}f=0$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "En utilisant la concavité de $\\ln$, montrer que $\\dfrac{a+b}2\\ge\\sqrt{ab}$ pour $a,b>0$.",
+    "steps": [
+     {
+      "prompt": "$\\ln$ concave : l'image du milieu est au-dessus du milieu des images.",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\ln\\dfrac{a+b}2\\ge\\dfrac{\\ln a+\\ln b}2$",
+        "$\\ln\\dfrac{a+b}2\\le\\dfrac{\\ln a+\\ln b}2$",
+        "$\\ln(a+b)=\\ln a+\\ln b$"
+       ],
+       "correct": 0
+      },
+      "explain": "Concavité : $\\ln\\frac{a+b}2\\ge\\frac12\\ln a+\\frac12\\ln b$."
+     },
+     {
+      "prompt": "$\\dfrac{\\ln a+\\ln b}2=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\ln\\sqrt{ab}$",
+        "$\\ln\\dfrac{ab}{2}$",
+        "$\\ln(a+b)$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\frac12\\ln(ab)=\\ln\\sqrt{ab}$"
+     },
+     {
+      "prompt": "Conclus.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$\\ln\\frac{a+b}2\\ge\\ln\\sqrt{ab}$ et $\\ln$ est croissante : $\\frac{a+b}2\\ge\\sqrt{ab}$."
+     }
+    ],
+    "conclusion": "$\\dfrac{a+b}2\\ge\\sqrt{ab}$ : la moyenne arithmétique dépasse la moyenne géométrique."
+   }
+  ]
+ },
+ "analyse/integration": {
+  "path": "analyse/integration",
+  "method": "$\\int_a^bf=F(b)-F(a)$ avec $F'=f$. Par parties : $\\int uv'=[uv]-\\int u'v$. Valeur moyenne : $\\frac1{b-a}\\int_a^bf$. Aire entre $C_f$ et $C_g$ ($f\\ge g$) : $\\int(f-g)$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Calculer $\\int_0^2(3x^2-2x)\\,dx$.",
+    "steps": [
+     {
+      "prompt": "Donne une primitive de $3x^2-2x$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x^3-x^2",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$F(x)=$",
+       "upToConstant": true
+      },
+      "explain": "$F(x)=x^3-x^2$"
+     },
+     {
+      "prompt": "Calcule $F(2)-F(0)$.",
+      "answer": {
+       "kind": "number",
+       "value": "4"
+      },
+      "explain": "$(8-4)-0=4$"
+     }
+    ],
+    "conclusion": "$\\int_0^2(3x^2-2x)\\,dx=4$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Calculer $\\int_0^\\pi\\sin x\\,dx$.",
+    "steps": [
+     {
+      "prompt": "Donne une primitive de $\\sin x$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-cos(x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$F(x)=$",
+       "upToConstant": true
+      },
+      "explain": "$F(x)=-\\cos x$"
+     },
+     {
+      "prompt": "Calcule $F(\\pi)-F(0)$.",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$[-\\cos x]_0^\\pi=1+1=2$"
+     }
+    ],
+    "conclusion": "$\\int_0^\\pi\\sin x\\,dx=2$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Calculer $\\int_1^e\\ln x\\,dx$.",
+    "steps": [
+     {
+      "prompt": "Intégration par parties : on choisit…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$u=\\ln x$ et $v'=1$",
+        "$u=1$ et $v'=\\ln x$",
+        "$u=x$ et $v'=\\ln x$"
+       ],
+       "correct": 0
+      },
+      "explain": "$u=\\ln x$, $u'=\\frac1x$, $v'=1$, $v=x$."
+     },
+     {
+      "prompt": "En déduire une primitive de $\\ln x$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x ln(x)-x",
+       "domain": [
+        0.5,
+        4
+       ],
+       "label": "$F(x)=$",
+       "upToConstant": true
+      },
+      "explain": "$\\int\\ln x=x\\ln x-\\int x\\cdot\\frac1x=x\\ln x-x$"
+     },
+     {
+      "prompt": "Calcule $F(e)-F(1)$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$(e-e)-(0-1)=1$"
+     }
+    ],
+    "conclusion": "$\\int_1^e\\ln x\\,dx=1$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Valeur moyenne de $x^2$ sur $[0,3]$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\int_0^3x^2\\,dx$.",
+      "answer": {
+       "kind": "number",
+       "value": "9"
+      },
+      "explain": "$\\left[\\frac{x^3}3\\right]_0^3=9$"
+     },
+     {
+      "prompt": "Divise par la longueur de l'intervalle.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$\\frac13\\times9=3$"
+     }
+    ],
+    "conclusion": "La valeur moyenne vaut $3$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Aire du domaine limité par $y=2x$ et $y=x^2$.",
+    "steps": [
+     {
+      "prompt": "Abscisses des points d'intersection ($x^2=2x$) ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "0",
+        "2"
+       ],
+       "unordered": true
+      },
+      "explain": "$x(x-2)=0$ : $x=0$ ou $x=2$."
+     },
+     {
+      "prompt": "Sur $[0,2]$, quelle courbe est au-dessus ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$y=2x$",
+        "$y=x^2$"
+       ],
+       "correct": 0
+      },
+      "explain": "Par exemple en $x=1$ : $2>1$."
+     },
+     {
+      "prompt": "Calcule $\\int_0^2(2x-x^2)\\,dx$.",
+      "answer": {
+       "kind": "number",
+       "value": "4/3"
+      },
+      "explain": "$\\left[x^2-\\frac{x^3}3\\right]_0^2=4-\\frac83=\\frac43$"
+     }
+    ],
+    "conclusion": "L'aire vaut $\\frac43$ unité d'aire."
+   }
+  ]
+ },
+ "analyse/limites": {
+  "path": "analyse/limites",
+  "method": "Forme indéterminée : factoriser, simplifier ou multiplier par la quantité conjuguée. Encadrement : si $g\\le f\\le h$ et $g,h\\to\\ell$, alors $f\\to\\ell$. TVI : $f$ continue qui change de signe sur $[a,b]$ s'annule sur $]a,b[$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Calculer $\\lim_{x\\to+\\infty}\\left(\\sqrt{x+1}-\\sqrt x\\right)$.",
+    "steps": [
+     {
+      "prompt": "C'est une forme « $\\infty-\\infty$ ». On multiplie par la quantité conjuguée : $\\sqrt{x+1}-\\sqrt x=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$",
+        "$\\dfrac{x}{\\sqrt{x+1}+\\sqrt x}$",
+        "$\\sqrt{1}$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\dfrac{(x+1)-x}{\\sqrt{x+1}+\\sqrt x}=\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$"
+     },
+     {
+      "prompt": "Le dénominateur tend vers $+\\infty$ : limite ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}\\to0$"
+     }
+    ],
+    "conclusion": "$\\lim_{x\\to+\\infty}\\left(\\sqrt{x+1}-\\sqrt x\\right)=0$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Calculer $\\lim_{x\\to1}\\dfrac{x^3-1}{x-1}$.",
+    "steps": [
+     {
+      "prompt": "Forme « $\\frac00$ » : factorise $x^3-1=(x-1)\\,Q(x)$. Donne $Q(x)$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x^2+x+1",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$Q(x)=$"
+      },
+      "explain": "$x^3-1=(x-1)(x^2+x+1)$",
+      "hint": "Cherche $Q(x)=x^2+bx+c$ en développant $(x-1)Q(x)$."
+     },
+     {
+      "prompt": "Pour $x\\ne1$, $\\dfrac{x^3-1}{x-1}=Q(x)$. Limite en 1 ?",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$Q(1)=1+1+1=3$"
+     }
+    ],
+    "conclusion": "$\\lim_{x\\to1}\\dfrac{x^3-1}{x-1}=3$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Calculer $\\lim_{x\\to+\\infty}\\dfrac{2x+\\sin x}{x}$.",
+    "steps": [
+     {
+      "prompt": "Comme $-1\\le\\sin x\\le1$, pour $x>0$ :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\dfrac{2x-1}{x}\\le\\dfrac{2x+\\sin x}{x}\\le\\dfrac{2x+1}{x}$",
+        "$2x-1\\le\\dfrac{2x+\\sin x}{x}\\le2x+1$",
+        "$0\\le\\dfrac{2x+\\sin x}{x}\\le1$"
+       ],
+       "correct": 0
+      },
+      "explain": "On ajoute $2x$ puis on divise par $x>0$."
+     },
+     {
+      "prompt": "Les deux bornes $2\\mp\\frac1x$ tendent vers… ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$2-\\frac1x\\to2$ et $2+\\frac1x\\to2$"
+     }
+    ],
+    "conclusion": "Par le théorème des gendarmes, la limite vaut $2$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Donner les asymptotes de $f(x)=\\dfrac{2x+1}{x-3}$.",
+    "steps": [
+     {
+      "prompt": "Limite de $f$ en $\\pm\\infty$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$\\dfrac{2x+1}{x-3}\\to\\dfrac21=2$ : asymptote horizontale $y=2$."
+     },
+     {
+      "prompt": "Valeur interdite (asymptote verticale) ?",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$x-3=0\\iff x=3$, et le numérateur vaut $7\\ne0$ : asymptote verticale $x=3$."
+     }
+    ],
+    "conclusion": "Asymptote horizontale $y=2$ et asymptote verticale $x=3$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Montrer que $x^3-3x+1=0$ a trois solutions dans $[-2,2]$.",
+    "steps": [
+     {
+      "prompt": "Calcule $f(-2)$, $f(0)$, $f(1)$ et $f(2)$ pour $f(x)=x^3-3x+1$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$f(-2)=$",
+        "$f(0)=$",
+        "$f(1)=$",
+        "$f(2)=$"
+       ],
+       "values": [
+        "-1",
+        "1",
+        "-1",
+        "3"
+       ]
+      },
+      "explain": "$f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$"
+     },
+     {
+      "prompt": "Combien de changements de signe vois-tu ?",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "Sur $]-2,0[$, $]0,1[$ et $]1,2[$ : le TVI donne une solution dans chacun."
+     },
+     {
+      "prompt": "Pourquoi n'y en a-t-il pas d'autre ?",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "Un polynôme de degré 3 a au plus 3 racines : ce sont toutes les solutions."
+     }
+    ],
+    "conclusion": "L'équation a exactement trois solutions dans $[-2,2]$."
+   }
+  ]
+ },
+ "analyse/ln-exp": {
+  "path": "analyse/ln-exp",
+  "method": "$e^a=b\\iff a=\\ln b$ ($b>0$) ; $\\ln$ et $\\exp$ sont croissantes. $(\\ln u)'=\\frac{u'}u$, $(e^u)'=u'e^u$. Croissances comparées : $\\frac{e^x}{x}\\to+\\infty$, $\\frac{\\ln x}{x}\\to0$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Résoudre $e^x>5$.",
+    "steps": [
+     {
+      "prompt": "$e^x=5$ pour $x=\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "ln(5)"
+      },
+      "explain": "$x=\\ln5$",
+      "hint": "Tape ln(5)."
+     },
+     {
+      "prompt": "$\\exp$ est croissante, donc l'ensemble des solutions est…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$]\\ln5,+\\infty[$",
+        "$]-\\infty,\\ln5[$",
+        "$]5,+\\infty[$"
+       ],
+       "correct": 0
+      },
+      "explain": "$e^x>5=e^{\\ln5}\\iff x>\\ln5$"
+     }
+    ],
+    "conclusion": "$\\mathcal S=\\,]\\ln5,+\\infty[$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Dériver $f(x)=\\ln(x^2+1)$.",
+    "steps": [
+     {
+      "prompt": "Avec $u=x^2+1$, donne $u'$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2x",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$u'=$"
+      },
+      "explain": "$u'=2x$"
+     },
+     {
+      "prompt": "$(\\ln u)'=\\dfrac{u'}{u}$ : donne $f'(x)$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2x/(x^2+1)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "explain": "$f'(x)=\\dfrac{2x}{x^2+1}$"
+     }
+    ],
+    "conclusion": "$f'(x)=\\dfrac{2x}{x^2+1}$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Calculer $\\lim_{x\\to+\\infty}xe^{-x}$.",
+    "steps": [
+     {
+      "prompt": "Réécris $xe^{-x}$ :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\dfrac{1}{e^x/x}$",
+        "$\\dfrac{e^x}{x}$",
+        "$x+e^{-x}$"
+       ],
+       "correct": 0
+      },
+      "explain": "$xe^{-x}=\\dfrac x{e^x}=\\dfrac1{e^x/x}$"
+     },
+     {
+      "prompt": "Comme $\\dfrac{e^x}{x}\\to+\\infty$, la limite vaut…",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "L'inverse d'une quantité qui tend vers $+\\infty$ tend vers 0."
+     }
+    ],
+    "conclusion": "$\\lim_{x\\to+\\infty}xe^{-x}=0$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Résoudre $\\ln(2x-1)\\le0$.",
+    "steps": [
+     {
+      "prompt": "Condition d'existence : $2x-1>0$, soit $x>\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "1/2"
+      },
+      "explain": "$x>\\frac12$"
+     },
+     {
+      "prompt": "$\\ln X\\le0\\iff$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$0<X\\le1$",
+        "$X\\le0$",
+        "$X\\ge1$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\ln X\\le\\ln1$ et $\\ln$ croissante : $0<X\\le1$."
+     },
+     {
+      "prompt": "$2x-1\\le1$ donne $x\\le\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$x\\le1$"
+     }
+    ],
+    "conclusion": "$\\mathcal S=\\left]\\frac12,1\\right]$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Montrer que $\\ln x\\le x-1$ pour tout $x>0$.",
+    "steps": [
+     {
+      "prompt": "On étudie $g(x)=x-1-\\ln x$. Calcule $g'(x)$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "1-1/x",
+       "domain": [
+        0.2,
+        4
+       ],
+       "label": "$g'(x)=$"
+      },
+      "explain": "$g'(x)=1-\\frac1x=\\frac{x-1}x$"
+     },
+     {
+      "prompt": "Où $g'$ s'annule-t-elle ?",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$g'(1)=0$, $g'<0$ sur $]0,1[$ et $g'>0$ sur $]1,+\\infty[$."
+     },
+     {
+      "prompt": "Valeur du minimum $g(1)$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$g(1)=1-1-\\ln1=0$"
+     }
+    ],
+    "conclusion": "$g$ a pour minimum $0$ : $g(x)\\ge0$, c'est-à-dire $\\ln x\\le x-1$ pour tout $x>0$."
+   }
+  ]
+ },
+ "arithmetique/diophantiennes": {
+  "path": "arithmetique/diophantiennes",
+  "method": "Pour $ax+by=c$ en entiers naturels : on isole une inconnue, on impose la divisibilité et la positivité, puis on liste les cas.",
+  "problems": [
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "On dispose de pièces de 5 F et de 2 F. De combien de façons peut-on payer exactement 23 F ?",
+    "steps": [
+     {
+      "prompt": "On résout $5x+2y=23$ avec $x,y\\in\\mathbb N$. $23-5x$ doit être pair et positif, donc…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$x$ impair et $x\\le4$",
+        "$x$ pair et $x\\le4$",
+        "$x$ quelconque"
+       ],
+       "correct": 0
+      },
+      "explain": "$5x$ doit être impair : $x$ impair ; $5x\\le23$ : $x\\le4$."
+     },
+     {
+      "prompt": "Pour $x=1$ puis $x=3$, donne $y$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x=1$ :",
+        "$x=3$ :"
+       ],
+       "values": [
+        "9",
+        "4"
+       ]
+      },
+      "explain": "$y=\\frac{23-5}{2}=9$ et $y=\\frac{23-15}2=4$"
+     }
+    ],
+    "conclusion": "Deux façons : $(1,9)$ et $(3,4)$."
+   },
+   {
+    "id": "or",
+    "label": "Défi Or",
+    "statement": "Quel est le plus grand montant que l'on ne peut pas payer exactement avec des pièces de 3 F et de 5 F ?",
+    "steps": [
+     {
+      "prompt": "Peut-on payer 7 F ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Non",
+        "Oui : 7 = 3 + 3 + 1",
+        "Oui : 7 = 5 + 2"
+       ],
+       "correct": 0
+      },
+      "explain": "$y=0$ donne $x=\\frac73$ et $y=1$ donne $x=\\frac23$ : impossible."
+     },
+     {
+      "prompt": "Écris 8, 9 et 10 : nombre de pièces de 5 F dans chacun.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "8 :",
+        "9 :",
+        "10 :"
+       ],
+       "values": [
+        "1",
+        "0",
+        "2"
+       ]
+      },
+      "explain": "$8=3+5$, $9=3\\times3$, $10=5\\times2$"
+     },
+     {
+      "prompt": "Pourquoi tout montant $n\\ge8$ est-il payable ?",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "À partir de trois montants consécutifs payables, on ajoute des pièces de 3 F pour obtenir tous les suivants."
+     }
+    ],
+    "conclusion": "Le plus grand montant impossible est 7 F."
+   }
+  ]
+ },
+ "arithmetique/division-euclidienne": {
+  "path": "arithmetique/division-euclidienne",
+  "method": "$a=bq+r$ avec $0\\le r<b$. Si $d\\mid a$ et $d\\mid b$, alors $d$ divise toute combinaison $au+bv$. Pour étudier $n^2$ modulo $k$, on raisonne sur les restes de $n$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Déterminer le quotient et le reste de la division euclidienne de 1 234 par 56.",
+    "steps": [
+     {
+      "prompt": "Quel multiple de 56 est juste en dessous de 1 234 ? Donne $q$.",
+      "answer": {
+       "kind": "number",
+       "value": "22"
+      },
+      "explain": "$56\\times22=1\\,232\\le1\\,234<56\\times23=1\\,288$"
+     },
+     {
+      "prompt": "Calcule le reste $r=1\\,234-56q$.",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$r=1\\,234-1\\,232=2$"
+     }
+    ],
+    "conclusion": "$1\\,234=56\\times22+2$ : quotient 22, reste 2."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Quels sont les restes possibles de $n^2$ dans la division par 4 ? En déduire qu'un entier de la forme $4m+3$ n'est jamais un carré.",
+    "steps": [
+     {
+      "prompt": "Reste de $n^2$ par 4 si $n=2k$, puis si $n=2k+1$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$n$ pair :",
+        "$n$ impair :"
+       ],
+       "values": [
+        "0",
+        "1"
+       ]
+      },
+      "explain": "$(2k)^2=4k^2$ et $(2k+1)^2=4(k^2+k)+1$ : restes 0 et 1."
+     },
+     {
+      "prompt": "Un entier $4m+3$ peut-il être un carré ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Non : son reste est 3",
+        "Oui, parfois",
+        "Seulement si m est pair"
+       ],
+       "correct": 0
+      },
+      "explain": "Un carré a pour reste 0 ou 1, jamais 3."
+     }
+    ],
+    "conclusion": "Les restes possibles sont 0 et 1 ; un entier $4m+3$ n'est jamais un carré."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Trouver tous les entiers $n$ tels que $(n-1)$ divise $(n^2+3)$.",
+    "steps": [
+     {
+      "prompt": "$n-1$ divise $(n-1)(n+1)=n^2-1$ et $n^2+3$ : il divise leur différence. Laquelle ?",
+      "answer": {
+       "kind": "number",
+       "value": "4"
+      },
+      "explain": "$(n^2+3)-(n^2-1)=4$"
+     },
+     {
+      "prompt": "$n-1$ est un diviseur de 4 : $\\pm1,\\pm2,\\pm4$. Donne les six valeurs de $n$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "-3",
+        "-1",
+        "0",
+        "2",
+        "3",
+        "5"
+       ],
+       "unordered": true
+      },
+      "explain": "$n-1\\in\\{-4,-2,-1,1,2,4\\}$ donc $n\\in\\{-3,-1,0,2,3,5\\}$."
+     }
+    ],
+    "conclusion": "$n\\in\\{-3,-1,0,2,3,5\\}$. Vérification ($n=-3$) : $-4\\mid12$ ✓."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Trouver le plus petit entier naturel $n$ qui laisse pour reste 1 dans la division par 2, 2 dans la division par 3 et 3 dans la division par 4.",
+    "steps": [
+     {
+      "prompt": "Dans chaque cas, le reste vaut « diviseur − 1 ». Donc $n+1$ est…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "un multiple de 2, de 3 et de 4",
+        "un diviseur de 24",
+        "premier"
+       ],
+       "correct": 0
+      },
+      "explain": "$n=2a+1\\Rightarrow n+1=2(a+1)$, etc."
+     },
+     {
+      "prompt": "Plus petit multiple commun de 2, 3 et 4 ?",
+      "answer": {
+       "kind": "number",
+       "value": "12"
+      },
+      "explain": "$\\operatorname{PPCM}(2,3,4)=12$"
+     },
+     {
+      "prompt": "Déduis-en $n$.",
+      "answer": {
+       "kind": "number",
+       "value": "11"
+      },
+      "explain": "$n+1=12$ donc $n=11$."
+     }
+    ],
+    "conclusion": "$n=11$. Vérification : $11=2\\times5+1=3\\times3+2=4\\times2+3$ ✓."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Trouver tous les entiers naturels $n$ tels que $n+2$ divise $n^2+5$.",
+    "steps": [
+     {
+      "prompt": "Écris $n^2+5=(n+2)(n-2)+k$ : que vaut $k$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "9"
+      },
+      "explain": "$(n+2)(n-2)=n^2-4$ donc $k=9$."
+     },
+     {
+      "prompt": "$n+2$ divise 9 et $n+2\\ge2$ : donne les valeurs de $n$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "1",
+        "7"
+       ],
+       "unordered": true
+      },
+      "explain": "$n+2\\in\\{3,9\\}$ donc $n=1$ ou $n=7$."
+     }
+    ],
+    "conclusion": "$n=1$ ou $n=7$. Vérification : $3\\mid6$ et $9\\mid54$ ✓."
+   },
+   {
+    "id": "or",
+    "label": "Défi Or",
+    "statement": "Montrer que $n^2+1$ n'est jamais divisible par 3.",
+    "steps": [
+     {
+      "prompt": "Reste de $n^2$ dans la division par 3 si $n=3k$, $3k+1$, $3k+2$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$3k$ :",
+        "$3k+1$ :",
+        "$3k+2$ :"
+       ],
+       "values": [
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      "explain": "$9k^2$, $9k^2+6k+1$ et $9k^2+12k+4=3(3k^2+4k+1)+1$ : restes 0, 1, 1."
+     },
+     {
+      "prompt": "Conclus pour $n^2+1$.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$n^2+1$ a pour reste 1 ou 2 dans la division par 3, jamais 0."
+     }
+    ],
+    "conclusion": "$n^2+1$ n'est jamais divisible par 3."
+   }
+  ]
+ },
+ "arithmetique/gauss": {
+  "path": "arithmetique/gauss",
+  "method": "Gauss : si $a\\mid bc$ et $\\operatorname{PGCD}(a,b)=1$, alors $a\\mid c$. Si $a$ est premier avec $b$ et avec $c$, il est premier avec $bc$.",
+  "problems": [
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Résoudre dans $\\mathbb Z^2$ l'équation $12x=35y$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\operatorname{PGCD}(12,35)$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$12=2^2\\times3$ et $35=5\\times7$ : PGCD $=1$."
+     },
+     {
+      "prompt": "12 divise $35y$ et est premier avec 35. D'après Gauss…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "12 divise y",
+        "35 divise y",
+        "12 divise x"
+       ],
+       "correct": 0
+      },
+      "explain": "$12\\mid y$ : $y=12k$."
+     },
+     {
+      "prompt": "Avec $y=12k$, exprime $x$ en fonction de $k$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "k",
+       "value": "35k",
+       "domain": [
+        -5,
+        5
+       ],
+       "label": "$x=$"
+      },
+      "explain": "$12x=420k$ donc $x=35k$."
+     }
+    ],
+    "conclusion": "Les solutions sont les couples $(35k,12k)$, $k\\in\\mathbb Z$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Soient $a$ et $b$ deux entiers premiers entre eux. Montrer que $\\operatorname{PGCD}(a+b,a-b)$ vaut 1 ou 2.",
+    "steps": [
+     {
+      "prompt": "Soit $d=\\operatorname{PGCD}(a+b,a-b)$. En additionnant puis en soustrayant, $d$ divise…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$2a$ et $2b$",
+        "$a$ et $b$",
+        "$a^2-b^2$ seulement"
+       ],
+       "correct": 0
+      },
+      "explain": "$(a+b)+(a-b)=2a$ et $(a+b)-(a-b)=2b$"
+     },
+     {
+      "prompt": "$d$ divise donc $\\operatorname{PGCD}(2a,2b)=2\\operatorname{PGCD}(a,b)=\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$2\\times1=2$"
+     }
+    ],
+    "conclusion": "$d$ est un diviseur positif de 2 : il vaut 1 ou 2."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Résoudre dans $\\mathbb Z^2$ l'équation $9x=14y$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\operatorname{PGCD}(9,14)$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$\\operatorname{PGCD}(9,14)=1$"
+     },
+     {
+      "prompt": "D'après Gauss…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "9 divise y",
+        "14 divise y",
+        "9 divise x"
+       ],
+       "correct": 0
+      },
+      "explain": "$9\\mid14y$ et $\\operatorname{PGCD}(9,14)=1$ : $9\\mid y$, $y=9k$."
+     },
+     {
+      "prompt": "Exprime $x$ en fonction de $k$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "k",
+       "value": "14k",
+       "domain": [
+        -5,
+        5
+       ],
+       "label": "$x=$"
+      },
+      "explain": "$9x=126k$ donc $x=14k$."
+     }
+    ],
+    "conclusion": "Les solutions sont les couples $(14k,9k)$, $k\\in\\mathbb Z$."
+   },
+   {
+    "id": "or",
+    "label": "Défi Or",
+    "statement": "Soient $a$ et $b$ deux entiers premiers entre eux. Montrer que $a+b$ et $ab$ sont premiers entre eux.",
+    "steps": [
+     {
+      "prompt": "$\\operatorname{PGCD}(a+b,a)=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\operatorname{PGCD}(b,a)=1$",
+        "$a$",
+        "$a+b$"
+       ],
+       "correct": 0
+      },
+      "explain": "On retranche $a$ : $\\operatorname{PGCD}(a+b,a)=\\operatorname{PGCD}(b,a)=1$ ; de même $\\operatorname{PGCD}(a+b,b)=1$."
+     },
+     {
+      "prompt": "Conclus avec un corollaire de Gauss.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$a+b$ est premier avec $a$ et avec $b$, donc avec leur produit $ab$."
+     }
+    ],
+    "conclusion": "$\\operatorname{PGCD}(a+b,ab)=1$."
+   }
+  ]
+ },
+ "arithmetique/nombres-premiers": {
+  "path": "arithmetique/nombres-premiers",
+  "method": "$n$ est premier s'il n'a aucun diviseur premier $p\\le\\sqrt n$. Si $n=p_1^{a_1}\\cdots p_k^{a_k}$, il a $(a_1+1)\\cdots(a_k+1)$ diviseurs positifs.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "131 est-il un nombre premier ?",
+    "steps": [
+     {
+      "prompt": "Jusqu'à quel entier faut-il tester ? (partie entière de $\\sqrt{131}$)",
+      "answer": {
+       "kind": "number",
+       "value": "11"
+      },
+      "explain": "$\\sqrt{131}\\approx11{,}4$ : on teste 2, 3, 5, 7, 11."
+     },
+     {
+      "prompt": "Restes de 131 dans les divisions par 7 et par 11.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "par 7 :",
+        "par 11 :"
+       ],
+       "values": [
+        "5",
+        "10"
+       ]
+      },
+      "explain": "$131=7\\times18+5=11\\times11+10$ ; 2, 3 et 5 ne conviennent pas non plus."
+     },
+     {
+      "prompt": "Conclusion :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "131 est premier",
+        "131 n'est pas premier"
+       ],
+       "correct": 0
+      },
+      "explain": "Aucun premier $\\le11$ ne divise 131."
+     }
+    ],
+    "conclusion": "131 est premier."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Décomposer 5 400 en facteurs premiers et donner son nombre de diviseurs positifs.",
+    "steps": [
+     {
+      "prompt": "Exposants de 2, 3 et 5.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "2 :",
+        "3 :",
+        "5 :"
+       ],
+       "values": [
+        "3",
+        "3",
+        "2"
+       ]
+      },
+      "explain": "$5\\,400=54\\times100=2\\times3^3\\times2^2\\times5^2=2^3\\times3^3\\times5^2$"
+     },
+     {
+      "prompt": "Nombre de diviseurs ?",
+      "answer": {
+       "kind": "number",
+       "value": "48"
+      },
+      "explain": "$(3+1)(3+1)(2+1)=48$"
+     }
+    ],
+    "conclusion": "$5\\,400=2^3\\times3^3\\times5^2$ a 48 diviseurs positifs."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Trouver tous les entiers naturels $n$ tels que $n^2-1$ soit un nombre premier.",
+    "steps": [
+     {
+      "prompt": "Factorise $n^2-1$ :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$(n-1)(n+1)$",
+        "$(n-1)^2$",
+        "$n(n-1)$"
+       ],
+       "correct": 0
+      },
+      "explain": "$n^2-1=(n-1)(n+1)$"
+     },
+     {
+      "prompt": "Pour être premier, le plus petit facteur $n-1$ doit valoir 1. Donc $n=\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$n=2$ et $n^2-1=3$ est premier ; $n=0$ ou $1$ donne $-1$ ou $0$."
+     }
+    ],
+    "conclusion": "La seule solution est $n=2$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Décomposer 2 024 en facteurs premiers.",
+    "steps": [
+     {
+      "prompt": "Divise par 2 tant que possible : $2\\,024=2^3\\times m$. Que vaut $m$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "253"
+      },
+      "explain": "$2\\,024=2\\times1\\,012=2^2\\times506=2^3\\times253$"
+     },
+     {
+      "prompt": "Décompose 253 (deux facteurs premiers).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "11",
+        "23"
+       ],
+       "unordered": true
+      },
+      "explain": "$253=11\\times23$",
+      "hint": "Teste 7, 11, 13…"
+     }
+    ],
+    "conclusion": "$2\\,024=2^3\\times11\\times23$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Montrer que tout nombre premier $p>3$ s'écrit $6k+1$ ou $6k-1$.",
+    "steps": [
+     {
+      "prompt": "Restes possibles de $p$ dans la division par 6 qui sont compatibles avec « $p$ premier, $p>3$ » :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "1 et 5",
+        "1, 3 et 5",
+        "0, 2 et 4",
+        "1 seulement"
+       ],
+       "correct": 0
+      },
+      "explain": "Reste 0, 2 ou 4 : $p$ pair. Reste 3 : $3\\mid p$. Il reste 1 et 5."
+     },
+     {
+      "prompt": "Conclus.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$p=6k+1$ ou $p=6k+5=6(k+1)-1$."
+     }
+    ],
+    "conclusion": "Tout premier $p>3$ s'écrit $6k+1$ ou $6k-1$."
+   },
+   {
+    "id": "or",
+    "label": "Défi Or",
+    "statement": "Déterminer les entiers naturels $n$ tels que $n^4+4$ soit premier.",
+    "steps": [
+     {
+      "prompt": "$n^4+4=(n^2+2)^2-(2n)^2=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$(n^2+2n+2)(n^2-2n+2)$",
+        "$(n^2+2)(n^2-2)$",
+        "$(n^2+4)(n^2-1)$"
+       ],
+       "correct": 0
+      },
+      "explain": "Identité $A^2-B^2=(A+B)(A-B)$."
+     },
+     {
+      "prompt": "Pour $n\\ge2$, les deux facteurs valent au moins 2. Quel $n$ reste-t-il à tester avec succès ?",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$n=0$ : 4 n'est pas premier ; $n=1$ : 5 est premier."
+     }
+    ],
+    "conclusion": "La seule solution est $n=1$."
+   }
+  ]
+ },
+ "arithmetique/numeration": {
+  "path": "arithmetique/numeration",
+  "method": "$(a_k\\dots a_1a_0)_b=a_kb^k+\\dots+a_1b+a_0$ avec $0\\le a_i<b$. Pour écrire $n$ en base $b$ : divisions successives par $b$, restes lus de bas en haut.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Écrire $(1101)_2$ en base 10.",
+    "steps": [
+     {
+      "prompt": "Calcule $1\\times8+1\\times4+0\\times2+1\\times1$.",
+      "answer": {
+       "kind": "number",
+       "value": "13"
+      },
+      "explain": "$8+4+0+1=13$"
+     }
+    ],
+    "conclusion": "$(1101)_2=13$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Écrire 1 000 en base 5.",
+    "steps": [
+     {
+      "prompt": "Restes des divisions successives de 1 000 par 5 (dans l'ordre où on les obtient).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "0",
+        "0",
+        "0",
+        "3",
+        "1"
+       ]
+      },
+      "explain": "$1\\,000=5\\times200+0$ ; $200=5\\times40+0$ ; $40=5\\times8+0$ ; $8=5\\times1+3$ ; $1=5\\times0+1$"
+     },
+     {
+      "prompt": "Lis les restes de bas en haut (tape les chiffres).",
+      "answer": {
+       "kind": "number",
+       "value": "13000"
+      },
+      "explain": "$1\\,000=(13000)_5$"
+     }
+    ],
+    "conclusion": "$1\\,000=(13000)_5$. Vérification : $625+3\\times125=1\\,000$ ✓."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Déterminer la base $b$ telle que $(35)_b+(24)_b=(62)_b$.",
+    "steps": [
+     {
+      "prompt": "Écris $(35)_b+(24)_b$ en fonction de $b$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "b",
+       "value": "5b+9",
+       "domain": [
+        7,
+        12
+       ]
+      },
+      "explain": "$(3b+5)+(2b+4)=5b+9$"
+     },
+     {
+      "prompt": "$5b+9=6b+2$ : donne $b$.",
+      "answer": {
+       "kind": "number",
+       "value": "7"
+      },
+      "explain": "$b=7$ (et le plus grand chiffre, 6, est bien $<7$)."
+     }
+    ],
+    "conclusion": "$b=7$. Vérification : $(35)_7=26$, $(24)_7=18$, $26+18=44=(62)_7$ ✓."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Combien de chiffres compte $2^{10}$ écrit en base 2 ?",
+    "steps": [
+     {
+      "prompt": "$2^{10}$ s'écrit 1 suivi de combien de zéros ? Donne le nombre total de chiffres.",
+      "answer": {
+       "kind": "number",
+       "value": "11"
+      },
+      "explain": "$2^{10}=(10000000000)_2$ : un 1 suivi de dix 0."
+     }
+    ],
+    "conclusion": "11 chiffres."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Quelle est l'écriture en base 2 de $2^n-1$ ?",
+    "steps": [
+     {
+      "prompt": "Écris $7=2^3-1$ et $15=2^4-1$ en base 2 (tape les chiffres).",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "7 :",
+        "15 :"
+       ],
+       "values": [
+        "111",
+        "1111"
+       ]
+      },
+      "explain": "$7=(111)_2$ et $15=(1111)_2$"
+     },
+     {
+      "prompt": "En général :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$n$ chiffres égaux à 1",
+        "un 1 suivi de $n$ zéros",
+        "$n-1$ chiffres égaux à 1"
+       ],
+       "correct": 0
+      },
+      "explain": "$2^n-1=2^{n-1}+\\dots+2+1$."
+     }
+    ],
+    "conclusion": "$2^n-1=(\\underbrace{11\\dots1}_{n})_2$."
+   },
+   {
+    "id": "or",
+    "label": "Défi Or",
+    "statement": "Déterminer les entiers dont l'écriture décimale est $(ab)$ avec $a\\ne0$, et dont l'écriture en base 7 est $(ba)$.",
+    "steps": [
+     {
+      "prompt": "$10a+b=7b+a$ équivaut à…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$3a=2b$",
+        "$2a=3b$",
+        "$a=b$"
+       ],
+       "correct": 0
+      },
+      "explain": "$9a=6b$, soit $3a=2b$."
+     },
+     {
+      "prompt": "Avec $b\\le6$ et $a\\ge1$, donne les deux entiers.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "23",
+        "46"
+       ],
+       "unordered": true
+      },
+      "explain": "$(a,b)=(2,3)$ ou $(4,6)$ : 23 et 46."
+     }
+    ],
+    "conclusion": "Les entiers sont $23=(32)_7$ et $46=(64)_7$."
+   }
+  ]
+ },
+ "arithmetique/pgcd-ppcm": {
+  "path": "arithmetique/pgcd-ppcm",
+  "method": "Si $\\operatorname{PGCD}(a,b)=d$, on écrit $a=da'$, $b=db'$ avec $\\operatorname{PGCD}(a',b')=1$ ; alors $\\operatorname{PPCM}(a,b)=da'b'$ et $ab=\\operatorname{PGCD}\\times\\operatorname{PPCM}$.",
+  "problems": [
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Déterminer les couples $(a,b)$ d'entiers naturels, $a\\le b$, tels que $a+b=150$ et $\\operatorname{PGCD}(a,b)=15$.",
+    "steps": [
+     {
+      "prompt": "On écrit $a=15a'$, $b=15b'$ avec $a'$, $b'$ premiers entre eux. Que vaut $a'+b'$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "explain": "$15(a'+b')=150$ donc $a'+b'=10$."
+     },
+     {
+      "prompt": "Couples $(a',b')$ avec $a'\\le b'$, $a'+b'=10$ et $\\operatorname{PGCD}(a',b')=1$ :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$(1,9)$ et $(3,7)$",
+        "$(1,9)$, $(2,8)$ et $(3,7)$",
+        "$(3,7)$ et $(5,5)$"
+       ],
+       "correct": 0
+      },
+      "explain": "$(2,8)$, $(4,6)$ et $(5,5)$ ont un PGCD égal à 2, 2 et 5."
+     },
+     {
+      "prompt": "Donne le couple $(a,b)$ venant de $(1,9)$, puis celui venant de $(3,7)$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$",
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "15",
+        "135",
+        "45",
+        "105"
+       ]
+      },
+      "explain": "$(15,135)$ et $(45,105)$"
+     }
+    ],
+    "conclusion": "$(a,b)=(15,135)$ ou $(45,105)$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Déterminer les couples $(a,b)$ d'entiers naturels non nuls, $a\\le b$, tels que $\\operatorname{PPCM}(a,b)-\\operatorname{PGCD}(a,b)=21$.",
+    "steps": [
+     {
+      "prompt": "Avec $a=da'$, $b=db'$ : $d(a'b'-1)=21$, donc $d$ divise 21. Donne les diviseurs de 21.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "1",
+        "3",
+        "7",
+        "21"
+       ],
+       "unordered": true
+      },
+      "explain": "$d\\in\\{1,3,7,21\\}$"
+     },
+     {
+      "prompt": "Pour chaque $d$, que vaut $a'b'=\\frac{21}d+1$ ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$d=1$ :",
+        "$d=3$ :",
+        "$d=7$ :",
+        "$d=21$ :"
+       ],
+       "values": [
+        "22",
+        "8",
+        "4",
+        "2"
+       ]
+      },
+      "explain": "$22$, $8$, $4$ et $2$."
+     },
+     {
+      "prompt": "On garde les couples $a'\\le b'$ premiers entre eux : combien de couples $(a,b)$ en tout ?",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "$d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples."
+     }
+    ],
+    "conclusion": "Les couples sont $(1,22)$, $(2,11)$, $(3,24)$, $(7,28)$ et $(21,42)$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Deux feux clignotent, l'un toutes les 12 secondes, l'autre toutes les 18 secondes. Ils s'allument ensemble à 20 h 00. Quand s'allument-ils de nouveau ensemble pour la première fois ?",
+    "steps": [
+     {
+      "prompt": "Calcule $\\operatorname{PGCD}(12,18)$.",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "$18=12\\times1+6$, $12=6\\times2$ : PGCD $=6$."
+     },
+     {
+      "prompt": "Déduis-en $\\operatorname{PPCM}(12,18)=\\frac{12\\times18}{6}$ (en secondes).",
+      "answer": {
+       "kind": "number",
+       "value": "36"
+      },
+      "explain": "$\\dfrac{216}6=36$"
+     }
+    ],
+    "conclusion": "Ils se rallument ensemble 36 s plus tard, à 20 h 00 min 36 s."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Déterminer $\\operatorname{PGCD}(n,n+2)$ en fonction de la parité de $n$.",
+    "steps": [
+     {
+      "prompt": "Un diviseur commun $d$ de $n$ et $n+2$ divise…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "2",
+        "n",
+        "n + 1"
+       ],
+       "correct": 0
+      },
+      "explain": "$d$ divise la différence $(n+2)-n=2$ : $d\\in\\{1,2\\}$."
+     },
+     {
+      "prompt": "Donne le PGCD si $n$ est pair, puis si $n$ est impair.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$n$ pair :",
+        "$n$ impair :"
+       ],
+       "values": [
+        "2",
+        "1"
+       ]
+      },
+      "explain": "$n$ pair : 2 divise $n$ et $n+2$. $n$ impair : non."
+     }
+    ],
+    "conclusion": "$\\operatorname{PGCD}(n,n+2)=2$ si $n$ est pair, $1$ si $n$ est impair."
+   }
+  ]
+ },
+ "geometrie/barycentres": {
+  "path": "geometrie/barycentres",
+  "method": "$G$ barycentre de $(A,a),(B,b)$ ($a+b\\ne0$) : $\\overrightarrow{AG}=\\frac b{a+b}\\overrightarrow{AB}$ et, pour tout $M$, $a\\overrightarrow{MA}+b\\overrightarrow{MB}=(a+b)\\overrightarrow{MG}$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Coordonnées du barycentre de $(A,2),(B,1)$ avec $A(1,2)$ et $B(5,6)$.",
+    "steps": [
+     {
+      "prompt": "$x_G=\\dfrac{2x_A+x_B}{3}$ et $y_G=\\dfrac{2y_A+y_B}3$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_G=$",
+        "$y_G=$"
+       ],
+       "values": [
+        "7/3",
+        "10/3"
+       ]
+      },
+      "explain": "$G=\\left(\\frac{2+5}{3},\\frac{4+6}{3}\\right)=\\left(\\frac73,\\frac{10}3\\right)$"
+     }
+    ],
+    "conclusion": "$G\\left(\\frac73,\\frac{10}3\\right)$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Quel est l'ensemble des points $M$ tels que $\\|\\overrightarrow{MA}+2\\overrightarrow{MB}\\|=3$ ?",
+    "steps": [
+     {
+      "prompt": "Avec $G$ barycentre de $(A,1),(B,2)$ : $\\overrightarrow{MA}+2\\overrightarrow{MB}=k\\,\\overrightarrow{MG}$. Donne $k$.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$k=1+2=3$"
+     },
+     {
+      "prompt": "$3MG=3$ : que vaut $MG$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$MG=1$"
+     },
+     {
+      "prompt": "L'ensemble cherché est…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "le cercle de centre G et de rayon 1",
+        "la droite (AB)",
+        "le point G",
+        "le disque de centre G"
+       ],
+       "correct": 0
+      },
+      "explain": "$MG=1$ : cercle de centre $G$, rayon 1."
+     }
+    ],
+    "conclusion": "C'est le cercle de centre $G$ (barycentre de $(A,1),(B,2)$) et de rayon 1."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "$A(-1,0)$ et $B(1,0)$. Trouver l'ensemble des points $M$ tels que $MA^2+MB^2=6$.",
+    "steps": [
+     {
+      "prompt": "Avec $I$ milieu de $[AB]$ : $MA^2+MB^2=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$2MI^2+\\dfrac{AB^2}2$",
+        "$MI^2+AB^2$",
+        "$2MI^2-\\dfrac{AB^2}2$"
+       ],
+       "correct": 0
+      },
+      "explain": "Théorème de la médiane."
+     },
+     {
+      "prompt": "Ici $I=O$ et $AB^2=\\;?$",
+      "answer": {
+       "kind": "number",
+       "value": "4"
+      },
+      "explain": "$AB=2$ donc $AB^2=4$."
+     },
+     {
+      "prompt": "$2MI^2+2=6$ : que vaut $MI^2$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$MI^2=2$"
+     },
+     {
+      "prompt": "Rayon du cercle ?",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(2)"
+      },
+      "explain": "$MI=\\sqrt2$"
+     }
+    ],
+    "conclusion": "C'est le cercle de centre $O$ et de rayon $\\sqrt2$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Si $G$ est le barycentre de $(A,2),(B,3)$, exprimer $\\overrightarrow{AG}$ en fonction de $\\overrightarrow{AB}$.",
+    "steps": [
+     {
+      "prompt": "$\\overrightarrow{AG}=\\dfrac{b}{a+b}\\overrightarrow{AB}$ : donne le coefficient.",
+      "answer": {
+       "kind": "number",
+       "value": "3/5"
+      },
+      "explain": "$\\frac{3}{2+3}=\\frac35$"
+     }
+    ],
+    "conclusion": "$\\overrightarrow{AG}=\\frac35\\overrightarrow{AB}$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Montrer que les médianes d'un triangle sont concourantes en $G$ (centre de gravité).",
+    "steps": [
+     {
+      "prompt": "$A'$ est le milieu de $[BC]$, barycentre de $(B,1),(C,1)$. Par associativité, $G$ barycentre de $(A,1),(B,1),(C,1)$ est aussi le barycentre de…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$(A,1),(A',2)$",
+        "$(A,1),(A',1)$",
+        "$(A,2),(A',1)$"
+       ],
+       "correct": 0
+      },
+      "explain": "On regroupe $(B,1),(C,1)$ en $(A',2)$."
+     },
+     {
+      "prompt": "Conclus pour les trois médianes.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$G$ est donc sur la droite $(AA')$ ; de même sur $(BB')$ et $(CC')$ : les trois médianes passent par $G$."
+     }
+    ],
+    "conclusion": "Les trois médianes sont concourantes en $G$, avec $\\overrightarrow{AG}=\\frac23\\overrightarrow{AA'}$."
+   }
+  ]
+ },
+ "geometrie/coniques": {
+  "path": "geometrie/coniques",
+  "method": "Parabole $y^2=2px$ : foyer $\\left(\\frac p2,0\\right)$, directrice $x=-\\frac p2$. Ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ : $c^2=a^2-b^2$, $MF+MF'=2a$. Hyperbole $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$ : $c^2=a^2+b^2$, asymptotes $y=\\pm\\frac bax$. $e=\\frac ca$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Équation de la parabole de foyer $(3,0)$ et de directrice $x=-3$.",
+    "steps": [
+     {
+      "prompt": "Le paramètre $p$ est la distance du foyer à la directrice.",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "$p=3-(-3)=6$"
+     },
+     {
+      "prompt": "$y^2=2px$ : quel est le coefficient de $x$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "12"
+      },
+      "explain": "$2p=12$"
+     }
+    ],
+    "conclusion": "$y^2=12x$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Ellipse de foyers $(\\pm3,0)$ et de demi-grand axe $a=5$ : équation ?",
+    "steps": [
+     {
+      "prompt": "Que vaut $c$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$c=3$"
+     },
+     {
+      "prompt": "Calcule $b^2=a^2-c^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "16"
+      },
+      "explain": "$b^2=25-9=16$"
+     }
+    ],
+    "conclusion": "$\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Asymptotes et excentricité de $x^2-y^2=1$.",
+    "steps": [
+     {
+      "prompt": "Ici $a=b=1$ : les asymptotes sont…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$y=\\pm x$",
+        "$y=\\pm2x$",
+        "$x=\\pm1$"
+       ],
+       "correct": 0
+      },
+      "explain": "$y=\\pm\\frac bax=\\pm x$"
+     },
+     {
+      "prompt": "Calcule $c=\\sqrt{a^2+b^2}$.",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(2)"
+      },
+      "explain": "$c=\\sqrt2$"
+     },
+     {
+      "prompt": "Excentricité $e=\\frac ca$.",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(2)"
+      },
+      "explain": "$e=\\sqrt2$"
+     }
+    ],
+    "conclusion": "Asymptotes $y=\\pm x$ ; $e=\\sqrt2$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Point de la parabole $y^2=8x$ d'abscisse 8 : distance au foyer.",
+    "steps": [
+     {
+      "prompt": "Ordonnées possibles ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "8",
+        "-8"
+       ],
+       "unordered": true
+      },
+      "explain": "$y^2=64$ donc $y=\\pm8$."
+     },
+     {
+      "prompt": "$2p=8$ : abscisse du foyer $\\frac p2$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$p=4$, foyer $(2,0)$, directrice $x=-2$."
+     },
+     {
+      "prompt": "$MF$ = distance à la directrice $=x+\\frac p2$.",
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "explain": "$MF=8+2=10$"
+     }
+    ],
+    "conclusion": "$MF=10$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Vérifier la propriété bifocale de l'ellipse $\\frac{x^2}{25}+\\frac{y^2}9=1$ au point $M(0,3)$.",
+    "steps": [
+     {
+      "prompt": "Calcule $c=\\sqrt{a^2-b^2}$.",
+      "answer": {
+       "kind": "number",
+       "value": "4"
+      },
+      "explain": "$c=\\sqrt{25-9}=4$ : foyers $(\\pm4,0)$."
+     },
+     {
+      "prompt": "Calcule $MF_1=MF_2$.",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "$\\sqrt{16+9}=5$"
+     },
+     {
+      "prompt": "Somme $MF_1+MF_2$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "explain": "$10=2a$ ✓"
+     }
+    ],
+    "conclusion": "$MF_1+MF_2=10=2a$ : la propriété bifocale est vérifiée."
+   }
+  ]
+ },
+ "geometrie/droites-cercles": {
+  "path": "geometrie/droites-cercles",
+  "method": "Cercle de centre $\\Omega(a,b)$, rayon $R$ : $(x-a)^2+(y-b)^2=R^2$. Distance de $A$ à $ax+by+c=0$ : $\\dfrac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}}$. La tangente en $A$ est perpendiculaire à $(\\Omega A)$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Tangente au cercle $x^2+y^2=25$ au point $A(3,4)$.",
+    "steps": [
+     {
+      "prompt": "La tangente en $A$ est perpendiculaire à $\\overrightarrow{OA}(3,4)$ : son équation est de la forme…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$3x+4y+c=0$",
+        "$4x-3y+c=0$",
+        "$3x-4y+c=0$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\overrightarrow{OA}$ est un vecteur normal."
+     },
+     {
+      "prompt": "$A$ est sur la tangente : calcule $c$.",
+      "answer": {
+       "kind": "number",
+       "value": "-25"
+      },
+      "explain": "$9+16+c=0$ donne $c=-25$."
+     }
+    ],
+    "conclusion": "La tangente est $3x+4y=25$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Intersection du cercle $x^2+y^2=25$ et de la droite $x+y=7$.",
+    "steps": [
+     {
+      "prompt": "On remplace $y=7-x$ : on obtient…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$2x^2-14x+24=0$",
+        "$2x^2+14x+24=0$",
+        "$x^2-14x+24=0$"
+       ],
+       "correct": 0
+      },
+      "explain": "$x^2+(7-x)^2=25\\iff2x^2-14x+24=0\\iff x^2-7x+12=0$"
+     },
+     {
+      "prompt": "Résous : valeurs de $x$ ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "3",
+        "4"
+       ],
+       "unordered": true
+      },
+      "explain": "$x=3$ ou $x=4$"
+     }
+    ],
+    "conclusion": "Les points d'intersection sont $(3,4)$ et $(4,3)$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Distance entre les droites parallèles $3x+4y+1=0$ et $3x+4y-9=0$.",
+    "steps": [
+     {
+      "prompt": "Calcule $|c-c'|$.",
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "explain": "$|1-(-9)|=10$"
+     },
+     {
+      "prompt": "Calcule $\\sqrt{a^2+b^2}$.",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "$\\sqrt{9+16}=5$"
+     },
+     {
+      "prompt": "Distance ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$d=\\dfrac{10}5=2$"
+     }
+    ],
+    "conclusion": "La distance entre les deux droites vaut $2$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Cercle de centre $(1,-1)$ tangent à la droite $x+y-4=0$.",
+    "steps": [
+     {
+      "prompt": "Le rayon est la distance du centre à la droite.",
+      "answer": {
+       "kind": "number",
+       "value": "4/sqrt(2)"
+      },
+      "explain": "$R=\\dfrac{|1-1-4|}{\\sqrt2}=\\dfrac4{\\sqrt2}=2\\sqrt2$"
+     },
+     {
+      "prompt": "Calcule $R^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "8"
+      },
+      "explain": "$R^2=8$"
+     }
+    ],
+    "conclusion": "Le cercle a pour équation $(x-1)^2+(y+1)^2=8$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Cercle passant par $A(0,0)$, $B(4,0)$ et $C(0,2)$.",
+    "steps": [
+     {
+      "prompt": "L'angle en $A$ est droit : le centre est…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "le milieu de [BC]",
+        "le milieu de [AB]",
+        "le point A"
+       ],
+       "correct": 0
+      },
+      "explain": "Triangle rectangle en $A$ : l'hypoténuse $[BC]$ est un diamètre."
+     },
+     {
+      "prompt": "Coordonnées du centre ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "2",
+        "1"
+       ]
+      },
+      "explain": "Milieu de $[BC]$ : $(2,1)$."
+     },
+     {
+      "prompt": "Calcule $R^2=\\Omega A^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "explain": "$R^2=4+1=5$"
+     }
+    ],
+    "conclusion": "$(x-2)^2+(y-1)^2=5$. Vérification : $A$, $B$ et $C$ donnent tous $5$ ✓."
+   }
+  ]
+ },
+ "geometrie/espace": {
+  "path": "geometrie/espace",
+  "method": "Plan de vecteur normal $\\vec n(a,b,c)$ : $ax+by+cz+d=0$. Distance de $A$ au plan : $\\dfrac{|ax_A+by_A+cz_A+d|}{\\sqrt{a^2+b^2+c^2}}$. Orthogonalité : produit scalaire nul.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Équation du plan passant par $A(1,2,3)$ de vecteur normal $\\vec n(2,-1,1)$.",
+    "steps": [
+     {
+      "prompt": "Le plan a une équation de la forme…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$2x-y+z+d=0$",
+        "$x+2y+3z+d=0$",
+        "$2x-y+z=0$"
+       ],
+       "correct": 0
+      },
+      "explain": "Les coefficients de $x,y,z$ sont ceux de $\\vec n$."
+     },
+     {
+      "prompt": "$A$ est dans le plan : calcule $d$.",
+      "answer": {
+       "kind": "number",
+       "value": "-3"
+      },
+      "explain": "$2-2+3+d=0$ donne $d=-3$."
+     }
+    ],
+    "conclusion": "Le plan a pour équation $2x-y+z-3=0$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Distance du point $A(1,1,1)$ au plan $x+2y+2z-9=0$.",
+    "steps": [
+     {
+      "prompt": "Calcule $x_A+2y_A+2z_A-9$.",
+      "answer": {
+       "kind": "number",
+       "value": "-4"
+      },
+      "explain": "$1+2+2-9=-4$"
+     },
+     {
+      "prompt": "Calcule $\\sqrt{1^2+2^2+2^2}$.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$\\sqrt9=3$"
+     },
+     {
+      "prompt": "Déduis-en la distance.",
+      "answer": {
+       "kind": "number",
+       "value": "4/3"
+      },
+      "explain": "$\\dfrac{|-4|}{3}=\\dfrac43$"
+     }
+    ],
+    "conclusion": "La distance vaut $\\frac43$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Intersection du plan $x+y+z=3$ et de la droite $(1+t,\\ 2-t,\\ t)$.",
+    "steps": [
+     {
+      "prompt": "Remplace dans l'équation du plan : $(1+t)+(2-t)+t=3$. Donne $t$.",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$3+t=3$ donne $t=0$."
+     },
+     {
+      "prompt": "Coordonnées du point d'intersection ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x=$",
+        "$y=$",
+        "$z=$"
+       ],
+       "values": [
+        "1",
+        "2",
+        "0"
+       ]
+      },
+      "explain": "$t=0$ : le point $(1,2,0)$."
+     }
+    ],
+    "conclusion": "La droite coupe le plan au point $(1,2,0)$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Les vecteurs $(1,2,3)$ et $(2,-1,0)$ sont-ils orthogonaux ?",
+    "steps": [
+     {
+      "prompt": "Calcule leur produit scalaire.",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$2-2+0=0$"
+     },
+     {
+      "prompt": "Conclusion :",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Oui, ils sont orthogonaux",
+        "Non"
+       ],
+       "correct": 0
+      },
+      "explain": "Produit scalaire nul : orthogonaux."
+     }
+    ],
+    "conclusion": "Oui : leur produit scalaire est nul."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Dans un cube $ABCDEFGH$ d'arête 1, calculer l'angle entre la diagonale $[AG]$ et l'arête $[AB]$.",
+    "steps": [
+     {
+      "prompt": "Dans le repère $(A;\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$, donne les coordonnées de $\\overrightarrow{AG}$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      "explain": "$\\overrightarrow{AG}(1,1,1)$ et $\\overrightarrow{AB}(1,0,0)$"
+     },
+     {
+      "prompt": "Calcule $\\overrightarrow{AG}\\cdot\\overrightarrow{AB}$ et $AG$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\overrightarrow{AG}\\cdot\\overrightarrow{AB}=$",
+        "$AG=$"
+       ],
+       "values": [
+        "1",
+        "sqrt(3)"
+       ]
+      },
+      "explain": "Produit scalaire $1$ et $AG=\\sqrt3$."
+     },
+     {
+      "prompt": "Calcule $\\cos\\theta$.",
+      "answer": {
+       "kind": "number",
+       "value": "1/sqrt(3)"
+      },
+      "explain": "$\\cos\\theta=\\dfrac1{\\sqrt3\\times1}$"
+     },
+     {
+      "prompt": "Donne $\\theta$ en degrés (une décimale).",
+      "answer": {
+       "kind": "number",
+       "value": "54.7356"
+      },
+      "explain": "$\\theta\\approx54{,}7^\\circ$"
+     }
+    ],
+    "conclusion": "$\\cos\\theta=\\frac1{\\sqrt3}$, soit $\\theta\\approx54{,}7^\\circ$."
+   }
+  ]
+ },
+ "geometrie/produit-scalaire": {
+  "path": "geometrie/produit-scalaire",
+  "method": "$\\vec u\\cdot\\vec v=xx'+yy'=\\|\\vec u\\|\\|\\vec v\\|\\cos\\theta$. $\\|\\vec u+\\vec v\\|^2=\\|\\vec u\\|^2+2\\vec u\\cdot\\vec v+\\|\\vec v\\|^2$. Al-Kashi : $c^2=a^2+b^2-2ab\\cos\\hat C$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Angle entre $\\vec u(1,1)$ et $\\vec v(1,0)$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\vec u\\cdot\\vec v$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$1\\times1+1\\times0=1$"
+     },
+     {
+      "prompt": "Calcule les normes.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\|\\vec u\\|=$",
+        "$\\|\\vec v\\|=$"
+       ],
+       "values": [
+        "sqrt(2)",
+        "1"
+       ]
+      },
+      "explain": "$\\|\\vec u\\|=\\sqrt2$ et $\\|\\vec v\\|=1$"
+     },
+     {
+      "prompt": "Calcule $\\cos\\theta$.",
+      "answer": {
+       "kind": "number",
+       "value": "1/sqrt(2)"
+      },
+      "explain": "$\\cos\\theta=\\frac1{\\sqrt2}=\\frac{\\sqrt2}2$"
+     },
+     {
+      "prompt": "Donne $\\theta$ en degrés.",
+      "answer": {
+       "kind": "number",
+       "value": "45"
+      },
+      "explain": "$\\theta=45^\\circ$"
+     }
+    ],
+    "conclusion": "$\\theta=45^\\circ$."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "$\\|\\vec u\\|=3$, $\\|\\vec v\\|=4$ et $\\vec u\\cdot\\vec v=6$. Calculer $\\|\\vec u+\\vec v\\|$.",
+    "steps": [
+     {
+      "prompt": "Calcule $\\|\\vec u+\\vec v\\|^2=\\|\\vec u\\|^2+2\\vec u\\cdot\\vec v+\\|\\vec v\\|^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "37"
+      },
+      "explain": "$9+12+16=37$"
+     },
+     {
+      "prompt": "Déduis-en $\\|\\vec u+\\vec v\\|$.",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(37)"
+      },
+      "explain": "$\\|\\vec u+\\vec v\\|=\\sqrt{37}$"
+     }
+    ],
+    "conclusion": "$\\|\\vec u+\\vec v\\|=\\sqrt{37}$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Triangle de côtés $a=6$, $b=7$, $c=8$. Calculer $\\cos\\hat C$ (angle opposé à $c$).",
+    "steps": [
+     {
+      "prompt": "Al-Kashi donne $\\cos\\hat C=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\dfrac{a^2+b^2-c^2}{2ab}$",
+        "$\\dfrac{a^2+c^2-b^2}{2ac}$",
+        "$\\dfrac{c^2-a^2-b^2}{2ab}$"
+       ],
+       "correct": 0
+      },
+      "explain": "$c^2=a^2+b^2-2ab\\cos\\hat C$"
+     },
+     {
+      "prompt": "Calcule $\\cos\\hat C$.",
+      "answer": {
+       "kind": "number",
+       "value": "1/4"
+      },
+      "explain": "$\\dfrac{36+49-64}{2\\cdot6\\cdot7}=\\dfrac{21}{84}=\\dfrac14$"
+     }
+    ],
+    "conclusion": "$\\cos\\hat C=\\frac14$."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Quel est l'ensemble des points $M$ tels que $MA=MB$ ?",
+    "steps": [
+     {
+      "prompt": "L'ensemble des points équidistants de $A$ et $B$ est…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "la médiatrice de [AB]",
+        "le cercle de diamètre [AB]",
+        "la droite (AB)",
+        "le milieu de [AB]"
+       ],
+       "correct": 0
+      },
+      "explain": "$MA^2-MB^2=0\\iff\\overrightarrow{MI}\\cdot\\overrightarrow{AB}=0$ ($I$ milieu) : c'est la médiatrice."
+     }
+    ],
+    "conclusion": "C'est la médiatrice de $[AB]$."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Montrer que dans un parallélogramme $ABCD$, $AC^2+BD^2=2(AB^2+AD^2)$.",
+    "steps": [
+     {
+      "prompt": "Dans le parallélogramme, $\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ valent…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{AD}-\\overrightarrow{AB}$",
+        "$\\overrightarrow{AB}-\\overrightarrow{AD}$ et $\\overrightarrow{AB}+\\overrightarrow{AD}$",
+        "$2\\overrightarrow{AB}$ et $2\\overrightarrow{AD}$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BD}=\\overrightarrow{AD}-\\overrightarrow{AB}$."
+     },
+     {
+      "prompt": "Développe $AC^2$ et $BD^2$ puis additionne.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "$AC^2+BD^2=(AB^2+2\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AD}+AD^2)+(AD^2-2\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AD}+AB^2)=2(AB^2+AD^2)$"
+     }
+    ],
+    "conclusion": "$AC^2+BD^2=2(AB^2+AD^2)$ (théorème du parallélogramme)."
+   }
+  ]
+ },
+ "geometrie/similitudes-indirectes": {
+  "path": "geometrie/similitudes-indirectes",
+  "method": "$z'=a\\bar z+b$ ($a\\ne0$) : similitude indirecte de rapport $|a|$. Si $|a|=1$ c'est une symétrie axiale (s'il y a un point fixe) ; sinon un unique point fixe $\\omega=a\\bar\\omega+b$.",
+  "problems": [
+   {
+    "id": "ex1",
+    "label": "Exercice 1",
+    "statement": "Image du point d'affixe $1+2i$ par $z'=\\bar z$ puis par $z'=i\\bar z$.",
+    "steps": [
+     {
+      "prompt": "Image par $z'=\\bar z$ ?",
+      "answer": {
+       "kind": "complex",
+       "re": "1",
+       "im": "-2"
+      },
+      "explain": "$\\overline{1+2i}=1-2i$"
+     },
+     {
+      "prompt": "Image par $z'=i\\bar z$ ?",
+      "answer": {
+       "kind": "complex",
+       "re": "2",
+       "im": "1"
+      },
+      "explain": "$i(1-2i)=i+2=2+i$"
+     }
+    ],
+    "conclusion": "$1-2i$, puis $2+i$ (symétrique de $1+2i$ par rapport à la droite $y=x$ ✓)."
+   },
+   {
+    "id": "ex2",
+    "label": "Exercice 2",
+    "statement": "Nature et éléments de $z'=(1-i)\\bar z$.",
+    "steps": [
+     {
+      "prompt": "Rapport $|1-i|$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(2)"
+      },
+      "explain": "$|1-i|=\\sqrt2$"
+     },
+     {
+      "prompt": "Argument de $1-i$ (tape par ex. -pi/4) ?",
+      "answer": {
+       "kind": "number",
+       "value": "-pi/4"
+      },
+      "explain": "$1-i=\\sqrt2\\,e^{-i\\pi/4}$"
+     },
+     {
+      "prompt": "Point fixe ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$O$, seul point fixe ($|a|\\ne1$ et $b=0$)",
+        "il n’y en a pas",
+        "toute une droite"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\omega=0$ convient et il est unique car $|a|\\ne1$."
+     }
+    ],
+    "conclusion": "Similitude indirecte de centre $O$, de rapport $\\sqrt2$ : composée de l'homothétie $(O,\\sqrt2)$ et de la symétrie d'axe de direction $-\\frac\\pi8$."
+   },
+   {
+    "id": "ex3",
+    "label": "Exercice 3",
+    "statement": "Déterminer le point fixe de $z'=3\\bar z+2-4i$.",
+    "steps": [
+     {
+      "prompt": "On pose $\\omega=x+iy$. L'équation $\\omega=3\\bar\\omega+2-4i$ donne…",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$x=3x+2$ et $y=-3y-4$",
+        "$x=3x-2$ et $y=3y-4$",
+        "$x=-3x+2$ et $y=3y-4$"
+       ],
+       "correct": 0
+      },
+      "explain": "$x+iy=3x-3iy+2-4i$"
+     },
+     {
+      "prompt": "Donne $\\omega$.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1",
+       "im": "-1"
+      },
+      "explain": "$-2x=2$ et $4y=-4$ : $\\omega=-1-i$."
+     }
+    ],
+    "conclusion": "$\\omega=-1-i$. Vérification : $3\\overline{(-1-i)}+2-4i=-3+3i+2-4i=-1-i$ ✓."
+   },
+   {
+    "id": "bronze",
+    "label": "Défi Bronze",
+    "statement": "Quel est le rapport de $z'=2i\\bar z+1$ ?",
+    "steps": [
+     {
+      "prompt": "Le rapport est $|a|$ : calcule $|2i|$.",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$|2i|=2$"
+     }
+    ],
+    "conclusion": "Le rapport vaut 2."
+   },
+   {
+    "id": "argent",
+    "label": "Défi Argent",
+    "statement": "Composer la symétrie $s_1$ d'axe $(Ox)$ ($z'=\\bar z$) puis la symétrie $s_2$ d'axe $y=x$ ($z'=i\\bar z$). Quelle est la nature de $s_2\\circ s_1$ ?",
+    "steps": [
+     {
+      "prompt": "$s_2\\circ s_1$ : $z''=i\\,\\overline{\\bar z}=$",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$iz$",
+        "$i\\bar z$",
+        "$-iz$",
+        "$\\bar z$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\overline{\\bar z}=z$ donc $z''=iz$."
+     },
+     {
+      "prompt": "$z''=iz$ est une rotation de centre $O$ : d'angle (tape pi/2…) ?",
+      "answer": {
+       "kind": "number",
+       "value": "pi/2"
+      },
+      "explain": "$i=e^{i\\pi/2}$ : angle $\\frac\\pi2$"
+     }
+    ],
+    "conclusion": "Rotation de centre $O$ et d'angle $\\frac\\pi2$, le double de l'angle $\\frac\\pi4$ entre les deux axes."
+   }
+  ]
+ }
+}

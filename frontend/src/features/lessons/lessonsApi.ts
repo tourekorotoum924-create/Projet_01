@@ -1,0 +1,53 @@
+import { apiSlice } from "../../app/api/apiSlice"
+import { invalidatesList, providesList, providesOne } from "../../app/api/tags"
+import type { CreateLessonDto, Lesson, LessonCompletion, LessonSummary, UpdateLessonDto } from "./types"
+
+export const lessonsApi = apiSlice.injectEndpoints({
+  endpoints: (builder) => ({
+    getLessonsByModule: builder.query<LessonSummary[], string>({
+      query: (moduleId) => `/lessons/module/${moduleId}`,
+      providesTags: (result) => providesList(result, "Lesson"),
+    }),
+
+    getLesson: builder.query<Lesson, string>({
+      query: (id) => `/lessons/${id}`,
+      providesTags: (_res, _err, id) => providesOne("Lesson", id),
+    }),
+
+    createLesson: builder.mutation<Lesson, CreateLessonDto>({
+      query: (body) => ({ url: "/lessons/", method: "POST", body }),
+      invalidatesTags: invalidatesList("Lesson"),
+    }),
+
+    updateLesson: builder.mutation<Lesson, UpdateLessonDto>({
+      query: ({ id, ...body }) => ({ url: `/lessons/${id}`, method: "PUT", body }),
+      invalidatesTags: (_res, _err, { id }) => providesOne("Lesson", id),
+    }),
+
+    // Fait avancer la progression de l'inscription (calculée par le serveur)
+    completeLesson: builder.mutation<LessonCompletion, string>({
+      query: (lessonId) => ({
+        url: `/progress/lessons/${lessonId}/complete`,
+        method: "POST",
+      }),
+      invalidatesTags: [...invalidatesList("Enrollment"), { type: "Gamification" as const, id: "ME" }],
+    }),
+
+    deleteLesson: builder.mutation<void, string>({
+      query: (id) => ({ url: `/lessons/${id}`, method: "DELETE" }),
+      invalidatesTags: (_res, _err, id) => [
+        ...providesOne("Lesson", id),
+        ...invalidatesList("Lesson"),
+      ],
+    }),
+  }),
+})
+
+export const {
+  useGetLessonsByModuleQuery,
+  useGetLessonQuery,
+  useCompleteLessonMutation,
+  useCreateLessonMutation,
+  useUpdateLessonMutation,
+  useDeleteLessonMutation,
+} = lessonsApi

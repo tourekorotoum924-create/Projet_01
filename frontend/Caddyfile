@@ -1,0 +1,56 @@
+# DOMAIN vient de l'environnement. HTTPS (Let's Encrypt) automatique pour un vrai domaine.
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	# Corps de requête limité : un envoi énorme ne peut pas saturer l'API (le plus gros envoi légitime,
+	# un logo en base64, fait moins de 500 Ko)
+	request_body {
+		max_size 2MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		# Isole la fenêtre du site des pages ouvertes depuis un autre site (attaques par window.opener)
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		# style-src 'unsafe-inline' : Chakra/Emotion injecte ses styles à l'exécution.
+		# media-src / img-src https: : vidéos et images de cours hébergées ailleurs.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+		# Réservation des droits de fouille de textes et de données (TDMRep, W3C) : refus de l'entraînement d'IA
+		tdm-reservation "1"
+	}
+
+	# Robots d'entraînement d'IA : refusés partout, sauf robots.txt et la déclaration TDMRep qu'ils
+	# doivent pouvoir lire. Un robot peut mentir sur son nom : c'est un complément à robots.txt,
+	# l'essentiel du contenu reste derrière la connexion (API) et la limite de lecture par compte.
+	# `respond @aibots` est placé dans chaque bloc handle : il s'exécute avant reverse_proxy et
+	# file_server (ordre par défaut des directives de Caddy).
+	@aibots {
+		header_regexp User-Agent (?i)(GPTBot|ClaudeBot|anthropic-ai|Claude-Web|CCBot|Bytespider|meta-externalagent|FacebookBot|cohere-ai|cohere-training-data-crawler|Diffbot|Amazonbot|AI2Bot|omgili|ImagesiftBot|PerplexityBot|img2dataset)
+		not path /robots.txt /.well-known/tdmrep.json
+	}
+
+	# L'API n'est jamais exposée directement : tout passe par ici
+	handle /api/* {
+		respond @aibots "Accès refusé : le contenu de ce site n'est pas disponible pour l'entraînement d'IA." 403
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		header /index.html Cache-Control "no-cache"
+		header /sw.js Cache-Control "no-cache"
+		header /manifest.webmanifest Cache-Control "public, max-age=86400"
+		header /robots.txt Cache-Control "public, max-age=86400"
+		header /.well-known/tdmrep.json Content-Type "application/json"
+		try_files {path} /index.html
+		respond @aibots "Accès refusé : le contenu de ce site n'est pas disponible pour l'entraînement d'IA." 403
+		file_server
+	}
+}

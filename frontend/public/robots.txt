@@ -1,0 +1,42 @@
+# Sira Mathlab — https://www.robotstxt.org/
+#
+# Le contenu de ce site (cours, exercices, corrections) n'est pas mis à disposition pour l'entraînement
+# de modèles d'intelligence artificielle ni pour la fouille de textes et de données (TDM) : les droits
+# correspondants sont réservés (directive (UE) 2019/790, art. 4 ; voir aussi /.well-known/tdmrep.json).
+
+# Robots d'entraînement d'IA et de constitution de corpus : aucun accès
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: Amazonbot
+User-agent: AI2Bot
+User-agent: Omgilibot
+User-agent: omgili
+User-agent: ImagesiftBot
+User-agent: PerplexityBot
+Disallow: /
+
+# Moteurs de recherche et autres robots : pages publiques seulement (le reste demande une connexion)
+User-agent: *
+Disallow: /api/
+Disallow: /assets/
+Disallow: /tutoriels
+Disallow: /courses/*/lessons/
+Disallow: /courses/*/quizzes/
+Disallow: /my-learning
+Disallow: /certificates
+Disallow: /progress
+Disallow: /payments
+Disallow: /studio
+Disallow: /admin
+Allow: /

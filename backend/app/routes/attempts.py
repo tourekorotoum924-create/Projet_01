@@ -1,0 +1,40 @@
+from fastapi import APIRouter, Depends
+
+from app.core.permissions import ensure_owner_or_admin, get_current_user_id
+from app.core.security import get_current_user_payload
+from app.schemas.quiz_attempt import QuizAttemptResponse, QuizAttemptStartResponse, QuizSubmit
+from app.services.enrollment_service import get_enrollment
+from app.services.quiz_grading_service import grade_quiz, start_attempt
+
+router = APIRouter(prefix="/attempts", tags=["Quiz Attempts"])
+
+
+# Quiz chronométré : à appeler avant de répondre. L'heure limite est fixée par le serveur.
+@router.post("/{quiz_id}/start", response_model=QuizAttemptStartResponse)
+async def start_quiz(
+    quiz_id: str,
+    enrollment_id: str,
+    user_id: str = Depends(get_current_user_id),
+    token: dict = Depends(get_current_user_payload),
+):
+    ensure_owner_or_admin(await get_enrollment(enrollment_id), token)
+    return await start_attempt(user_id=user_id, quiz_id=quiz_id, enrollment_id=enrollment_id)
+
+
+# L'utilisateur vient du token ; l'inscription doit lui appartenir.
+@router.post("/{quiz_id}/submit", response_model=QuizAttemptResponse)
+async def submit_quiz(
+    quiz_id: str,
+    payload: QuizSubmit,
+    enrollment_id: str,
+    user_id: str = Depends(get_current_user_id),
+    token: dict = Depends(get_current_user_payload),
+):
+    ensure_owner_or_admin(await get_enrollment(enrollment_id), token)
+
+    return await grade_quiz(
+        user_id=user_id,
+        quiz_id=quiz_id,
+        enrollment_id=enrollment_id,
+        submitted_answers=[answer.model_dump() for answer in payload.answers],
+    )

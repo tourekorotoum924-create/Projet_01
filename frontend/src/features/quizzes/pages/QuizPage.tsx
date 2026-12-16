@@ -1,0 +1,144 @@
+import { useCallback, useState } from "react"
+import { Link as RouterLink, useParams } from "react-router-dom"
+import { Alert, Button, Heading, Stack, Text } from "@chakra-ui/react"
+import ErrorAlert from "../../../components/common/ErrorAlert"
+import PageLoader from "../../../components/common/PageLoader"
+import { useGetMyEnrollmentsQuery } from "../../enrollments/enrollmentsApi"
+import { useStartAttemptMutation, useSubmitAttemptMutation } from "../attemptsApi"
+import QuizPlayer from "../components/QuizPlayer"
+import QuizTimer from "../components/QuizTimer"
+import { useGetQuestionsQuery, useGetQuizQuery } from "../quizzesApi"
+import type { AttemptStart } from "../types"
+
+interface RunningAttempt {
+  data: AttemptStart
+  receivedAt: number
+}
+
+const QuizPage = () => {
+  const { courseId = "", quizId = "" } = useParams()
+  const quiz = useGetQuizQuery(quizId)
+  const questions = useGetQuestionsQuery(quizId)
+  const enrollments = useGetMyEnrollmentsQuery()
+  const [startAttempt, start] = useStartAttemptMutation()
+  const [submitAttempt, submission] = useSubmitAttemptMutation()
+
+  const [running, setRunning] = useState<RunningAttempt | null>(null)
+  const [timeIsUp, setTimeIsUp] = useState(false)
+
+  const onExpire = useCallback(() => setTimeIsUp(true), [])
+
+  if (quiz.isLoading || questions.isLoading || enrollments.isLoading) return <PageLoader />
+  if (!quiz.data) return <ErrorAlert error={quiz.error} title="Quiz introuvable" />
+
+  // Le backend rattache chaque tentative à une inscription
+  const enrollment = enrollments.data?.find((e) => e.courseId === courseId)
+  const result = submission.data
+  const timed = Boolean(quiz.data.timeLimit)
+
+  const handleStart = async () => {
+    if (!enrollment) return
+    try {
+      const data = await startAttempt({ quizId, enrollmentId: enrollment.id }).unwrap()
+      setTimeIsUp(false)
+      setRunning({ data, receivedAt: Date.now() })
+    } catch {
+      // Affiché via ErrorAlert (tentatives épuisées, abonnement expiré...)
+    }
+  }
+
+  const handleSubmit = async (answers: Parameters<typeof submitAttempt>[0]["answers"]) => {
+    if (!enrollment) return
+    try {
+      await submitAttempt({ quizId, enrollmentId: enrollment.id, answers }).unwrap()
+    } catch {
+      // Affiché via ErrorAlert (temps dépassé, par exemple)
+    } finally {
+      // Un quiz chronométré se relance explicitement : chaque tentative a son propre départ
+      if (timed) setRunning(null)
+    }
+  }
+
+  const showPlayer = Boolean(enrollment && questions.data && (!timed || running))
+
+  return (
+    <Stack gap="6" maxW="3xl" mx="auto">
+      <Button asChild variant="ghost" alignSelf="start" size="sm">
+        <RouterLink to={`/courses/${courseId}`}>Retour au cours</RouterLink>
+      </Button>
+
+      <Heading as="h2" size="2xl">
+        {quiz.data.title}
+      </Heading>
+      {quiz.data.description && <Text color="fg.muted">{quiz.data.description}</Text>}
+      <Text fontSize="sm">
+        Score minimum pour réussir : {quiz.data.passingScore} % · {quiz.data.maxAttempts}{" "}
+        tentative{quiz.data.maxAttempts > 1 ? "s" : ""} maximum
+        {quiz.data.timeLimit ? ` · Durée : ${quiz.data.timeLimit} min` : ""}
+      </Text>
+
+      {!enrollment && (
+        <Alert.Root status="warning">
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>Inscription requise</Alert.Title>
+            <Alert.Description>Inscrivez-vous à ce cours pour passer le quiz.</Alert.Description>
+          </Alert.Content>
+        </Alert.Root>
+      )}
+
+      <ErrorAlert error={questions.error} />
+      <ErrorAlert error={start.error} title="Impossible de démarrer le quiz" />
+      <ErrorAlert error={submission.error} title="Envoi impossible" />
+
+      {result && (
+        <Alert.Root status={result.passed ? "success" : "warning"}>
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>{result.passed ? "Quiz réussi" : "Quiz non validé"}</Alert.Title>
+            <Alert.Description>
+              Score : {result.score} / {result.maxScore} points ({result.percentage} %).
+              {!result.passed && " Vous pouvez réessayer si des tentatives restent."}
+            </Alert.Description>
+          </Alert.Content>
+        </Alert.Root>
+      )}
+
+      {/* Quiz chronométré : le chronomètre ne démarre qu'au clic, et continue si on quitte la page */}
+      {timed && !running && enrollment && (
+        <Stack gap="3" borderWidth="1px" borderRadius="md" p="5">
+          <Text>
+            Ce quiz est chronométré : vous disposez de <strong>{quiz.data.timeLimit} minutes</strong> à partir
+            du moment où vous cliquez. Le temps continue de s'écouler si vous quittez la page, et une réponse
+            envoyée après l'heure limite est refusée.
+          </Text>
+          <Button alignSelf="start" loading={start.isLoading} onClick={handleStart}>
+            {result ? "Nouvelle tentative" : "Commencer le quiz"}
+          </Button>
+        </Stack>
+      )}
+
+      {running?.data.deadline && (
+        <QuizTimer
+          deadline={running.data.deadline}
+          serverTime={running.data.serverTime}
+          receivedAt={running.receivedAt}
+          onExpire={onExpire}
+        />
+      )}
+
+      {showPlayer && questions.data && (
+        <QuizPlayer
+          // Réinitialise les réponses à chaque nouvelle tentative
+          key={running?.data.attemptId ?? (result ? `done-${submission.requestId}` : "initial")}
+          questions={questions.data}
+          isSubmitting={submission.isLoading}
+          forceSubmit={timeIsUp}
+          onSubmit={handleSubmit}
+        />
+      )}
+    </Stack>
+  )
+}
+
+export default QuizPage

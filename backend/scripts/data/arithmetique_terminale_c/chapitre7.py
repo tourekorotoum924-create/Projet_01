@@ -1,0 +1,184 @@
+CHAPITRE = {
+    "title": "Chapitre 7 : Numération et changements de base",
+    "description": "Écriture d'un entier dans une base, conversions et opérations en base b.",
+    "lessons": [
+        {
+            "title": "7.1 Leçon : écriture d'un entier dans une base",
+            "duration": 20,
+            "video_url": None,
+            "content": """
+THÉORÈME
+Soit b ≥ 2 un entier (la base). Tout entier naturel n non nul s'écrit de façon unique n = aₚbᵖ + … + a₁b + a₀, avec 0 ≤ aᵢ ≤ b − 1 et aₚ ≠ 0. On note n = (aₚ … a₁a₀)_b.
+Pour b = 2 (binaire), les chiffres sont 0 et 1. Pour b = 16, on utilise 0 à 9 puis A, B, C, D, E, F (A = 10, …, F = 15).
+
+DE LA BASE b VERS LA BASE 10 : on développe.
+Exemple : (2013)₅ = 2 × 125 + 0 × 25 + 1 × 5 + 3 = 258.
+
+DE LA BASE 10 VERS LA BASE b : divisions euclidiennes successives par b ; les restes, lus du dernier au premier, donnent les chiffres.
+Exemple : 45 en base 2.
+45 = 2 × 22 + 1
+22 = 2 × 11 + 0
+11 = 2 × 5 + 1
+5 = 2 × 2 + 1
+2 = 2 × 1 + 0
+1 = 2 × 0 + 1
+Les restes, lus de bas en haut : 45 = (101101)₂.
+Vérification : 32 + 8 + 4 + 1 = 45.
+
+NOMBRE DE CHIFFRES
+n s'écrit avec p + 1 chiffres en base b si et seulement si bᵖ ≤ n < bᵖ⁺¹.
+""",
+        },
+        {
+            "title": "7.2 Leçon : opérations et applications",
+            "duration": 20,
+            "video_url": None,
+            "content": """
+OPÉRATIONS DANS UNE BASE
+On pose les opérations comme en base 10, en tenant compte des retenues en base b.
+Exemple en base 2 : (1011)₂ + (110)₂.
+En base 10 : 11 + 6 = 17 = (10001)₂.
+Colonne par colonne, de droite à gauche :
+• 1 + 0 = 1
+• 1 + 1 = 10 : on écrit 0, retenue 1
+• 0 + 1 + 1 (retenue) = 10 : on écrit 0, retenue 1
+• 1 + 0 + 1 (retenue) = 10 : on écrit 0, retenue 1
+• il reste la retenue : 1
+Résultat : (10001)₂.
+
+CRITÈRES EN BASE b
+• n se termine par 0 en base b si et seulement si b divise n.
+• En base 2, n est pair si et seulement si son dernier chiffre est 0.
+• En base 7, (a₂a₁a₀)₇ = 49a₂ + 7a₁ + a₀ ≡ a₀ [7] : le dernier chiffre est le reste de la division par 7.
+
+REGROUPEMENT : binaire et hexadécimal
+Comme 16 = 2⁴, on passe du binaire à l'hexadécimal en groupant les chiffres par quatre.
+(11010110)₂ = (1101 0110)₂ = (D6)₁₆, car 1101 = 13 = D et 0110 = 6.
+Vérification : 13 × 16 + 6 = 214 = 128 + 64 + 16 + 4 + 2.
+
+PROBLÈME TYPE : trouver la base
+Déterminer la base b telle que (14)_b × 3 = (50)_b.
+(14)_b = b + 4 et (50)_b = 5b. L'équation 3(b + 4) = 5b donne b = 6.
+Vérification : (14)₆ = 10, 3 × 10 = 30 = (50)₆ (5 × 6).
+""",
+        },
+        {
+            "title": "7.3 Exemples résolus pas à pas",
+            "duration": 15,
+            "video_url": None,
+            "content": """
+EXEMPLE 1 : écrire 200 en base 3
+Étape 1. 200 = 3 × 66 + 2.
+Étape 2. 66 = 3 × 22 + 0.
+Étape 3. 22 = 3 × 7 + 1.
+Étape 4. 7 = 3 × 2 + 1.
+Étape 5. 2 = 3 × 0 + 2.
+Étape 6. On lit les restes de bas en haut : 2, 1, 1, 0, 2.
+Solution : 200 = (21102)₃.
+Vérification : 2 × 81 + 27 + 9 + 0 + 2 = 200 ✓.
+
+EXEMPLE 2 : convertir (A3F)₁₆ en base 10
+Étape 1. A = 10 et F = 15.
+Étape 2. (A3F)₁₆ = 10 × 16² + 3 × 16 + 15.
+Étape 3. = 2 560 + 48 + 15 = 2 623.
+
+EXEMPLE 3 : du binaire à l'hexadécimal
+Étape 1. (11010110)₂ : on groupe par quatre en partant de la droite : 1101 et 0110.
+Étape 2. 1101 = 13 = D et 0110 = 6.
+Solution : (11010110)₂ = (D6)₁₆ = 214.
+""",
+        },
+        {
+            "title": "7.4 Exercices corrigés (avec indices)",
+            "duration": 25,
+            "video_url": None,
+            "content": """
+Essayez chaque exercice avant de lire la solution.
+
+EXERCICE 1 · Niveau facile
+Énoncé : écrire (1101)₂ en base 10.
+Indice 1 : les poids des chiffres sont 8, 4, 2, 1.
+Indice 2 : additionnez les poids des chiffres égaux à 1.
+—— SOLUTION ——
+(1101)₂ = 1 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 13.
+
+EXERCICE 2 · Niveau moyen
+Énoncé : écrire 1 000 en base 5.
+Indice 1 : divisez successivement par 5.
+Indice 2 : 1 000 = 5 × 200 + 0, puis divisez 200.
+—— SOLUTION ——
+1 000 = 5 × 200 + 0 ; 200 = 5 × 40 + 0 ; 40 = 5 × 8 + 0 ; 8 = 5 × 1 + 3 ; 1 = 5 × 0 + 1.
+1 000 = (13000)₅. Vérification : 625 + 3 × 125 = 1 000.
+
+EXERCICE 3 · Niveau avancé
+Énoncé : déterminer la base b telle que (35)_b + (24)_b = (62)_b.
+Indice 1 : exprimez chaque nombre en fonction de b.
+Indice 2 : les chiffres utilisés doivent être strictement inférieurs à b.
+—— SOLUTION ——
+(35)_b = 3b + 5, (24)_b = 2b + 4, (62)_b = 6b + 2. L'équation 5b + 9 = 6b + 2 donne b = 7.
+Le chiffre le plus grand est 6 < 7 : la base 7 convient.
+Vérification : (35)₇ = 26, (24)₇ = 18, 26 + 18 = 44 = (62)₇ ✓.
+""",
+        },
+        {
+            "title": "7.5 Défis : Bronze, Argent, Or",
+            "duration": 20,
+            "video_url": None,
+            "content": """
+DÉFI BRONZE
+Combien de chiffres compte 2¹⁰ écrit en base 2 ?
+—— SOLUTION ——
+2¹⁰ = (10000000000)₂ : un 1 suivi de dix 0, soit 11 chiffres.
+
+DÉFI ARGENT
+Quelle est l'écriture en base 2 de 2ⁿ − 1 ?
+—— SOLUTION ——
+2ⁿ − 1 = 2ⁿ⁻¹ + 2ⁿ⁻² + … + 2 + 1. Son écriture en base 2 est composée de n chiffres égaux à 1. Exemple : 7 = (111)₂ et 15 = (1111)₂.
+
+DÉFI OR
+Déterminer les entiers dont l'écriture décimale est (ab) avec a ≠ 0, et dont l'écriture en base 7 est (ba).
+—— SOLUTION ——
+10a + b = 7b + a, soit 9a = 6b, soit 3a = 2b. Les chiffres b doivent être inférieurs à 7 pour la base 7 : b ∈ {0, …, 6}. Les couples vérifiant 3a = 2b avec a ≥ 1 sont (a, b) = (2, 3) et (4, 6).
+Les entiers sont 23 (= (32)₇) et 46 (= (64)₇).
+""",
+        },
+    ],
+    "quiz": {
+        "title": "Quiz : chapitre 7",
+        "description": "Numération et changements de base. Seuil de réussite : 70 %.",
+        "passing_score": 70,
+        "max_attempts": 3,
+        "time_limit": None,
+        "questions": [
+            {
+                "question": "Quelle est l'écriture de 45 en base 2 ?",
+                "options": ["101101", "101011", "110101", "100111"],
+                "answer": "101101",
+                "explanation": "32 + 8 + 4 + 1 = 45.",
+            },
+            {
+                "question": "Que vaut (2013)₅ en base 10 ?",
+                "options": ["258", "253", "2013", "263"],
+                "answer": "258",
+                "explanation": "2 × 125 + 0 × 25 + 1 × 5 + 3 = 258.",
+            },
+            {
+                "question": "(1011)₂ + (110)₂ vaut, en base 2 :",
+                "options": ["10001", "10011", "11001", "1111"],
+                "answer": "10001",
+                "explanation": "11 + 6 = 17 = 16 + 1.",
+            },
+            {
+                "question": "Un entier écrit en base 7 est divisible par 7 si et seulement si :",
+                "options": [
+                    "son dernier chiffre est 0",
+                    "la somme de ses chiffres est divisible par 7",
+                    "son dernier chiffre est 7",
+                    "il a un nombre pair de chiffres",
+                ],
+                "answer": "son dernier chiffre est 0",
+                "explanation": "Le dernier chiffre est le reste de la division par 7.",
+            },
+        ],
+    },
+}
