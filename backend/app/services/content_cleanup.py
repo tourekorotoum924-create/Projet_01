@@ -3,6 +3,7 @@
 from bson import ObjectId
 
 from app.core.database import (
+    drafts_collection,
     lesson_progress_collection,
     lessons_collection,
     modules_collection,
@@ -21,6 +22,7 @@ async def delete_quizzes_tree(quiz_ids: list[str]) -> None:
         return
     await questions_collection.delete_many({"quiz_id": {"$in": quiz_ids}})
     await quiz_attempts_collection.delete_many({"quiz_id": {"$in": quiz_ids}})
+    await drafts_collection.delete_many({"quiz_id": {"$in": quiz_ids}})
     await quizzes_collection.delete_many({"_id": {"$in": _ids(quiz_ids)}})
 
 

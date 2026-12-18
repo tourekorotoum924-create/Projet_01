@@ -11,6 +11,7 @@ import {
   useStartTwoFactorSetupMutation,
 } from "../authApi"
 import type { TwoFactorSetup } from "../types"
+import PhoneCard from "../components/PhoneCard"
 
 /** Codes de secours : montrés une seule fois, à recopier ou télécharger. */
 const RecoveryCodesBox = ({ codes, onClose }: { codes: string[]; onClose: () => void }) => {
@@ -205,6 +206,7 @@ const SecurityPage = () => {
       <Heading size="xl">Sécurité du compte</Heading>
       <ErrorAlert error={error} />
       {codes && <RecoveryCodesBox codes={codes} onClose={() => setCodes(null)} />}
+      <PhoneCard />
       {data && (
         <Card.Root>
           <Card.Body gap="4">

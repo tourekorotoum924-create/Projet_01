@@ -4,7 +4,12 @@ export type Role = "student" | "instructor" | "admin"
 export interface User {
   id: string
   username: string
-  email: string
+  /** absent pour un compte créé avec un numéro de téléphone */
+  email?: string | null
+  /** numéro vérifié, au format +223… */
+  phone?: string | null
+  /** numéro ajouté, en attente du code reçu par SMS */
+  phonePending?: string | null
   role: Role
   roles: string[]
   active: boolean

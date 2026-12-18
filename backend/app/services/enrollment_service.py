@@ -96,7 +96,7 @@ async def get_course_students(course_id: str) -> list[dict]:
             {
                 "user_id": enrollment["user_id"],
                 "username": user["username"] if user else None,
-                "email": user["email"] if user else None,
+                "email": user.get("email") if user else None,
                 "progress": enrollment.get("progress", 0),
                 "completed": enrollment.get("completed", False),
             }

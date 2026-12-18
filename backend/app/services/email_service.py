@@ -1,8 +1,11 @@
 """
-Envoi d'e-mails par SMTP (bibliothèque standard, aucune dépendance).
+Envoi d'e-mails : API HTTP de Brevo (recommandée) ou SMTP.
 
-- SMTP_HOST non défini : en développement l'e-mail est affiché dans les logs ; en production
-  seul un avertissement est journalisé (les liens contiennent des jetons : jamais dans les logs).
+- Fournisseur choisi par EMAIL_PROVIDER ("auto" : Brevo si BREVO_API_KEY, sinon SMTP si SMTP_HOST).
+- L'API Brevo est un simple appel HTTPS : pas de port SMTP bloqué par l'hébergeur, erreurs claires.
+  En cas d'échec (réseau, 429, 5xx), un second essai est fait ; puis le SMTP sert de secours s'il est configuré.
+- Aucun fournisseur : en développement l'e-mail est affiché dans les logs ; en production seul un
+  avertissement est journalisé (les liens contiennent des jetons : jamais dans les logs).
 - ENVIRONMENT=test : les e-mails vont dans OUTBOX (lu par les tests).
 """
 
@@ -12,6 +15,9 @@ import logging
 import smtplib
 import ssl
 from email.message import EmailMessage
+from email.utils import parseaddr
+
+import httpx
 
 from app.core.config import settings
 
@@ -20,10 +26,23 @@ logger = logging.getLogger(__name__)
 OUTBOX: list[dict] = []
 _tasks: set[asyncio.Task] = set()
 
+EXPEDITEUR_PAR_DEFAUT = "Sira Mathlab <no-reply@localhost>"
+# Remplaçables par les tests (faux serveur HTTP, pas d'attente entre deux essais)
+_http_transport: httpx.AsyncBaseTransport | None = None
+_PAUSE_AVANT_NOUVEL_ESSAI = 1.0
+
+
+class BrevoError(Exception):
+    """Refus ou panne de l'API Brevo. Le message ne contient jamais la clé."""
+
+    def __init__(self, status: int | None, detail: str):
+        self.status = status
+        super().__init__(f"HTTP {status} : {detail}" if status else detail)
+
 
 def _build(to: str, subject: str, text: str, html: str | None) -> EmailMessage:
     message = EmailMessage()
-    message["From"] = settings.SMTP_FROM or "Sira Mathlab <no-reply@localhost>"
+    message["From"] = settings.SMTP_FROM or EXPEDITEUR_PAR_DEFAUT
     message["To"] = to
     message["Subject"] = subject
     message.set_content(text)
@@ -51,27 +70,118 @@ def _send_sync(message: EmailMessage) -> None:
         smtp.send_message(message)
 
 
-async def send_email(to: str, subject: str, text: str, html: str | None = None) -> bool:
-    """Renvoie True si l'e-mail est parti. Ne lève jamais : un e-mail raté ne doit rien casser."""
-    if settings.ENVIRONMENT == "test":
-        OUTBOX.append({"to": to, "subject": subject, "text": text, "html": html})
-        return True
+def _expediteur() -> dict:
+    """« Sira Mathlab <no-reply@domaine> » → {"name": "Sira Mathlab", "email": "no-reply@domaine"}."""
+    nom, adresse = parseaddr(settings.SMTP_FROM or EXPEDITEUR_PAR_DEFAUT)
+    expediteur = {"email": adresse or "no-reply@localhost"}
+    if nom:
+        expediteur["name"] = nom
+    return expediteur
 
-    if not settings.SMTP_HOST:
+
+def _texte_en_html(text: str) -> str:
+    return f"<div style='font-family:sans-serif;white-space:pre-wrap'>{html_lib.escape(text)}</div>"
+
+
+def _detail_erreur(reponse: httpx.Response) -> str:
+    try:
+        corps = reponse.json()
+        if isinstance(corps, dict):
+            return str(corps.get("message") or corps.get("code") or corps)[:300]
+    except ValueError:
+        pass
+    return reponse.text[:300]
+
+
+async def _send_brevo(to: str, subject: str, text: str, html: str | None) -> None:
+    """Envoie par l'API Brevo. Lève BrevoError si l'e-mail n'est pas accepté."""
+    corps = {
+        "sender": _expediteur(),
+        "to": [{"email": to}],
+        "subject": subject,
+        "htmlContent": html or _texte_en_html(text),  # obligatoire pour Brevo
+        "textContent": text,
+    }
+    entetes = {
+        "api-key": settings.BREVO_API_KEY or "",
+        "accept": "application/json",
+        "content-type": "application/json",
+    }
+    async with httpx.AsyncClient(timeout=10, transport=_http_transport) as client:
+        for essai in (1, 2):
+            dernier = essai == 2
+            try:
+                reponse = await client.post(settings.BREVO_API_URL, json=corps, headers=entetes)
+            except httpx.TransportError as exc:
+                if dernier:
+                    raise BrevoError(None, f"réseau : {type(exc).__name__}") from None
+                await asyncio.sleep(_PAUSE_AVANT_NOUVEL_ESSAI)
+                continue
+            if reponse.is_success:
+                return
+            # Trop de requêtes ou panne passagère : un second essai ; sinon (400, 401…) inutile d'insister
+            if not dernier and (reponse.status_code == 429 or reponse.status_code >= 500):
+                await asyncio.sleep(_PAUSE_AVANT_NOUVEL_ESSAI)
+                continue
+            raise BrevoError(reponse.status_code, _detail_erreur(reponse))
+
+
+def fournisseur() -> str:
+    """Fournisseur effectif : "brevo", "smtp" ou "log" (aucun envoi)."""
+    choix = settings.EMAIL_PROVIDER
+    if choix == "auto":
+        return "brevo" if settings.BREVO_API_KEY else "smtp" if settings.SMTP_HOST else "log"
+    if choix == "brevo" and not settings.BREVO_API_KEY:
+        return "log"
+    if choix == "smtp" and not settings.SMTP_HOST:
+        return "log"
+    return choix
+
+
+async def _send_smtp(to: str, subject: str, text: str, html: str | None) -> bool:
+    try:
+        await asyncio.to_thread(_send_sync, _build(to, subject, text, html))
+        return True
+    except Exception:
+        logger.exception("Échec d'envoi d'e-mail par SMTP (%s)", subject)
+        return False
+
+
+async def _deliver(to: str, subject: str, text: str, html: str | None = None) -> bool:
+    mode = fournisseur()
+
+    if mode == "log":
         if settings.is_production:
-            logger.warning("E-mail non envoyé (SMTP non configuré) : %s", subject)
+            logger.warning("E-mail non envoyé (aucun fournisseur configuré) : %s", subject)
         else:
             logger.info(
-                "E-mail non envoyé (SMTP non configuré), contenu affiché ici :\nÀ : %s\nObjet : %s\n\n%s",
+                "E-mail non envoyé (aucun fournisseur configuré), contenu affiché ici :\nÀ : %s\nObjet : %s\n\n%s",
                 to,
                 subject,
                 text,
             )
         return False
 
-    try:
-        await asyncio.to_thread(_send_sync, _build(to, subject, text, html))
+    if mode == "brevo":
+        try:
+            await _send_brevo(to, subject, text, html)
+            return True
+        except (BrevoError, httpx.HTTPError) as exc:
+            logger.error("Échec d'envoi par l'API Brevo (%s) : %s", subject, exc)
+            if not settings.SMTP_HOST:
+                return False
+            logger.info("Nouvel essai par SMTP (%s)", subject)
+
+    return await _send_smtp(to, subject, text, html)
+
+
+async def send_email(to: str, subject: str, text: str, html: str | None = None) -> bool:
+    """Renvoie True si l'e-mail est parti. Ne lève jamais : un e-mail raté ne doit rien casser."""
+    if settings.ENVIRONMENT == "test":
+        OUTBOX.append({"to": to, "subject": subject, "text": text, "html": html})
         return True
+    try:
+        return await _deliver(to, subject, text, html)
     except Exception:
         logger.exception("Échec d'envoi d'e-mail (%s)", subject)
         return False

@@ -1,0 +1,2171 @@
+From ef1de9debfcf3ac605baf6e6b5c819880632512a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 13:49:43 +0000
+Subject: [PATCH] =?UTF-8?q?Refonte=20:=20bandeau=20lat=C3=A9ral=20=C3=A0?=
+ =?UTF-8?q?=20ic=C3=B4nes,=20accueil=203D,=20th=C3=A8me=20bleu=20nuit=20et?=
+ =?UTF-8?q?=20or?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Bandeau latéral gauche : icônes par rôle (élève, formateur, admin), replié ou déplié, info-bulles,
+  mode sombre, profil ; sur téléphone, barre du haut et tiroir avec le même menu
+- Accueil : scène 3D (three.js, chargée à part) avec icosaèdre, spirale des nombres premiers, symboles ;
+  illustration légère en économie de données, sans WebGL ou en mouvement réduit ; pause hors écran
+- Page d'accueil réécrite : fonctionnalités, étapes, espace enseignants, appel final, salutation personnalisée
+- Thème « bleu nuit et or » (contrastes AA vérifiés), mode sombre bleu nuit, cartes et ombres douces
+- Lien « Aller au contenu » ; ancien en-tête supprimé
+- Backend : suppression automatique des inscriptions par téléphone non confirmées depuis 48 h
+- Tests : navigation par rôle, nombres premiers, thème, nettoyage des inscriptions
+---
+ backend/app/core/lifespan.py                  |  10 +
+ backend/app/services/auth_service.py          |  22 +-
+ backend/tests/test_phone_auth.py              |  33 ++
+ frontend/package-lock.json                    |  69 ++-
+ frontend/package.json                         |   4 +-
+ frontend/src/components/layout/DashHeader.tsx |  92 ----
+ frontend/src/components/layout/Layout.tsx     |  63 ++-
+ frontend/src/components/layout/Sidebar.tsx    | 408 +++++++++++++++++
+ .../src/components/layout/navigation.test.ts  |  37 ++
+ frontend/src/components/layout/navigation.ts  | 103 +++++
+ .../site/components/hero3d/Hero3D.tsx         |  92 ++++
+ .../components/hero3d/IllustrationMaths.tsx   |  82 ++++
+ .../site/components/hero3d/scene.test.ts      |  10 +
+ .../features/site/components/hero3d/scene.ts  | 280 ++++++++++++
+ frontend/src/features/site/pages/HomePage.tsx | 411 +++++++++++++++---
+ frontend/src/theme/index.ts                   | 116 +++--
+ frontend/src/theme/theme.test.ts              |   4 +-
+ 17 files changed, 1632 insertions(+), 204 deletions(-)
+ delete mode 100644 frontend/src/components/layout/DashHeader.tsx
+ create mode 100644 frontend/src/components/layout/Sidebar.tsx
+ create mode 100644 frontend/src/components/layout/navigation.test.ts
+ create mode 100644 frontend/src/components/layout/navigation.ts
+ create mode 100644 frontend/src/features/site/components/hero3d/Hero3D.tsx
+ create mode 100644 frontend/src/features/site/components/hero3d/IllustrationMaths.tsx
+ create mode 100644 frontend/src/features/site/components/hero3d/scene.test.ts
+ create mode 100644 frontend/src/features/site/components/hero3d/scene.ts
+
+diff --git a/backend/app/core/lifespan.py b/backend/app/core/lifespan.py
+index ce2411f..11c1948 100644
+--- a/backend/app/core/lifespan.py
++++ b/backend/app/core/lifespan.py
+@@ -16,6 +16,16 @@ async def lifespan(app: FastAPI):
+     await ping_database()
+     await ensure_indexes()
+ 
++    # Ménage : inscriptions par téléphone jamais confirmées (ne doit pas empêcher le démarrage)
++    from app.services.auth_service import purge_unconfirmed_signups
++
++    try:
++        removed = await purge_unconfirmed_signups()
++        if removed:
++            logger.info("%s inscription(s) par téléphone non confirmée(s) supprimée(s)", removed)
++    except Exception:
++        logger.exception("Nettoyage des inscriptions non confirmées impossible")
++
+     try:
+         await ping_redis()
+     except Exception:
+diff --git a/backend/app/services/auth_service.py b/backend/app/services/auth_service.py
+index a7bf960..aa0be0b 100644
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -1,6 +1,6 @@
+ # app/services/auth_service.py
+ 
+-from datetime import UTC, datetime
++from datetime import UTC, datetime, timedelta
+ from uuid import uuid4
+ 
+ from bson import ObjectId
+@@ -134,6 +134,8 @@ async def open_session(user: dict, mfa: bool = False) -> dict:
+ 
+ 
+ async def register_user(data: RegisterSchema) -> dict:
++    # Libère les noms d'utilisateur gardés par des inscriptions par téléphone jamais confirmées
++    await purge_unconfirmed_signups()
+     email = normalize_email(data.email) if data.email else None
+     phone = data.phone
+ 
+@@ -527,6 +529,24 @@ async def resend_verification(user_id: str) -> dict:
+ # =====================================================
+ 
+ SIGNUP_CODE_WINDOW_HOURS = 24
++UNCONFIRMED_SIGNUP_MAX_AGE_HOURS = 48
++
++
++async def purge_unconfirmed_signups() -> int:
++    """Inscriptions par téléphone jamais confirmées depuis 48 h : le compte est supprimé s'il n'a pas
++    d'e-mail (personne ne peut s'y connecter) ; sinon, seul le numéro en attente est retiré.
++    Appelée au démarrage et à chaque inscription (requête indexée, peu coûteuse)."""
++    cutoff = now() - timedelta(hours=UNCONFIRMED_SIGNUP_MAX_AGE_HOURS)
++    old = {"phone_pending_signup": True, "created_at": {"$lt": cutoff}}
++    deleted = await users_collection.delete_many(
++        {**old, "phone": {"$exists": False}, "email": {"$exists": False}}
++    )
++    await users_collection.update_many(
++        old, {"$unset": {"phone_pending": "", "phone_pending_signup": ""}}
++    )
++    return deleted.deleted_count
++
++
+ INVALID_CODE = "Code incorrect ou expiré"
+ GENERIC_PHONE_FORGOT = {
+     "success": True,
+diff --git a/backend/tests/test_phone_auth.py b/backend/tests/test_phone_auth.py
+index fa965aa..d48a8a2 100644
+--- a/backend/tests/test_phone_auth.py
++++ b/backend/tests/test_phone_auth.py
+@@ -321,3 +321,36 @@ async def test_orange_refusal_is_reported_without_raising(orange, monkeypatch):
+     orange["envois"] = [httpx.Response(400, json={"requestError": {"messageId": "SVC0002"}})]
+     monkeypatch.setattr(settings, "ENVIRONMENT", "development")
+     assert await sms_service.send_sms(NUMERO, "Bonjour") is False
++
++
++# ---------------------------------------------------------------- ménage
++
++
++async def test_unconfirmed_phone_signups_are_purged_after_48_hours(client):
++    from datetime import UTC, datetime, timedelta
++
++    from app.core.database import users_collection
++
++    await inscrire(client, "awa", NUMERO)  # jamais confirmée
++    ancien = datetime.now(UTC) - timedelta(hours=49)
++    await users_collection.update_one({"username": "awa"}, {"$set": {"created_at": ancien}})
++    # Compte avec e-mail ET numéro non confirmé : seul le numéro en attente disparaît
++    await client.post(
++        "/api/auth/register",
++        json={
++            "username": "binta",
++            "email": "binta@example.com",
++            "phone": AUTRE,
++            "password": PASSWORD,
++        },
++    )
++    await users_collection.update_one({"username": "binta"}, {"$set": {"created_at": ancien}})
++
++    # Une nouvelle inscription déclenche le ménage : le nom « awa » est de nouveau libre
++    await redis_client.delete(f"sms:attente:{NUMERO}")
++    r = await client.post(
++        "/api/auth/register", json={"username": "awa", "phone": NUMERO, "password": PASSWORD}
++    )
++    assert r.status_code == 201, r.text
++    binta = await users_collection.find_one({"username": "binta"})
++    assert binta and "phone_pending" not in binta and binta["email"] == "binta@example.com"
+diff --git a/frontend/package-lock.json b/frontend/package-lock.json
+index 8c6964a..0959424 100644
+--- a/frontend/package-lock.json
++++ b/frontend/package-lock.json
+@@ -19,7 +19,8 @@
+         "react-dom": "^19.0.0",
+         "react-icons": "^5.4.0",
+         "react-redux": "^9.2.0",
+-        "react-router-dom": "^7.1.0"
++        "react-router-dom": "^7.1.0",
++        "three": "^0.187.0"
+       },
+       "devDependencies": {
+         "@eslint/js": "^9.17.0",
+@@ -27,6 +28,7 @@
+         "@types/qrcode": "^1.5.6",
+         "@types/react": "^19.0.0",
+         "@types/react-dom": "^19.0.0",
++        "@types/three": "^0.187.0",
+         "@vitejs/plugin-react": "^4.3.0",
+         "eslint": "^9.17.0",
+         "eslint-plugin-react-hooks": "^5.1.0",
+@@ -427,6 +429,13 @@
+         "react-dom": ">=18"
+       }
+     },
++    "node_modules/@dimforge/rapier3d-compat": {
++      "version": "0.12.0",
++      "resolved": "https://registry.npmjs.org/@dimforge/rapier3d-compat/-/rapier3d-compat-0.12.0.tgz",
++      "integrity": "sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==",
++      "dev": true,
++      "license": "Apache-2.0"
++    },
+     "node_modules/@emotion/babel-plugin": {
+       "version": "11.13.5",
+       "resolved": "https://registry.npmjs.org/@emotion/babel-plugin/-/babel-plugin-11.13.5.tgz",
+@@ -1739,6 +1748,13 @@
+       "integrity": "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==",
+       "license": "Apache-2.0"
+     },
++    "node_modules/@tweenjs/tween.js": {
++      "version": "23.1.3",
++      "resolved": "https://registry.npmjs.org/@tweenjs/tween.js/-/tween.js-23.1.3.tgz",
++      "integrity": "sha512-vJmvvwFxYuGnF2axRtPYocag6Clbb5YS7kLL+SO/TeVFzHqDIWrNKYtcsPMibjDx9O+bu+psAy9NKfWklassUA==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/@types/babel__core": {
+       "version": "7.20.5",
+       "resolved": "https://registry.npmjs.org/@types/babel__core/-/babel__core-7.20.5.tgz",
+@@ -1853,7 +1869,7 @@
+       "version": "19.3.3",
+       "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+       "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==",
+-      "dev": true,
++      "devOptional": true,
+       "license": "MIT",
+       "dependencies": {
+         "csstype": "^3.2.2"
+@@ -1869,12 +1885,41 @@
+         "@types/react": "^19.3.0"
+       }
+     },
++    "node_modules/@types/stats.js": {
++      "version": "0.17.4",
++      "resolved": "https://registry.npmjs.org/@types/stats.js/-/stats.js-0.17.4.tgz",
++      "integrity": "sha512-jIBvWWShCvlBqBNIZt0KAshWpvSjhkwkEu4ZUcASoAvhmrgAUI2t1dXrjSL4xXVLB4FznPrIsX3nKXFl/Dt4vA==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "node_modules/@types/three": {
++      "version": "0.187.0",
++      "resolved": "https://registry.npmjs.org/@types/three/-/three-0.187.0.tgz",
++      "integrity": "sha512-v+vKNarUtk4n2QRZ4+CN5ygMM0ARUjXjIQl0R/unMUfmStFeVqGbgqarbrpoGTXRZoulSH16ePrVJVxPJEbMUA==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "@dimforge/rapier3d-compat": "~0.12.0",
++        "@tweenjs/tween.js": "~23.1.3",
++        "@types/stats.js": "*",
++        "@types/webxr": ">=0.5.17",
++        "fflate": "~0.8.3",
++        "meshoptimizer": "~1.1.1"
++      }
++    },
+     "node_modules/@types/use-sync-external-store": {
+       "version": "0.0.6",
+       "resolved": "https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz",
+       "integrity": "sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg==",
+       "license": "MIT"
+     },
++    "node_modules/@types/webxr": {
++      "version": "0.5.24",
++      "resolved": "https://registry.npmjs.org/@types/webxr/-/webxr-0.5.24.tgz",
++      "integrity": "sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/@typescript-eslint/eslint-plugin": {
+       "version": "8.75.0",
+       "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.75.0.tgz",
+@@ -4010,6 +4055,13 @@
+         }
+       }
+     },
++    "node_modules/fflate": {
++      "version": "0.8.4",
++      "resolved": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz",
++      "integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/file-entry-cache": {
+       "version": "8.0.0",
+       "resolved": "https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-8.0.0.tgz",
+@@ -4443,6 +4495,13 @@
+         "@jridgewell/sourcemap-codec": "^1.5.5"
+       }
+     },
++    "node_modules/meshoptimizer": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/meshoptimizer/-/meshoptimizer-1.1.1.tgz",
++      "integrity": "sha512-oRFNWJRDA/WTrVj7NWvqa5HqE1t9MYDj2VaWirQCzCCrAd2GHrqR/sQezCxiWATPNlKTcRaPRHPJwIRoPBAp5g==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/minimatch": {
+       "version": "3.1.5",
+       "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
+@@ -5151,6 +5210,12 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/three": {
++      "version": "0.187.0",
++      "resolved": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
++      "integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==",
++      "license": "MIT"
++    },
+     "node_modules/tinybench": {
+       "version": "2.9.0",
+       "resolved": "https://registry.npmjs.org/tinybench/-/tinybench-2.9.0.tgz",
+diff --git a/frontend/package.json b/frontend/package.json
+index dcea87a..2e3af3f 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -24,7 +24,8 @@
+     "react-dom": "^19.0.0",
+     "react-icons": "^5.4.0",
+     "react-redux": "^9.2.0",
+-    "react-router-dom": "^7.1.0"
++    "react-router-dom": "^7.1.0",
++    "three": "^0.187.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^9.17.0",
+@@ -32,6 +33,7 @@
+     "@types/qrcode": "^1.5.6",
+     "@types/react": "^19.0.0",
+     "@types/react-dom": "^19.0.0",
++    "@types/three": "^0.187.0",
+     "@vitejs/plugin-react": "^4.3.0",
+     "eslint": "^9.17.0",
+     "eslint-plugin-react-hooks": "^5.1.0",
+diff --git a/frontend/src/components/layout/DashHeader.tsx b/frontend/src/components/layout/DashHeader.tsx
+deleted file mode 100644
+index 3bfd11b..0000000
+--- a/frontend/src/components/layout/DashHeader.tsx
++++ /dev/null
+@@ -1,92 +0,0 @@
+-import type { ReactNode } from "react"
+-import { Link as RouterLink } from "react-router-dom"
+-import { Alert, Box, Button, Container, Flex, HStack, Link } from "@chakra-ui/react"
+-import { useCurrentUser } from "../../hooks/useCurrentUser"
+-import Logo from "../../features/site/components/Logo"
+-import { useLogoutMutation } from "../../features/auth/authApi"
+-
+-const NavLink = ({ to, children }: { to: string; children: ReactNode }) => (
+-  <Button asChild variant="ghost" size="sm">
+-    <RouterLink to={to}>{children}</RouterLink>
+-  </Button>
+-)
+-
+-const DashHeader = () => {
+-  const { user, isAuthenticated, isAdmin, isInstructor } = useCurrentUser()
+-  const [logout, { isLoading }] = useLogoutMutation()
+-
+-  return (
+-    <Box
+-      as="header"
+-      position="sticky"
+-      top="0"
+-      zIndex="sticky"
+-      bg="bg"
+-      borderBottomWidth="1px"
+-      borderColor="border"
+-    >
+-      <Container maxW="7xl">
+-        <Flex align="center" justify="space-between" py="3" gap="4" wrap="wrap">
+-          <RouterLink to="/" aria-label="Accueil">
+-            <Logo />
+-          </RouterLink>
+-
+-          <HStack as="nav" gap="1" wrap="wrap">
+-            <NavLink to="/courses">Cours</NavLink>
+-            <NavLink to="/blog">Blog</NavLink>
+-            <NavLink to="/about">À propos</NavLink>
+-            <NavLink to="/contact">Contact</NavLink>
+-            {isAuthenticated && (
+-              <>
+-                <NavLink to="/my-learning">Mon apprentissage</NavLink>
+-                <NavLink to="/tutoriels">Tutoriels</NavLink>
+-                <NavLink to="/progress">Ma progression</NavLink>
+-                <NavLink to="/certificates">Certificats</NavLink>
+-                <NavLink to="/payments">Paiements</NavLink>
+-                <NavLink to="/security">Sécurité</NavLink>
+-              </>
+-            )}
+-            {isInstructor && <NavLink to="/studio">Espace formateur</NavLink>}
+-            {isAdmin && <NavLink to="/admin/users">Utilisateurs</NavLink>}
+-            {isAdmin && <NavLink to="/admin/payments">Paiements à confirmer</NavLink>}
+-            {isAdmin && <NavLink to="/admin/site">Site</NavLink>}
+-
+-            {isAuthenticated ? (
+-              <Button
+-                size="sm"
+-                variant="outline"
+-                loading={isLoading}
+-                onClick={() => logout()}
+-              >
+-                Se déconnecter
+-              </Button>
+-            ) : (
+-              <>
+-                <NavLink to="/login">Se connecter</NavLink>
+-                <Button asChild size="sm">
+-                  <RouterLink to="/register">Créer un compte</RouterLink>
+-                </Button>
+-              </>
+-            )}
+-          </HStack>
+-        </Flex>
+-        {user?.admin2faPending && (
+-          <Alert.Root status="warning" variant="subtle" mb="3" size="sm">
+-            <Alert.Indicator />
+-            <Alert.Content>
+-              <Alert.Description>
+-                Les droits d'administration demandent la double authentification.{" "}
+-                <Link asChild fontWeight="semibold">
+-                  <RouterLink to="/security">Active-la sur la page Sécurité</RouterLink>
+-                </Link>
+-                .
+-              </Alert.Description>
+-            </Alert.Content>
+-          </Alert.Root>
+-        )}
+-      </Container>
+-    </Box>
+-  )
+-}
+-
+-export default DashHeader
+diff --git a/frontend/src/components/layout/Layout.tsx b/frontend/src/components/layout/Layout.tsx
+index 1e4867c..0304ace 100644
+--- a/frontend/src/components/layout/Layout.tsx
++++ b/frontend/src/components/layout/Layout.tsx
+@@ -1,22 +1,65 @@
+-import { Outlet } from "react-router-dom"
+-import { Container, Flex } from "@chakra-ui/react"
+-import DashHeader from "./DashHeader"
++import { Link as RouterLink, Outlet, useLocation } from "react-router-dom"
++import { Alert, Box, Container, Flex, Link } from "@chakra-ui/react"
+ import Footer from "./Footer"
++import { BarreMobile, Sidebar } from "./Sidebar"
+ import VerifyEmailBanner from "./VerifyEmailBanner"
+ import { useGetMeQuery } from "../../features/auth/authApi"
++import { useCurrentUser } from "../../hooks/useCurrentUser"
+ 
++/**
++ * Mise en page : bandeau latéral à icônes à gauche (grand écran) ou barre du haut avec tiroir (téléphone),
++ * puis la page. L'accueil occupe toute la largeur (scène 3D) ; les autres pages sont centrées.
++ */
+ const Layout = () => {
+   // Restaure la session au chargement de l'app (cookie -> utilisateur)
+   useGetMeQuery()
++  const { user } = useCurrentUser()
++  const { pathname } = useLocation()
++  const accueil = pathname === "/"
+ 
+   return (
+-    <Flex direction="column" minH="100vh">
+-      <DashHeader />
+-      <VerifyEmailBanner />
+-      <Container as="main" maxW="7xl" flex="1" py="8">
+-        <Outlet />
+-      </Container>
+-      <Footer />
++    <Flex minH="100dvh">
++      {/* Accessibilité : passer directement au contenu au clavier */}
++      <Link
++        href="#contenu"
++        position="absolute"
++        left="-9999px"
++        _focus={{ left: "4", top: "4", zIndex: "skipLink", bg: "bg", p: "2", borderRadius: "md" }}
++      >
++        Aller au contenu
++      </Link>
++
++      <Sidebar display={{ base: "none", md: "block" }} />
++
++      <Flex direction="column" flex="1" minW="0">
++        <BarreMobile display={{ base: "flex", md: "none" }} />
++        <VerifyEmailBanner />
++        {user?.admin2faPending && (
++          <Alert.Root status="warning" variant="subtle" borderRadius="0" size="sm">
++            <Alert.Indicator />
++            <Alert.Content>
++              <Alert.Description>
++                Les droits d'administration demandent la double authentification.{" "}
++                <Link asChild fontWeight="semibold">
++                  <RouterLink to="/security">Active-la sur la page Sécurité</RouterLink>
++                </Link>
++                .
++              </Alert.Description>
++            </Alert.Content>
++          </Alert.Root>
++        )}
++
++        {accueil ? (
++          <Box as="main" id="contenu" flex="1">
++            <Outlet />
++          </Box>
++        ) : (
++          <Container as="main" id="contenu" maxW="6xl" flex="1" py={{ base: "6", md: "10" }} px={{ base: "4", md: "8" }}>
++            <Outlet />
++          </Container>
++        )}
++        <Footer />
++      </Flex>
+     </Flex>
+   )
+ }
+diff --git a/frontend/src/components/layout/Sidebar.tsx b/frontend/src/components/layout/Sidebar.tsx
+new file mode 100644
+index 0000000..81a57fc
+--- /dev/null
++++ b/frontend/src/components/layout/Sidebar.tsx
+@@ -0,0 +1,408 @@
++import { useState, type ReactElement, type ReactNode } from "react"
++import { Link as RouterLink, NavLink } from "react-router-dom"
++import {
++  Box,
++  CloseButton,
++  Drawer,
++  Flex,
++  HStack,
++  Icon,
++  IconButton,
++  Portal,
++  Stack,
++  Text,
++  Tooltip,
++  type BoxProps,
++  type FlexProps,
++} from "@chakra-ui/react"
++import type { IconType } from "react-icons"
++import { LuLogIn, LuLogOut, LuMenu, LuMoon, LuPanelLeftClose, LuPanelLeftOpen, LuSun, LuUserPlus } from "react-icons/lu"
++import { useTheme } from "next-themes"
++import { useLogoutMutation } from "../../features/auth/authApi"
++import { useGetSiteSettingsQuery } from "../../features/site/siteApi"
++import { useCurrentUser } from "../../hooks/useCurrentUser"
++import { sectionsDeNavigation, type NavItem } from "./navigation"
++
++const CLE_DEPLIE = "sira:bandeau-deplie"
++const LARGEUR_REPLIE = "76px"
++const LARGEUR_DEPLIE = "252px"
++
++const lirePreference = () => {
++  try {
++    return localStorage.getItem(CLE_DEPLIE) !== "non"
++  } catch {
++    return true
++  }
++}
++
++/** Monogramme doré de Sira Mathlab (aucune image à télécharger). */
++export const Monogramme = ({ taille = "10" }: { taille?: string }) => (
++  <Flex
++    w={taille}
++    h={taille}
++    flex="none"
++    align="center"
++    justify="center"
++    borderRadius="xl"
++    bgGradient="to-br"
++    gradientFrom="xp.300"
++    gradientTo="xp.500"
++    color="xp.950"
++    fontWeight="black"
++    fontSize="xl"
++    boxShadow="0 4px 14px rgba(232, 181, 46, 0.35)"
++    aria-hidden="true"
++  >
++    ∑
++  </Flex>
++)
++
++/** Libellé affiché au survol quand le bandeau est replié (seules les icônes sont visibles). */
++const InfoBulle = ({ label, actif, children }: { label: string; actif: boolean; children: ReactElement }) =>
++  actif ? (
++    <Tooltip.Root positioning={{ placement: "right" }} openDelay={150} closeDelay={0}>
++      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
++      <Portal>
++        <Tooltip.Positioner>
++          <Tooltip.Content>{label}</Tooltip.Content>
++        </Tooltip.Positioner>
++      </Portal>
++    </Tooltip.Root>
++  ) : (
++    children
++  )
++
++const styleOnglet = (deplie: boolean, actif = false): FlexProps => ({
++  position: "relative",
++  align: "center",
++  gap: "3",
++  h: "11",
++  px: deplie ? "3" : "0",
++  justify: deplie ? "flex-start" : "center",
++  borderRadius: "lg",
++  color: actif ? "xp.300" : "whiteAlpha.800",
++  bg: actif ? "whiteAlpha.100" : "transparent",
++  transition: "background 0.15s, color 0.15s",
++  _hover: { bg: "whiteAlpha.100", color: actif ? "xp.200" : "white" },
++})
++
++const Onglet = ({ item, deplie, onNavigate }: { item: NavItem; deplie: boolean; onNavigate?: () => void }) => (
++  <InfoBulle label={item.label} actif={!deplie}>
++    <NavLink to={item.to} end={item.end} onClick={onNavigate} aria-label={deplie ? undefined : item.label}>
++      {({ isActive }) => (
++        <Flex {...styleOnglet(deplie, isActive)}>
++          {isActive && (
++            <Box position="absolute" left="-3" top="2.5" bottom="2.5" w="1" borderRadius="full" bg="xp.400" />
++          )}
++          <Icon boxSize="5" flex="none">
++            <item.icon />
++          </Icon>
++          {deplie && (
++            <Text fontSize="sm" fontWeight={isActive ? "semibold" : "medium"} truncate>
++              {item.label}
++            </Text>
++          )}
++        </Flex>
++      )}
++    </NavLink>
++  </InfoBulle>
++)
++
++/** Bouton du bas du bandeau (mode sombre, repli, déconnexion…), au même format que les onglets. */
++const Action = ({
++  label,
++  icon,
++  deplie,
++  onClick,
++  children,
++}: {
++  label: string
++  icon: IconType
++  deplie: boolean
++  onClick: () => void
++  children?: ReactNode
++}) => (
++  <InfoBulle label={label} actif={!deplie}>
++    <Flex asChild w="full" cursor="pointer" {...styleOnglet(deplie)}>
++      <button type="button" onClick={onClick} aria-label={label}>
++        <Icon as={icon} boxSize="5" flex="none" />
++        {deplie && (
++          <Text fontSize="sm" fontWeight="medium" truncate>
++            {children ?? label}
++          </Text>
++        )}
++      </button>
++    </Flex>
++  </InfoBulle>
++)
++
++const ModeCouleur = ({ deplie }: { deplie: boolean }) => {
++  const { resolvedTheme, setTheme } = useTheme()
++  const sombre = resolvedTheme === "dark"
++  return (
++    <Action
++      label={sombre ? "Passer en mode clair" : "Passer en mode sombre"}
++      icon={sombre ? LuSun : LuMoon}
++      deplie={deplie}
++      onClick={() => setTheme(sombre ? "light" : "dark")}
++    >
++      {sombre ? "Mode clair" : "Mode sombre"}
++    </Action>
++  )
++}
++
++const ROLES: Record<string, string> = { student: "Élève", instructor: "Formateur", admin: "Administrateur" }
++
++const Profil = ({ deplie }: { deplie: boolean }) => {
++  const { user } = useCurrentUser()
++  const [logout, { isLoading }] = useLogoutMutation()
++
++  if (!user) {
++    return (
++      <Stack gap="1">
++        <InfoBulle label="Se connecter" actif={!deplie}>
++          <RouterLink to="/login" aria-label={deplie ? undefined : "Se connecter"}>
++            <Flex {...styleOnglet(deplie)}>
++              <Icon boxSize="5" flex="none">
++                <LuLogIn />
++              </Icon>
++              {deplie && <Text fontSize="sm" fontWeight="medium">Se connecter</Text>}
++            </Flex>
++          </RouterLink>
++        </InfoBulle>
++        <InfoBulle label="Créer un compte" actif={!deplie}>
++          <RouterLink to="/register" aria-label={deplie ? undefined : "Créer un compte"}>
++            <Flex
++              {...styleOnglet(deplie)}
++              bg="xp.400"
++              color="xp.950"
++              _hover={{ bg: "xp.300", color: "xp.950" }}
++              fontWeight="semibold"
++            >
++              <Icon boxSize="5" flex="none">
++                <LuUserPlus />
++              </Icon>
++              {deplie && <Text fontSize="sm">Créer un compte</Text>}
++            </Flex>
++          </RouterLink>
++        </InfoBulle>
++      </Stack>
++    )
++  }
++
++  const initiale = user.username.charAt(0).toUpperCase()
++  return (
++    <Stack gap="1">
++      <HStack gap="3" px={deplie ? "2" : "0"} py="2" justify={deplie ? "flex-start" : "center"}>
++        <Flex
++          w="9"
++          h="9"
++          flex="none"
++          align="center"
++          justify="center"
++          borderRadius="full"
++          bg="brand.400"
++          color="white"
++          fontWeight="bold"
++          borderWidth="2px"
++          borderColor="xp.400"
++          title={user.username}
++          aria-hidden="true"
++        >
++          {initiale}
++        </Flex>
++        {deplie && (
++          <Box minW="0">
++            <Text fontSize="sm" fontWeight="semibold" color="white" truncate>
++              {user.username}
++            </Text>
++            <Text fontSize="xs" color="whiteAlpha.600">
++              {ROLES[user.role] ?? user.role}
++            </Text>
++          </Box>
++        )}
++      </HStack>
++      <Action label="Se déconnecter" icon={LuLogOut} deplie={deplie} onClick={() => !isLoading && logout()} />
++    </Stack>
++  )
++}
++
++/** Contenu du bandeau : utilisé à gauche sur grand écran et dans le tiroir sur téléphone. */
++const ContenuBandeau = ({
++  deplie,
++  onNavigate,
++  onBasculer,
++}: {
++  deplie: boolean
++  onNavigate?: () => void
++  onBasculer?: () => void
++}) => {
++  const { isAuthenticated, isInstructor, isAdmin } = useCurrentUser()
++  const { data: site } = useGetSiteSettingsQuery()
++  const sections = sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin })
++
++  return (
++    <Flex
++      direction="column"
++      h="full"
++      bgGradient="to-b"
++      gradientFrom="brand.950"
++      gradientTo="brand.900"
++      color="white"
++      py="4"
++      px="3"
++      gap="3"
++    >
++      <RouterLink to="/" onClick={onNavigate} aria-label="Accueil Sira Mathlab">
++        <HStack gap="3" px={deplie ? "1" : "0"} justify={deplie ? "flex-start" : "center"}>
++          <Monogramme />
++          {deplie && (
++            <Box minW="0">
++              <Text fontWeight="bold" fontSize="md" lineHeight="1.2" truncate>
++                {site?.companyName ?? "Sira Mathlab"}
++              </Text>
++              <Text fontSize="xs" color="xp.300" truncate>
++                Les maths, pas à pas
++              </Text>
++            </Box>
++          )}
++        </HStack>
++      </RouterLink>
++
++      <Box as="nav" aria-label="Navigation principale" flex="1" overflowY="auto" mt="3" mx="-1" px="1">
++        {sections.map((section, index) => (
++          <Box key={section.id} mb="3">
++            {deplie ? (
++              <Text
++                fontSize="2xs"
++                fontWeight="semibold"
++                textTransform="uppercase"
++                letterSpacing="wider"
++                color="whiteAlpha.500"
++                px="3"
++                mb="1"
++              >
++                {section.title}
++              </Text>
++            ) : (
++              index > 0 && <Box h="1px" bg="whiteAlpha.200" mx="3" mb="3" />
++            )}
++            <Stack gap="1">
++              {section.items.map((item) => (
++                <Onglet key={item.to} item={item} deplie={deplie} onNavigate={onNavigate} />
++              ))}
++            </Stack>
++          </Box>
++        ))}
++      </Box>
++
++      <Stack gap="1" borderTopWidth="1px" borderColor="whiteAlpha.200" pt="3">
++        <ModeCouleur deplie={deplie} />
++        {onBasculer && (
++          <Action
++            label={deplie ? "Replier le menu" : "Déplier le menu"}
++            icon={deplie ? LuPanelLeftClose : LuPanelLeftOpen}
++            deplie={deplie}
++            onClick={onBasculer}
++          />
++        )}
++        <Profil deplie={deplie} />
++      </Stack>
++    </Flex>
++  )
++}
++
++/** Grand écran : bandeau fixe à gauche, replié (icônes) ou déplié (icônes et libellés). */
++export const Sidebar = (props: BoxProps) => {
++  const [deplie, setDeplie] = useState(lirePreference)
++  const basculer = () =>
++    setDeplie((v) => {
++      try {
++        localStorage.setItem(CLE_DEPLIE, v ? "non" : "oui")
++      } catch {
++        // pas grave
++      }
++      return !v
++    })
++
++  return (
++    <Box
++      as="aside"
++      position="sticky"
++      top="0"
++      h="100dvh"
++      w={deplie ? LARGEUR_DEPLIE : LARGEUR_REPLIE}
++      flex="none"
++      transition="width 0.2s ease"
++      zIndex="docked"
++      {...props}
++    >
++      <ContenuBandeau deplie={deplie} onBasculer={basculer} />
++    </Box>
++  )
++}
++
++/** Téléphone : barre du haut avec le menu, qui ouvre le même bandeau dans un tiroir à gauche. */
++export const BarreMobile = (props: FlexProps) => {
++  const [ouvert, setOuvert] = useState(false)
++  const { data: site } = useGetSiteSettingsQuery()
++  const { resolvedTheme, setTheme } = useTheme()
++  const sombre = resolvedTheme === "dark"
++
++  return (
++    <Flex
++      as="header"
++      position="sticky"
++      top="0"
++      zIndex="sticky"
++      h="14"
++      align="center"
++      gap="2"
++      px="2"
++      bg="brand.950"
++      color="white"
++      boxShadow="0 2px 12px rgba(0, 0, 0, 0.2)"
++      {...props}
++    >
++      <IconButton
++        aria-label="Ouvrir le menu"
++        variant="ghost"
++        color="white"
++        _hover={{ bg: "whiteAlpha.200" }}
++        onClick={() => setOuvert(true)}
++      >
++        <LuMenu />
++      </IconButton>
++      <RouterLink to="/" aria-label="Accueil Sira Mathlab">
++        <HStack gap="2">
++          <Monogramme taille="8" />
++          <Text fontWeight="bold">{site?.companyName ?? "Sira Mathlab"}</Text>
++        </HStack>
++      </RouterLink>
++      <Box flex="1" />
++      <IconButton
++        aria-label={sombre ? "Passer en mode clair" : "Passer en mode sombre"}
++        variant="ghost"
++        color="white"
++        _hover={{ bg: "whiteAlpha.200" }}
++        onClick={() => setTheme(sombre ? "light" : "dark")}
++      >
++        {sombre ? <LuSun /> : <LuMoon />}
++      </IconButton>
++
++      <Drawer.Root open={ouvert} onOpenChange={(e) => setOuvert(e.open)} placement="start">
++        <Portal>
++          <Drawer.Backdrop />
++          <Drawer.Positioner>
++            <Drawer.Content maxW="280px" bg="brand.950">
++              <Drawer.CloseTrigger asChild position="absolute" top="3" right="2" zIndex="1">
++                <CloseButton size="sm" color="white" _hover={{ bg: "whiteAlpha.200" }} aria-label="Fermer le menu" />
++              </Drawer.CloseTrigger>
++              <ContenuBandeau deplie onNavigate={() => setOuvert(false)} />
++            </Drawer.Content>
++          </Drawer.Positioner>
++        </Portal>
++      </Drawer.Root>
++    </Flex>
++  )
++}
+diff --git a/frontend/src/components/layout/navigation.test.ts b/frontend/src/components/layout/navigation.test.ts
+new file mode 100644
+index 0000000..e80b243
+--- /dev/null
++++ b/frontend/src/components/layout/navigation.test.ts
+@@ -0,0 +1,37 @@
++import { describe, expect, it } from "vitest"
++import { sectionsDeNavigation } from "./navigation"
++
++const liens = (droits: Parameters<typeof sectionsDeNavigation>[0]) =>
++  sectionsDeNavigation(droits).flatMap((s) => s.items.map((i) => i.to))
++
++describe("bandeau latéral", () => {
++  it("visiteur : accueil, cours et pages du site seulement", () => {
++    expect(liens({ isAuthenticated: false, isInstructor: false, isAdmin: false })).toEqual([
++      "/",
++      "/courses",
++      "/blog",
++      "/about",
++      "/contact",
++    ])
++  })
++
++  it("élève : ses espaces d'apprentissage et son compte, sans espace formateur", () => {
++    const l = liens({ isAuthenticated: true, isInstructor: false, isAdmin: false })
++    for (const to of ["/my-learning", "/tutoriels", "/progress", "/certificates", "/payments", "/security"]) {
++      expect(l).toContain(to)
++    }
++    expect(l).not.toContain("/studio")
++    expect(l.some((to) => to.startsWith("/admin"))).toBe(false)
++  })
++
++  it("administrateur : tout, y compris l'administration", () => {
++    const l = liens({ isAuthenticated: true, isInstructor: true, isAdmin: true })
++    expect(l).toContain("/studio")
++    expect(l).toEqual(expect.arrayContaining(["/admin/users", "/admin/payments", "/admin/site"]))
++  })
++
++  it("chaque onglet est unique", () => {
++    const l = liens({ isAuthenticated: true, isInstructor: true, isAdmin: true })
++    expect(new Set(l).size).toBe(l.length)
++  })
++})
+diff --git a/frontend/src/components/layout/navigation.ts b/frontend/src/components/layout/navigation.ts
+new file mode 100644
+index 0000000..c8b6f75
+--- /dev/null
++++ b/frontend/src/components/layout/navigation.ts
+@@ -0,0 +1,103 @@
++import type { IconType } from "react-icons"
++import {
++  LuAward,
++  LuBadgeCheck,
++  LuBookOpen,
++  LuGraduationCap,
++  LuHouse,
++  LuInfo,
++  LuLightbulb,
++  LuMail,
++  LuNewspaper,
++  LuPresentation,
++  LuSettings,
++  LuShieldCheck,
++  LuTrophy,
++  LuUsers,
++  LuWallet,
++} from "react-icons/lu"
++
++export interface NavItem {
++  to: string
++  label: string
++  icon: IconType
++  /** Actif seulement sur l'adresse exacte (l'accueil, sinon il serait toujours actif) */
++  end?: boolean
++}
++
++export interface NavSection {
++  id: string
++  title: string
++  items: NavItem[]
++}
++
++interface Droits {
++  isAuthenticated: boolean
++  isInstructor: boolean
++  isAdmin: boolean
++}
++
++/** Onglets du bandeau latéral selon le rôle : chaque fonctionnalité de la plateforme y a sa place. */
++export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }: Droits): NavSection[] {
++  const sections: NavSection[] = [
++    {
++      id: "apprendre",
++      title: "Apprendre",
++      items: [
++        { to: "/", label: "Accueil", icon: LuHouse, end: true },
++        { to: "/courses", label: "Cours", icon: LuBookOpen },
++        ...(isAuthenticated
++          ? [
++              { to: "/my-learning", label: "Mon apprentissage", icon: LuGraduationCap },
++              { to: "/tutoriels", label: "Tutoriels pas à pas", icon: LuLightbulb },
++              { to: "/progress", label: "Ma progression", icon: LuTrophy },
++              { to: "/certificates", label: "Mes attestations", icon: LuAward },
++            ]
++          : []),
++      ],
++    },
++  ]
++
++  if (isAuthenticated) {
++    sections.push({
++      id: "compte",
++      title: "Mon compte",
++      items: [
++        { to: "/payments", label: "Paiements", icon: LuWallet },
++        { to: "/security", label: "Sécurité", icon: LuShieldCheck },
++      ],
++    })
++  }
++
++  if (isInstructor) {
++    sections.push({
++      id: "enseigner",
++      title: "Enseigner",
++      items: [{ to: "/studio", label: "Espace formateur", icon: LuPresentation }],
++    })
++  }
++
++  if (isAdmin) {
++    sections.push({
++      id: "admin",
++      title: "Administration",
++      items: [
++        { to: "/admin/users", label: "Utilisateurs", icon: LuUsers },
++        { to: "/admin/payments", label: "Paiements à confirmer", icon: LuBadgeCheck },
++        { to: "/admin/site", label: "Site", icon: LuSettings },
++      ],
++    })
++  }
++
++  sections.push({
++    id: "site",
++    title: "Sira Mathlab",
++    items: [
++      { to: "/blog", label: "Blog", icon: LuNewspaper },
++      { to: "/about", label: "À propos", icon: LuInfo },
++      { to: "/contact", label: "Contact", icon: LuMail },
++    ],
++  })
++
++  return sections
++}
+diff --git a/frontend/src/features/site/components/hero3d/Hero3D.tsx b/frontend/src/features/site/components/hero3d/Hero3D.tsx
+new file mode 100644
+index 0000000..d526498
+--- /dev/null
++++ b/frontend/src/features/site/components/hero3d/Hero3D.tsx
+@@ -0,0 +1,92 @@
++import { useEffect, useRef, useState } from "react"
++import { Box, Button, Icon } from "@chakra-ui/react"
++import { LuSparkles } from "react-icons/lu"
++import { readDataSaver } from "../../../offline/dataSaver"
++import IllustrationMaths from "./IllustrationMaths"
++
++const webglDisponible = () => {
++  try {
++    const c = document.createElement("canvas")
++    return Boolean(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")))
++  } catch {
++    return false
++  }
++}
++
++const mouvementReduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
++
++type Etat = "illustration" | "chargement" | "3d"
++
++/**
++ * Fond 3D de l'accueil. three.js (≈ 150 Ko compressés) n'est téléchargé que si c'est raisonnable :
++ * - économie de données activée : illustration légère, avec un bouton pour afficher la 3D ;
++ * - pas de WebGL : l'illustration reste ;
++ * - « réduire les animations » : une seule image fixe.
++ */
++const Hero3D = () => {
++  const canvasRef = useRef<HTMLCanvasElement>(null)
++  const [autorise, setAutorise] = useState(() => !readDataSaver())
++  const [etat, setEtat] = useState<Etat>("illustration")
++  const [possible] = useState(webglDisponible)
++
++  useEffect(() => {
++    if (!autorise || !possible || !canvasRef.current) return
++    let arreter: (() => void) | undefined
++    let annule = false
++    setEtat("chargement")
++    import("./scene")
++      .then(({ creerScene }) => {
++        if (annule || !canvasRef.current) return
++        arreter = creerScene(canvasRef.current, { immobile: mouvementReduit() }).arreter
++        setEtat("3d")
++      })
++      .catch(() => setEtat("illustration")) // hors ligne ou erreur : l'illustration suffit
++    return () => {
++      annule = true
++      arreter?.()
++    }
++  }, [autorise, possible])
++
++  return (
++    <Box position="absolute" inset="0" aria-hidden="true">
++      <Box
++        position="absolute"
++        inset="0"
++        opacity={etat === "3d" ? 0 : 1}
++        transition="opacity 0.8s ease"
++        pointerEvents="none"
++      >
++        <IllustrationMaths />
++      </Box>
++      <Box
++        asChild
++        position="absolute"
++        inset="0"
++        w="full"
++        h="full"
++        opacity={etat === "3d" ? 1 : 0}
++        transition="opacity 0.8s ease"
++      >
++        <canvas ref={canvasRef} />
++      </Box>
++      {!autorise && possible && (
++        <Button
++          position="absolute"
++          right={{ base: "3", md: "6" }}
++          top={{ base: "3", md: "auto" }}
++          bottom={{ base: "auto", md: "6" }}
++          zIndex="1"
++          size="xs"
++          variant="surface"
++          colorPalette="xp"
++          onClick={() => setAutorise(true)}
++          aria-hidden="false"
++        >
++          <Icon as={LuSparkles} /> Afficher l'animation 3D
++        </Button>
++      )}
++    </Box>
++  )
++}
++
++export default Hero3D
+diff --git a/frontend/src/features/site/components/hero3d/IllustrationMaths.tsx b/frontend/src/features/site/components/hero3d/IllustrationMaths.tsx
+new file mode 100644
+index 0000000..8e6c39c
+--- /dev/null
++++ b/frontend/src/features/site/components/hero3d/IllustrationMaths.tsx
+@@ -0,0 +1,82 @@
++import { useMediaQuery } from "../../../../components/brouillon/hooks"
++
++/**
++ * Illustration légère (SVG, quelques Ko) : affichée pendant le chargement de la 3D,
++ * en mode économie de données, ou quand l'appareil n'a pas WebGL.
++ * Même composition que la scène 3D : icosaèdre doré à droite, symboles autour, spirale de points.
++ */
++const SYMBOLES: [string, number, number, number][] = [
++  ["∑", 640, 120, 44],
++  ["√", 900, 160, 40],
++  ["π", 960, 420, 46],
++  ["∞", 600, 470, 38],
++  ["≡", 540, 300, 34],
++  ["∫", 1010, 260, 44],
++]
++
++const IllustrationMaths = () => {
++  // Écran en hauteur (téléphone) : on cadre sur l'icosaèdre, placé en haut, au-dessus du texte
++  const portrait = useMediaQuery("(max-aspect-ratio: 1/1)")
++  // Quelques points de la spirale de Sacks (premiers en or)
++  const points: { x: number; y: number; premier: boolean }[] = []
++  const estPremier = (k: number) => {
++    if (k < 2) return false
++    for (let d = 2; d * d <= k; d++) if (k % d === 0) return false
++    return true
++  }
++  for (let k = 1; k <= 360; k++) {
++    const r = Math.sqrt(k) * 11
++    const a = 2 * Math.PI * Math.sqrt(k)
++    points.push({ x: 790 + r * Math.cos(a), y: 300 + r * Math.sin(a) * 0.55, premier: estPremier(k) })
++  }
++
++  return (
++    <svg
++      viewBox={portrait ? "470 60 660 700" : "0 0 1200 600"}
++      preserveAspectRatio={portrait ? "xMidYMin slice" : "xMidYMid slice"}
++      width="100%"
++      height="100%"
++      role="presentation"
++      style={{ display: "block" }}
++    >
++      <g opacity="0.55">
++        {points.map((p, i) => (
++          <circle
++            key={i}
++            cx={p.x}
++            cy={p.y}
++            r={p.premier ? 2.6 : 1.4}
++            fill={p.premier ? "#e8b52e" : "#9fb3ea"}
++            opacity={p.premier ? 0.95 : 0.35}
++          />
++        ))}
++      </g>
++      {/* Icosaèdre stylisé */}
++      <g transform="translate(800 300)" stroke="#e8b52e" strokeWidth="2.5" fill="none" strokeLinejoin="round">
++        <polygon points="0,-130 113,-65 113,65 0,130 -113,65 -113,-65" fill="#2f4a9a" fillOpacity="0.55" />
++        <polyline points="0,-130 0,-40 -113,-65" />
++        <polyline points="0,-40 113,-65" />
++        <polygon points="0,-40 70,40 -70,40" fill="#4361c2" fillOpacity="0.45" />
++        <polyline points="-113,65 -70,40 -113,-65" />
++        <polyline points="113,65 70,40 113,-65" />
++        <polyline points="-70,40 0,130 70,40" />
++      </g>
++      {SYMBOLES.map(([s, x, y, taille], i) => (
++        <text
++          key={s}
++          x={x}
++          y={y}
++          fontSize={taille}
++          fontWeight="700"
++          fill={i % 3 === 0 ? "#f2cf6b" : "#dce4f7"}
++          opacity="0.75"
++          fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, serif"
++        >
++          {s}
++        </text>
++      ))}
++    </svg>
++  )
++}
++
++export default IllustrationMaths
+diff --git a/frontend/src/features/site/components/hero3d/scene.test.ts b/frontend/src/features/site/components/hero3d/scene.test.ts
+new file mode 100644
+index 0000000..76a8f40
+--- /dev/null
++++ b/frontend/src/features/site/components/hero3d/scene.test.ts
+@@ -0,0 +1,10 @@
++import { describe, expect, it } from "vitest"
++import { premiers } from "./scene"
++
++describe("spirale de l'accueil", () => {
++  it("repère les nombres premiers", () => {
++    const p = premiers(30)
++    const liste = p.flatMap((estPremier, n) => (estPremier ? [n] : []))
++    expect(liste).toEqual([2, 3, 5, 7, 11, 13, 17, 19, 23, 29])
++  })
++})
+diff --git a/frontend/src/features/site/components/hero3d/scene.ts b/frontend/src/features/site/components/hero3d/scene.ts
+new file mode 100644
+index 0000000..16e3ad1
+--- /dev/null
++++ b/frontend/src/features/site/components/hero3d/scene.ts
+@@ -0,0 +1,280 @@
++/**
++ * Scène 3D de l'accueil : des objets mathématiques qui flottent.
++ * - un icosaèdre (navy et arêtes dorées), un nœud torique, deux petits polyèdres ;
++ * - la spirale de Sacks : les nombres premiers en or, les autres en bleu pâle ;
++ * - des symboles (∑ √ π ∞ ≡ ∫) qui flottent doucement.
++ * La caméra suit légèrement le doigt ou la souris. Rien n'est téléchargé : tout est calculé ici.
++ * Ce fichier (et three.js) n'est chargé que sur la page d'accueil.
++ */
++import {
++  AmbientLight,
++  BufferGeometry,
++  CanvasTexture,
++  Color,
++  DirectionalLight,
++  DodecahedronGeometry,
++  EdgesGeometry,
++  Float32BufferAttribute,
++  Group,
++  IcosahedronGeometry,
++  LineBasicMaterial,
++  LineSegments,
++  Mesh,
++  MeshStandardMaterial,
++  OctahedronGeometry,
++  PerspectiveCamera,
++  PointLight,
++  Points,
++  PointsMaterial,
++  SRGBColorSpace,
++  Scene,
++  Sprite,
++  SpriteMaterial,
++  TorusKnotGeometry,
++  WebGLRenderer,
++  type Material,
++  type Object3D,
++} from "three"
++
++const OR = new Color("#e8b52e")
++const OR_CLAIR = new Color("#f2cf6b")
++const BLEU = new Color("#2f4a9a")
++const BLEU_PALE = new Color("#9fb3ea")
++
++export interface OptionsScene {
++  /** Une seule image fixe (préférence « réduire les animations ») */
++  immobile?: boolean
++}
++
++export interface Scene3D {
++  arreter: () => void
++}
++
++/** Nombres premiers jusqu'à n (crible d'Ératosthène). */
++export function premiers(n: number): boolean[] {
++  const estPremier = new Array<boolean>(n + 1).fill(true)
++  estPremier[0] = false
++  if (n >= 1) estPremier[1] = false
++  for (let i = 2; i * i <= n; i++) {
++    if (estPremier[i]) for (let j = i * i; j <= n; j += i) estPremier[j] = false
++  }
++  return estPremier
++}
++
++function texteEnTexture(symbole: string): CanvasTexture {
++  const c = document.createElement("canvas")
++  c.width = c.height = 128
++  const ctx = c.getContext("2d")!
++  ctx.font = "bold 88px system-ui, -apple-system, 'Segoe UI', Roboto, serif"
++  ctx.textAlign = "center"
++  ctx.textBaseline = "middle"
++  ctx.fillStyle = "#ffffff"
++  ctx.fillText(symbole, 64, 70)
++  const texture = new CanvasTexture(c)
++  texture.colorSpace = SRGBColorSpace
++  return texture
++}
++
++export function creerScene(canvas: HTMLCanvasElement, options: OptionsScene = {}): Scene3D {
++  const petitEcran = Math.min(window.innerWidth, window.innerHeight) < 600
++  const renderer = new WebGLRenderer({
++    canvas,
++    alpha: true,
++    antialias: (window.devicePixelRatio || 1) <= 1.5,
++    powerPreference: "low-power",
++  })
++  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
++  renderer.setClearColor(0x000000, 0)
++
++  const scene = new Scene()
++  const camera = new PerspectiveCamera(45, 1, 0.1, 100)
++  camera.position.set(0, 0, 9)
++
++  // Lumières : chaude (or) en haut à droite, froide (bleu) en bas à gauche
++  scene.add(new AmbientLight(0xffffff, 0.55))
++  const soleil = new DirectionalLight(0xffe2a0, 1.6)
++  soleil.position.set(4, 5, 6)
++  scene.add(soleil)
++  const reflet = new PointLight(0x6f8ff0, 18, 30)
++  reflet.position.set(-5, -3, 4)
++  scene.add(reflet)
++
++  const objets = new Group()
++  scene.add(objets)
++  const aLiberer: { dispose: () => void }[] = []
++  const garder = <T extends { dispose: () => void }>(x: T) => {
++    aLiberer.push(x)
++    return x
++  }
++
++  // Icosaèdre : faces bleu nuit, arêtes dorées
++  const ico = garder(new IcosahedronGeometry(1.5, 0))
++  const icosaedre = new Mesh(
++    ico,
++    garder(new MeshStandardMaterial({ color: BLEU, metalness: 0.25, roughness: 0.45, flatShading: true }))
++  )
++  const aretes = new LineSegments(garder(new EdgesGeometry(ico)), garder(new LineBasicMaterial({ color: OR })))
++  icosaedre.add(aretes)
++  objets.add(icosaedre)
++
++  // Nœud torique, en retrait
++  const noeud = new Mesh(
++    garder(new TorusKnotGeometry(0.7, 0.07, petitEcran ? 96 : 180, 10, 2, 3)),
++    garder(new MeshStandardMaterial({ color: BLEU_PALE, metalness: 0.5, roughness: 0.3, emissive: BLEU, emissiveIntensity: 0.25 }))
++  )
++  noeud.position.set(1.5, 2.2, -1.6)
++  objets.add(noeud)
++
++  // Deux petits polyèdres en fil de fer doré
++  const fil = garder(new LineBasicMaterial({ color: OR_CLAIR, transparent: true, opacity: 0.85 }))
++  const octaedre = new LineSegments(garder(new EdgesGeometry(garder(new OctahedronGeometry(0.45)))), fil)
++  octaedre.position.set(2.1, -1.6, 0.6)
++  const dodecaedre = new LineSegments(garder(new EdgesGeometry(garder(new DodecahedronGeometry(0.4)))), fil)
++  dodecaedre.position.set(1.9, 1.9, -0.4)
++  objets.add(octaedre, dodecaedre)
++
++  // Spirale de Sacks : n à la distance √n, à l'angle 2π√n ; les premiers s'alignent sur des courbes
++  const n = petitEcran ? 700 : 1500
++  const estPremier = premiers(n)
++  const echelle = 4.6 / Math.sqrt(n)
++  const pointsPremiers: number[] = []
++  const pointsAutres: number[] = []
++  for (let k = 1; k <= n; k++) {
++    const r = Math.sqrt(k) * echelle
++    const angle = 2 * Math.PI * Math.sqrt(k)
++    ;(estPremier[k] ? pointsPremiers : pointsAutres).push(r * Math.cos(angle), r * Math.sin(angle), 0)
++  }
++  const spirale = new Group()
++  const nuage = (coords: number[], couleur: Color, taille: number, opacite: number) => {
++    const g = garder(new BufferGeometry())
++    g.setAttribute("position", new Float32BufferAttribute(coords, 3))
++    const m = garder(
++      new PointsMaterial({ color: couleur, size: taille, transparent: true, opacity: opacite, depthWrite: false })
++    )
++    return new Points(g, m)
++  }
++  spirale.add(nuage(pointsAutres, BLEU_PALE, 0.035, 0.35), nuage(pointsPremiers, OR, 0.075, 0.95))
++  spirale.position.set(0, 0, -3.5)
++  spirale.rotation.x = -0.45
++  objets.add(spirale)
++
++  // Symboles qui flottent
++  const symboles = ["∑", "√", "π", "∞", "≡", "∫", "÷", "Δ"]
++  const flottants: { sprite: Sprite; base: number; phase: number }[] = []
++  symboles.forEach((s, i) => {
++    const texture = garder(texteEnTexture(s))
++    const materiau = garder(
++      new SpriteMaterial({
++        map: texture,
++        color: i % 3 === 0 ? OR_CLAIR : new Color("#dce4f7"),
++        transparent: true,
++        opacity: 0.8,
++        depthWrite: false,
++      })
++    )
++    const sprite = new Sprite(materiau)
++    const angle = (i / symboles.length) * Math.PI * 2
++    // Ellipse décalée à droite : sur grand écran, les symboles ne passent jamais devant le texte
++    sprite.position.set(0.4 + Math.cos(angle) * 2.4, Math.sin(angle) * 2.3, -0.5 + (i % 3) * 0.6)
++    const taille = 0.55 + (i % 4) * 0.12
++    sprite.scale.set(taille, taille, 1)
++    objets.add(sprite)
++    flottants.push({ sprite, base: sprite.position.y, phase: i * 0.9 })
++  })
++
++  // Taille : sur grand écran les objets sont à droite (le texte est à gauche) ; sur téléphone, en haut
++  const ajuster = () => {
++    const parent = canvas.parentElement
++    const l = parent?.clientWidth || canvas.clientWidth || 1
++    const h = parent?.clientHeight || canvas.clientHeight || 1
++    renderer.setSize(l, h, false)
++    camera.aspect = l / h
++    camera.updateProjectionMatrix()
++    const large = camera.aspect > 1.15
++    objets.position.set(large ? 2.6 : 0, large ? 0 : 1.6, 0)
++    const s = large ? 1 : Math.max(0.55, Math.min(0.85, camera.aspect))
++    objets.scale.setScalar(s)
++  }
++  ajuster()
++  const observateurTaille = new ResizeObserver(ajuster)
++  if (canvas.parentElement) observateurTaille.observe(canvas.parentElement)
++
++  // La caméra suit doucement le pointeur (souris ou doigt)
++  const cible = { x: 0, y: 0 }
++  const surPointeur = (e: PointerEvent) => {
++    cible.x = (e.clientX / window.innerWidth - 0.5) * 1.2
++    cible.y = (e.clientY / window.innerHeight - 0.5) * 0.8
++  }
++  window.addEventListener("pointermove", surPointeur, { passive: true })
++
++  let visible = true
++  let raf = 0
++  let t0 = performance.now()
++  const dessiner = (t: number) => {
++    const s = (t - t0) / 1000
++    icosaedre.rotation.set(s * 0.18, s * 0.27, 0)
++    noeud.rotation.set(s * 0.3, s * 0.12, 0)
++    octaedre.rotation.y = s * 0.6
++    dodecaedre.rotation.x = s * 0.45
++    spirale.rotation.z = s * 0.035
++    for (const f of flottants) {
++      f.sprite.position.y = f.base + Math.sin(s * 0.8 + f.phase) * 0.18
++      f.sprite.material.rotation = Math.sin(s * 0.5 + f.phase) * 0.15
++    }
++    camera.position.x += (cible.x - camera.position.x) * 0.04
++    camera.position.y += (-cible.y - camera.position.y) * 0.04
++    camera.lookAt(0, 0, 0)
++    renderer.render(scene, camera)
++  }
++
++  const boucle = (t: number) => {
++    dessiner(t)
++    if (visible && !document.hidden) raf = requestAnimationFrame(boucle)
++    else raf = 0
++  }
++  const relancer = () => {
++    if (!options.immobile && !raf && visible && !document.hidden) {
++      raf = requestAnimationFrame(boucle)
++    }
++  }
++
++  // Économie de batterie : pause quand la scène sort de l'écran ou que l'onglet est caché
++  const observateurVue = new IntersectionObserver(([entree]) => {
++    visible = entree.isIntersecting
++    relancer()
++  })
++  observateurVue.observe(canvas)
++  document.addEventListener("visibilitychange", relancer)
++
++  const perteContexte = (e: Event) => {
++    e.preventDefault()
++    cancelAnimationFrame(raf)
++    raf = 0
++  }
++  canvas.addEventListener("webglcontextlost", perteContexte)
++
++  if (options.immobile) {
++    t0 = performance.now() - 4000 // une pose déjà « en mouvement », plus jolie que l'instant zéro
++    dessiner(performance.now())
++  } else {
++    relancer()
++  }
++
++  return {
++    arreter: () => {
++      cancelAnimationFrame(raf)
++      raf = 0
++      observateurTaille.disconnect()
++      observateurVue.disconnect()
++      window.removeEventListener("pointermove", surPointeur)
++      document.removeEventListener("visibilitychange", relancer)
++      canvas.removeEventListener("webglcontextlost", perteContexte)
++      scene.traverse((o: Object3D) => {
++        const m = (o as Mesh).material as Material | Material[] | undefined
++        if (Array.isArray(m)) m.forEach((x) => x.dispose())
++      })
++      aLiberer.forEach((x) => x.dispose())
++      renderer.dispose()
++    },
++  }
++}
+diff --git a/frontend/src/features/site/pages/HomePage.tsx b/frontend/src/features/site/pages/HomePage.tsx
+index 00dcf14..ff18c46 100644
+--- a/frontend/src/features/site/pages/HomePage.tsx
++++ b/frontend/src/features/site/pages/HomePage.tsx
+@@ -1,83 +1,368 @@
++import type { ReactNode } from "react"
+ import { Link as RouterLink } from "react-router-dom"
+-import { Box, Button, Card, Heading, HStack, Image, SimpleGrid, Stack, Text } from "@chakra-ui/react"
++import {
++  Badge,
++  Box,
++  Button,
++  Card,
++  Container,
++  Flex,
++  Heading,
++  HStack,
++  Icon,
++  SimpleGrid,
++  Stack,
++  Text,
++} from "@chakra-ui/react"
++import type { IconType } from "react-icons"
++import {
++  LuArrowRight,
++  LuAward,
++  LuBookOpen,
++  LuChartLine,
++  LuLightbulb,
++  LuNotebookPen,
++  LuPresentation,
++  LuSigma,
++  LuSmartphone,
++  LuTrophy,
++  LuWallet,
++  LuWifiOff,
++} from "react-icons/lu"
+ import { useCurrentUser } from "../../../hooks/useCurrentUser"
+ import AdBanner from "../components/AdBanner"
++import Hero3D from "../components/hero3d/Hero3D"
+ import Testimonials from "../components/Testimonials"
+ import { useGetBlogQuery, useGetSiteSettingsQuery } from "../siteApi"
+ 
++const FONCTIONNALITES: { icon: IconType; titre: string; texte: string }[] = [
++  {
++    icon: LuBookOpen,
++    titre: "Des cours clairs",
++    texte: "Chapitres, leçons et exemples rédigés pour le programme, avec de vraies formules bien affichées.",
++  },
++  {
++    icon: LuNotebookPen,
++    titre: "Un brouillon à côté de chaque question",
++    texte: "Écris, dessine, tape tes calculs : ton enseignant voit ta démarche, pas seulement ta réponse.",
++  },
++  {
++    icon: LuSigma,
++    titre: "Un clavier de maths",
++    texte: "Fractions, racines, π, puissances, congruences : écris comme dans ton cahier, même au téléphone.",
++  },
++  {
++    icon: LuLightbulb,
++    titre: "Des tutoriels pas à pas",
++    texte: "Les méthodes d'arithmétique déroulées étape par étape, au rythme qui te convient.",
++  },
++  {
++    icon: LuTrophy,
++    titre: "Ta progression en un coup d'œil",
++    texte: "Points, niveaux et badges récompensent ta régularité. Tes points faibles sont repérés pour toi.",
++  },
++  {
++    icon: LuAward,
++    titre: "Des attestations",
++    texte: "Chaque cours terminé te donne une attestation numérotée, que tu peux montrer.",
++  },
++  {
++    icon: LuWallet,
++    titre: "Paiement Orange Money et Moov",
++    texte: "Pas besoin de carte bancaire : tu paies depuis ton téléphone, en francs CFA.",
++  },
++  {
++    icon: LuWifiOff,
++    titre: "Pensé pour les petites connexions",
++    texte: "Mode économie de données, pages légères, inscription avec ton seul numéro de téléphone.",
++  },
++]
++
++const ETAPES = [
++  { titre: "Inscris-toi", texte: "Avec ton numéro de téléphone ou ton e-mail. Un code par SMS, et c'est parti." },
++  { titre: "Choisis ton cours", texte: "Lis la leçon, regarde les exemples, refais les exercices corrigés." },
++  { titre: "Entraîne-toi et progresse", texte: "Quiz avec brouillon, tutoriels, badges : tu sais où tu en es." },
++]
++
++const Section = ({ titre, intro, children }: { titre: string; intro?: string; children: ReactNode }) => (
++  <Stack gap="6">
++    <Stack gap="2" maxW="2xl">
++      <Heading as="h2" size={{ base: "2xl", md: "3xl" }}>
++        {titre}
++      </Heading>
++      {intro && (
++        <Text color="fg.muted" fontSize="lg">
++          {intro}
++        </Text>
++      )}
++    </Stack>
++    {children}
++  </Stack>
++)
++
+ const HomePage = () => {
+-  const { isAuthenticated } = useCurrentUser()
++  const { user, isAuthenticated, isInstructor } = useCurrentUser()
+   const { data: site } = useGetSiteSettingsQuery()
+   const { data: posts } = useGetBlogQuery()
++  const prenom = user?.username
+ 
+   return (
+-    <Stack gap="12">
+-      <Stack gap="4" py="8" align="start">
+-        {site?.logo && <Image src={site.logo} alt="" h="16" w="auto" />}
+-        <Heading as="h1" size="4xl">
+-          {site?.companyName ?? "Sira Mathlab"}
+-        </Heading>
+-        <Text fontSize="xl" color="fg.muted" maxW="2xl">
+-          {site?.tagline}
+-        </Text>
+-        <HStack gap="3" wrap="wrap">
+-          <Button asChild size="lg">
+-            <RouterLink to="/courses">Voir les cours</RouterLink>
+-          </Button>
+-          {!isAuthenticated && (
+-            <Button asChild size="lg" variant="outline">
+-              <RouterLink to="/register">Créer un compte</RouterLink>
+-            </Button>
++    <Box>
++      {/* ------------------------------------------------ En-tête 3D */}
++      <Box
++        as="section"
++        position="relative"
++        overflow="hidden"
++        color="white"
++        bgGradient="to-br"
++        gradientFrom="brand.950"
++        gradientVia="brand.900"
++        gradientTo="#1b2c66"
++        minH={{ base: "620px", md: "min(88vh, 760px)" }}
++        display="flex"
++        alignItems={{ base: "flex-end", md: "center" }}
++      >
++        <Hero3D />
++        {/* Voile pour garder le texte lisible devant la scène */}
++        <Box
++          position="absolute"
++          inset="0"
++          pointerEvents="none"
++          bgGradient={{ base: "to-t", md: "to-r" }}
++          gradientFrom="rgba(11, 19, 48, 0.95)"
++          gradientVia={{ base: "rgba(11, 19, 48, 0.75)", md: "rgba(11, 19, 48, 0.6)" }}
++          gradientTo="rgba(11, 19, 48, 0)"
++        />
++        <Container position="relative" maxW="6xl" px={{ base: "5", md: "8" }} py={{ base: "10", md: "20" }}>
++          <Stack gap="6" maxW="xl">
++            <Badge
++              alignSelf="start"
++              colorPalette="xp"
++              variant="subtle"
++              size="lg"
++              borderRadius="full"
++              px="3"
++            >
++              🇲🇱 Plateforme de mathématiques
++            </Badge>
++            <Heading as="h1" size={{ base: "4xl", md: "6xl" }} lineHeight="1.05" letterSpacing="-0.03em">
++              {prenom ? (
++                <>
++                  Bon retour, {prenom}.{" "}
++                  <Text as="span" color="xp.300">
++                    On continue ?
++                  </Text>
++                </>
++              ) : (
++                <>
++                  Les maths, pas à pas,{" "}
++                  <Text as="span" color="xp.300">
++                    avec toi.
++                  </Text>
++                </>
++              )}
++            </Heading>
++            <Text fontSize={{ base: "lg", md: "xl" }} color="whiteAlpha.800" maxW="lg">
++              {site?.tagline && site.tagline !== "Les mathématiques, pas à pas"
++                ? site.tagline
++                : "Cours, exercices corrigés, tutoriels interactifs et quiz avec brouillon : Sira Mathlab accompagne chaque élève jusqu'à la réussite, même avec une petite connexion."}
++            </Text>
++            <HStack gap="3" wrap="wrap">
++              <Button asChild size="xl" colorPalette="xp">
++                <RouterLink to={isAuthenticated ? "/my-learning" : "/register"}>
++                  {isAuthenticated ? "Reprendre mon apprentissage" : "Créer mon compte"} <LuArrowRight />
++                </RouterLink>
++              </Button>
++              <Button
++                asChild
++                size="xl"
++                variant="outline"
++                color="white"
++                borderColor="whiteAlpha.400"
++                _hover={{ bg: "whiteAlpha.100" }}
++              >
++                <RouterLink to="/courses">Voir les cours</RouterLink>
++              </Button>
++            </HStack>
++            <HStack gap={{ base: "3", md: "5" }} wrap="wrap" fontSize="sm" color="whiteAlpha.800">
++              <HStack gap="1.5">
++                <Icon as={LuSmartphone} color="xp.300" /> Inscription par téléphone
++              </HStack>
++              <HStack gap="1.5">
++                <Icon as={LuWifiOff} color="xp.300" /> Économie de données
++              </HStack>
++              <HStack gap="1.5">
++                <Icon as={LuSigma} color="xp.300" /> Clavier de maths
++              </HStack>
++            </HStack>
++          </Stack>
++        </Container>
++      </Box>
++
++      <Container maxW="6xl" px={{ base: "4", md: "8" }} py={{ base: "12", md: "20" }}>
++        <Stack gap={{ base: "16", md: "24" }}>
++          {/* ------------------------------------------------ Fonctionnalités */}
++          <Section
++            titre="Tout ce qu'il faut pour progresser"
++            intro="Une plateforme conçue au Mali, pour les élèves qui veulent comprendre, pas seulement réciter."
++          >
++            <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} gap="4">
++              {FONCTIONNALITES.map((f) => (
++                <Card.Root
++                  key={f.titre}
++                  variant="outline"
++                  transition="transform 0.2s, box-shadow 0.2s"
++                  _hover={{ transform: "translateY(-3px)", boxShadow: "lg" }}
++                >
++                  <Card.Body gap="3">
++                    <Flex w="11" h="11" align="center" justify="center" borderRadius="xl" bg="xp.subtle" color="xp.fg">
++                      <Icon as={f.icon} boxSize="5" />
++                    </Flex>
++                    <Card.Title fontSize="md">{f.titre}</Card.Title>
++                    <Text fontSize="sm" color="fg.muted">
++                      {f.texte}
++                    </Text>
++                  </Card.Body>
++                </Card.Root>
++              ))}
++            </SimpleGrid>
++          </Section>
++
++          {/* ------------------------------------------------ Comment ça marche */}
++          <Section titre="Comment ça marche ?">
++            <SimpleGrid columns={{ base: 1, md: 3 }} gap="6">
++              {ETAPES.map((e, i) => (
++                <HStack key={e.titre} align="start" gap="4">
++                  <Flex
++                    w="12"
++                    h="12"
++                    flex="none"
++                    align="center"
++                    justify="center"
++                    borderRadius="full"
++                    bg="brand.solid"
++                    color="white"
++                    fontWeight="black"
++                    fontSize="xl"
++                    borderWidth="3px"
++                    borderColor="xp.400"
++                  >
++                    {i + 1}
++                  </Flex>
++                  <Stack gap="1">
++                    <Text fontWeight="bold" fontSize="lg">
++                      {e.titre}
++                    </Text>
++                    <Text color="fg.muted">{e.texte}</Text>
++                  </Stack>
++                </HStack>
++              ))}
++            </SimpleGrid>
++          </Section>
++
++          <AdBanner placement="home" />
++
++          {site?.presentation && (
++            <Section titre="Qui sommes-nous ?">
++              <Text whiteSpace="pre-wrap" lineClamp={5} fontSize="lg" maxW="3xl">
++                {site.presentation}
++              </Text>
++              <Button asChild variant="ghost" alignSelf="start">
++                <RouterLink to="/about">
++                  En savoir plus <LuArrowRight />
++                </RouterLink>
++              </Button>
++            </Section>
+           )}
+-        </HStack>
+-      </Stack>
+ 
+-      <AdBanner placement="home" />
++          <Testimonials limit={3} />
+ 
+-      {site?.presentation && (
+-        <Stack gap="2">
+-          <Heading as="h3" size="xl">
+-            Qui sommes-nous ?
+-          </Heading>
+-          <Text whiteSpace="pre-wrap" lineClamp={5}>
+-            {site.presentation}
+-          </Text>
+-          <Button asChild variant="ghost" alignSelf="start" size="sm">
+-            <RouterLink to="/about">En savoir plus</RouterLink>
+-          </Button>
+-        </Stack>
+-      )}
++          {/* ------------------------------------------------ Enseignants */}
++          <Card.Root bg="bg.panel" overflow="hidden">
++            <Flex direction={{ base: "column", md: "row" }} align={{ md: "center" }} gap="6" p={{ base: "6", md: "10" }}>
++              <Flex
++                w="16"
++                h="16"
++                flex="none"
++                align="center"
++                justify="center"
++                borderRadius="2xl"
++                bg="brand.subtle"
++                color="brand.fg"
++              >
++                <Icon as={LuPresentation} boxSize="8" />
++              </Flex>
++              <Stack gap="2" flex="1">
++                <Heading as="h2" size="xl">
++                  Vous enseignez ?
++                </Heading>
++                <Text color="fg.muted">
++                  Créez vos cours et vos quiz, suivez la progression de chaque élève, voyez leur démarche dans leurs
++                  brouillons, et générez des exercices avec l'aide de l'IA.
++                </Text>
++              </Stack>
++              <Button asChild size="lg" variant="outline" flex="none">
++                <RouterLink to={isInstructor ? "/studio" : "/contact"}>
++                  {isInstructor ? "Ouvrir mon espace" : "Nous contacter"} <LuChartLine />
++                </RouterLink>
++              </Button>
++            </Flex>
++          </Card.Root>
+ 
+-      <Testimonials limit={3} />
++          {posts && posts.length > 0 && (
++            <Section titre="Du côté du blog">
++              <SimpleGrid columns={{ base: 1, md: 3 }} gap="4">
++                {posts.slice(0, 3).map((p) => (
++                  <Card.Root key={p.id} asChild variant="outline" _hover={{ borderColor: "brand.border" }}>
++                    <RouterLink to={`/blog/${p.slug}`}>
++                      <Card.Body gap="2">
++                        <Card.Title>{p.title}</Card.Title>
++                        <Text fontSize="sm" color="fg.muted" lineClamp={3}>
++                          {p.excerpt}
++                        </Text>
++                      </Card.Body>
++                    </RouterLink>
++                  </Card.Root>
++                ))}
++              </SimpleGrid>
++              <Button asChild variant="ghost" alignSelf="start">
++                <RouterLink to="/blog">
++                  Tous les articles <LuArrowRight />
++                </RouterLink>
++              </Button>
++            </Section>
++          )}
+ 
+-      {posts && posts.length > 0 && (
+-        <Stack gap="4">
+-          <HStack justify="space-between">
+-            <Heading as="h3" size="xl">
+-              Du côté du blog
+-            </Heading>
+-            <Button asChild variant="ghost" size="sm">
+-              <RouterLink to="/blog">Tous les articles</RouterLink>
+-            </Button>
+-          </HStack>
+-          <SimpleGrid columns={{ base: 1, md: 3 }} gap="4">
+-            {posts.slice(0, 3).map((p) => (
+-              <Card.Root key={p.id}>
+-                <Card.Body gap="1">
+-                  <Card.Title>
+-                    <RouterLink to={`/blog/${p.slug}`}>{p.title}</RouterLink>
+-                  </Card.Title>
+-                  <Text fontSize="sm" color="fg.muted">
+-                    {p.excerpt}
+-                  </Text>
+-                </Card.Body>
+-              </Card.Root>
+-            ))}
+-          </SimpleGrid>
++          {/* ------------------------------------------------ Appel final */}
++          {!isAuthenticated && (
++            <Box
++              borderRadius="card"
++              bgGradient="to-r"
++              gradientFrom="brand.900"
++              gradientTo="brand.600"
++              color="white"
++              px={{ base: "6", md: "12" }}
++              py={{ base: "10", md: "14" }}
++              textAlign="center"
++            >
++              <Stack gap="5" align="center">
++                <Heading as="h2" size={{ base: "2xl", md: "3xl" }}>
++                  Prêt à progresser en maths ?
++                </Heading>
++                <Text color="whiteAlpha.800" maxW="lg">
++                  Crée ton compte en une minute avec ton numéro de téléphone, et commence par le chapitre de ton choix.
++                </Text>
++                <Button asChild size="xl" colorPalette="xp">
++                  <RouterLink to="/register">
++                    Créer mon compte <LuArrowRight />
++                  </RouterLink>
++                </Button>
++              </Stack>
++            </Box>
++          )}
+         </Stack>
+-      )}
+-      <Box />
+-    </Stack>
++      </Container>
++    </Box>
+   )
+ }
+ 
+diff --git a/frontend/src/theme/index.ts b/frontend/src/theme/index.ts
+index e8bc71e..22b0903 100644
+--- a/frontend/src/theme/index.ts
++++ b/frontend/src/theme/index.ts
+@@ -1,57 +1,84 @@
+ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
+ 
+ /**
+- * Thème Sira Mathlab.
++ * Thème Sira Mathlab : « bleu nuit et or ».
++ * - brand : bleu nuit (sérieux, lisible en plein soleil). Blanc sur brand.500 : contraste 8,2:1.
++ * - xp : or, pour les accents et la gamification (points, niveaux, badges).
++ * - Mode sombre : fonds bleu nuit plutôt que gris, pour garder l'identité.
+  * - Polices système : aucune police à télécharger (faible débit, CSP font-src 'self').
+- * - brand : bleu institutionnel (contraste AA avec le blanc à partir de 500).
+- * - xp : ambre réservé à la gamification (points, niveaux, badges).
+  */
+ const config = defineConfig({
+   theme: {
+     tokens: {
+       fonts: {
+-        heading: { value: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" },
+-        body: { value: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" },
++        heading: {
++          value: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
++        },
++        body: {
++          value: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
++        },
+       },
+       colors: {
+         brand: {
+-          50: { value: "#ebf4ff" },
+-          100: { value: "#d6e8ff" },
+-          200: { value: "#add2ff" },
+-          300: { value: "#7ab4f5" },
+-          400: { value: "#4a93e3" },
+-          500: { value: "#2b6cb0" },
+-          600: { value: "#235a94" },
+-          700: { value: "#1c4a7a" },
+-          800: { value: "#153a60" },
+-          900: { value: "#0f2b47" },
+-          950: { value: "#091c30" },
++          50: { value: "#eef2fb" },
++          100: { value: "#dce4f7" },
++          200: { value: "#bccaef" },
++          300: { value: "#9fb3ea" },
++          400: { value: "#4361c2" },
++          500: { value: "#2f4a9a" },
++          600: { value: "#263d82" },
++          700: { value: "#1e2f63" },
++          800: { value: "#17244d" },
++          900: { value: "#111b3a" },
++          950: { value: "#0b1330" },
+         },
+         xp: {
+-          50: { value: "#fffbeb" },
+-          100: { value: "#fef3c7" },
+-          200: { value: "#fde68a" },
+-          300: { value: "#fcd34d" },
+-          400: { value: "#fbbf24" },
+-          500: { value: "#f59e0b" },
+-          600: { value: "#d97706" },
+-          700: { value: "#b45309" },
+-          800: { value: "#92400e" },
+-          900: { value: "#78350f" },
+-          950: { value: "#451a03" },
++          50: { value: "#fdf8e8" },
++          100: { value: "#faefc6" },
++          200: { value: "#f5df8f" },
++          300: { value: "#f2cf6b" },
++          400: { value: "#e8b52e" },
++          500: { value: "#d19a12" },
++          600: { value: "#b27c0b" },
++          700: { value: "#8f620a" },
++          800: { value: "#7a5a06" },
++          900: { value: "#5c4307" },
++          950: { value: "#1a1205" },
+         },
+       },
++      radii: {
++        card: { value: "1rem" },
++      },
+     },
+     semanticTokens: {
+       colors: {
++        // Fonds et bordures : légèrement bleutés en clair, bleu nuit en sombre
++        bg: {
++          DEFAULT: { value: { _light: "{colors.white}", _dark: "{colors.brand.950}" } },
++          subtle: { value: { _light: "#f6f8fd", _dark: "#0f1a3d" } },
++          muted: { value: { _light: "{colors.brand.50}", _dark: "{colors.brand.900}" } },
++          emphasized: { value: { _light: "{colors.brand.100}", _dark: "{colors.brand.800}" } },
++          panel: { value: { _light: "{colors.white}", _dark: "#101c42" } },
++        },
++        border: {
++          DEFAULT: { value: { _light: "#e3e8f3", _dark: "#22305e" } },
++          muted: { value: { _light: "#edf1f8", _dark: "#1a2650" } },
++          subtle: { value: { _light: "#f2f5fa", _dark: "#16214a" } },
++          emphasized: { value: { _light: "#ccd5e8", _dark: "#2e3d70" } },
++        },
++        fg: {
++          DEFAULT: { value: { _light: "#121a33", _dark: "#e8edf9" } },
++          muted: { value: { _light: "#5b6785", _dark: "#9aa6c4" } },
++          subtle: { value: { _light: "#7d88a3", _dark: "#7a86a6" } },
++        },
+         brand: {
+           contrast: { value: { _light: "white", _dark: "white" } },
+           fg: { value: { _light: "{colors.brand.700}", _dark: "{colors.brand.300}" } },
+           subtle: { value: { _light: "{colors.brand.100}", _dark: "{colors.brand.900}" } },
+           muted: { value: { _light: "{colors.brand.200}", _dark: "{colors.brand.800}" } },
+           emphasized: { value: { _light: "{colors.brand.300}", _dark: "{colors.brand.700}" } },
+-          solid: { value: { _light: "{colors.brand.500}", _dark: "{colors.brand.500}" } },
+-          focusRing: { value: { _light: "{colors.brand.500}", _dark: "{colors.brand.400}" } },
++          solid: { value: { _light: "{colors.brand.500}", _dark: "{colors.brand.400}" } },
++          focusRing: { value: { _light: "{colors.brand.500}", _dark: "{colors.brand.300}" } },
+           border: { value: { _light: "{colors.brand.500}", _dark: "{colors.brand.400}" } },
+         },
+         xp: {
+@@ -65,20 +92,43 @@ const config = defineConfig({
+           border: { value: { _light: "{colors.xp.500}", _dark: "{colors.xp.400}" } },
+         },
+       },
++      shadows: {
++        // Ombres douces, plus marquées en sombre pour détacher les cartes du fond
++        card: {
++          value: {
++            _light: "0 1px 2px rgba(17, 27, 58, 0.04), 0 4px 16px rgba(17, 27, 58, 0.06)",
++            _dark: "0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35)",
++          },
++        },
++      },
+     },
+     recipes: {
+       // Les boutons, badges et cases utilisent la couleur de marque sans qu'on la répète partout
+-      button: { base: { colorPalette: "brand" } },
++      button: { base: { colorPalette: "brand", fontWeight: "semibold", borderRadius: "lg" } },
+       badge: { base: { colorPalette: "brand" } },
++      heading: { base: { letterSpacing: "-0.02em", fontWeight: "bold" } },
++    },
++    slotRecipes: {
++      card: {
++        slots: ["root", "header", "body", "footer", "title", "description"],
++        base: {
++          root: { borderRadius: "card", boxShadow: "card", borderColor: "border" },
++        },
++      },
+     },
+   },
+   globalCss: {
+-    html: { scrollBehavior: "smooth" },
+-    body: { lineHeight: "1.6" },
++    html: { scrollBehavior: "smooth", colorPalette: "brand" },
++    body: { lineHeight: "1.6", bg: "bg.subtle", color: "fg" },
+     // Formules KaTeX larges : défilement horizontal plutôt que débordement de la page
+     ".katex-display": { overflowX: "auto", overflowY: "hidden", paddingBlock: "1" },
+-    "a:focus-visible, button:focus-visible": { outline: "2px solid", outlineColor: "brand.focusRing", outlineOffset: "2px" },
++    "a:focus-visible, button:focus-visible": {
++      outline: "2px solid",
++      outlineColor: "brand.focusRing",
++      outlineOffset: "2px",
++    },
+     "*": { _motionReduce: { animationDuration: "0.01ms", transitionDuration: "0.01ms" } },
++    "::selection": { bg: "xp.200", color: "xp.950" },
+   },
+ })
+ 
+diff --git a/frontend/src/theme/theme.test.ts b/frontend/src/theme/theme.test.ts
+index 47605aa..b6d03ce 100644
+--- a/frontend/src/theme/theme.test.ts
++++ b/frontend/src/theme/theme.test.ts
+@@ -3,8 +3,8 @@ import { system } from "./index"
+ 
+ describe("thème Sira Mathlab", () => {
+   it("expose les palettes de marque et d'XP", () => {
+-    expect(system.token("colors.brand.500")).toBe("#2b6cb0")
+-    expect(system.token("colors.xp.400")).toBe("#fbbf24")
++    expect(system.token("colors.brand.500")).toBe("#2f4a9a")
++    expect(system.token("colors.xp.400")).toBe("#e8b52e")
+   })
+   it("définit les jetons sémantiques utilisés par colorPalette", () => {
+     for (const name of ["solid", "contrast", "fg", "subtle", "muted", "emphasized", "focusRing"]) {
+-- 
+2.43.0
+

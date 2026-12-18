@@ -33,6 +33,7 @@ const UsersPage = lazy(() => import("./features/users/pages/UsersPage"))
 const StudioPage = lazy(() => import("./features/studio/pages/StudioPage"))
 const CourseEditorPage = lazy(() => import("./features/studio/pages/CourseEditorPage"))
 const QuizEditorPage = lazy(() => import("./features/studio/pages/QuizEditorPage"))
+const QuizDraftsPage = lazy(() => import("./features/drafts/pages/QuizDraftsPage"))
 const TutorialsPage = lazy(() => import("./features/tutorials/pages/TutorialsPage"))
 const SecurityPage = lazy(() => import("./features/auth/pages/SecurityPage"))
 
@@ -78,6 +79,7 @@ const App = () => (
             <Route path="studio/courses/:courseId" element={<CourseEditorPage />} />
             <Route path="studio/courses/:courseId/analytics" element={<CourseAnalyticsPage />} />
             <Route path="studio/courses/:courseId/quizzes/:quizId" element={<QuizEditorPage />} />
+            <Route path="studio/courses/:courseId/quizzes/:quizId/brouillons" element={<QuizDraftsPage />} />
           </Route>
 
           {/* Administrateur */}

@@ -32,7 +32,7 @@ const UserRow = ({ user }: { user: User }) => {
       <div>
         <Text fontWeight="medium">{user.username}</Text>
         <Text fontSize="sm" color="fg.muted">
-          {user.email}
+          {[user.email, user.phone].filter(Boolean).join(" · ") || "—"}
         </Text>
       </div>
 

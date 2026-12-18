@@ -3,8 +3,8 @@ import { system } from "./index"
 
 describe("thème Sira Mathlab", () => {
   it("expose les palettes de marque et d'XP", () => {
-    expect(system.token("colors.brand.500")).toBe("#2b6cb0")
-    expect(system.token("colors.xp.400")).toBe("#fbbf24")
+    expect(system.token("colors.brand.500")).toBe("#2f4a9a")
+    expect(system.token("colors.xp.400")).toBe("#e8b52e")
   })
   it("définit les jetons sémantiques utilisés par colorPalette", () => {
     for (const name of ["solid", "contrast", "fg", "subtle", "muted", "emphasized", "focusRing"]) {

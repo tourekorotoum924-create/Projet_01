@@ -3,6 +3,14 @@ import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom"
 import { Button, Field, Input, Link, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { useLoginMutation, useLoginTwoFactorMutation } from "../authApi"
+import { ChampTelephone, ChoixIdentifiant, garderChoix, lireChoix, type Identifiant } from "./PhoneFields"
+import { EtapeCodeInscription } from "./RegisterForm"
+
+const numeroNonConfirme = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  (error as { status?: number }).status === 403 &&
+  (error as { data?: { detail?: string } }).data?.detail === "Phone not verified"
 
 /** Deuxième étape : code de l'application d'authentification, ou code de secours. */
 const TwoFactorStep = ({ challenge, onDone, onCancel }: { challenge: string; onDone: () => void; onCancel: () => void }) => {
@@ -50,9 +58,12 @@ const TwoFactorStep = ({ challenge, onDone, onCancel }: { challenge: string; onD
 }
 
 const LoginForm = () => {
+  const [choix, setChoix] = useState<Identifiant>(lireChoix)
   const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
   const [password, setPassword] = useState("")
   const [challenge, setChallenge] = useState<string | null>(null)
+  const [aConfirmer, setAConfirmer] = useState<string | null>(null)
   const [login, { isLoading, error }] = useLoginMutation()
   const navigate = useNavigate()
   const location = useLocation()
@@ -61,15 +72,29 @@ const LoginForm = () => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     try {
-      const result = await login({ email, password }).unwrap()
+      const result = await login(choix === "phone" ? { phone, password } : { email, password }).unwrap()
+      garderChoix(choix)
       if (result.twoFactorRequired && result.challenge) {
         setChallenge(result.challenge)
         return
       }
       navigate(from, { replace: true })
-    } catch {
-      // Affiché via ErrorAlert
+    } catch (err) {
+      // Inscription par téléphone pas encore confirmée : on propose le code
+      if (numeroNonConfirme(err)) setAConfirmer(phone)
+      // Autres erreurs : affichées via ErrorAlert
     }
+  }
+
+  if (aConfirmer) {
+    return (
+      <EtapeCodeInscription
+        phone={aConfirmer}
+        attenteInitiale={false}
+        intro="Ton numéro n'est pas encore confirmé. Saisis le code reçu par SMS à l'inscription, ou demande un nouveau code."
+        onDone={() => navigate(from, { replace: true })}
+      />
+    )
   }
 
   if (challenge) {
@@ -88,17 +113,23 @@ const LoginForm = () => {
   return (
     <form onSubmit={handleSubmit}>
       <Stack gap="4">
-        <ErrorAlert error={error} title="Connexion impossible" />
+        <ErrorAlert error={numeroNonConfirme(error) ? undefined : error} title="Connexion impossible" />
 
-        <Field.Root required>
-          <Field.Label>Adresse e-mail</Field.Label>
-          <Input
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </Field.Root>
+        <ChoixIdentifiant valeur={choix} onChange={setChoix} />
+
+        {choix === "phone" ? (
+          <ChampTelephone valeur={phone} onChange={setPhone} aide=" " />
+        ) : (
+          <Field.Root required>
+            <Field.Label>Adresse e-mail</Field.Label>
+            <Input
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </Field.Root>
+        )}
 
         <Field.Root required>
           <Field.Label>Mot de passe</Field.Label>
