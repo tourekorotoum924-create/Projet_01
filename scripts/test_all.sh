@@ -69,7 +69,7 @@ SERVICES_UP=1
 port_open localhost 27017 || SERVICES_UP=0
 port_open localhost 6379 || SERVICES_UP=0
 
-if [ "$SERVICES_UP" = "1" ] && "$PY" -c "import fastapi, pymongo, redis, jose, passlib, pytest" 2>/dev/null; then
+if [ "$SERVICES_UP" = "1" ] && "$PY" -c "import fastapi, pymongo, redis, jwt, passlib, pytest" 2>/dev/null; then
   run "backend : pytest (unitaires + intégration)" bash -c 'cd "$ROOT/backend" && "$PY" -m pytest -q'
 
   echo; echo "=== backend : API réelle (démarrage sur le port $SMOKE_PORT) ==="

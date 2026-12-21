@@ -54,8 +54,8 @@ cd ../frontend && npm ci && npm run dev                 # http://localhost:5173 
 
 Tests : `./scripts/test_all.sh` lance tout (imports, lint, pytest, API réelle, frontend, build) ;
 `cd backend && pytest` (MongoDB et Redis doivent tourner) · `cd frontend && npm test` pour une partie seulement.
-Le frontend suppose que `src/components/ui/` (généré par `npx @chakra-ui/cli snippet add`)
-est commité dans le dépôt.
+`src/components/ui/` ne contient que `provider.tsx` (le fournisseur Chakra UI et le thème) : les autres
+extraits de `npx @chakra-ui/cli snippet add` ne sont pas utilisés. Les captures d'écran sont dans `docs/`.
 
 ## Premier déploiement
 
