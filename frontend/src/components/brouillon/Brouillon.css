@@ -1,0 +1,468 @@
+.brouillon {
+  --brouillon-grille: #dbe3ee;
+  --brouillon-bord: #d1d9e6;
+  --brouillon-accent: #2563eb;
+  --brouillon-texte: #1e293b;
+  --brouillon-doux: #64748b;
+  --brouillon-cible: 44px; /* taille minimale d'un bouton au doigt */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  color: var(--brouillon-texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Plein écran ---------- */
+
+.brouillon--plein-ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1400; /* au-dessus de l'en-tête du site (Chakra « sticky » = 1100) */
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: #f8fafc;
+}
+
+.brouillon__enonce {
+  flex: none;
+  border: 1px solid var(--brouillon-bord);
+  border-radius: 10px;
+  background: #fff;
+}
+.brouillon__enonce summary {
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.brouillon__enonce-texte {
+  max-height: 25vh;
+  overflow: auto;
+  padding: 0 12px 10px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+/* ---------- Disposition barre / zone ---------- */
+
+.brouillon__corps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.brouillon--barre-gauche .brouillon__corps {
+  flex-direction: row;
+}
+.brouillon--barre-droite .brouillon__corps {
+  flex-direction: row-reverse;
+}
+.brouillon--plein-ecran .brouillon__corps {
+  flex: 1;
+}
+
+.brouillon__cadre {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- Barre d'outils ---------- */
+
+.brouillon__barre {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--brouillon-bord);
+  border-radius: 12px;
+  background: #fff;
+}
+.brouillon__barre--horizontale {
+  flex-wrap: wrap;
+}
+.brouillon__barre--verticale {
+  flex-direction: column;
+  align-self: flex-start;
+}
+
+.brouillon__separateur {
+  flex: none;
+  width: 1px;
+  height: 28px;
+  margin: 0 2px;
+  background: var(--brouillon-bord);
+}
+.brouillon__barre--verticale .brouillon__separateur {
+  width: 28px;
+  height: 1px;
+  margin: 2px 0;
+}
+
+.brouillon__bouton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--brouillon-cible);
+  height: var(--brouillon-cible);
+  padding: 0 6px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.brouillon__bouton:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+.brouillon__bouton[aria-pressed="true"] {
+  border-color: var(--brouillon-accent);
+  background: #eff6ff;
+}
+.brouillon__bouton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.brouillon__bouton:focus-visible,
+.brouillon__entree:focus-visible,
+.brouillon__puce:focus-visible,
+.brouillon__option:focus-visible,
+.brouillon__couleur:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 1px;
+}
+
+.brouillon__icone-texte {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.brouillon__icone-demi {
+  margin-left: 1px;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+.brouillon__mini {
+  font-size: 12px;
+  font-weight: 600;
+}
+.brouillon__pastille {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+}
+
+/* « Rétablir » passe dans le menu ⋯ sur les petits écrans. */
+.brouillon__etroit {
+  display: none;
+}
+@media (max-width: 420px) {
+  .brouillon__barre--horizontale .brouillon__secondaire {
+    display: none;
+  }
+  .brouillon--barre-haut .brouillon__etroit {
+    display: flex;
+  }
+}
+
+/* ---------- Panneaux (palette et menu ⋯) ---------- */
+
+.brouillon__voile {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.brouillon__panneau {
+  position: absolute;
+  z-index: 21;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--brouillon-bord);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+.brouillon__panneau--haut {
+  top: calc(var(--brouillon-cible) + 16px);
+  left: 0;
+}
+.brouillon__panneau--gauche {
+  top: 0;
+  left: calc(var(--brouillon-cible) + 16px);
+}
+.brouillon__panneau--droite {
+  top: 0;
+  right: calc(var(--brouillon-cible) + 16px);
+}
+
+.brouillon__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.brouillon__titre {
+  margin: 8px 0 2px;
+  color: var(--brouillon-doux);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.brouillon__titre:first-child {
+  margin-top: 0;
+}
+.brouillon__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.brouillon__aide {
+  margin: 0;
+  color: var(--brouillon-doux);
+  font-size: 13px;
+}
+
+.brouillon__couleur {
+  width: var(--brouillon-cible);
+  height: var(--brouillon-cible);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--brouillon-bord);
+  cursor: pointer;
+}
+.brouillon__couleur[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--brouillon-accent);
+}
+
+.brouillon__entree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--brouillon-cible);
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.brouillon__entree:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+.brouillon__entree:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.brouillon__danger {
+  color: #b91c1c;
+}
+
+.brouillon__puce {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--brouillon-bord);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.brouillon__puce[aria-pressed="true"] {
+  border-color: var(--brouillon-accent);
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.brouillon__option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 2px solid var(--brouillon-bord);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.brouillon__option span {
+  color: var(--brouillon-doux);
+  font-size: 13px;
+}
+.brouillon__option[aria-pressed="true"] {
+  border-color: var(--brouillon-accent);
+  background: #eff6ff;
+}
+
+.brouillon__astuces {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--brouillon-doux);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Zone de dessin ---------- */
+
+.brouillon__zone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 70vh;
+  overflow: hidden;
+  border: 1px solid var(--brouillon-bord);
+  border-radius: 12px;
+  background: #eef1f5;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.brouillon--plein-ecran .brouillon__zone {
+  flex: 1;
+  aspect-ratio: auto;
+  max-height: none;
+  min-height: 0;
+}
+
+.brouillon__calque {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.brouillon__calque--actif {
+  touch-action: none; /* le navigateur ne fait pas défiler la page pendant qu'on écrit */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.brouillon__zone--stylo .brouillon__calque--actif {
+  cursor: crosshair;
+}
+.brouillon__zone--gomme .brouillon__calque--actif {
+  cursor: cell;
+}
+.brouillon__zone--texte .brouillon__calque--actif {
+  cursor: text;
+}
+.brouillon__zone--lecture .brouillon__calque--actif {
+  cursor: grab;
+}
+
+/* Formules (fractions, racines…) : mises en forme par KaTeX, posées par-dessus l'encre */
+.brouillon__formules {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.brouillon__formule {
+  position: absolute;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.brouillon__formule .katex {
+  font-size: 1em;
+}
+.brouillon__formule--saisie {
+  z-index: 5;
+  min-width: 24px;
+  padding: 0 4px;
+  margin: -2px -6px;
+  border: 2px dashed var(--brouillon-accent);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.brouillon__rail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 14px;
+}
+.brouillon__pouce {
+  position: absolute;
+  right: 3px;
+  width: 8px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.45);
+  cursor: grab;
+  touch-action: none;
+}
+/* Zone de prise plus large que le pouce visible, pour le doigt. */
+.brouillon__pouce::before {
+  content: "";
+  position: absolute;
+  inset: -4px -10px -4px -16px;
+}
+
+.brouillon__zoom {
+  position: absolute;
+  top: 8px;
+  right: 22px;
+  z-index: 4;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--brouillon-bord);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.brouillon__statut {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--brouillon-doux);
+  font-size: 12px;
+  pointer-events: none;
+}
+.brouillon__statut--ok {
+  color: #15803d;
+}
+.brouillon__statut--erreur {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.brouillon__message {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+}

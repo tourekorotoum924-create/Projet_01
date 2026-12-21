@@ -37,11 +37,24 @@ ads_collection = db["ads"]
 blog_posts_collection = db["blog_posts"]
 testimonials_collection = db["testimonials"]
 contact_messages_collection = db["contact_messages"]
+drafts_collection = db["drafts"]  # brouillons des élèves
 
 
 async def ping_database():
     """Vérifie la connexion MongoDB."""
     return await db.command("ping")
+
+
+async def _unique_partial_index(collection, field: str) -> None:
+    """Index unique qui ne porte que sur les documents où `field` est une chaîne.
+    Remplace l'ancien index unique complet (l'e-mail était obligatoire) si besoin."""
+    name = f"{field}_1"
+    existing = (await collection.index_information()).get(name)
+    if existing and not existing.get("partialFilterExpression"):
+        await collection.drop_index(name)
+    await collection.create_index(
+        field, name=name, unique=True, partialFilterExpression={field: {"$type": "string"}}
+    )
 
 
 async def ensure_indexes() -> None:
@@ -50,8 +63,11 @@ async def ensure_indexes() -> None:
     Les index UNIQUE échouent s'il existe déjà des doublons : teste d'abord
     sur une copie des données.
     """
-    # Utilisateurs : e-mail et nom d'utilisateur uniques
-    await users_collection.create_index("email", unique=True)
+    # Utilisateurs : e-mail, téléphone (vérifié) et nom d'utilisateur uniques.
+    # E-mail et téléphone sont facultatifs : index « partiels », qui ignorent les comptes sans la valeur.
+    await _unique_partial_index(users_collection, "email")
+    await _unique_partial_index(users_collection, "phone")
+    await users_collection.create_index("phone_pending")
     await users_collection.create_index("username", unique=True)
 
     # Catalogue
@@ -75,6 +91,12 @@ async def ensure_indexes() -> None:
     await quizzes_collection.create_index("lesson_id")
     await questions_collection.create_index([("quiz_id", ASCENDING), ("order", ASCENDING)])
     await quiz_attempts_collection.create_index([("user_id", ASCENDING), ("quiz_id", ASCENDING)])
+
+    # Brouillons : un seul brouillon en cours par (élève, question), une copie figée par tentative
+    await drafts_collection.create_index(
+        [("user_id", ASCENDING), ("question_id", ASCENDING), ("attempt_id", ASCENDING)], unique=True
+    )
+    await drafts_collection.create_index([("quiz_id", ASCENDING), ("user_id", ASCENDING)])
 
     # Certificats et paiements
     await certificates_collection.create_index("certificate_number", unique=True)
@@ -100,7 +122,9 @@ async def ensure_indexes() -> None:
 
     # Site vitrine
     await blog_posts_collection.create_index("slug", unique=True)
-    await blog_posts_collection.create_index([("published", ASCENDING), ("published_at", ASCENDING)])
+    await blog_posts_collection.create_index(
+        [("published", ASCENDING), ("published_at", ASCENDING)]
+    )
     await testimonials_collection.create_index("approved")
     await testimonials_collection.create_index(
         "user_id", unique=True, partialFilterExpression={"user_id": {"$type": "string"}}

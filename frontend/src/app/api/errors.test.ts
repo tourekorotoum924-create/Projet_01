@@ -25,6 +25,17 @@ describe("getErrorMessage", () => {
     expect(getErrorMessage(error)).toBe("trop court, invalide")
   })
 
+  it("traduit les messages liés au téléphone et retire « Value error, »", () => {
+    expect(getErrorMessage({ status: 409, data: { detail: "Phone already exists" } })).toBe(
+      "Ce numéro est déjà utilisé par un autre compte."
+    )
+    const error = {
+      status: 422,
+      data: { detail: [{ loc: ["body", "phone"], msg: "Value error, Numéro de téléphone invalide" }] },
+    }
+    expect(getErrorMessage(error)).toBe("Numéro de téléphone invalide")
+  })
+
   it("retombe sur le code HTTP", () => {
     expect(getErrorMessage({ status: 500, data: undefined })).toBe("Erreur 500")
   })

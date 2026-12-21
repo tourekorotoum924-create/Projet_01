@@ -1,0 +1,103 @@
+import type { IconType } from "react-icons"
+import {
+  LuAward,
+  LuBadgeCheck,
+  LuBookOpen,
+  LuGraduationCap,
+  LuHouse,
+  LuInfo,
+  LuLightbulb,
+  LuMail,
+  LuNewspaper,
+  LuPresentation,
+  LuSettings,
+  LuShieldCheck,
+  LuTrophy,
+  LuUsers,
+  LuWallet,
+} from "react-icons/lu"
+
+export interface NavItem {
+  to: string
+  label: string
+  icon: IconType
+  /** Actif seulement sur l'adresse exacte (l'accueil, sinon il serait toujours actif) */
+  end?: boolean
+}
+
+export interface NavSection {
+  id: string
+  title: string
+  items: NavItem[]
+}
+
+interface Droits {
+  isAuthenticated: boolean
+  isInstructor: boolean
+  isAdmin: boolean
+}
+
+/** Onglets du bandeau latéral selon le rôle : chaque fonctionnalité de la plateforme y a sa place. */
+export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }: Droits): NavSection[] {
+  const sections: NavSection[] = [
+    {
+      id: "apprendre",
+      title: "Apprendre",
+      items: [
+        { to: "/", label: "Accueil", icon: LuHouse, end: true },
+        { to: "/courses", label: "Cours", icon: LuBookOpen },
+        ...(isAuthenticated
+          ? [
+              { to: "/my-learning", label: "Mon apprentissage", icon: LuGraduationCap },
+              { to: "/tutoriels", label: "Tutoriels pas à pas", icon: LuLightbulb },
+              { to: "/progress", label: "Ma progression", icon: LuTrophy },
+              { to: "/certificates", label: "Mes attestations", icon: LuAward },
+            ]
+          : []),
+      ],
+    },
+  ]
+
+  if (isAuthenticated) {
+    sections.push({
+      id: "compte",
+      title: "Mon compte",
+      items: [
+        { to: "/payments", label: "Paiements", icon: LuWallet },
+        { to: "/security", label: "Sécurité", icon: LuShieldCheck },
+      ],
+    })
+  }
+
+  if (isInstructor) {
+    sections.push({
+      id: "enseigner",
+      title: "Enseigner",
+      items: [{ to: "/studio", label: "Espace formateur", icon: LuPresentation }],
+    })
+  }
+
+  if (isAdmin) {
+    sections.push({
+      id: "admin",
+      title: "Administration",
+      items: [
+        { to: "/admin/users", label: "Utilisateurs", icon: LuUsers },
+        { to: "/admin/payments", label: "Paiements à confirmer", icon: LuBadgeCheck },
+        { to: "/admin/site", label: "Site", icon: LuSettings },
+      ],
+    })
+  }
+
+  sections.push({
+    id: "site",
+    title: "Sira Mathlab",
+    items: [
+      { to: "/blog", label: "Blog", icon: LuNewspaper },
+      { to: "/about", label: "À propos", icon: LuInfo },
+      { to: "/contact", label: "Contact", icon: LuMail },
+    ],
+  })
+
+  return sections
+}

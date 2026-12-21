@@ -68,6 +68,11 @@ const QuizEditorPage = () => {
           >
             {data.active ? "Désactiver" : "Activer"}
           </Button>
+          <Button asChild size="sm" variant="outline">
+            <RouterLink to={`/studio/courses/${courseId}/quizzes/${quizId}/brouillons`}>
+              ✏️ Brouillons des élèves
+            </RouterLink>
+          </Button>
         </HStack>
         <ErrorAlert error={updateError} title="Modification impossible" />
 

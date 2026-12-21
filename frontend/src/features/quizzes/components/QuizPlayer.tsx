@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { MathText } from "../../lessons/components/RichContent"
 import { Button, RadioGroup, Stack, Text } from "@chakra-ui/react"
+import QuestionDraft from "../../drafts/components/QuestionDraft"
+import { useGetMyQuizDraftsQuery } from "../../drafts/draftsApi"
 import type { AnswerDto, Question } from "../types"
 
 interface Props {
+  quizId: string
   questions: Question[]
   isSubmitting?: boolean
   /** Passe à true quand le temps est écoulé : les réponses données sont envoyées d'office. */
@@ -12,23 +15,49 @@ interface Props {
 }
 
 // Le backend n'accepte qu'une réponse par question (correct_answer: str)
-const QuizPlayer = ({ questions, isSubmitting, forceSubmit, onSubmit }: Props) => {
+const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }: Props) => {
   // questionId -> texte de l'option choisie
   const [selected, setSelected] = useState<Record<string, string>>({})
+
+  // Brouillons : ceux déjà enregistrés, et de quoi forcer leur envoi avant la remise
+  const drafts = useGetMyQuizDraftsQuery(quizId)
+  const draftByQuestion = useMemo(
+    () => new Map((drafts.data ?? []).map((d) => [d.questionId, d])),
+    [drafts.data]
+  )
+  const vidages = useRef(new Set<() => Promise<void>>())
+  const enregistrerVidage = useCallback((vider: () => Promise<void>) => {
+    vidages.current.add(vider)
+    return () => {
+      vidages.current.delete(vider)
+    }
+  }, [])
+  const [flushing, setFlushing] = useState(false)
 
   const sorted = questions.filter((q) => q.active).sort((a, b) => a.order - b.order)
   const allAnswered = sorted.every((q) => selected[q.id] !== undefined)
 
   // Seules les questions répondues sont envoyées ; le serveur compte les autres comme fausses
-  const send = () =>
-    onSubmit(
-      sorted
-        .filter((q) => selected[q.id] !== undefined)
-        .map((q) => ({ questionId: q.id, selectedAnswer: selected[q.id] }))
-    )
+  const answers = () =>
+    sorted
+      .filter((q) => selected[q.id] !== undefined)
+      .map((q) => ({ questionId: q.id, selectedAnswer: selected[q.id] }))
+
+  // Les brouillons sont envoyés d'abord : le serveur les fige avec les réponses pour l'enseignant.
+  // On n'attend pas plus de 4 s : un réseau lent ne doit pas bloquer la remise.
+  const send = async () => {
+    setFlushing(true)
+    const envois = Promise.allSettled([...vidages.current].map((vider) => vider()))
+    await Promise.race([envois, new Promise((resolve) => window.setTimeout(resolve, 4000))])
+    setFlushing(false)
+    onSubmit(answers())
+  }
 
   useEffect(() => {
-    if (forceSubmit) send()
+    if (!forceSubmit) return
+    // Temps écoulé : on remet tout de suite (le délai de grâce est court), les brouillons partent en parallèle
+    vidages.current.forEach((vider) => void vider())
+    onSubmit(answers())
     // On ne réagit qu'au passage à true : les réponses sont lues à ce moment-là
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forceSubmit])
@@ -63,10 +92,18 @@ const QuizPlayer = ({ questions, isSubmitting, forceSubmit, onSubmit }: Props) =
               ))}
             </Stack>
           </RadioGroup.Root>
+
+          <QuestionDraft
+            quizId={quizId}
+            questionId={q.id}
+            enonce={q.question}
+            serveur={drafts.isLoading ? undefined : (draftByQuestion.get(q.id) ?? null)}
+            enregistrerVidage={enregistrerVidage}
+          />
         </Stack>
       ))}
 
-      <Button alignSelf="start" disabled={!allAnswered} loading={isSubmitting} onClick={send}>
+      <Button alignSelf="start" disabled={!allAnswered} loading={isSubmitting || flushing} onClick={() => void send()}>
         Envoyer mes réponses
       </Button>
     </Stack>

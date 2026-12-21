@@ -150,7 +150,8 @@ async def _email_certificate(enrollment: dict, certificate: dict) -> None:
         certificate["certificate_number"],
         f"{settings.PUBLIC_URL.rstrip('/')}/certificates",
     )
-    await send_email(user["email"], subject, text, html)
+    if user.get("email"):  # compte sans e-mail : l'attestation reste visible sur la plateforme
+        await send_email(user["email"], subject, text, html)
 
 
 async def award_certificate(enrollment_id: str) -> dict:

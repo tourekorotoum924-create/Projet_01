@@ -54,8 +54,8 @@ cd ../frontend && npm ci && npm run dev                 # http://localhost:5173 
 
 Tests : `./scripts/test_all.sh` lance tout (imports, lint, pytest, API réelle, frontend, build) ;
 `cd backend && pytest` (MongoDB et Redis doivent tourner) · `cd frontend && npm test` pour une partie seulement.
-Le frontend suppose que `src/components/ui/` (généré par `npx @chakra-ui/cli snippet add`)
-est commité dans le dépôt.
+`src/components/ui/` ne contient que `provider.tsx` (le fournisseur Chakra UI et le thème) : les autres
+extraits de `npx @chakra-ui/cli snippet add` ne sont pas utilisés. Les captures d'écran sont dans `docs/`.
 
 ## Premier déploiement
 
@@ -164,10 +164,34 @@ Vérification d'adresse (à l'inscription, bandeau « Renvoyer l'e-mail »), mot
 paiement confirmé. Les liens sont à usage unique et expirent (48 h pour la vérification, 1 h pour la réinitialisation) ;
 une réinitialisation ferme toutes les sessions.
 
-Configuration (dans `.env`) : `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS ou 465 SSL), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`.
+Configuration (dans `.env`) :
+
+- **Recommandé : API HTTP de Brevo.** `BREVO_API_KEY` (dans Brevo : Paramètres > SMTP & API > onglet « Clés API » ;
+  c'est une clé API, pas la clé SMTP) et `SMTP_FROM` (expéditeur vérifié dans Brevo, ex. `Sira Mathlab <no-reply@ton-domaine>`).
+  Un simple appel HTTPS : pas de port SMTP bloqué par l'hébergeur. En cas de panne passagère (réseau, 429, 5xx),
+  un second essai est fait, puis le SMTP sert de secours s'il est configuré.
+- **SMTP** : `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS ou 465 SSL), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`.
+- `EMAIL_PROVIDER` : `auto` (par défaut : Brevo si la clé est présente, sinon SMTP), `brevo`, `smtp` ou `log`.
+
 `PUBLIC_URL` (https en production) est fixé par `docker-compose.yml` à partir de `DOMAIN`.
-Sans `SMTP_HOST`, rien ne part : en développement l'e-mail, lien compris, s'affiche dans la console d'uvicorn.
+Sans fournisseur, rien ne part : en développement l'e-mail, lien compris, s'affiche dans la console d'uvicorn.
 Pour une bonne délivrabilité, configure SPF et DKIM sur le domaine de l'expéditeur chez ton fournisseur d'e-mail.
+
+## Compte par numéro de téléphone (SMS)
+
+À l'inscription, l'élève donne une adresse e-mail **ou** un numéro de téléphone (Mali, 8 chiffres). Avec un numéro,
+un code à 6 chiffres est envoyé par SMS ; le compte s'ouvre quand le code est saisi. Ensuite, connexion avec le numéro
+et le mot de passe. « Mot de passe oublié » propose aussi un code par SMS. Dans « Sécurité », chacun peut ajouter,
+changer ou retirer son numéro (le mot de passe est demandé ; un compte sans e-mail garde son numéro).
+
+- Codes : valables 10 minutes, 5 essais, usage unique, seule leur empreinte est gardée (Redis).
+- Anti-abus (chaque SMS coûte) : 1 SMS par minute et 5 par jour pour un numéro, 10 demandes par heure et par IP,
+  et `SMS_DAILY_LIMIT` SMS par jour au total.
+- Un numéro n'appartient à un compte qu'après le code : personne ne peut « réserver » le numéro d'un autre.
+
+Configuration : `ORANGE_SMS_CLIENT_ID` et `ORANGE_SMS_CLIENT_SECRET` (API « SMS Mali - Business » sur
+developer.orange.com ; la souscription est validée par l'équipe Orange Mali). Sans eux, aucun SMS ne part :
+en développement le code s'affiche dans la console d'uvicorn.
 
 ## Abonnement mensuel
 

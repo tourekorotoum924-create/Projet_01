@@ -1,6 +1,6 @@
 from fastapi import HTTPException, status
 
-from app.core.database import users_collection
+from app.core.database import drafts_collection, users_collection
 from app.core.security import hash_password_async, revoke_user_sessions, verify_password_async
 from app.schemas.user import UserCreate, UserProfileUpdate
 from app.services.common import not_found, now, oid, serialize, to_list
@@ -100,7 +100,7 @@ async def update_user(user_id: str, data: UserProfileUpdate, actor: dict | None 
     changes = data.model_dump(exclude_unset=True, exclude_none=True, exclude={"current_password"})
     if "email" in changes:
         changes["email"] = changes["email"].strip().lower()
-        if changes["email"] == user["email"]:
+        if changes["email"] == user.get("email"):
             del changes["email"]
     if "username" in changes:
         changes["username"] = changes["username"].strip()
@@ -126,7 +126,10 @@ async def update_user(user_id: str, data: UserProfileUpdate, actor: dict | None 
 
     if email_changed:
         fire_and_forget(send_verification(updated))
-        fire_and_forget(notify_email_changed(user["email"], updated["username"], updated["email"]))
+        if user.get("email"):  # l'ancienne adresse est prévenue (un compte par téléphone n'en avait pas)
+            fire_and_forget(
+                notify_email_changed(user["email"], updated["username"], updated["email"])
+            )
         await revoke_user_sessions(
             user_id, except_sid=actor.get("sid") if actor and is_self else None
         )
@@ -138,6 +141,7 @@ async def delete_user(user_id: str) -> dict:
     await _ensure_not_last_admin(user)
     await revoke_user_sessions(user_id)
     await users_collection.delete_one({"_id": user["_id"]})
+    await drafts_collection.delete_many({"user_id": str(user_id)})  # les brouillons sont des données personnelles de l'élève
     return {"success": True, "message": "User deleted"}
 
 

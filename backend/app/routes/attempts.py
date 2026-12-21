@@ -1,12 +1,16 @@
+import logging
+
 from fastapi import APIRouter, Depends
 
 from app.core.permissions import ensure_owner_or_admin, get_current_user_id
 from app.core.security import get_current_user_payload
 from app.schemas.quiz_attempt import QuizAttemptResponse, QuizAttemptStartResponse, QuizSubmit
+from app.services.draft_service import snapshot_drafts
 from app.services.enrollment_service import get_enrollment
 from app.services.quiz_grading_service import grade_quiz, start_attempt
 
 router = APIRouter(prefix="/attempts", tags=["Quiz Attempts"])
+logger = logging.getLogger(__name__)
 
 
 # Quiz chronométré : à appeler avant de répondre. L'heure limite est fixée par le serveur.
@@ -32,9 +36,18 @@ async def submit_quiz(
 ):
     ensure_owner_or_admin(await get_enrollment(enrollment_id), token)
 
-    return await grade_quiz(
+    result = await grade_quiz(
         user_id=user_id,
         quiz_id=quiz_id,
         enrollment_id=enrollment_id,
         submitted_answers=[answer.model_dump() for answer in payload.answers],
     )
+
+    # La démarche de l'élève est figée avec ses réponses, pour l'enseignant.
+    # Un échec ici ne doit jamais faire perdre la note : on le journalise seulement.
+    try:
+        await snapshot_drafts(user_id, quiz_id, result["id"])
+    except Exception:
+        logger.exception("Brouillons non figés pour la tentative %s", result["id"])
+
+    return result

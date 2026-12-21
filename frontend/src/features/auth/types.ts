@@ -1,12 +1,15 @@
+/** Connexion par e-mail OU par numéro de téléphone */
 export interface LoginDto {
-  email: string
+  email?: string
+  phone?: string
   password: string
 }
 
-/** Le rôle n'est jamais envoyé : le serveur impose "student". */
+/** Le rôle n'est jamais envoyé : le serveur impose "student". E-mail OU téléphone. */
 export interface RegisterDto {
   username: string
-  email: string
+  email?: string
+  phone?: string
   password: string
 }
 
@@ -14,6 +17,16 @@ export interface RegisterResponse {
   success: boolean
   message: string
   userId?: string | null
+  /** Inscription par téléphone : le compte s'ouvre avec le code reçu par SMS */
+  phoneVerificationRequired?: boolean
+  /** Numéro normalisé (+223…) */
+  phone?: string | null
+}
+
+export interface PhoneStartResponse {
+  success: boolean
+  message: string
+  phone?: string | null
 }
 
 export interface MessageResponse {

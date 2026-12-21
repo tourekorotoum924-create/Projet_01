@@ -109,7 +109,10 @@ async def start_setup(user_id: str, password: str) -> dict:
     await redis_client.set(f"2fa_setup:{user_id}", secret, ex=SETUP_TTL)
     return {
         "secret": secret,
-        "otpauth_uri": totp.otpauth_uri(secret, user["email"], settings.TWO_FACTOR_ISSUER),
+        # Nom affiché dans l'application d'authentification
+        "otpauth_uri": totp.otpauth_uri(
+            secret, user.get("email") or user.get("phone") or user["username"], settings.TWO_FACTOR_ISSUER
+        ),
     }
 
 
@@ -208,7 +211,12 @@ async def complete_challenge(challenge: str, code: str) -> dict:
     if not user.get("active", True):
         await redis_client.delete(key)
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account disabled")
-    await check_login_allowed(user["email"])  # 429 si trop d'échecs récents (mot de passe ou code)
+    # 429 si trop d'échecs récents (mot de passe ou code), sur chacun des identifiants du compte
+    from app.services.auth_service import login_keys
+
+    keys = login_keys(user)
+    for key in keys:
+        await check_login_allowed(key)
 
     if await check_second_factor(user, code):
         await redis_client.delete(key)
@@ -217,9 +225,8 @@ async def complete_challenge(challenge: str, code: str) -> dict:
 
     attempts = await redis_client.incr(f"{key}:attempts")
     await redis_client.expire(f"{key}:attempts", CHALLENGE_TTL)
-    await record_failed_login(
-        user["email"]
-    )  # compte bloqué 15 min après 5 échecs, comme pour le mot de passe
+    for key in keys:  # compte bloqué 15 min après 5 échecs, comme pour le mot de passe
+        await record_failed_login(key)
     if attempts >= CHALLENGE_ATTEMPTS:
         await redis_client.delete(key)
     raise _bad_code()

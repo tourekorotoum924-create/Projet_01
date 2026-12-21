@@ -12,6 +12,8 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    // three.js (chunk « scene », ~545 Ko) n'est chargé qu'à la demande par Hero3D : avertissement inutile
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         // Bibliothèques lourdes dans des fichiers séparés, mis en cache durablement

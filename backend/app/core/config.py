@@ -46,7 +46,13 @@ class Settings(BaseSettings):
     # URL publique du site (liens dans les e-mails) : https en production
     PUBLIC_URL: str = "http://localhost:5173"
 
-    # E-mail. Sans SMTP_HOST, les e-mails sont affichés dans les logs (développement seulement).
+    # E-mail. Fournisseur : "auto" = API Brevo si BREVO_API_KEY, sinon SMTP si SMTP_HOST, sinon
+    # rien ne part (en développement, l'e-mail est affiché dans les logs).
+    EMAIL_PROVIDER: Literal["auto", "brevo", "smtp", "log"] = "auto"
+    # Clé API Brevo (Paramètres > SMTP & API > onglet « Clés API ») : ce n'est PAS la clé SMTP.
+    BREVO_API_KEY: str | None = None
+    BREVO_API_URL: str = "https://api.brevo.com/v3/smtp/email"
+    # SMTP : utilisé si EMAIL_PROVIDER=smtp, ou en secours quand l'API Brevo échoue.
     SMTP_HOST: str | None = None
     SMTP_PORT: int = 587  # 465 = SSL, sinon STARTTLS
     SMTP_USER: str | None = None
@@ -58,6 +64,21 @@ class Settings(BaseSettings):
 
     # Messages du formulaire de contact : copie envoyée à cette adresse (facultatif)
     CONTACT_NOTIFY_EMAIL: str | None = None
+
+    # SMS (codes de vérification par téléphone). "auto" : Orange si ORANGE_SMS_CLIENT_ID est défini,
+    # sinon aucun envoi (en développement, le code est affiché dans les logs).
+    SMS_PROVIDER: Literal["auto", "orange", "log"] = "auto"
+    SMS_COUNTRY_CODE: str = "223"  # Mali
+    # API SMS d'Orange (developer.orange.com > My Apps) : identifiants de l'application
+    ORANGE_SMS_CLIENT_ID: str | None = None
+    ORANGE_SMS_CLIENT_SECRET: str | None = None
+    ORANGE_SMS_SENDER: str = "2230000"  # numéro d'envoi par défaut d'Orange Mali, sans le +
+    ORANGE_SMS_SENDER_NAME: str | None = (
+        None  # nom d'expéditeur approuvé par Orange (11 caractères max)
+    )
+    ORANGE_API_URL: str = "https://api.orange.com"
+    SMS_CODE_TTL_MINUTES: int = 10
+    SMS_DAILY_LIMIT: int = 300  # plafond de SMS par jour, tous numéros : protège le crédit SMS
 
     # Générateur d'exercices par IA (espace formateur). Sans clé : fonction désactivée (503).
     ANTHROPIC_API_KEY: str | None = None
@@ -151,6 +172,16 @@ class Settings(BaseSettings):
             problems.append("REDIS_PASSWORD est obligatoire")
         if not self.PUBLIC_URL.startswith("https://"):
             problems.append("PUBLIC_URL doit commencer par https:// (liens des e-mails)")
+        if self.EMAIL_PROVIDER == "brevo" and not self.BREVO_API_KEY:
+            problems.append("EMAIL_PROVIDER=brevo demande BREVO_API_KEY")
+        if self.EMAIL_PROVIDER == "smtp" and not self.SMTP_HOST:
+            problems.append("EMAIL_PROVIDER=smtp demande SMTP_HOST")
+        if self.SMS_PROVIDER == "orange" and not (
+            self.ORANGE_SMS_CLIENT_ID and self.ORANGE_SMS_CLIENT_SECRET
+        ):
+            problems.append(
+                "SMS_PROVIDER=orange demande ORANGE_SMS_CLIENT_ID et ORANGE_SMS_CLIENT_SECRET"
+            )
         if self.PAYMENT_WEBHOOK_SECRET and len(self.PAYMENT_WEBHOOK_SECRET) < 32:
             problems.append("PAYMENT_WEBHOOK_SECRET doit faire au moins 32 caractères")
         if problems:

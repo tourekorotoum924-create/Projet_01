@@ -91,7 +91,7 @@ async def get_user_payments(user_id: str) -> list[dict]:
 
 async def _notify_confirmed(user_id: str, label: str) -> None:
     user = await users_collection.find_one({"_id": oid(user_id, "user id")})
-    if not user:
+    if not user or not user.get("email"):  # compte sans e-mail : rien à envoyer
         return
     subject, text, html = payment_confirmed_email(user["username"], label, settings.PUBLIC_URL.rstrip("/"))
     await send_email(user["email"], subject, text, html)

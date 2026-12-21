@@ -1,6 +1,6 @@
 from fastapi import HTTPException, status
 
-from app.core.database import questions_collection, quizzes_collection
+from app.core.database import drafts_collection, questions_collection, quizzes_collection
 from app.schemas.question import QuestionCreate, QuestionUpdate
 from app.services.common import not_found, now, oid, serialize, to_list
 
@@ -76,6 +76,8 @@ async def update_question(question_id: str, data: QuestionUpdate) -> bool:
 
 async def delete_question(question_id: str) -> bool:
     result = await questions_collection.delete_one({"_id": oid(question_id, "question id")})
+    if result.deleted_count:
+        await drafts_collection.delete_many({"question_id": question_id})
     return result.deleted_count > 0
 
 

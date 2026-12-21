@@ -7,7 +7,8 @@ const VerifyEmailBanner = () => {
   const { user } = useCurrentUser()
   const [resend, { isLoading, isSuccess, isError }] = useResendVerificationMutation()
 
-  if (!user || user.isVerified) return null
+  // Compte créé avec un numéro de téléphone : pas d'adresse à confirmer
+  if (!user || !user.email || user.isVerified) return null
 
   return (
     <Alert.Root status="info" borderRadius="0">

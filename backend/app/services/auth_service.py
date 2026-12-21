@@ -1,6 +1,6 @@
 # app/services/auth_service.py
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from bson import ObjectId
@@ -39,6 +39,7 @@ from app.services.email_service import (
     verification_email,
 )
 from app.services.email_token_service import consume_token, create_token
+from app.services.sms_code_service import envoyer_code, reserver_envoi, verifier_code
 
 # =====================================================
 # HELPERS
@@ -62,11 +63,23 @@ def validate_object_id(value: str) -> ObjectId:
     return ObjectId(value)
 
 
+def login_keys(user: dict) -> list[str]:
+    """Identifiants de connexion du compte (pour le blocage après des échecs répétés)."""
+    return [k for k in (user.get("email"), user.get("phone")) if k] or [str(user["_id"])]
+
+
+async def reset_failed_logins(user: dict) -> None:
+    for key in login_keys(user):
+        await reset_failed_login(key)
+
+
 def serialize_user(user: dict, payload: dict | None = None) -> dict:
     return {
         "id": str(user["_id"]),
         "username": user["username"],
-        "email": user["email"],
+        "email": user.get("email"),
+        "phone": user.get("phone"),
+        "phone_pending": user.get("phone_pending"),
         "role": user.get("role", "student"),
         "roles": user.get("roles", []),
         "active": user.get("active", True),
@@ -89,7 +102,7 @@ def build_claims(user: dict, session_id: str, mfa: bool = False) -> dict:
     claims = {
         "sub": str(user["_id"]),
         "sid": session_id,
-        "email": user["email"],
+        "email": user.get("email"),
         "username": user["username"],
         "role": role,
         "roles": roles,
@@ -121,11 +134,19 @@ async def open_session(user: dict, mfa: bool = False) -> dict:
 
 
 async def register_user(data: RegisterSchema) -> dict:
-    email = normalize_email(data.email)
+    # Libère les noms d'utilisateur gardés par des inscriptions par téléphone jamais confirmées
+    await purge_unconfirmed_signups()
+    email = normalize_email(data.email) if data.email else None
+    phone = data.phone
+
+    if phone:
+        # Un numéro déjà vérifié par un autre compte ne peut pas être repris
+        if await users_collection.find_one({"phone": phone}, {"_id": 1}):
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Phone already exists")
+        await reserver_envoi(phone)  # 429 si un code vient d'être envoyé à ce numéro
 
     user = {
         "username": data.username.strip(),
-        "email": email,
         "password": await hash_password_async(data.password),
         # Le rôle n'est JAMAIS choisi par le client : l'administration le modifie ensuite
         "role": "student",
@@ -135,6 +156,12 @@ async def register_user(data: RegisterSchema) -> dict:
         "created_at": now(),
         "updated_at": None,
     }
+    if email:
+        user["email"] = email
+    if phone:
+        # Le numéro n'appartient au compte qu'après le code reçu par SMS
+        user["phone_pending"] = phone
+        user["phone_pending_signup"] = True
 
     try:
         result = await users_collection.insert_one(user)
@@ -148,12 +175,17 @@ async def register_user(data: RegisterSchema) -> dict:
         )
 
     # E-mail de confirmation, envoyé en arrière-plan : l'inscription n'attend pas le serveur SMTP
-    fire_and_forget(_send_verification(user))
+    if email:
+        fire_and_forget(_send_verification(user))
+    if phone:
+        await envoyer_code("verify", phone, str(result.inserted_id))
 
     return {
         "success": True,
         "message": "User registered successfully",
         "user_id": str(result.inserted_id),
+        "phone_verification_required": bool(phone),
+        "phone": phone,
     }
 
 
@@ -163,21 +195,34 @@ async def register_user(data: RegisterSchema) -> dict:
 
 
 async def login_user(data: LoginSchema) -> dict:
-    email = normalize_email(data.email)
+    # Identifiant : l'e-mail, ou le numéro de téléphone (seulement s'il a été vérifié)
+    identifier = normalize_email(data.email) if data.email else data.phone
+    query = {"email": identifier} if data.email else {"phone": identifier}
 
     # Blocage après 5 échecs : vérifié AVANT de calculer le hash
-    await check_login_allowed(email)
+    await check_login_allowed(identifier)
 
-    user = await users_collection.find_one({"email": email})
+    user = await users_collection.find_one(query)
+    pending = None
+    if not user and not data.email:
+        # Inscription par téléphone pas encore confirmée par le code SMS
+        pending = await users_collection.find_one(
+            {"phone_pending": identifier, "phone_pending_signup": True}
+        )
 
-    # Même coût de calcul que l'e-mail existe ou non
+    # Même coût de calcul que le compte existe ou non
+    candidate = user or pending
     password_ok = await verify_password_async(
         data.password,
-        user["password"] if user else DUMMY_PASSWORD_HASH,
+        candidate["password"] if candidate else DUMMY_PASSWORD_HASH,
     )
 
+    if pending and password_ok:
+        # Mot de passe correct : on peut dire qu'il reste à confirmer le numéro (le frontend propose le code)
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Phone not verified")
+
     if not user or not password_ok:
-        await record_failed_login(email)
+        await record_failed_login(identifier)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid credentials",
@@ -203,7 +248,7 @@ async def login_user(data: LoginSchema) -> dict:
             "tokens": None,
         }
 
-    await reset_failed_login(email)
+    await reset_failed_logins(user)
     tokens = await open_session(user)
     claims = decode_token(tokens["access_token"])
     return {
@@ -220,7 +265,7 @@ async def login_second_step(challenge: str, code: str) -> dict:
     from app.services.two_factor_service import complete_challenge
 
     user = await complete_challenge(challenge, code)
-    await reset_failed_login(user["email"])
+    await reset_failed_logins(user)
     tokens = await open_session(user, mfa=True)
     return {
         "success": True,
@@ -440,7 +485,7 @@ async def reset_password(token: str, new_password: str) -> dict:
         },
     )
     await revoke_user_sessions(user_id)  # toutes les sessions sont fermées
-    await reset_failed_login(user["email"])  # et un compte bloqué par des échecs se débloque
+    await reset_failed_logins(user)  # et un compte bloqué par des échecs se débloque
     return {"success": True, "message": "Password updated"}
 
 
@@ -470,8 +515,209 @@ async def resend_verification(user_id: str) -> dict:
     user = await users_collection.find_one({"_id": validate_object_id(user_id)})
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    if not user.get("email"):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No email address")
     if user.get("is_verified"):
         return {"success": True, "message": "Email already verified"}
 
     fire_and_forget(_send_verification(user))
     return {"success": True, "message": "Verification email sent"}
+
+
+# =====================================================
+# TÉLÉPHONE : CODES SMS
+# =====================================================
+
+SIGNUP_CODE_WINDOW_HOURS = 24
+UNCONFIRMED_SIGNUP_MAX_AGE_HOURS = 48
+
+
+async def purge_unconfirmed_signups() -> int:
+    """Inscriptions par téléphone jamais confirmées depuis 48 h : le compte est supprimé s'il n'a pas
+    d'e-mail (personne ne peut s'y connecter) ; sinon, seul le numéro en attente est retiré.
+    Appelée au démarrage et à chaque inscription (requête indexée, peu coûteuse)."""
+    cutoff = now() - timedelta(hours=UNCONFIRMED_SIGNUP_MAX_AGE_HOURS)
+    old = {"phone_pending_signup": True, "created_at": {"$lt": cutoff}}
+    deleted = await users_collection.delete_many(
+        {**old, "phone": {"$exists": False}, "email": {"$exists": False}}
+    )
+    await users_collection.update_many(
+        old, {"$unset": {"phone_pending": "", "phone_pending_signup": ""}}
+    )
+    return deleted.deleted_count
+
+
+INVALID_CODE = "Code incorrect ou expiré"
+GENERIC_PHONE_FORGOT = {
+    "success": True,
+    "message": "If an account uses this phone number, a code has been sent by SMS.",
+}
+
+
+def _phone_conflict() -> HTTPException:
+    return HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Phone already exists")
+
+
+async def _signup_pending(phone: str) -> dict | None:
+    """Compte créé avec ce numéro, pas encore confirmé, il y a moins de 24 h."""
+    user = await users_collection.find_one({"phone_pending": phone, "phone_pending_signup": True})
+    if not user:
+        return None
+    created = user.get("created_at")
+    if created and created.tzinfo is None:
+        created = created.replace(tzinfo=UTC)
+    if created and (now() - created).total_seconds() > SIGNUP_CODE_WINDOW_HOURS * 3600:
+        return None
+    return user
+
+
+async def _attach_phone(user: dict, phone: str) -> dict:
+    """Le numéro est confirmé : il devient un identifiant du compte."""
+    try:
+        await users_collection.update_one(
+            {"_id": user["_id"], "phone_pending": phone},
+            {
+                "$set": {"phone": phone, "phone_verified_at": now(), "updated_at": now()},
+                "$unset": {"phone_pending": "", "phone_pending_signup": ""},
+            },
+        )
+    except DuplicateKeyError:
+        # Un autre compte a confirmé ce numéro entre-temps
+        raise _phone_conflict()
+    return await users_collection.find_one({"_id": user["_id"]})
+
+
+async def resend_signup_code(phone: str) -> dict:
+    """Renvoie le code d'inscription. Même réponse que le numéro soit inscrit ou non."""
+    await reserver_envoi(phone)
+    user = await _signup_pending(phone)
+    if user:
+        await envoyer_code("verify", phone, str(user["_id"]))
+    return {
+        "success": True,
+        "message": "If this phone number is awaiting a code, a new one has been sent.",
+    }
+
+
+async def verify_signup_phone(phone: str, code: str) -> dict:
+    """Code reçu après l'inscription : le numéro est confirmé et la personne est connectée.
+
+    Réservé aux comptes qui viennent d'être créés avec ce numéro : un numéro ajouté plus tard
+    passe par confirm_phone (connecté), sinon un code reçu par erreur ouvrirait le compte."""
+    user_id = await verifier_code("verify", phone, code)
+    user = await _signup_pending(phone) if user_id else None
+    if not user or str(user["_id"]) != user_id:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=INVALID_CODE)
+
+    user = await _attach_phone(user, phone)
+    if not user.get("active", True):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account disabled")
+    tokens = await open_session(user)
+    return {
+        "success": True,
+        "message": "Phone verified",
+        "user": serialize_user(user, decode_token(tokens["access_token"])),
+        "tokens": tokens,
+    }
+
+
+async def forgot_password_phone(phone: str) -> dict:
+    # Quota vérifié AVANT la recherche : même réponse que le numéro existe ou non
+    await reserver_envoi(phone)
+    user = await users_collection.find_one({"phone": phone})
+    if user and user.get("active", True):
+        await envoyer_code("reset", phone, str(user["_id"]))
+    return GENERIC_PHONE_FORGOT
+
+
+async def reset_password_phone(phone: str, code: str, new_password: str) -> dict:
+    user_id = await verifier_code("reset", phone, code)
+    user = (
+        await users_collection.find_one({"_id": validate_object_id(user_id), "phone": phone})
+        if user_id
+        else None
+    )
+    if not user:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=INVALID_CODE)
+
+    await users_collection.update_one(
+        {"_id": user["_id"]},
+        {"$set": {"password": await hash_password_async(new_password), "updated_at": now()}},
+    )
+    await revoke_user_sessions(str(user["_id"]))  # toutes les sessions sont fermées
+    await reset_failed_logins(user)
+    return {"success": True, "message": "Password updated"}
+
+
+async def _user_with_password(user_id: str, password: str) -> dict:
+    user = await users_collection.find_one({"_id": validate_object_id(user_id)})
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    if not await verify_password_async(password, user["password"]):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect"
+        )
+    return user
+
+
+async def add_phone(user_id: str, phone: str, password: str) -> dict:
+    """Ajoute (ou remplace) le numéro d'un compte connecté : il ne compte qu'après le code."""
+    user = await _user_with_password(user_id, password)
+    if user.get("phone") == phone:
+        return {"success": True, "message": "Phone already verified", "phone": phone}
+    if await users_collection.find_one({"phone": phone, "_id": {"$ne": user["_id"]}}, {"_id": 1}):
+        raise _phone_conflict()
+    await reserver_envoi(phone)
+    await users_collection.update_one(
+        {"_id": user["_id"]},
+        {
+            "$set": {"phone_pending": phone, "updated_at": now()},
+            "$unset": {"phone_pending_signup": ""},
+        },
+    )
+    await envoyer_code("confirm", phone, str(user["_id"]))
+    return {"success": True, "message": "Code sent", "phone": phone}
+
+
+async def resend_phone_code(user_id: str) -> dict:
+    user = await users_collection.find_one({"_id": validate_object_id(user_id)})
+    phone = user.get("phone_pending") if user else None
+    if not phone:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="No phone awaiting a code"
+        )
+    await reserver_envoi(phone)
+    await envoyer_code("confirm", phone, user_id)
+    return {"success": True, "message": "Code sent", "phone": phone}
+
+
+async def confirm_phone(user_id: str, code: str) -> dict:
+    user = await users_collection.find_one({"_id": validate_object_id(user_id)})
+    phone = user.get("phone_pending") if user else None
+    if not phone or await verifier_code("confirm", phone, code) != user_id:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=INVALID_CODE)
+    await _attach_phone(user, phone)
+    return {"success": True, "message": "Phone verified", "phone": phone}
+
+
+async def remove_phone(user_id: str, password: str) -> dict:
+    user = await _user_with_password(user_id, password)
+    if not user.get("email"):
+        # Sans e-mail ni téléphone, plus aucun moyen de se connecter ni de récupérer le compte
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Add an email address before removing your phone",
+        )
+    await users_collection.update_one(
+        {"_id": user["_id"]},
+        {
+            "$unset": {
+                "phone": "",
+                "phone_verified_at": "",
+                "phone_pending": "",
+                "phone_pending_signup": "",
+            },
+            "$set": {"updated_at": now()},
+        },
+    )
+    return {"success": True, "message": "Phone removed"}

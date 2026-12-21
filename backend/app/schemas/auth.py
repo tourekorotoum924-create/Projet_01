@@ -2,7 +2,9 @@
 
 import re
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
+
+from app.core.phone import Telephone
 
 # ===================================
 # PASSWORD VALIDATOR
@@ -39,7 +41,9 @@ def validate_password_strength(password: str) -> str:
 
 class RegisterSchema(BaseModel):
     username: str = Field(..., min_length=3, max_length=50)
-    email: EmailStr
+    # Au moins l'un des deux : beaucoup d'élèves ont un téléphone mais pas d'adresse e-mail
+    email: EmailStr | None = None
+    phone: Telephone | None = None
     password: str
     # `role` supprimé : le client ne choisit jamais son rôle
 
@@ -48,6 +52,12 @@ class RegisterSchema(BaseModel):
     def validate_password(cls, value: str):
         return validate_password_strength(value)
 
+    @model_validator(mode="after")
+    def email_ou_telephone(self):
+        if not self.email and not self.phone:
+            raise ValueError("Indique une adresse e-mail ou un numéro de téléphone")
+        return self
+
 
 # ===================================
 # LOGIN
@@ -55,8 +65,16 @@ class RegisterSchema(BaseModel):
 
 
 class LoginSchema(BaseModel):
-    email: EmailStr
+    # Connexion par e-mail OU par numéro de téléphone (vérifié)
+    email: EmailStr | None = None
+    phone: Telephone | None = None
     password: str = Field(..., max_length=128)
+
+    @model_validator(mode="after")
+    def email_ou_telephone(self):
+        if not self.email and not self.phone:
+            raise ValueError("Indique une adresse e-mail ou un numéro de téléphone")
+        return self
 
 
 # ===================================
@@ -106,6 +124,53 @@ class VerifyEmailSchema(BaseModel):
     token: str = Field(..., min_length=20, max_length=200)
 
 
+# ===================================
+# TÉLÉPHONE ET CODES SMS
+# ===================================
+
+_CODE_SMS = Field(..., pattern=r"^\s*\d{6}\s*$")
+
+
+class PhoneSchema(BaseModel):
+    phone: Telephone
+
+
+class PhoneCodeSchema(BaseModel):
+    phone: Telephone
+    code: str = _CODE_SMS
+
+
+class PhoneResetSchema(BaseModel):
+    phone: Telephone
+    code: str = _CODE_SMS
+    password: str
+
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, value: str):
+        return validate_password_strength(value)
+
+
+class PhoneAddSchema(BaseModel):
+    phone: Telephone
+    # Une session volée ne suffit pas pour mettre son propre numéro sur le compte
+    password: str = Field(..., max_length=128)
+
+
+class SmsCodeSchema(BaseModel):
+    code: str = _CODE_SMS
+
+
+class PasswordConfirmSchema(BaseModel):
+    password: str = Field(..., max_length=128)
+
+
+class PhoneStartResponseSchema(BaseModel):
+    success: bool
+    message: str
+    phone: str | None = None  # numéro normalisé (+223…) à réutiliser pour l'étape du code
+
+
 class MessageResponseSchema(BaseModel):
     success: bool
     message: str
@@ -130,7 +195,9 @@ class TokenSchema(BaseModel):
 class SessionUserSchema(BaseModel):
     id: str
     username: str
-    email: EmailStr
+    email: EmailStr | None = None
+    phone: str | None = None  # numéro vérifié
+    phone_pending: str | None = None  # numéro ajouté, en attente du code
     role: str
     roles: list[str] = []
     active: bool = True
@@ -148,6 +215,9 @@ class AuthResponseSchema(BaseModel):
     success: bool
     message: str
     user_id: str | None = None
+    # Inscription avec un numéro : le compte s'ouvre après le code reçu par SMS
+    phone_verification_required: bool = False
+    phone: str | None = None
 
 
 class LoginResponseSchema(BaseModel):

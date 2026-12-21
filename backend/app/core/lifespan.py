@@ -16,6 +16,16 @@ async def lifespan(app: FastAPI):
     await ping_database()
     await ensure_indexes()
 
+    # Ménage : inscriptions par téléphone jamais confirmées (ne doit pas empêcher le démarrage)
+    from app.services.auth_service import purge_unconfirmed_signups
+
+    try:
+        removed = await purge_unconfirmed_signups()
+        if removed:
+            logger.info("%s inscription(s) par téléphone non confirmée(s) supprimée(s)", removed)
+    except Exception:
+        logger.exception("Nettoyage des inscriptions non confirmées impossible")
+
     try:
         await ping_redis()
     except Exception:

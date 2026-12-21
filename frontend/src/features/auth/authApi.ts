@@ -6,6 +6,7 @@ import type {
   LoginDto,
   LoginResult,
   MessageResponse,
+  PhoneStartResponse,
   RecoveryCodes,
   RegisterDto,
   RegisterResponse,
@@ -129,6 +130,54 @@ export const authApi = apiSlice.injectEndpoints({
       query: () => ({ url: "/auth/resend-verification", method: "POST" }),
     }),
 
+    // ---- Téléphone : inscription confirmée par le code SMS (ouvre la session)
+    verifySignupPhone: builder.mutation<LoginResult, { phone: string; code: string }>({
+      query: (body) => ({ url: "/auth/phone/verify", method: "POST", body }),
+      transformResponse: toLoginResult,
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled
+          if (data.user) dispatch(setUser(data.user))
+        } catch {
+          // L'erreur est exposée par le hook de la mutation
+        }
+      },
+      invalidatesTags: ["Auth"],
+    }),
+
+    resendSignupCode: builder.mutation<MessageResponse, { phone: string }>({
+      query: (body) => ({ url: "/auth/phone/resend-signup", method: "POST", body }),
+    }),
+
+    // Réponse volontairement identique que le numéro existe ou non
+    forgotPasswordPhone: builder.mutation<MessageResponse, { phone: string }>({
+      query: (body) => ({ url: "/auth/phone/forgot", method: "POST", body }),
+    }),
+
+    resetPasswordPhone: builder.mutation<MessageResponse, { phone: string; code: string; password: string }>({
+      query: (body) => ({ url: "/auth/phone/reset", method: "POST", body }),
+    }),
+
+    // ---- Numéro du compte connecté (page « Sécurité »)
+    addPhone: builder.mutation<PhoneStartResponse, { phone: string; password: string }>({
+      query: (body) => ({ url: "/auth/phone", method: "POST", body }),
+      invalidatesTags: ["Auth"],
+    }),
+
+    resendPhoneCode: builder.mutation<PhoneStartResponse, void>({
+      query: () => ({ url: "/auth/phone/resend", method: "POST" }),
+    }),
+
+    confirmPhone: builder.mutation<PhoneStartResponse, { code: string }>({
+      query: (body) => ({ url: "/auth/phone/confirm", method: "POST", body }),
+      invalidatesTags: ["Auth"],
+    }),
+
+    removePhone: builder.mutation<MessageResponse, { password: string }>({
+      query: (body) => ({ url: "/auth/phone/remove", method: "POST", body }),
+      invalidatesTags: ["Auth"],
+    }),
+
     logout: builder.mutation<void, void>({
       query: () => ({ url: "/auth/logout", method: "POST" }),
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
@@ -160,4 +209,12 @@ export const {
   useResetPasswordMutation,
   useVerifyEmailMutation,
   useResendVerificationMutation,
+  useVerifySignupPhoneMutation,
+  useResendSignupCodeMutation,
+  useForgotPasswordPhoneMutation,
+  useResetPasswordPhoneMutation,
+  useAddPhoneMutation,
+  useResendPhoneCodeMutation,
+  useConfirmPhoneMutation,
+  useRemovePhoneMutation,
 } = authApi

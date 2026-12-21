@@ -1,0 +1,92 @@
+import { useEffect, useRef, useState } from "react"
+import { Box, Button, Icon } from "@chakra-ui/react"
+import { LuSparkles } from "react-icons/lu"
+import { readDataSaver } from "../../../offline/dataSaver"
+import IllustrationMaths from "./IllustrationMaths"
+
+const webglDisponible = () => {
+  try {
+    const c = document.createElement("canvas")
+    return Boolean(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")))
+  } catch {
+    return false
+  }
+}
+
+const mouvementReduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+type Etat = "illustration" | "chargement" | "3d"
+
+/**
+ * Fond 3D de l'accueil. three.js (≈ 150 Ko compressés) n'est téléchargé que si c'est raisonnable :
+ * - économie de données activée : illustration légère, avec un bouton pour afficher la 3D ;
+ * - pas de WebGL : l'illustration reste ;
+ * - « réduire les animations » : une seule image fixe.
+ */
+const Hero3D = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [autorise, setAutorise] = useState(() => !readDataSaver())
+  const [etat, setEtat] = useState<Etat>("illustration")
+  const [possible] = useState(webglDisponible)
+
+  useEffect(() => {
+    if (!autorise || !possible || !canvasRef.current) return
+    let arreter: (() => void) | undefined
+    let annule = false
+    setEtat("chargement")
+    import("./scene")
+      .then(({ creerScene }) => {
+        if (annule || !canvasRef.current) return
+        arreter = creerScene(canvasRef.current, { immobile: mouvementReduit() }).arreter
+        setEtat("3d")
+      })
+      .catch(() => setEtat("illustration")) // hors ligne ou erreur : l'illustration suffit
+    return () => {
+      annule = true
+      arreter?.()
+    }
+  }, [autorise, possible])
+
+  return (
+    <Box position="absolute" inset="0" aria-hidden="true">
+      <Box
+        position="absolute"
+        inset="0"
+        opacity={etat === "3d" ? 0 : 1}
+        transition="opacity 0.8s ease"
+        pointerEvents="none"
+      >
+        <IllustrationMaths />
+      </Box>
+      <Box
+        asChild
+        position="absolute"
+        inset="0"
+        w="full"
+        h="full"
+        opacity={etat === "3d" ? 1 : 0}
+        transition="opacity 0.8s ease"
+      >
+        <canvas ref={canvasRef} />
+      </Box>
+      {!autorise && possible && (
+        <Button
+          position="absolute"
+          right={{ base: "3", md: "6" }}
+          top={{ base: "3", md: "auto" }}
+          bottom={{ base: "auto", md: "6" }}
+          zIndex="1"
+          size="xs"
+          variant="surface"
+          colorPalette="xp"
+          onClick={() => setAutorise(true)}
+          aria-hidden="false"
+        >
+          <Icon as={LuSparkles} /> Afficher l'animation 3D
+        </Button>
+      )}
+    </Box>
+  )
+}
+
+export default Hero3D

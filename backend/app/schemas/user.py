@@ -47,7 +47,9 @@ class UserResponse(BaseSchema):
 
     username: str
 
-    email: EmailStr
+    email: EmailStr | None = None
+
+    phone: str | None = None
 
     role: str
 

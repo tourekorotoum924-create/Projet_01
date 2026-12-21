@@ -131,6 +131,7 @@ const QuizPage = () => {
         <QuizPlayer
           // Réinitialise les réponses à chaque nouvelle tentative
           key={running?.data.attemptId ?? (result ? `done-${submission.requestId}` : "initial")}
+          quizId={quizId}
           questions={questions.data}
           isSubmitting={submission.isLoading}
           forceSubmit={timeIsUp}
