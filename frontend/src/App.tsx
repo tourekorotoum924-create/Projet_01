@@ -41,6 +41,8 @@ const ClassroomsPage = lazy(() => import("./features/classrooms/pages/Classrooms
 const ClassroomDashboardPage = lazy(() => import("./features/classrooms/pages/ClassroomDashboardPage"))
 const RemediationPage = lazy(() => import("./features/remediation/pages/RemediationPage"))
 const RemediationChapterPage = lazy(() => import("./features/remediation/pages/RemediationChapterPage"))
+const ParentsPage = lazy(() => import("./features/parents/pages/ParentsPage"))
+const ParentLinkPage = lazy(() => import("./features/parents/pages/ParentLinkPage"))
 
 const App = () => (
   <ErrorBoundary>
@@ -62,6 +64,10 @@ const App = () => (
           <Route path="courses" element={<CoursesPage />} />
           <Route path="courses/:courseId" element={<CourseDetailPage />} />
 
+          {/* Liens reçus par SMS par les parents (sans compte) */}
+          <Route path="p/o/:token" element={<ParentLinkPage action="confirm" />} />
+          <Route path="p/s/:token" element={<ParentLinkPage action="stop" />} />
+
           {/* Connecté */}
           <Route element={<RequireAuth />}>
             <Route path="my-learning" element={<MyEnrollmentsPage />} />
@@ -74,6 +80,7 @@ const App = () => (
             <Route path="classes" element={<MyClassroomsPage />} />
             <Route path="retravailler" element={<RemediationPage />} />
             <Route path="retravailler/:chapterId" element={<RemediationChapterPage />} />
+            <Route path="parents" element={<ParentsPage />} />
             {/* Tutoriels interactifs pas à pas (steppers d'arithmétique) */}
             <Route path="tutoriels" element={<TutorialsPage />} />
             {Object.entries(TUTORIAL_PAGES).map(([path, Page]) => (

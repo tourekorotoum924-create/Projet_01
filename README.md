@@ -235,6 +235,32 @@ API : `POST/GET /api/classrooms/`, `GET/PUT/DELETE /api/classrooms/{id}`, `POST 
 `POST /api/classrooms/join`, `GET /api/classrooms/mine`, `POST /api/classrooms/{id}/leave` (élève).
 Collections `classrooms` et `classroom_members` (index créés au démarrage).
 
+## Bilan de la semaine : SMS aux parents, e-mail aux enseignants
+
+**Parents** (page « Bilan aux parents », `/parents`) : l'élève saisit le numéro d'un parent ; le parent reçoit un SMS
+avec un lien `/p/o/<jeton>` et doit **cliquer pour accepter** (ouvrir le lien ne suffit pas : les aperçus de liens des
+messageries ne valident rien). Ensuite, chaque dimanche soir, un SMS court (alphabet GSM, 1 ou 2 SMS) :
+
+    Sira Mathlab - Bilan de Awa : 4 lecon(s), 2 quiz réussi(s) sur 3. Progression 62%. A revoir : Congruences. Arret : https://…/p/s/<jeton>
+
+Le lien d'arrêt marche sans compte. Un parent par élève ; un nouveau numéro invalide les anciens liens ; 3 invitations
+par élève et par jour au plus, et les limites SMS par numéro et par jour (`SMS_DAILY_LIMIT`) s'appliquent.
+Sans fournisseur SMS configuré (développement), le SMS est écrit dans les logs d'uvicorn et l'interface l'indique.
+
+**Enseignants** : un e-mail par classe ouverte et non vide (élèves à suivre, chapitres difficiles, lien vers le
+tableau de bord). Les comptes enseignants sans e-mail sont sautés.
+
+**Envoi** : `python -m scripts.send_weekly_reports` (`--dry-run` pour voir les messages sans rien envoyer,
+`--only parents|teachers`, `--force`, `--limit N`). Sans risque à relancer : un destinataire servi depuis moins de
+6 jours est sauté. À planifier **chaque dimanche à 18 h UTC** (heure du Mali) :
+
+- Render : *New → Cron Job*, même dépôt et mêmes variables d'environnement que l'API, dossier `backend`,
+  commande `python -m scripts.send_weekly_reports`, planning `0 18 * * 0`.
+- Serveur Docker : ligne de crontab `0 18 * * 0 cd /chemin/du/projet && docker compose exec -T api python -m scripts.send_weekly_reports`.
+
+Code : textes dans `backend/app/services/weekly_reports.py` (purs, testés), contacts dans `parent_service.py`,
+envoi dans `weekly_report_service.py` ; collection `parent_contacts`.
+
 ## Quiz chronométrés
 
 Si un quiz a une durée (`time_limit`, en minutes), l'étudiant clique d'abord sur « Commencer » : le serveur enregistre

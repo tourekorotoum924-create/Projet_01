@@ -40,7 +40,9 @@ contact_messages_collection = db["contact_messages"]
 drafts_collection = db["drafts"]  # brouillons des élèves
 classrooms_collection = db["classrooms"]
 classroom_members_collection = db["classroom_members"]  # une ligne par (classe, élève)
-remediation_collection = db["remediation_progress"]  # parcours de remédiation : un par (élève, chapitre)
+# Un parent par élève (bilan du dimanche) ; parcours de remédiation : un par (élève, chapitre)
+parent_contacts_collection = db["parent_contacts"]
+remediation_collection = db["remediation_progress"]
 
 
 async def ping_database():
@@ -116,6 +118,11 @@ async def ensure_indexes() -> None:
     await remediation_collection.create_index(
         [("user_id", ASCENDING), ("chapter_id", ASCENDING)], unique=True
     )
+
+    # Parents : un contact par élève ; le jeton des liens SMS est unique
+    await parent_contacts_collection.create_index("user_id", unique=True)
+    await parent_contacts_collection.create_index("token", unique=True)
+    await parent_contacts_collection.create_index("status")
 
     # Certificats et paiements
     await certificates_collection.create_index("certificate_number", unique=True)

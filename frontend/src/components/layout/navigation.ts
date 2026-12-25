@@ -8,6 +8,7 @@ import {
   LuInfo,
   LuLightbulb,
   LuMail,
+  LuMessageSquareText,
   LuNewspaper,
   LuPresentation,
   LuRotateCcw,
@@ -70,6 +71,8 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }:
       title: "Mon compte",
       items: [
         { to: "/payments", label: "Paiements", icon: LuWallet },
+        // Le bilan du dimanche concerne les élèves (et leurs parents)
+        ...(isInstructor ? [] : [{ to: "/parents", label: "Bilan aux parents", icon: LuMessageSquareText }]),
         { to: "/security", label: "Sécurité", icon: LuShieldCheck },
       ],
     })

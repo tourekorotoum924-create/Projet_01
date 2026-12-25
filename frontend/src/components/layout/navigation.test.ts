@@ -17,7 +17,7 @@ describe("bandeau latéral", () => {
 
   it("élève : ses espaces d'apprentissage et son compte, sans espace formateur", () => {
     const l = liens({ isAuthenticated: true, isInstructor: false, isAdmin: false })
-    for (const to of ["/my-learning", "/tutoriels", "/retravailler", "/progress", "/certificates", "/payments", "/security"]) {
+    for (const to of ["/my-learning", "/tutoriels", "/retravailler", "/parents", "/progress", "/certificates", "/payments", "/security"]) {
       expect(l).toContain(to)
     }
     expect(l).not.toContain("/studio")
