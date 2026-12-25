@@ -28,7 +28,8 @@ const resolvesToFile = (base) =>
     return existsSync(p) && statSync(p).isFile()
   })
 
-const importRe = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g
+// Mot « from » ou « import » isolé (pas dans une adresse comme "/mine/import", ni dans un nom comme importStudents)
+const importRe = /(?<![\w$./-])(?:from|import)\s*\(?\s*["']([^"']+)["']/g
 const missingFiles = new Map()
 const missingPackages = new Map()
 const add = (map, key, where) => map.set(key, [...(map.get(key) ?? []), where])
