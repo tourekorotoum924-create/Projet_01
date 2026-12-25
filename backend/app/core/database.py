@@ -43,6 +43,8 @@ classroom_members_collection = db["classroom_members"]  # une ligne par (classe,
 # Un parent par élève (bilan du dimanche) ; parcours de remédiation : un par (élève, chapitre)
 parent_contacts_collection = db["parent_contacts"]
 remediation_collection = db["remediation_progress"]
+organizations_collection = db["organizations"]  # écoles sous licence
+simulated_payments_collection = db["simulated_payments"]  # CinetPay simulé (développement)
 
 
 async def ping_database():
@@ -123,6 +125,10 @@ async def ensure_indexes() -> None:
     await parent_contacts_collection.create_index("user_id", unique=True)
     await parent_contacts_collection.create_index("token", unique=True)
     await parent_contacts_collection.create_index("status")
+
+    # Écoles : membres retrouvés par établissement
+    await users_collection.create_index("organization_id")
+    await classrooms_collection.create_index("organization_id")
 
     # Certificats et paiements
     await certificates_collection.create_index("certificate_number", unique=True)

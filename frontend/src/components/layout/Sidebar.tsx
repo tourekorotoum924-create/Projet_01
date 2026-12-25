@@ -237,9 +237,9 @@ const ContenuBandeau = ({
   onNavigate?: () => void
   onBasculer?: () => void
 }) => {
-  const { isAuthenticated, isInstructor, isAdmin } = useCurrentUser()
+  const { isAuthenticated, isInstructor, isAdmin, isDirector } = useCurrentUser()
   const { data: site } = useGetSiteSettingsQuery()
-  const sections = sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin })
+  const sections = sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin, isDirector })
 
   return (
     <Flex

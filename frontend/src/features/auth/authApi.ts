@@ -52,6 +52,27 @@ export const authApi = apiSlice.injectEndpoints({
       },
     }),
 
+    // Mot de passe provisoire (élève importé) : le remplacer, puis rouvrir la session avec un jeton à jour
+    choosePassword: builder.mutation<User | null, { oldPassword: string; newPassword: string }>({
+      async queryFn(body, _api, _extra, baseQuery) {
+        const changed = await baseQuery({ url: "/auth/change-password", method: "PUT", body })
+        if (changed.error) return { error: changed.error }
+        const refreshed = await baseQuery({ url: "/auth/refresh", method: "POST" })
+        if (refreshed.error) return { error: refreshed.error }
+        const session = await baseQuery("/auth/session")
+        if (session.error) return { error: session.error }
+        return { data: (session.data as SessionEnvelope).user }
+      },
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled
+          if (data) dispatch(setUser(data))
+        } catch {
+          // Affiché via ErrorAlert
+        }
+      },
+    }),
+
     // Si la double authentification est activée, `user` est null : il faut envoyer le code (loginTwoFactor)
     login: builder.mutation<LoginResult, LoginDto>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
@@ -196,6 +217,7 @@ export const authApi = apiSlice.injectEndpoints({
 
 export const {
   useGetMeQuery,
+  useChoosePasswordMutation,
   useLoginMutation,
   useLoginTwoFactorMutation,
   useGetTwoFactorStatusQuery,

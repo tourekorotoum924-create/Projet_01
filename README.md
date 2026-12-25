@@ -261,6 +261,42 @@ tableau de bord). Les comptes enseignants sans e-mail sont sautés.
 Code : textes dans `backend/app/services/weekly_reports.py` (purs, testés), contacts dans `parent_service.py`,
 envoi dans `weekly_report_service.py` ; collection `parent_contacts`.
 
+## Écoles sous licence et import des élèves (`/admin/ecoles`, `/ecole`)
+
+**Administrateur de la plateforme** (Administration → « Écoles et licences ») : crée l'école (nom, ville, **places
+élèves**, **date de fin de licence** incluse, **cours inclus**) puis nomme son directeur avec l'e-mail ou le téléphone
+d'un compte existant. Le directeur reçoit le rôle de formateur (il doit se reconnecter).
+
+**Directeur** (menu « Mon école ») :
+1. **Importer les élèves** : fichier CSV (Excel « Enregistrer sous » → CSV ; séparateur `;` ou `,` ; encodage UTF-8 ou
+   Windows-1252 reconnus). Colonnes : `Prénom ; Nom ; Classe` (obligatoires), `Téléphone de l'élève ; E-mail ;
+   Téléphone du parent` (facultatives). Un modèle est téléchargeable depuis la page.
+2. Le fichier est **contrôlé avant tout import** (rien n'est écrit) : lignes en erreur (numéro fixe ou invalide,
+   doublon, compte d'une autre école), comptes existants rattachés, places restantes. L'import est **tout ou rien**.
+3. À l'import, chaque nouvel élève reçoit un **identifiant** (`prenom.nom`, numéroté en cas d'homonyme) et un **mot de
+   passe provisoire** (ex. `Kalo-Mesu-47`), valable **30 jours**. La **fiche des identifiants** (CSV) est téléchargée :
+   à imprimer et distribuer. Réimporter le même fichier ne crée pas de doublon (élève retrouvé par téléphone, e-mail,
+   ou nom + prénom + classe).
+4. **Connexion des élèves importés** : bouton « Identifiant d'école » sur la page de connexion. À la première
+   connexion, l'élève **doit choisir son propre mot de passe** : le serveur refuse toute autre action tant que ce n'est
+   pas fait (`403 Password change required`). Provisoire expiré : le directeur clique « Nouveau mot de passe » sur la
+   ligne de l'élève (aussi pour une fiche perdue). La colonne « Compte » montre qui s'est déjà connecté.
+5. **Téléphone de l'élève** (facultatif) : il n'est **pas** un identifiant de connexion ; il reste « en attente » et
+   l'élève le confirme lui-même par code SMS (page Sécurité) s'il veut se connecter avec.
+6. **Téléphone du parent** (facultatif, peut être le même pour des frères et sœurs) : sert au bilan du dimanche.
+   Rien n'est envoyé à l'import ; le bouton « Envoyer les invitations par SMS » envoie **un SMS par numéro** (« Awa et
+   Issa souhaitent… »), et l'accord du parent vaut pour tous ses enfants. Chaque bilan garde son lien d'arrêt.
+7. **Ajouter des enseignants** (comptes existants) ; leurs nouvelles classes apparaissent dans « Mon école ».
+
+L'identifiant ne sert à se connecter que pour les comptes créés par une école (les pseudos des autres comptes sont
+visibles, par exemple dans le classement, et ne doivent pas servir d'identifiant).
+
+**Licence** : tant qu'elle court, les membres de l'école s'inscrivent **gratuitement** aux cours inclus
+(`via_licence`) ; à son expiration l'accès à ces cours s'arrête (402), comme un abonnement terminé. Retirer un membre
+garde son compte et ses résultats, mais lui retire l'accès de la licence.
+
+Code : `backend/app/services/organization_service.py`, `school_import.py` (lecture du CSV, pure), `licence.py`.
+
 ## Quiz chronométrés
 
 Si un quiz a une durée (`time_limit`, en minutes), l'étudiant clique d'abord sur « Commencer » : le serveur enregistre
@@ -336,7 +372,12 @@ et confirmation manuelle comme avant (le transfert reste aussi proposé à côt�
   le paiement est reconnu même si la notification arrive en retard ou se perd.
 - Chaque clic crée une nouvelle transaction CinetPay ; toutes restent rattachées au paiement.
 - CinetPay exige pour le franc CFA un **montant multiple de 5** : un prix comme 2 502 F est refusé (409).
-- Pour tester sans argent réel, voir le mode test de CinetPay dans son back-office avant de passer en production.
+- **Tester sans argent (développement)** : `CINETPAY_SIMULATION=true` dans `backend/.env`, sans aucune clé. « Payer en
+  ligne » ouvre alors une page de paiement factice (`/paiement-test/…`) avec trois boutons : paiement réussi, refusé, ou
+  laissé en attente. Tout le reste du parcours est le vrai (vérification, confirmation, ouverture de l'accès, retour sur
+  « Mes paiements »). Ce mode est refusé au démarrage en production. Tests automatiques :
+  `pytest tests/test_online_payment.py tests/test_payment_simulation.py`.
+- CinetPay ne fournit pas de numéro de test public : le premier vrai essai se fait avec un petit montant réel.
 
 **Renouvellement** : le mobile money ne permet pas le prélèvement automatique. `python -m scripts.send_renewal_reminders`
 prévient l'abonné `RENEWAL_REMINDER_DAYS` jours (3 par défaut) avant la fin, puis le jour où l'abonnement se termine,

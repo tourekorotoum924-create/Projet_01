@@ -13,7 +13,7 @@ from app.core.config import settings
 from app.core.database import parent_contacts_collection, users_collection
 from app.core.phone import masquer_telephone, normaliser_telephone
 from app.core.redis import redis_client
-from app.services.common import now, oid
+from app.services.common import now, oid, to_list
 from app.services.sms_code_service import _sous_le_plafond_global, reserver_envoi
 from app.services.sms_service import send_sms
 from app.services.weekly_reports import invite_sms
@@ -43,8 +43,21 @@ async def get_contact(user_id: str) -> dict | None:
 
 
 async def _student_name(user_id: str) -> str:
-    user = await users_collection.find_one({"_id": oid(user_id)}, {"username": 1})
-    return (user or {}).get("username", "Votre enfant")
+    user = await users_collection.find_one({"_id": oid(user_id)}, {"username": 1, "first_name": 1})
+    return (user or {}).get("first_name") or (user or {}).get("username", "Votre enfant")
+
+
+async def _family_names(doc: dict) -> str:
+    """Prénoms des enfants qui ont invité ce numéro (« Awa et Issa ») : un parent, une seule page."""
+    siblings = await to_list(
+        parent_contacts_collection.find(
+            {"phone": doc["phone"], "status": {"$ne": "stopped"}, "invited_at": {"$ne": None}},
+            {"user_id": 1},
+        )
+    )
+    ids = list(dict.fromkeys([doc["user_id"], *(c["user_id"] for c in siblings)]))
+    names = [await _student_name(i) for i in ids]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " et " + names[-1]
 
 
 async def _invite_quota(user_id: str) -> None:
@@ -137,16 +150,21 @@ async def _by_token(token: str) -> dict:
 async def public_info(token: str) -> dict:
     """Le prénom de l'élève et l'état de l'abonnement : rien d'autre n'est montré sans compte."""
     doc = await _by_token(token)
-    return {"student": await _student_name(doc["user_id"]), "status": doc["status"]}
+    return {"student": await _family_names(doc), "status": doc["status"]}
 
 
 async def confirm(token: str) -> dict:
+    """Le parent accepte : vaut pour tous ses enfants qui l'ont invité avec ce numéro (fratrie)."""
     doc = await _by_token(token)
     if doc["status"] != "active":
         await parent_contacts_collection.update_one(
             {"_id": doc["_id"]}, {"$set": {"status": "active", "confirmed_at": now()}}
         )
-    return {"student": await _student_name(doc["user_id"]), "status": "active"}
+    await parent_contacts_collection.update_many(
+        {"phone": doc["phone"], "status": "pending", "invited_at": {"$ne": None}},
+        {"$set": {"status": "active", "confirmed_at": now()}},
+    )
+    return {"student": await _family_names(doc), "status": "active"}
 
 
 async def stop(token: str) -> dict:

@@ -3,9 +3,11 @@ import {
   LuAward,
   LuBadgeCheck,
   LuBookOpen,
+  LuBuilding2,
   LuGraduationCap,
   LuHouse,
   LuInfo,
+  LuLandmark,
   LuLightbulb,
   LuMail,
   LuMessageSquareText,
@@ -39,10 +41,12 @@ interface Droits {
   isAuthenticated: boolean
   isInstructor: boolean
   isAdmin: boolean
+  /** direction d'une école sous licence */
+  isDirector?: boolean
 }
 
 /** Onglets du bandeau latéral selon le rôle : chaque fonctionnalité de la plateforme y a sa place. */
-export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }: Droits): NavSection[] {
+export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin, isDirector = false }: Droits): NavSection[] {
   const sections: NavSection[] = [
     {
       id: "apprendre",
@@ -85,6 +89,7 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }:
       items: [
         { to: "/studio", label: "Espace formateur", icon: LuPresentation },
         { to: "/enseigner/classes", label: "Classes et suivi", icon: LuSchool },
+        ...(isDirector ? [{ to: "/ecole", label: "Mon école", icon: LuBuilding2 }] : []),
       ],
     })
   }
@@ -96,6 +101,7 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }:
       items: [
         { to: "/admin/users", label: "Utilisateurs", icon: LuUsers },
         { to: "/admin/payments", label: "Paiements à confirmer", icon: LuBadgeCheck },
+        { to: "/admin/ecoles", label: "Écoles et licences", icon: LuLandmark },
         { to: "/admin/site", label: "Site", icon: LuSettings },
       ],
     })

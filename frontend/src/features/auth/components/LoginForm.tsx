@@ -3,7 +3,7 @@ import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom"
 import { Button, Field, Input, Link, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { useLoginMutation, useLoginTwoFactorMutation } from "../authApi"
-import { ChampTelephone, ChoixIdentifiant, garderChoix, lireChoix, type Identifiant } from "./PhoneFields"
+import { ChampTelephone, ChoixIdentifiant, garderChoix, lireConnexion, type Connexion } from "./PhoneFields"
 import { EtapeCodeInscription } from "./RegisterForm"
 
 const numeroNonConfirme = (error: unknown) =>
@@ -11,6 +11,11 @@ const numeroNonConfirme = (error: unknown) =>
   error !== null &&
   (error as { status?: number }).status === 403 &&
   (error as { data?: { detail?: string } }).data?.detail === "Phone not verified"
+
+const provisoireExpire = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  (error as { data?: { detail?: string } }).data?.detail === "Temporary password expired"
 
 /** Deuxième étape : code de l'application d'authentification, ou code de secours. */
 const TwoFactorStep = ({ challenge, onDone, onCancel }: { challenge: string; onDone: () => void; onCancel: () => void }) => {
@@ -58,8 +63,9 @@ const TwoFactorStep = ({ challenge, onDone, onCancel }: { challenge: string; onD
 }
 
 const LoginForm = () => {
-  const [choix, setChoix] = useState<Identifiant>(lireChoix)
+  const [choix, setChoix] = useState<Connexion>(lireConnexion)
   const [email, setEmail] = useState("")
+  const [username, setUsername] = useState("")
   const [phone, setPhone] = useState("")
   const [password, setPassword] = useState("")
   const [challenge, setChallenge] = useState<string | null>(null)
@@ -72,7 +78,9 @@ const LoginForm = () => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     try {
-      const result = await login(choix === "phone" ? { phone, password } : { email, password }).unwrap()
+      const body =
+        choix === "phone" ? { phone, password } : choix === "email" ? { email, password } : { username, password }
+      const result = await login(body).unwrap()
       garderChoix(choix)
       if (result.twoFactorRequired && result.challenge) {
         setChallenge(result.challenge)
@@ -113,12 +121,30 @@ const LoginForm = () => {
   return (
     <form onSubmit={handleSubmit}>
       <Stack gap="4">
-        <ErrorAlert error={numeroNonConfirme(error) ? undefined : error} title="Connexion impossible" />
+        {provisoireExpire(error) ? (
+          <Text color="red.600">
+            Ton mot de passe provisoire a expiré (30 jours). Demande à ton école de t'en donner un nouveau.
+          </Text>
+        ) : (
+          <ErrorAlert error={numeroNonConfirme(error) ? undefined : error} title="Connexion impossible" />
+        )}
 
-        <ChoixIdentifiant valeur={choix} onChange={setChoix} />
+        <ChoixIdentifiant valeur={choix} onChange={setChoix} avecIdentifiant />
 
         {choix === "phone" ? (
           <ChampTelephone valeur={phone} onChange={setPhone} aide=" " />
+        ) : choix === "username" ? (
+          <Field.Root required>
+            <Field.Label>Identifiant</Field.Label>
+            <Input
+              autoComplete="username"
+              autoCapitalize="none"
+              placeholder="prenom.nom"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+            <Field.HelperText>Celui de la fiche remise par ton école.</Field.HelperText>
+          </Field.Root>
         ) : (
           <Field.Root required>
             <Field.Label>Adresse e-mail</Field.Label>

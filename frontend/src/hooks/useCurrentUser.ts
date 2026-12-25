@@ -9,5 +9,6 @@ export function useCurrentUser() {
     isAuthenticated: user !== null,
     isAdmin: user?.role === "admin",
     isInstructor: user?.role === "instructor" || user?.role === "admin",
+    isDirector: user?.orgRole === "director",
   }
 }

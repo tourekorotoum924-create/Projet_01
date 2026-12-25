@@ -34,6 +34,11 @@ describe("bandeau latéral", () => {
     expect(l).toEqual(expect.arrayContaining(["/admin/users", "/admin/payments", "/admin/site"]))
   })
 
+  it("direction d'école : « Mon école » en plus de l'espace formateur", () => {
+    expect(liens({ isAuthenticated: true, isInstructor: true, isAdmin: false, isDirector: true })).toContain("/ecole")
+    expect(liens({ isAuthenticated: true, isInstructor: true, isAdmin: false })).not.toContain("/ecole")
+  })
+
   it("chaque onglet est unique", () => {
     const l = liens({ isAuthenticated: true, isInstructor: true, isAdmin: true })
     expect(new Set(l).size).toBe(l.length)

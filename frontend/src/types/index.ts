@@ -18,6 +18,12 @@ export interface User {
   twoFactorEnabled?: boolean
   /** administrateur connecté sans 2FA alors qu'elle est exigée : droits de formateur seulement */
   admin2faPending?: boolean
+  /** mot de passe provisoire (compte créé par une école) : à remplacer avant tout */
+  mustChangePassword?: boolean
+  /** école sous licence à laquelle appartient le compte */
+  organizationId?: string | null
+  /** rôle dans l'école : direction, enseignant ou élève */
+  orgRole?: "director" | "teacher" | "student" | null
   createdAt?: string | null
   updatedAt?: string | null
 }

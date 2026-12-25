@@ -18,7 +18,11 @@ from fastapi import HTTPException, status
 from pymongo.errors import DuplicateKeyError
 
 from app.core.config import settings
-from app.core.database import courses_collection, payments_collection
+from app.core.database import (
+    courses_collection,
+    payments_collection,
+    simulated_payments_collection,
+)
 from app.services import cinetpay
 from app.services.common import not_found, now, oid, serialize
 from app.services.payment_service import confirm_payment
@@ -168,3 +172,55 @@ async def sync_payment(payment_id: str, user_id: str) -> dict:
                 break
             payment = await payments_collection.find_one({"_id": payment["_id"]})
     return serialize(await payments_collection.find_one({"_id": payment["_id"]}))
+
+
+# --- Mode test (CINETPAY_SIMULATION, développement seulement) --------------------------------
+
+SIMULATED_RESULTS = {
+    "accept": cinetpay.ACCEPTED,
+    "refuse": cinetpay.REFUSED,
+    "wait": "WAITING_FOR_CUSTOMER",
+}
+
+
+async def _simulated(transaction_id: str, user_id: str) -> tuple[dict, dict]:
+    if not cinetpay.simulated():
+        raise _unavailable()
+    doc = await simulated_payments_collection.find_one({"transaction_id": transaction_id})
+    payment = await payments_collection.find_one({"provider_transactions": transaction_id})
+    if not doc or not payment or payment["user_id"] != user_id:
+        raise not_found("Payment")
+    return doc, payment
+
+
+def _return_path(return_url: str) -> str:
+    """Chemin relatif de retour (jamais une autre adresse) : /payments?paiement=<id>."""
+    path = (
+        "/" + return_url.split("://", 1)[-1].split("/", 1)[-1]
+        if "://" in return_url
+        else return_url
+    )
+    return path if path.startswith("/payments") else "/payments"
+
+
+async def simulation_info(transaction_id: str, user_id: str) -> dict:
+    doc, _ = await _simulated(transaction_id, user_id)
+    return {
+        "amount": doc["amount"],
+        "currency": settings.PAYMENT_CURRENCY,
+        "description": doc["description"],
+        "status": doc["status"],
+        "return_path": _return_path(doc["return_url"]),
+    }
+
+
+async def simulate_result(transaction_id: str, user_id: str, result: str) -> dict:
+    """Ce que ferait l'acheteur sur la page CinetPay, puis la notification de CinetPay."""
+    if result not in SIMULATED_RESULTS:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Résultat inconnu")
+    doc, payment = await _simulated(transaction_id, user_id)
+    await simulated_payments_collection.update_one(
+        {"_id": doc["_id"]}, {"$set": {"status": SIMULATED_RESULTS[result]}}
+    )
+    await _reconcile(payment, transaction_id)
+    return {"return_path": _return_path(doc["return_url"])}

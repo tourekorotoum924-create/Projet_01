@@ -79,13 +79,15 @@ async def send_parent_reports(
                 "Rapports parents : limite de %s SMS atteinte, reste pour la prochaine fois", limit
             )
             break
-        user = await users_collection.find_one({"_id": oid(contact["user_id"])}, {"username": 1})
+        user = await users_collection.find_one(
+            {"_id": oid(contact["user_id"])}, {"username": 1, "first_name": 1}
+        )
         stats = await student_week(contact["user_id"], since)
         if not user or not stats["enrolled"]:
             skipped += 1  # compte supprimé, ou aucun cours : rien à raconter
             continue
         message = weekly_sms(
-            student=user.get("username", ""),
+            student=user.get("first_name") or user.get("username", ""),
             stats=stats,
             stop_link=public_link("s", contact["token"]),
         )

@@ -29,9 +29,11 @@ def _cut(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 3].rstrip(" ,") + "..."
 
 
-def invite_sms(student: str, link: str) -> str:
+def invite_sms(student: str, link: str, plural: bool = False) -> str:
+    """« Awa souhaite… son bilan » ; pour une fratrie : « Awa et Issa souhaitent… leur bilan »."""
+    verb, their = ("souhaitent", "leur") if plural else ("souhaite", "son")
     return gsm_safe(
-        f"Sira Mathlab : {student} souhaite vous envoyer chaque dimanche son bilan de mathématiques. "
+        f"Sira Mathlab : {student} {verb} vous envoyer chaque dimanche {their} bilan de mathématiques. "
         f"Pour accepter : {link}"
     )
 

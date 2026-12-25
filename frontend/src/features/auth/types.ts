@@ -2,6 +2,8 @@
 export interface LoginDto {
   email?: string
   phone?: string
+  /** identifiant d'un élève importé par son école */
+  username?: string
   password: string
 }
 

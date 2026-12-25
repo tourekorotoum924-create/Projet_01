@@ -146,6 +146,19 @@ async def user_payments(user_id: str):
     return await get_user_payments(user_id)
 
 
+# Mode test (CINETPAY_SIMULATION, développement) : page de paiement factice, aucun argent
+@router.get("/simulation/{transaction_id}")
+async def simulation_info(transaction_id: str, user_id: str = Depends(get_current_user_id)):
+    return await online_payment_service.simulation_info(transaction_id, user_id)
+
+
+@router.post("/simulation/{transaction_id}/{result}")
+async def simulation_result(
+    transaction_id: str, result: str, user_id: str = Depends(get_current_user_id)
+):
+    return await online_payment_service.simulate_result(transaction_id, user_id, result)
+
+
 # Paiement en ligne : renvoie l'adresse de la page CinetPay où payer
 @router.post("/{payment_id}/online")
 async def pay_online(payment_id: str, user_id: str = Depends(get_current_user_id)):

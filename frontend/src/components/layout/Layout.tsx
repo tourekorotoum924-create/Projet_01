@@ -3,6 +3,7 @@ import { Alert, Box, Container, Flex, Link } from "@chakra-ui/react"
 import Footer from "./Footer"
 import { BarreMobile, Sidebar } from "./Sidebar"
 import VerifyEmailBanner from "./VerifyEmailBanner"
+import ChoosePasswordGate from "../../features/auth/components/ChoosePasswordGate"
 import { useGetMeQuery } from "../../features/auth/authApi"
 import { useCurrentUser } from "../../hooks/useCurrentUser"
 
@@ -49,13 +50,14 @@ const Layout = () => {
           </Alert.Root>
         )}
 
-        {accueil ? (
+        {accueil && !user?.mustChangePassword ? (
           <Box as="main" id="contenu" flex="1">
             <Outlet />
           </Box>
         ) : (
           <Container as="main" id="contenu" maxW="6xl" flex="1" py={{ base: "6", md: "10" }} px={{ base: "4", md: "8" }}>
-            <Outlet />
+            {/* Mot de passe provisoire d'un élève importé : à remplacer avant tout le reste */}
+            {user?.mustChangePassword ? <ChoosePasswordGate /> : <Outlet />}
           </Container>
         )}
         <Footer />

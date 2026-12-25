@@ -11,6 +11,7 @@ from fastapi import HTTPException, status
 from app.core.config import settings
 from app.core.database import subscriptions_collection
 from app.services.common import now
+from app.services.licence import licence_covers
 
 
 def subscriptions_enabled() -> bool:
@@ -43,17 +44,30 @@ async def extend_subscription(user_id: str) -> datetime:
 
     await subscriptions_collection.update_one(
         {"user_id": user_id},
-        {"$set": {"paid_until": new_until, "updated_at": now()}, "$setOnInsert": {"created_at": now()}},
+        {
+            "$set": {"paid_until": new_until, "updated_at": now()},
+            "$setOnInsert": {"created_at": now()},
+        },
         upsert=True,
     )
     return new_until
 
 
 async def ensure_access_valid(enrollment: dict, course: dict) -> None:
-    """Inscription obtenue par abonnement : 402 quand l'abonnement a expiré."""
+    """Inscription obtenue par abonnement ou par la licence d'une école : 402 quand l'accès a expiré."""
+    if (
+        enrollment.get("via_licence")
+        and course.get("price", 0) > 0
+        and not await licence_covers(str(enrollment["user_id"]), str(enrollment["course_id"]))
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="School licence expired"
+        )
     if (
         enrollment.get("via_subscription")
         and course.get("price", 0) > 0
         and not await has_active_subscription(str(enrollment["user_id"]))
     ):
-        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="Subscription expired")
+        raise HTTPException(
+            status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="Subscription expired"
+        )

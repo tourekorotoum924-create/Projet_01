@@ -102,6 +102,8 @@ class Settings(BaseSettings):
     CINETPAY_SITE_ID: str | None = None
     CINETPAY_SECRET_KEY: str | None = None
     CINETPAY_BASE_URL: str = "https://api-checkout.cinetpay.com/v2"
+    # Développement uniquement : CinetPay simulé (page de paiement factice, aucun argent). Refusé en production.
+    CINETPAY_SIMULATION: bool = False
     # Rappels de fin d'abonnement (scripts/send_renewal_reminders.py) : jours avant l'échéance
     RENEWAL_REMINDER_DAYS: int = 3
 
@@ -190,6 +192,8 @@ class Settings(BaseSettings):
             problems.append(
                 "SMS_PROVIDER=orange demande ORANGE_SMS_CLIENT_ID et ORANGE_SMS_CLIENT_SECRET"
             )
+        if self.CINETPAY_SIMULATION:
+            problems.append("CINETPAY_SIMULATION doit être désactivé en production")
         if (self.CINETPAY_API_KEY or self.CINETPAY_SITE_ID) and not (
             self.CINETPAY_API_KEY and self.CINETPAY_SITE_ID and self.CINETPAY_SECRET_KEY
         ):

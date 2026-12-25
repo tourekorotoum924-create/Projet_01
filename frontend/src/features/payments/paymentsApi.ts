@@ -46,6 +46,18 @@ export const paymentsApi = apiSlice.injectEndpoints({
       ],
     }),
 
+    // Mode test (CINETPAY_SIMULATION) : page de paiement factice
+    getSimulatedPayment: builder.query<
+      { amount: number; currency: string; description: string; status: string; returnPath: string },
+      string
+    >({
+      query: (transactionId) => `/payments/simulation/${transactionId}`,
+    }),
+    simulatePayment: builder.mutation<{ returnPath: string }, { transactionId: string; result: "accept" | "refuse" | "wait" }>({
+      query: ({ transactionId, result }) => ({ url: `/payments/simulation/${transactionId}/${result}`, method: "POST" }),
+      invalidatesTags: invalidatesList("Payment"),
+    }),
+
     // Administration : paiements à vérifier puis confirmer
     getPendingPayments: builder.query<PendingPayment[], void>({
       query: () => "/payments/pending",
@@ -81,4 +93,6 @@ export const {
   useSubscribeMutation,
   usePayOnlineMutation,
   useSyncPaymentMutation,
+  useGetSimulatedPaymentQuery,
+  useSimulatePaymentMutation,
 } = paymentsApi

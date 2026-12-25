@@ -16,6 +16,7 @@ import re
 import httpx
 
 from app.core.config import settings
+from app.core.database import simulated_payments_collection
 
 # Ordre de concaténation imposé par CinetPay pour le jeton x-token
 HMAC_FIELDS = (
@@ -47,8 +48,13 @@ class CinetPayError(Exception):
     """Réponse inattendue de CinetPay (identifiants faux, service indisponible...)."""
 
 
+def simulated() -> bool:
+    """Mode test : aucune requête vers CinetPay, page de paiement factice (/paiement-test/...)."""
+    return settings.CINETPAY_SIMULATION and not settings.is_production
+
+
 def enabled() -> bool:
-    return bool(settings.CINETPAY_API_KEY and settings.CINETPAY_SITE_ID)
+    return simulated() or bool(settings.CINETPAY_API_KEY and settings.CINETPAY_SITE_ID)
 
 
 def hmac_token(form: dict[str, str], secret: str) -> str:
@@ -91,6 +97,18 @@ async def init_payment(
     metadata: str,
 ) -> dict:
     """Renvoie {payment_url, payment_token}."""
+    if simulated():
+        await simulated_payments_collection.insert_one(
+            {
+                "transaction_id": transaction_id,
+                "amount": amount,
+                "description": clean_description(description),
+                "return_url": return_url,
+                "status": "WAITING_FOR_CUSTOMER",
+            }
+        )
+        url = f"{settings.PUBLIC_URL.rstrip('/')}/paiement-test/{transaction_id}"
+        return {"payment_url": url, "payment_token": "simulation"}
     data = await _post(
         "payment",
         {
@@ -118,6 +136,21 @@ async def init_payment(
 
 async def check_payment(transaction_id: str) -> dict:
     """Statut d'une transaction : {status, amount, operator_id, payment_method}. Statut UNKNOWN si inconnue."""
+    if simulated():
+        doc = await simulated_payments_collection.find_one({"transaction_id": transaction_id})
+        if not doc:
+            return {
+                "status": "UNKNOWN",
+                "amount": None,
+                "operator_id": None,
+                "payment_method": None,
+            }
+        return {
+            "status": doc["status"],
+            "amount": float(doc["amount"]),
+            "operator_id": f"TEST.{transaction_id[:8]}",
+            "payment_method": "SIMULATION",
+        }
     data = await _post(
         "payment/check",
         {

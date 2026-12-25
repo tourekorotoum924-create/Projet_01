@@ -43,6 +43,9 @@ const RemediationPage = lazy(() => import("./features/remediation/pages/Remediat
 const RemediationChapterPage = lazy(() => import("./features/remediation/pages/RemediationChapterPage"))
 const ParentsPage = lazy(() => import("./features/parents/pages/ParentsPage"))
 const ParentLinkPage = lazy(() => import("./features/parents/pages/ParentLinkPage"))
+const SimulatedCheckoutPage = lazy(() => import("./features/payments/pages/SimulatedCheckoutPage"))
+const SchoolPage = lazy(() => import("./features/schools/pages/SchoolPage"))
+const AdminSchoolsPage = lazy(() => import("./features/schools/pages/AdminSchoolsPage"))
 
 const App = () => (
   <ErrorBoundary>
@@ -81,6 +84,7 @@ const App = () => (
             <Route path="retravailler" element={<RemediationPage />} />
             <Route path="retravailler/:chapterId" element={<RemediationChapterPage />} />
             <Route path="parents" element={<ParentsPage />} />
+            <Route path="paiement-test/:transactionId" element={<SimulatedCheckoutPage />} />
             {/* Tutoriels interactifs pas à pas (steppers d'arithmétique) */}
             <Route path="tutoriels" element={<TutorialsPage />} />
             {Object.entries(TUTORIAL_PAGES).map(([path, Page]) => (
@@ -97,6 +101,7 @@ const App = () => (
             <Route path="studio/courses/:courseId/quizzes/:quizId/brouillons" element={<QuizDraftsPage />} />
             <Route path="enseigner/classes" element={<ClassroomsPage />} />
             <Route path="enseigner/classes/:classroomId" element={<ClassroomDashboardPage />} />
+            <Route path="ecole" element={<SchoolPage />} />
           </Route>
 
           {/* Administrateur */}
@@ -104,6 +109,7 @@ const App = () => (
             <Route path="admin/users" element={<UsersPage />} />
             <Route path="admin/payments" element={<AdminPaymentsPage />} />
             <Route path="admin/site" element={<AdminSitePage />} />
+            <Route path="admin/ecoles" element={<AdminSchoolsPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

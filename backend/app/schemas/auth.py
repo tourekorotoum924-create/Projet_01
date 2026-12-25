@@ -65,15 +65,16 @@ class RegisterSchema(BaseModel):
 
 
 class LoginSchema(BaseModel):
-    # Connexion par e-mail OU par numéro de téléphone (vérifié)
+    # Connexion par e-mail, par numéro de téléphone (vérifié), ou par identifiant (élèves importés par une école)
     email: EmailStr | None = None
     phone: Telephone | None = None
+    username: str | None = Field(default=None, min_length=3, max_length=50)
     password: str = Field(..., max_length=128)
 
     @model_validator(mode="after")
     def email_ou_telephone(self):
-        if not self.email and not self.phone:
-            raise ValueError("Indique une adresse e-mail ou un numéro de téléphone")
+        if not self.email and not self.phone and not self.username:
+            raise ValueError("Indique une adresse e-mail, un numéro de téléphone ou un identifiant")
         return self
 
 
@@ -204,6 +205,9 @@ class SessionUserSchema(BaseModel):
     is_verified: bool = False
     two_factor_enabled: bool = False
     admin_2fa_pending: bool = False
+    must_change_password: bool = False  # mot de passe provisoire : à changer avant tout
+    organization_id: str | None = None  # école sous licence
+    org_role: str | None = None  # director | teacher | student
 
 
 # ===================================

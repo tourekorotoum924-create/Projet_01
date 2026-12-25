@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from "react"
 import { Button, Field, HStack, Input, Text } from "@chakra-ui/react"
 
 export type Identifiant = "phone" | "email"
+/** Connexion : en plus, l'identifiant donné par l'école (élèves importés) */
+export type Connexion = Identifiant | "username"
 
 const CLE_CHOIX = "sira:identifiant"
 
@@ -14,7 +16,16 @@ export const lireChoix = (): Identifiant => {
   }
 }
 
-export const garderChoix = (choix: Identifiant) => {
+/** Dernier choix de connexion, identifiant d'école compris. */
+export const lireConnexion = (): Connexion => {
+  try {
+    return localStorage.getItem(CLE_CHOIX) === "username" ? "username" : lireChoix()
+  } catch {
+    return "phone"
+  }
+}
+
+export const garderChoix = (choix: Connexion) => {
   try {
     localStorage.setItem(CLE_CHOIX, choix)
   } catch {
@@ -29,13 +40,23 @@ export const formaterTelephone = (numero: string) => {
 }
 
 /** Choix « Téléphone » / « E-mail » au-dessus du champ. */
-export const ChoixIdentifiant = ({ valeur, onChange }: { valeur: Identifiant; onChange: (v: Identifiant) => void }) => (
-  <HStack gap="2" role="radiogroup" aria-label="Se connecter avec">
+export const ChoixIdentifiant = <T extends Connexion>({
+  valeur,
+  onChange,
+  avecIdentifiant = false,
+}: {
+  valeur: T
+  onChange: (v: T) => void
+  /** Connexion seulement : « Identifiant » (comptes créés par une école) */
+  avecIdentifiant?: boolean
+}) => (
+  <HStack gap="2" role="radiogroup" aria-label="Se connecter avec" wrap="wrap">
     {(
       [
         ["phone", "📱 Téléphone"],
         ["email", "✉️ E-mail"],
-      ] as const
+        ...(avecIdentifiant ? ([["username", "🏫 Identifiant d'école"]] as const) : []),
+      ] as [T, string][]
     ).map(([id, label]) => (
       <Button
         key={id}

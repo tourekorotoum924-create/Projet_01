@@ -85,6 +85,9 @@ def serialize_user(user: dict, payload: dict | None = None) -> dict:
         "active": user.get("active", True),
         "is_verified": user.get("is_verified", False),
         "two_factor_enabled": bool(user.get("totp_enabled")),
+        "must_change_password": bool(user.get("must_change_password")),
+        "organization_id": user.get("organization_id"),
+        "org_role": user.get("org_role"),
         # Administrateur connecté sans 2FA alors qu'elle est exigée : droits de formateur seulement
         "admin_2fa_pending": bool(payload and payload.get("admin_2fa_pending")),
     }
@@ -108,6 +111,10 @@ def build_claims(user: dict, session_id: str, mfa: bool = False) -> dict:
         "roles": roles,
         "mfa": mfa,
     }
+    if user.get("must_change_password"):
+        claims["pwd_change"] = (
+            True  # seul le changement de mot de passe est permis (voir security.py)
+        )
     if role == "admin" and settings.admin_2fa_required and not mfa:
         claims["role"] = "instructor"
         claims["roles"] = [r for r in roles if r != "admin"] or ["instructor"]
@@ -196,15 +203,23 @@ async def register_user(data: RegisterSchema) -> dict:
 
 async def login_user(data: LoginSchema) -> dict:
     # Identifiant : l'e-mail, ou le numéro de téléphone (seulement s'il a été vérifié)
-    identifier = normalize_email(data.email) if data.email else data.phone
-    query = {"email": identifier} if data.email else {"phone": identifier}
+    if data.email:
+        identifier = normalize_email(data.email)
+        query = {"email": identifier}
+    elif data.phone:
+        identifier = data.phone
+        query = {"phone": identifier}
+    else:
+        # Identifiant : seulement pour les comptes créés par une école (les pseudos des autres sont publics)
+        identifier = data.username.strip().lower()
+        query = {"username": identifier, "login_username": True}
 
     # Blocage après 5 échecs : vérifié AVANT de calculer le hash
     await check_login_allowed(identifier)
 
     user = await users_collection.find_one(query)
     pending = None
-    if not user and not data.email:
+    if not user and data.phone:
         # Inscription par téléphone pas encore confirmée par le code SMS
         pending = await users_collection.find_one(
             {"phone_pending": identifier, "phone_pending_signup": True}
@@ -233,6 +248,14 @@ async def login_user(data: LoginSchema) -> dict:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Account disabled",
+        )
+
+    # Mot de passe provisoire (import par une école) jamais remplacé : il expire au bout de 30 jours
+    expires = user.get("temp_password_expires_at")
+    if user.get("must_change_password") and expires and expires < now():
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Temporary password expired",
         )
 
     # Double authentification : mot de passe correct, mais la session ne s'ouvre qu'avec le code
@@ -377,7 +400,8 @@ async def change_password(
             "$set": {
                 "password": await hash_password_async(data.new_password),
                 "updated_at": now(),
-            }
+            },
+            "$unset": {"must_change_password": "", "temp_password_expires_at": ""},
         },
     )
 

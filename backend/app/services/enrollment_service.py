@@ -9,6 +9,7 @@ from app.core.database import (
     users_collection,
 )
 from app.services.common import not_found, now, oid, serialize, to_list
+from app.services.licence import licence_covers
 from app.services.subscription_service import has_active_subscription
 
 
@@ -26,6 +27,7 @@ async def enroll_user(user_id: str, course_id: str, *, skip_payment_check: bool 
 
     # Cours payant : achat confirmé du cours, OU abonnement mensuel actif (vérifié côté serveur)
     via_subscription = False
+    via_licence = False
     if course.get("price", 0) > 0 and not skip_payment_check:
         paid = await payments_collection.find_one(
             {
@@ -36,7 +38,9 @@ async def enroll_user(user_id: str, course_id: str, *, skip_payment_check: bool 
             }
         )
         if not paid:
-            if await has_active_subscription(user_id):
+            if await licence_covers(user_id, course_id):
+                via_licence = True  # licence de l'école : l'accès s'arrêtera avec elle
+            elif await has_active_subscription(user_id):
                 via_subscription = True  # l'accès s'arrêtera avec l'abonnement
             else:
                 raise HTTPException(
@@ -54,6 +58,7 @@ async def enroll_user(user_id: str, course_id: str, *, skip_payment_check: bool 
         "completed": False,
         "certificate_issued": False,
         "via_subscription": via_subscription,
+        "via_licence": via_licence,
         "final_score": None,
         "enrollment_date": now(),
         "completion_date": None,

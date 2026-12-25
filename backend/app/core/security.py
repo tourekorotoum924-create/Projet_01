@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import jwt
-from fastapi import Cookie, Depends, HTTPException, status
+from fastapi import Cookie, Depends, HTTPException, Request, status
 from fastapi.concurrency import run_in_threadpool
 from passlib.context import CryptContext
 
@@ -316,10 +316,21 @@ async def get_access_token_cookie(
     return access_token
 
 
+# Routes permises avec un mot de passe provisoire : le changer, lire sa session, se déconnecter
+PASSWORD_CHANGE_ALLOWED = ("/auth/change-password", "/auth/me", "/auth/logout")
+
+
 async def get_current_user_payload(
+    request: Request,
     token: str = Depends(get_access_token_cookie),
 ):
-    return await verify_access_token(token)
+    payload = await verify_access_token(token)
+    if payload.get("pwd_change") and not request.url.path.endswith(PASSWORD_CHANGE_ALLOWED):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Password change required",
+        )
+    return payload
 
 
 async def get_current_user_id(

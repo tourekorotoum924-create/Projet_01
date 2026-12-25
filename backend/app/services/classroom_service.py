@@ -126,6 +126,9 @@ async def _serialize(classroom: dict, *, with_code: bool = True) -> dict:
 async def create_classroom(data: ClassroomCreate, viewer: dict) -> dict:
     course_ids = await _checked_course_ids(data.course_ids, viewer)
     current = now()
+    me = await users_collection.find_one(
+        {"_id": oid(viewer["sub"])}, {"organization_id": 1, "org_role": 1}
+    )
     doc = {
         "name": data.name,
         "description": data.description,
@@ -135,6 +138,9 @@ async def create_classroom(data: ClassroomCreate, viewer: dict) -> dict:
         "created_at": current,
         "updated_at": current,
     }
+    # Classe d'une école : visible par la direction
+    if me and me.get("org_role") in ("director", "teacher") and me.get("organization_id"):
+        doc["organization_id"] = me["organization_id"]
     for _ in range(5):  # collision de code : très improbable, on retente
         doc["join_code"] = generate_code()
         try:
@@ -379,7 +385,8 @@ async def classroom_dashboard(classroom_id: str, viewer: dict) -> dict:
     # Chapitres à retravailler : identifiants -> titres, pour l'affichage
     for row in board["students"]:
         row["rework_chapters"] = [
-            {"chapter_id": ch, "chapter_title": module_titles.get(ch, "")} for ch in row["rework_chapters"]
+            {"chapter_id": ch, "chapter_title": module_titles.get(ch, "")}
+            for ch in row["rework_chapters"]
         ]
 
     stats = aggregate_course_stats(attempts, question_meta)
