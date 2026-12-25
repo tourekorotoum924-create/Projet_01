@@ -173,7 +173,7 @@ const ClassroomDashboardPage = () => {
         <Tile
           label="À suivre"
           value={String(s.struggling + s.inactive)}
-          hint={`${s.struggling} en difficulté · ${s.inactive} inactif(s) · ${s.notStarted} pas commencé`}
+          hint={`${s.struggling} en difficulté · ${s.inactive} inactif(s) · ${s.notStarted} pas commencé · ${s.toRework} en remédiation`}
         />
       </SimpleGrid>
 
@@ -208,6 +208,11 @@ const ClassroomDashboardPage = () => {
                             .filter((x) => x.enrolled)
                             .map((x) => `${courseTitle.get(x.courseId) ?? ""} ${x.progress} %`)
                             .join(" · ") || "aucun cours commencé"}
+                        </Text>
+                      )}
+                      {st.reworkChapters.length > 0 && (
+                        <Text fontSize="xs" color="orange.600">
+                          À retravailler : {st.reworkChapters.map((ch) => ch.chapterTitle).join(", ")}
                         </Text>
                       )}
                     </Table.Cell>

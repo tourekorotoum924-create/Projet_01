@@ -40,6 +40,7 @@ contact_messages_collection = db["contact_messages"]
 drafts_collection = db["drafts"]  # brouillons des élèves
 classrooms_collection = db["classrooms"]
 classroom_members_collection = db["classroom_members"]  # une ligne par (classe, élève)
+remediation_collection = db["remediation_progress"]  # parcours de remédiation : un par (élève, chapitre)
 
 
 async def ping_database():
@@ -109,6 +110,11 @@ async def ensure_indexes() -> None:
     await classroom_members_collection.create_index("user_id")
     await lesson_progress_collection.create_index(
         [("user_id", ASCENDING), ("course_id", ASCENDING)]
+    )
+
+    # Remédiation : une progression par (élève, chapitre)
+    await remediation_collection.create_index(
+        [("user_id", ASCENDING), ("chapter_id", ASCENDING)], unique=True
     )
 
     # Certificats et paiements

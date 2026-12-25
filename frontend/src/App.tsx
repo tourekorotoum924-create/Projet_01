@@ -39,6 +39,8 @@ const SecurityPage = lazy(() => import("./features/auth/pages/SecurityPage"))
 const MyClassroomsPage = lazy(() => import("./features/classrooms/pages/MyClassroomsPage"))
 const ClassroomsPage = lazy(() => import("./features/classrooms/pages/ClassroomsPage"))
 const ClassroomDashboardPage = lazy(() => import("./features/classrooms/pages/ClassroomDashboardPage"))
+const RemediationPage = lazy(() => import("./features/remediation/pages/RemediationPage"))
+const RemediationChapterPage = lazy(() => import("./features/remediation/pages/RemediationChapterPage"))
 
 const App = () => (
   <ErrorBoundary>
@@ -70,6 +72,8 @@ const App = () => (
             <Route path="payments" element={<PaymentsPage />} />
             <Route path="security" element={<SecurityPage />} />
             <Route path="classes" element={<MyClassroomsPage />} />
+            <Route path="retravailler" element={<RemediationPage />} />
+            <Route path="retravailler/:chapterId" element={<RemediationChapterPage />} />
             {/* Tutoriels interactifs pas à pas (steppers d'arithmétique) */}
             <Route path="tutoriels" element={<TutorialsPage />} />
             {Object.entries(TUTORIAL_PAGES).map(([path, Page]) => (

@@ -559,7 +559,28 @@ Docker publie ses ports en contournant `ufw` : seul le service `web` en publie (
 
 ## Suivi des erreurs par chapitre
 
-`GET /api/gamification/weak-points` : par chapitre, réponses, erreurs, taux d'erreur et questions encore fausses à la dernière tentative, avec les leçons à relire. Affiché dans « Ma progression » (section « À revoir »).
+`GET /api/gamification/weak-points` : par chapitre, réponses, erreurs, taux d'erreur et questions encore fausses à la dernière tentative, avec les leçons à relire. La page « Ma progression » affiche désormais les parcours de remédiation (ci-dessous).
+
+## Remédiation automatique (`/retravailler`)
+
+Un chapitre est **à retravailler** tant qu'au moins une de ses questions de quiz est fausse à la **dernière** réponse de
+l'élève. Rien à configurer : tout est recalculé à partir des tentatives. Chaque chapitre a son parcours en 4 étapes :
+
+1. **Relire la leçon** liée aux questions ratées (validée quand l'élève l'ouvre, ou « C'est fait »).
+2. **Revoir la méthode pas à pas** : les tutoriels cités par les lignes `Tutoriel : <chemin>` des leçons du chapitre
+   (3 au plus ; étape absente si le chapitre n'en a pas).
+3. **Refaire les questions ratées**, sans note : réponse vérifiée par le serveur une question à la fois (la bonne
+   réponse n'est jamais envoyée), explication après une bonne réponse ou deux essais ratés. Ne consomme **aucune**
+   tentative du quiz.
+4. **Repasser le quiz** (tentatives restantes affichées). Quand les questions ratées sont justes, le chapitre est
+   **consolidé** ; s'il est raté de nouveau plus tard, le parcours repart de zéro.
+
+Où l'élève le voit : menu « À retravailler », « Ma progression », et un bouton « Retravailler … » sous le résultat d'un
+quiz. L'enseignant voit, dans le tableau de bord de classe, les chapitres que chaque élève doit retravailler.
+
+API (élève connecté, ses propres données seulement) : `GET /api/remediation/`, `GET /api/remediation/{chapitre}`,
+`POST /api/remediation/{chapitre}/steps/{lesson|tutorial}`, `POST /api/remediation/{chapitre}/practice`.
+Règles pures dans `backend/app/services/remediation.py` ; progression dans la collection `remediation_progress`.
 
 ## Espace formateur (`/studio`)
 

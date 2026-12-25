@@ -374,7 +374,13 @@ async def classroom_dashboard(classroom_id: str, viewer: dict) -> dict:
         attempts=attempts,
         lesson_activity=activity,
         current=now(),
+        question_chapter={qid: meta["chapter_id"] for qid, meta in question_meta.items()},
     )
+    # Chapitres à retravailler : identifiants -> titres, pour l'affichage
+    for row in board["students"]:
+        row["rework_chapters"] = [
+            {"chapter_id": ch, "chapter_title": module_titles.get(ch, "")} for ch in row["rework_chapters"]
+        ]
 
     stats = aggregate_course_stats(attempts, question_meta)
     chapters = [

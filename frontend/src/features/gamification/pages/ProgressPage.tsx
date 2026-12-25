@@ -5,7 +5,7 @@ import PageLoader from "../../../components/common/PageLoader"
 import BadgeGrid from "../components/BadgeGrid"
 import LeaderboardCard from "../components/LeaderboardCard"
 import LevelCard from "../components/LevelCard"
-import WeakPointsCard from "../components/WeakPointsCard"
+import RemediationList from "../../remediation/components/RemediationList"
 import { useGetMyGamificationQuery } from "../gamificationApi"
 
 /** Tableau de bord de l'apprenant : niveau, points, badges et classement. */
@@ -44,9 +44,9 @@ const ProgressPage = () => {
 
       <Stack gap="3">
         <Heading as="h3" size="lg">
-          À revoir
+          À retravailler
         </Heading>
-        <WeakPointsCard />
+        <RemediationList limit={3} />
       </Stack>
 
       <Stack gap="3">

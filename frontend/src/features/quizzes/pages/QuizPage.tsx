@@ -8,6 +8,8 @@ import { useStartAttemptMutation, useSubmitAttemptMutation } from "../attemptsAp
 import QuizPlayer from "../components/QuizPlayer"
 import QuizTimer from "../components/QuizTimer"
 import { useGetQuestionsQuery, useGetQuizQuery } from "../quizzesApi"
+import { useGetRemediationQuery } from "../../remediation/remediationApi"
+import { planForQuiz } from "../../remediation/steps"
 import type { AttemptStart } from "../types"
 
 interface RunningAttempt {
@@ -27,6 +29,8 @@ const QuizPage = () => {
   const [timeIsUp, setTimeIsUp] = useState(false)
 
   const onExpire = useCallback(() => setTimeIsUp(true), [])
+  // Après une tentative avec des erreurs : le parcours de remédiation du chapitre (recalculé par le serveur)
+  const remediation = useGetRemediationQuery(undefined, { skip: !submission.data })
 
   if (quiz.isLoading || questions.isLoading || enrollments.isLoading) return <PageLoader />
   if (!quiz.data) return <ErrorAlert error={quiz.error} title="Quiz introuvable" />
@@ -100,6 +104,16 @@ const QuizPage = () => {
               Score : {result.score} / {result.maxScore} points ({result.percentage} %).
               {!result.passed && " Vous pouvez réessayer si des tentatives restent."}
             </Alert.Description>
+            {(() => {
+              const plan = planForQuiz(remediation.data?.chapters ?? [], quizId)
+              return plan ? (
+                <Button asChild size="sm" mt="3" colorPalette={result.passed ? "gray" : "orange"}>
+                  <RouterLink to={`/retravailler/${plan.chapterId}`}>
+                    Retravailler « {plan.chapterTitle} » ({plan.missedCount} question{plan.missedCount > 1 ? "s" : ""} à reprendre)
+                  </RouterLink>
+                </Button>
+              ) : null
+            })()}
           </Alert.Content>
         </Alert.Root>
       )}

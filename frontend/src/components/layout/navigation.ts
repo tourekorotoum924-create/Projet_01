@@ -10,6 +10,7 @@ import {
   LuMail,
   LuNewspaper,
   LuPresentation,
+  LuRotateCcw,
   LuSchool,
   LuSettings,
   LuShieldCheck,
@@ -52,6 +53,7 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }:
           ? [
               { to: "/my-learning", label: "Mon apprentissage", icon: LuGraduationCap },
               { to: "/tutoriels", label: "Tutoriels pas à pas", icon: LuLightbulb },
+              { to: "/retravailler", label: "À retravailler", icon: LuRotateCcw },
               { to: "/progress", label: "Ma progression", icon: LuTrophy },
               { to: "/certificates", label: "Mes attestations", icon: LuAward },
               // Les enseignants gèrent leurs classes depuis « Enseigner »

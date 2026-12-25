@@ -30,17 +30,34 @@ if [ ! -f "$BACKEND/.env" ]; then
   warn "  python -c \"import secrets; print(secrets.token_urlsafe(48))\""
 fi
 
-# 3. MongoDB + Redis en local (seulement si MONGO_URI pointe vers localhost, sinon Atlas est utilisé)
+# 3. MongoDB en local seulement si MONGO_URI pointe vers localhost (sinon Atlas est utilisé)
 MONGO_URI="$(grep -E '^MONGO_URI=' "$BACKEND/.env" | cut -d= -f2- || true)"
 if [[ "$MONGO_URI" == *localhost* || "$MONGO_URI" == *127.0.0.1* ]]; then
   if command -v docker >/dev/null 2>&1; then
-    info "MongoDB + Redis (docker-compose.dev.yml)"
-    docker compose -f "$ROOT/docker-compose.dev.yml" up -d
+    info "MongoDB (docker-compose.dev.yml)"
+    docker compose -f "$ROOT/docker-compose.dev.yml" up -d mongo
   else
-    warn "Docker introuvable : MongoDB et Redis doivent déjà tourner sur localhost"
+    warn "Docker introuvable : MongoDB doit déjà tourner sur localhost"
   fi
 else
   info "MONGO_URI distant (Atlas) : pas de MongoDB local"
+fi
+
+# 3 bis. Redis (sessions, limitation de débit) : toujours en local en développement
+REDIS_HOST="$(grep -E '^REDIS_HOST=' "$BACKEND/.env" | cut -d= -f2- || true)"
+REDIS_HOST="${REDIS_HOST:-localhost}"
+if [[ "$REDIS_HOST" == "localhost" || "$REDIS_HOST" == "127.0.0.1" ]]; then
+  if (exec 3<>/dev/tcp/127.0.0.1/6379) 2>/dev/null; then
+    info "Redis déjà démarré"
+  elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    info "Redis (docker-compose.dev.yml)"
+    docker compose -f "$ROOT/docker-compose.dev.yml" up -d redis
+  elif command -v redis-server >/dev/null 2>&1; then
+    info "Redis (redis-server local)"
+    redis-server --daemonize yes >/dev/null
+  else
+    warn "Redis introuvable : installe-le avec  sudo apt-get update && sudo apt-get install -y redis-server"
+  fi
 fi
 
 # 4. Dépendances (installées seulement si nécessaire)

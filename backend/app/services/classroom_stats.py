@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta
 
+from app.services.remediation import missed_by_chapter
 from app.services.studio_stats import mean
 
 INACTIVE_DAYS = 7  # sans activité depuis plus longtemps : l'élève décroche
@@ -42,6 +43,7 @@ def build_class_dashboard(
     attempts: list[dict],
     lesson_activity: dict[str, datetime],
     current: datetime,
+    question_chapter: dict[str, str] | None = None,
 ) -> dict:
     """
     students : [{user_id, username, joined_at}] (membres de la classe).
@@ -50,6 +52,7 @@ def build_class_dashboard(
       enrollment_date).
     attempts : tentatives CORRIGÉES de ces élèves aux quiz de ces cours (user_id, percentage, passed, submitted_at).
     lesson_activity : user_id -> date de la dernière leçon terminée dans ces cours.
+    question_chapter : question -> chapitre, pour lister les chapitres que chaque élève doit retravailler.
     Retourne {summary, students} ; les élèves à aider sont en tête.
     """
     by_user_enrollments: dict[str, dict[str, dict]] = {}
@@ -87,6 +90,8 @@ def build_class_dashboard(
             *(e.get("enrollment_date") for e in mine.values()),
         )
         started = bool(enrolled) or bool(tries)
+        ordered = sorted(tries, key=lambda a: a.get("submitted_at") or current)
+        rework = list(missed_by_chapter(ordered, question_chapter or {}))
         rows.append(
             {
                 "user_id": uid,
@@ -98,6 +103,7 @@ def build_class_dashboard(
                 "quizzes_passed": sum(1 for a in tries if a.get("passed")),
                 "average_quiz_score": average_quiz_score,
                 "last_activity": last_activity,
+                "rework_chapters": rework,
                 "status": student_status(
                     started=started,
                     average_quiz_score=average_quiz_score,
@@ -122,5 +128,6 @@ def build_class_dashboard(
         "struggling": sum(1 for r in rows if r["status"] == "struggling"),
         "inactive": sum(1 for r in rows if r["status"] == "inactive"),
         "not_started": sum(1 for r in rows if r["status"] == "not_started"),
+        "to_rework": sum(1 for r in rows if r["rework_chapters"]),
     }
     return {"summary": summary, "students": rows}

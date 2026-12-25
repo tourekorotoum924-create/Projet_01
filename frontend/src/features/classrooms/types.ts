@@ -61,6 +61,7 @@ export interface DashboardStudent {
   quizzesPassed: number
   averageQuizScore: number | null
   lastActivity: string | null
+  reworkChapters: { chapterId: string; chapterTitle: string }[]
   status: StudentStatus
 }
 
@@ -76,6 +77,7 @@ export interface ClassroomDashboard {
     struggling: number
     inactive: number
     notStarted: number
+    toRework: number
   }
   students: DashboardStudent[]
   chapters: {

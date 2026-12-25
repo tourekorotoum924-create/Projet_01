@@ -27,6 +27,8 @@ export const attemptsApi = apiSlice.injectEndpoints({
         ...invalidatesList("Enrollment"),
         ...invalidatesList("Certificate"),
         { type: "Gamification" as const, id: "ME" },
+        // Un quiz raté ouvre un parcours de remédiation ; un quiz réussi peut en clore un
+        { type: "Remediation" as const, id: "LIST" },
       ],
     }),
   }),
