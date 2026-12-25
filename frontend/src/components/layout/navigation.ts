@@ -10,10 +10,12 @@ import {
   LuMail,
   LuNewspaper,
   LuPresentation,
+  LuSchool,
   LuSettings,
   LuShieldCheck,
   LuTrophy,
   LuUsers,
+  LuUsersRound,
   LuWallet,
 } from "react-icons/lu"
 
@@ -52,6 +54,8 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }:
               { to: "/tutoriels", label: "Tutoriels pas à pas", icon: LuLightbulb },
               { to: "/progress", label: "Ma progression", icon: LuTrophy },
               { to: "/certificates", label: "Mes attestations", icon: LuAward },
+              // Les enseignants gèrent leurs classes depuis « Enseigner »
+              ...(isInstructor ? [] : [{ to: "/classes", label: "Mes classes", icon: LuUsersRound }]),
             ]
           : []),
       ],
@@ -73,7 +77,10 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin }:
     sections.push({
       id: "enseigner",
       title: "Enseigner",
-      items: [{ to: "/studio", label: "Espace formateur", icon: LuPresentation }],
+      items: [
+        { to: "/studio", label: "Espace formateur", icon: LuPresentation },
+        { to: "/enseigner/classes", label: "Classes et suivi", icon: LuSchool },
+      ],
     })
   }
 

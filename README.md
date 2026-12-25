@@ -44,13 +44,74 @@ sans réglage supplémentaire.
 
 ## Développement
 
+### Démarrage rapide (une commande)
+
 ```bash
-docker compose -f docker-compose.dev.yml up -d          # MongoDB + Redis
+cd /workspaces/Projet_01          # ou la racine du dépôt
+chmod +x scripts/start_dev.sh     # une seule fois
+./scripts/start_dev.sh
+```
+
+Le script :
+
+1. libère les ports 8000 et 5173 si un ancien serveur tourne encore (erreur `Address already in use`) ;
+2. crée `backend/.env` depuis `.env.example` **seulement s'il n'existe pas** (il n'écrase jamais ton `.env`) ;
+3. démarre MongoDB + Redis avec Docker si `MONGO_URI` pointe vers `localhost` (sinon il utilise Atlas) ;
+4. installe les dépendances Python, et npm au premier lancement ;
+5. lance l'API (http://localhost:8000/api/docs) et le frontend (http://localhost:5173, proxy `/api`).
+
+**Ctrl+C** arrête les deux serveurs et libère les ports. Dans Codespaces, les URL sont dans l'onglet **Ports**.
+
+### Premier lancement : configuration
+
+```bash
+cd backend
+cp -n .env.example .env                                   # -n : n'écrase pas un .env existant
+python -c "import secrets; print(secrets.token_urlsafe(48))"   # à coller dans JWT_SECRET_KEY
+```
+
+Dans `backend/.env`, vérifie au minimum :
+
+| Variable | Exemple | Rôle |
+|---|---|---|
+| `MONGO_URI` | `mongodb://localhost:27017` ou l'URI Atlas | connexion à la base |
+| `DATABASE_NAME` | `mathlabDB` | nom de la base |
+| `JWT_SECRET_KEY` | valeur aléatoire de 48 caractères ou plus | signature des sessions |
+| `REDIS_HOST` | `localhost` | sessions et limitation de débit |
+
+Ne lance jamais `cp .env.example .env` sur un `.env` déjà rempli : tes valeurs seraient perdues.
+
+### Premier lancement : comptes
+
+```bash
+cd backend
+python -m scripts.create_admin admin@exemple.com admin          # premier administrateur (mot de passe masqué)
+python -m scripts.set_role prof@exemple.com instructor          # donner le rôle formateur à un compte inscrit
+python -m scripts.set_password admin@exemple.com                # mot de passe oublié (saisie masquée)
+python -m scripts.seed_arithmetique prof@exemple.com --publish  # charger le cours d'arithmétique
+```
+
+Pendant la saisie d'un mot de passe, rien ne s'affiche : c'est normal, tape-le puis Entrée.
+Après un changement de rôle, la personne doit se reconnecter.
+
+### Démarrage manuel (sans le script)
+
+```bash
+docker compose -f docker-compose.dev.yml up -d          # MongoDB + Redis (si base locale)
 cd backend && pip install -r requirements-dev.txt
-cp .env.example .env                                    # puis éditer
+cp -n .env.example .env                                 # puis éditer
 uvicorn app.main:app --reload                           # http://localhost:8000/api/docs
 cd ../frontend && npm ci && npm run dev                 # http://localhost:5173 (proxy /api)
 ```
+
+### Dépannage
+
+| Erreur | Cause | Solution |
+|---|---|---|
+| `[Errno 98] Address already in use` | un ancien uvicorn tourne encore | `kill -9 $(lsof -t -i :8000)` ou relancer le script |
+| `Could not import module "main"` | mauvais chemin d'application | `uvicorn app.main:app --reload`, depuis `backend/` |
+| `401` sur `/api/auth/login` | mauvais mot de passe ou compte absent | `python -m scripts.set_password <email>` |
+| Pas de bouton « Nouveau cours » | le compte n'est pas formateur | `python -m scripts.set_role <email> instructor`, puis se reconnecter |
 
 Tests : `./scripts/test_all.sh` lance tout (imports, lint, pytest, API réelle, frontend, build) ;
 `cd backend && pytest` (MongoDB et Redis doivent tourner) · `cd frontend && npm test` pour une partie seulement.
@@ -149,6 +210,30 @@ Réservé aux formateurs et aux administrateurs (lien « Espace formateur » dan
    côté serveur (`features/studio/validation.ts`, testé dans `validation.test.ts`).
 
 Les modules et les leçons ne se modifient pas après création (le backend n'expose que création et suppression).
+
+## Classes et tableau de bord enseignant (`/enseigner/classes`)
+
+Un enseignant (formateur ou administrateur) regroupe ses élèves en **classes** et suit leur progression.
+
+1. **Classes et suivi** → **Nouvelle classe** : nom, description, cours suivis (ses cours, ou des cours publiés du catalogue).
+2. Il donne aux élèves le **code d'invitation** (6 caractères, par exemple `KYS-XQF`, sans 0/O ni 1/I/L).
+   **Nouveau code** invalide l'ancien ; une classe **archivée** n'accepte plus personne.
+3. L'élève ouvre **Mes classes** (`/classes`), saisit le code, puis s'inscrit aux cours de la classe comme
+   d'habitude. Rejoindre une classe ne donne **aucun accès gratuit** : un cours payant reste payant.
+4. Le **tableau de bord** de la classe montre, pour les seuls élèves de la classe :
+   - un statut par élève, ceux à aider en premier : **En difficulté** (moyenne aux quiz sous 50 %),
+     **Inactif** (rien depuis 7 jours), **Pas commencé** (inscrit à aucun cours de la classe), **Régulier** ;
+   - progression, quiz réussis / passés, moyenne, dernière activité ;
+   - la réussite par chapitre et les questions les plus ratées, avec un lien vers la leçon.
+
+L'enseignant peut retirer un élève ; l'élève peut quitter la classe. Supprimer une classe ne touche ni aux
+inscriptions ni aux résultats des élèves. Seuils dans `backend/app/services/classroom_stats.py`
+(`INACTIVE_DAYS`, `STRUGGLING_SCORE`).
+
+API : `POST/GET /api/classrooms/`, `GET/PUT/DELETE /api/classrooms/{id}`, `POST /api/classrooms/{id}/code`,
+`DELETE /api/classrooms/{id}/students/{user_id}`, `GET /api/classrooms/{id}/dashboard` (enseignant) ;
+`POST /api/classrooms/join`, `GET /api/classrooms/mine`, `POST /api/classrooms/{id}/leave` (élève).
+Collections `classrooms` et `classroom_members` (index créés au démarrage).
 
 ## Quiz chronométrés
 

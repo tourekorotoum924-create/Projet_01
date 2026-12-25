@@ -38,6 +38,8 @@ blog_posts_collection = db["blog_posts"]
 testimonials_collection = db["testimonials"]
 contact_messages_collection = db["contact_messages"]
 drafts_collection = db["drafts"]  # brouillons des élèves
+classrooms_collection = db["classrooms"]
+classroom_members_collection = db["classroom_members"]  # une ligne par (classe, élève)
 
 
 async def ping_database():
@@ -97,6 +99,17 @@ async def ensure_indexes() -> None:
         [("user_id", ASCENDING), ("question_id", ASCENDING), ("attempt_id", ASCENDING)], unique=True
     )
     await drafts_collection.create_index([("quiz_id", ASCENDING), ("user_id", ASCENDING)])
+
+    # Classes : code d'invitation unique ; un élève n'est membre qu'une fois d'une classe
+    await classrooms_collection.create_index("join_code", unique=True)
+    await classrooms_collection.create_index("teacher_id")
+    await classroom_members_collection.create_index(
+        [("classroom_id", ASCENDING), ("user_id", ASCENDING)], unique=True
+    )
+    await classroom_members_collection.create_index("user_id")
+    await lesson_progress_collection.create_index(
+        [("user_id", ASCENDING), ("course_id", ASCENDING)]
+    )
 
     # Certificats et paiements
     await certificates_collection.create_index("certificate_number", unique=True)

@@ -36,6 +36,9 @@ const QuizEditorPage = lazy(() => import("./features/studio/pages/QuizEditorPage
 const QuizDraftsPage = lazy(() => import("./features/drafts/pages/QuizDraftsPage"))
 const TutorialsPage = lazy(() => import("./features/tutorials/pages/TutorialsPage"))
 const SecurityPage = lazy(() => import("./features/auth/pages/SecurityPage"))
+const MyClassroomsPage = lazy(() => import("./features/classrooms/pages/MyClassroomsPage"))
+const ClassroomsPage = lazy(() => import("./features/classrooms/pages/ClassroomsPage"))
+const ClassroomDashboardPage = lazy(() => import("./features/classrooms/pages/ClassroomDashboardPage"))
 
 const App = () => (
   <ErrorBoundary>
@@ -66,6 +69,7 @@ const App = () => (
             <Route path="progress" element={<ProgressPage />} />
             <Route path="payments" element={<PaymentsPage />} />
             <Route path="security" element={<SecurityPage />} />
+            <Route path="classes" element={<MyClassroomsPage />} />
             {/* Tutoriels interactifs pas à pas (steppers d'arithmétique) */}
             <Route path="tutoriels" element={<TutorialsPage />} />
             {Object.entries(TUTORIAL_PAGES).map(([path, Page]) => (
@@ -80,6 +84,8 @@ const App = () => (
             <Route path="studio/courses/:courseId/analytics" element={<CourseAnalyticsPage />} />
             <Route path="studio/courses/:courseId/quizzes/:quizId" element={<QuizEditorPage />} />
             <Route path="studio/courses/:courseId/quizzes/:quizId/brouillons" element={<QuizDraftsPage />} />
+            <Route path="enseigner/classes" element={<ClassroomsPage />} />
+            <Route path="enseigner/classes/:classroomId" element={<ClassroomDashboardPage />} />
           </Route>
 
           {/* Administrateur */}

@@ -13,6 +13,7 @@ export const TAG_TYPES = [
   "Gamification",
   "Site",
   "Draft",
+  "Classroom",
 ] as const
 
 export type TagType = (typeof TAG_TYPES)[number]

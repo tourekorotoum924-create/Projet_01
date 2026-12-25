@@ -21,12 +21,16 @@ describe("bandeau latéral", () => {
       expect(l).toContain(to)
     }
     expect(l).not.toContain("/studio")
+    expect(l).toContain("/classes")
+    expect(l).not.toContain("/enseigner/classes")
     expect(l.some((to) => to.startsWith("/admin"))).toBe(false)
   })
 
   it("administrateur : tout, y compris l'administration", () => {
     const l = liens({ isAuthenticated: true, isInstructor: true, isAdmin: true })
     expect(l).toContain("/studio")
+    expect(l).toContain("/enseigner/classes")
+    expect(l).not.toContain("/classes")
     expect(l).toEqual(expect.arrayContaining(["/admin/users", "/admin/payments", "/admin/site"]))
   })
 
