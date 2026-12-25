@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react"
 import { Alert, Button, Field, HStack, Input, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { formatPrice } from "../../../utils/format"
-import { useDeclarePaymentMutation, useGetPaymentMethodsQuery } from "../paymentsApi"
+import { useDeclarePaymentMutation, useGetPaymentMethodsQuery, usePayOnlineMutation } from "../paymentsApi"
 import type { Payment } from "../types"
 
 /**
@@ -12,6 +12,8 @@ import type { Payment } from "../types"
 const PaymentInstructions = ({ payment }: { payment: Payment }) => {
   const { data } = useGetPaymentMethodsQuery()
   const [declare, { isLoading, error }] = useDeclarePaymentMutation()
+  const [payOnline, online] = usePayOnlineMutation()
+  const [manual, setManual] = useState(false)
   const [reference, setReference] = useState("")
   const [phone, setPhone] = useState("")
 
@@ -28,6 +30,35 @@ const PaymentInstructions = ({ payment }: { payment: Payment }) => {
           </Alert.Description>
         </Alert.Content>
       </Alert.Root>
+    )
+  }
+
+  const goOnline = async () => {
+    try {
+      const { paymentUrl } = await payOnline(payment.id).unwrap()
+      window.location.assign(paymentUrl) // page de paiement CinetPay, puis retour sur « Mes paiements »
+    } catch {
+      // Affiché via ErrorAlert
+    }
+  }
+
+  // Paiement en ligne disponible : c'est le chemin principal, le transfert manuel reste possible
+  if (data?.online && !manual) {
+    return (
+      <Stack gap="2" borderWidth="1px" borderRadius="md" p="3" bg="bg.subtle">
+        <ErrorAlert error={online.error} title="Paiement en ligne impossible" />
+        {payment.providerStatus === "WAITING_FOR_CUSTOMER" && (
+          <Text fontSize="sm">Paiement commencé : validez-le sur votre téléphone, puis revenez sur cette page.</Text>
+        )}
+        <HStack gap="3" wrap="wrap">
+          <Button size="sm" loading={online.isLoading} onClick={goOnline}>
+            Payer {formatPrice(payment.amount, currency)} en ligne (Orange Money, Moov)
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => setManual(true)}>
+            Payer par transfert et déclarer la référence
+          </Button>
+        </HStack>
+      </Stack>
     )
   }
 

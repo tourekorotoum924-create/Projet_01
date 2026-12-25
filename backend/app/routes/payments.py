@@ -1,3 +1,6 @@
+import json
+from urllib.parse import parse_qs
+
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 
 from app.core.config import settings
@@ -12,6 +15,7 @@ from app.schemas.payment import (
     PaymentWebhook,
     SubscriptionPaymentCreate,
 )
+from app.services import cinetpay, online_payment_service
 from app.services.course_service import get_course
 from app.services.mobile_money import available_methods, verify_signature
 from app.services.payment_service import (
@@ -68,7 +72,38 @@ async def subscribe(
 # Moyens de paiement proposés (numéros marchands inclus) : l'acheteur sait où envoyer l'argent
 @router.get("/methods", response_model=PaymentMethods)
 async def methods(_: str = Depends(get_current_user_id)):
-    return {"currency": settings.PAYMENT_CURRENCY, "methods": available_methods()}
+    return {
+        "currency": settings.PAYMENT_CURRENCY,
+        "methods": available_methods(),
+        "online": cinetpay.enabled(),
+    }
+
+
+# Notification de CinetPay (formulaire, en-tête x-token). GET : CinetPay vérifie que l'adresse répond.
+@router.get("/cinetpay/notify")
+async def cinetpay_ping():
+    return {"ok": True}
+
+
+@router.post("/cinetpay/notify")
+async def cinetpay_notify(request: Request, x_token: str | None = Header(default=None)):
+    body = await request.body()
+    if request.headers.get("content-type", "").startswith("application/json"):
+        try:
+            raw = json.loads(body or b"{}")
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="Invalid payload") from exc
+        form = (
+            {str(k): "" if v is None else str(v) for k, v in raw.items()}
+            if isinstance(raw, dict)
+            else {}
+        )
+    else:
+        form = {
+            k: v[0]
+            for k, v in parse_qs(body.decode("utf-8", "replace"), keep_blank_values=True).items()
+        }
+    return await online_payment_service.handle_notification(form, x_token)
 
 
 # Notification d'un prestataire de paiement, signée en HMAC-SHA256 (en-tête X-Signature)
@@ -109,6 +144,18 @@ async def my_payments(user_id: str = Depends(get_current_user_id)):
 )
 async def user_payments(user_id: str):
     return await get_user_payments(user_id)
+
+
+# Paiement en ligne : renvoie l'adresse de la page CinetPay où payer
+@router.post("/{payment_id}/online")
+async def pay_online(payment_id: str, user_id: str = Depends(get_current_user_id)):
+    return await online_payment_service.start_online_payment(payment_id, user_id)
+
+
+# Retour de CinetPay : demande le statut réel de la transaction (le navigateur n'est jamais cru)
+@router.post("/{payment_id}/sync", response_model=PaymentResponse)
+async def sync(payment_id: str, user_id: str = Depends(get_current_user_id)):
+    return await online_payment_service.sync_payment(payment_id, user_id)
 
 
 # L'acheteur déclare sa référence de transfert (reçue par SMS) et son numéro

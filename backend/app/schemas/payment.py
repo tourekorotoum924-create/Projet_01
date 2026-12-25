@@ -34,6 +34,7 @@ class PaymentMethodInfo(BaseSchema):
 class PaymentMethods(BaseSchema):
     currency: str
     methods: list[PaymentMethodInfo]
+    online: bool = False  # paiement en ligne (CinetPay) disponible
 
 
 class PaymentResponse(BaseSchema):
@@ -48,6 +49,8 @@ class PaymentResponse(BaseSchema):
     reference: str | None = None
     payer_phone: str | None = None
     declared_at: datetime | None = None
+    provider: str | None = None
+    provider_status: str | None = None
 
 
 class PaymentAdminResponse(PaymentResponse):

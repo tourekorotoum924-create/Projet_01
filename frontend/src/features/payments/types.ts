@@ -13,6 +13,8 @@ export interface Payment {
   reference?: string | null
   payerPhone?: string | null
   declaredAt?: string | null
+  provider?: string | null
+  providerStatus?: string | null
 }
 
 /** Vue administrateur d'un paiement en attente. */
@@ -32,6 +34,8 @@ export interface PaymentMethodInfo {
 export interface PaymentMethods {
   currency: string
   methods: PaymentMethodInfo[]
+  /** Paiement en ligne (CinetPay) disponible */
+  online: boolean
 }
 
 export interface DeclarePaymentDto {

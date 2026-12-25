@@ -1,4 +1,6 @@
-import { Badge, Flex, Heading, Stack, Text } from "@chakra-ui/react"
+import { useEffect, useRef } from "react"
+import { useSearchParams } from "react-router-dom"
+import { Alert, Badge, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react"
 import CourseTitle from "../../../components/common/CourseTitle"
 import EmptyState from "../../../components/common/EmptyState"
 import ErrorAlert from "../../../components/common/ErrorAlert"
@@ -6,7 +8,7 @@ import PageLoader from "../../../components/common/PageLoader"
 import { formatDate, formatPrice } from "../../../utils/format"
 import PaymentInstructions from "../components/PaymentInstructions"
 import SubscriptionCard from "../components/SubscriptionCard"
-import { useGetMyPaymentsQuery } from "../paymentsApi"
+import { useGetMyPaymentsQuery, useSyncPaymentMutation } from "../paymentsApi"
 import { PAYMENT_METHODS } from "../types"
 
 const STATUS: Record<string, { label: string; color: string }> = {
@@ -22,6 +24,17 @@ const methodLabel = (method: string) =>
 
 const PaymentsPage = () => {
   const { data: payments, isLoading, error } = useGetMyPaymentsQuery()
+  // Retour de la page CinetPay : /payments?paiement=<id> -> le serveur vérifie la transaction
+  const [params] = useSearchParams()
+  const returned = params.get("paiement")
+  const [sync, synced] = useSyncPaymentMutation()
+  const done = useRef(false)
+  useEffect(() => {
+    if (returned && !done.current) {
+      done.current = true
+      sync(returned)
+    }
+  }, [returned, sync])
 
   if (isLoading) return <PageLoader />
 
@@ -30,6 +43,30 @@ const PaymentsPage = () => {
       <Heading as="h2" size="2xl">
         Mes paiements
       </Heading>
+
+      {returned && (synced.isLoading || synced.data || synced.error) && (
+        <Alert.Root
+          status={synced.data?.status === "paid" ? "success" : synced.error ? "error" : "info"}
+        >
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Description>
+              {synced.isLoading && "Vérification du paiement…"}
+              {synced.data?.status === "paid" && "Paiement confirmé : votre accès est ouvert. Merci !"}
+              {synced.data?.status === "pending" &&
+                (synced.data.providerStatus === "REFUSED"
+                  ? "Le paiement a été refusé ou annulé. Vous pouvez réessayer."
+                  : "Paiement pas encore confirmé. Si vous avez validé sur votre téléphone, vérifiez dans un instant.")}
+              {synced.error && "Vérification impossible pour le moment."}
+            </Alert.Description>
+            {synced.data?.status === "pending" && synced.data.providerStatus !== "REFUSED" && (
+              <Button size="xs" mt="2" variant="outline" loading={synced.isLoading} onClick={() => sync(returned)}>
+                Vérifier à nouveau
+              </Button>
+            )}
+          </Alert.Content>
+        </Alert.Root>
+      )}
 
       <SubscriptionCard />
 

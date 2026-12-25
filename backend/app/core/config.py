@@ -96,6 +96,14 @@ class Settings(BaseSettings):
     MOOV_MONEY_NUMBER: str | None = None
     # Secret partagé avec un prestataire pour signer ses notifications (webhook). Vide = webhook désactivé.
     PAYMENT_WEBHOOK_SECRET: str | None = None
+    # Paiement en ligne via CinetPay (Orange Money, Moov, carte) : actif quand clé API et site_id sont définis.
+    # Identifiants dans le back-office CinetPay (Intégrations) ; la clé secrète vérifie les notifications.
+    CINETPAY_API_KEY: str | None = None
+    CINETPAY_SITE_ID: str | None = None
+    CINETPAY_SECRET_KEY: str | None = None
+    CINETPAY_BASE_URL: str = "https://api-checkout.cinetpay.com/v2"
+    # Rappels de fin d'abonnement (scripts/send_renewal_reminders.py) : jours avant l'échéance
+    RENEWAL_REMINDER_DAYS: int = 3
 
     # Quiz chronométrés : marge pour la latence réseau
     QUIZ_TIME_GRACE_SECONDS: int = 15
@@ -181,6 +189,12 @@ class Settings(BaseSettings):
         ):
             problems.append(
                 "SMS_PROVIDER=orange demande ORANGE_SMS_CLIENT_ID et ORANGE_SMS_CLIENT_SECRET"
+            )
+        if (self.CINETPAY_API_KEY or self.CINETPAY_SITE_ID) and not (
+            self.CINETPAY_API_KEY and self.CINETPAY_SITE_ID and self.CINETPAY_SECRET_KEY
+        ):
+            problems.append(
+                "CinetPay demande CINETPAY_API_KEY, CINETPAY_SITE_ID et CINETPAY_SECRET_KEY ensemble"
             )
         if self.PAYMENT_WEBHOOK_SECRET and len(self.PAYMENT_WEBHOOK_SECRET) < 32:
             problems.append("PAYMENT_WEBHOOK_SECRET doit faire au moins 32 caractères")

@@ -31,6 +31,21 @@ export const paymentsApi = apiSlice.injectEndpoints({
       invalidatesTags: invalidatesList("Payment"),
     }),
 
+    // Paiement en ligne : adresse de la page CinetPay où payer (redirection)
+    payOnline: builder.mutation<{ paymentUrl: string }, string>({
+      query: (id) => ({ url: `/payments/${id}/online`, method: "POST" }),
+    }),
+
+    // Retour de CinetPay : le serveur demande le statut réel de la transaction
+    syncPayment: builder.mutation<Payment, string>({
+      query: (id) => ({ url: `/payments/${id}/sync`, method: "POST" }),
+      invalidatesTags: [
+        ...invalidatesList("Payment"),
+        ...invalidatesList("Enrollment"),
+        ...providesOne("Payment", "SUBSCRIPTION"),
+      ],
+    }),
+
     // Administration : paiements à vérifier puis confirmer
     getPendingPayments: builder.query<PendingPayment[], void>({
       query: () => "/payments/pending",
@@ -64,4 +79,6 @@ export const {
   useConfirmPaymentMutation,
   useGetSubscriptionQuery,
   useSubscribeMutation,
+  usePayOnlineMutation,
+  useSyncPaymentMutation,
 } = paymentsApi

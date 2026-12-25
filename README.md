@@ -322,6 +322,27 @@ Avec un agrégateur de paiement (confirmation automatique) : définis `PAYMENT_W
 Le corps est du JSON `{"transaction_id": "...", "status": "success" | "failed", "amount": 5000}` ; l'en-tête `X-Signature` contient le HMAC-SHA256 hexadécimal du corps brut avec ce secret. Signature fausse : 401 ; montant différent de celui attendu : 409 ; rejeu : sans effet.
 **Ce format est générique** : chaque prestataire a ses propres champs et son propre mode de signature. Il faut adapter `PaymentWebhook` et `verify_signature` à la documentation du prestataire retenu (je n'en ai pas la spécification).
 
+## Paiement en ligne (CinetPay) et rappels de renouvellement
+
+**Paiement en ligne** : avec `CINETPAY_API_KEY`, `CINETPAY_SITE_ID` et `CINETPAY_SECRET_KEY` (back-office CinetPay >
+Intégrations), chaque paiement en attente affiche « Payer en ligne (Orange Money, Moov) ». L'acheteur paie sur la page
+CinetPay puis revient sur « Mes paiements » ; l'accès s'ouvre tout seul. Sans ces variables, rien ne change : transfert
+et confirmation manuelle comme avant (le transfert reste aussi proposé à côté du paiement en ligne).
+
+- Notification : CinetPay appelle `POST /api/payments/cinetpay/notify` (formulaire + en-tête `x-token`, HMAC-SHA256
+  vérifié avec la clé secrète). Le statut n'est **jamais** lu dans la notification ni dans le navigateur : il est
+  demandé à l'API de vérification de CinetPay (`/v2/payment/check`), puis le montant est comparé au montant attendu.
+- Au retour (`/payments?paiement=<id>`), la page appelle `POST /api/payments/{id}/sync`, qui fait la même vérification :
+  le paiement est reconnu même si la notification arrive en retard ou se perd.
+- Chaque clic crée une nouvelle transaction CinetPay ; toutes restent rattachées au paiement.
+- CinetPay exige pour le franc CFA un **montant multiple de 5** : un prix comme 2 502 F est refusé (409).
+- Pour tester sans argent réel, voir le mode test de CinetPay dans son back-office avant de passer en production.
+
+**Renouvellement** : le mobile money ne permet pas le prélèvement automatique. `python -m scripts.send_renewal_reminders`
+prévient l'abonné `RENEWAL_REMINDER_DAYS` jours (3 par défaut) avant la fin, puis le jour où l'abonnement se termine,
+par SMS (numéro vérifié) ou sinon par e-mail, avec le lien vers « Mes paiements ». Un rappel par échéance ; à planifier
+chaque jour (Render : Cron Job `0 9 * * *`). `--dry-run` affiche sans envoyer.
+
 ## Paiements : confirmation manuelle
 
 Sans prestataire en ligne, `POST /api/payments/` crée un paiement « pending » (montant lu dans le prix du cours).

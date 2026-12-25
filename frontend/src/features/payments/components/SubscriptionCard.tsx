@@ -2,13 +2,14 @@ import { useState } from "react"
 import { Alert, Badge, Button, Heading, HStack, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { formatDate, formatPrice } from "../../../utils/format"
-import { useGetSubscriptionQuery, useSubscribeMutation } from "../paymentsApi"
+import { useGetPaymentMethodsQuery, useGetSubscriptionQuery, useSubscribeMutation } from "../paymentsApi"
 import MethodSelect from "./MethodSelect"
 
 const SubscriptionCard = () => {
   const { data: subscription } = useGetSubscriptionQuery()
   const [subscribe, { isLoading, isSuccess, error }] = useSubscribeMutation()
   const [method, setMethod] = useState<string>("")
+  const { data: methods } = useGetPaymentMethodsQuery()
 
   // Abonnement désactivé côté serveur : rien à proposer
   if (!subscription?.enabled) return null
@@ -39,7 +40,9 @@ const SubscriptionCard = () => {
           <Alert.Indicator />
           <Alert.Content>
             <Alert.Description>
-              Demande enregistrée : l'abonnement s'active dès que le paiement est confirmé par l'administration.
+              {methods?.online
+                ? "Paiement créé : finalisez-le ci-dessous avec « Payer en ligne »."
+                : "Demande enregistrée : l'abonnement s'active dès que le paiement est confirmé par l'administration."}
             </Alert.Description>
           </Alert.Content>
         </Alert.Root>
