@@ -6,10 +6,15 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pymongo.errors import DuplicateKeyError
 
+from app.core.redis_errors import register_redis_error_handler
+
 logger = logging.getLogger(__name__)
 
 
 def register_exception_handlers(app: FastAPI) -> None:
+    # Redis arrêté : 503 « réessayez dans un instant » plutôt qu'une erreur 500.
+    # Le client Redis se reconnecte tout seul dès que Redis est revenu.
+    register_redis_error_handler(app)
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):
         # Réponse par défaut de FastAPI = renvoie aussi `input` (donc le mot de passe saisi).
