@@ -140,6 +140,7 @@ const QuizEditorPage = () => {
                 await createQuestion({
                   quizId: data.id,
                   question: values.question,
+                  kind: values.kind,
                   options: values.options,
                   correctAnswer: values.correctAnswer,
                   explanation: values.explanation || undefined,
@@ -177,6 +178,11 @@ const QuizEditorPage = () => {
                 Supprimer
               </Button>
             </Flex>
+            {q.kind === "number" && (
+              <Text pl="2" color="fg.success" fontWeight="semibold">
+                ✓ Réponse numérique attendue : <MathText text={q.correctAnswer} />
+              </Text>
+            )}
             <Stack gap="1" as="ul" listStyleType="none" pl="2">
               {q.options.map((option) => (
                 <li key={option}>

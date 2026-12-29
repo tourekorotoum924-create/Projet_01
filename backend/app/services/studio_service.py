@@ -19,7 +19,7 @@ from app.core.database import (
 from app.services.access_service import can_manage_course, is_admin
 from app.services.ai_exercises import GenerationError, build_prompt, parse_generated
 from app.services.common import not_found, now, oid, to_list
-from app.services.question_service import _validate_choices
+from app.services.question_service import _validate_answer
 from app.services.studio_stats import aggregate_course_stats, completion_rate, mean
 
 
@@ -172,7 +172,9 @@ async def _manageable_courses(viewer: dict) -> list[dict]:
     return await to_list(courses_collection.find(query))
 
 
-async def search_bank(viewer: dict, text: str = "", course_id: str | None = None, limit: int = 50) -> list[dict]:
+async def search_bank(
+    viewer: dict, text: str = "", course_id: str | None = None, limit: int = 50
+) -> list[dict]:
     """Questions des cours du formateur (avec bonnes réponses : il en est l'auteur)."""
     courses = await _manageable_courses(viewer)
     if course_id:
@@ -184,7 +186,8 @@ async def search_bank(viewer: dict, text: str = "", course_id: str | None = None
     lesson_course = {str(le["_id"]): module_course[le["module_id"]] for le in lessons}
     quizzes = await to_list(quizzes_collection.find({"lesson_id": {"$in": list(lesson_course)}}))
     quiz_info = {
-        str(q["_id"]): {"title": q["title"], "course_id": lesson_course[q["lesson_id"]]} for q in quizzes
+        str(q["_id"]): {"title": q["title"], "course_id": lesson_course[q["lesson_id"]]}
+        for q in quizzes
     }
     query: dict = {"quiz_id": {"$in": list(quiz_info)}}
     if text.strip():
@@ -197,6 +200,7 @@ async def search_bank(viewer: dict, text: str = "", course_id: str | None = None
             "quiz_title": quiz_info[q["quiz_id"]]["title"],
             "course_title": course_title[quiz_info[q["quiz_id"]]["course_id"]],
             "question": q["question"],
+            "kind": q.get("kind", "choice"),
             "options": q["options"],
             "correct_answer": q["correct_answer"],
             "explanation": q.get("explanation"),
@@ -216,7 +220,9 @@ async def add_questions(quiz_id: str, items: list[dict]) -> int:
     if not await quizzes_collection.find_one({"_id": oid(quiz_id, "quiz id")}):
         raise not_found("Quiz")
     for item in items:
-        _validate_choices(item["options"], item["correct_answer"])
+        _validate_answer(
+            item.get("kind", "choice"), item.get("options", []), item["correct_answer"]
+        )
         if not item["question"].strip():
             raise HTTPException(status_code=422, detail="question must not be empty")
 
@@ -226,7 +232,8 @@ async def add_questions(quiz_id: str, items: list[dict]) -> int:
         {
             "quiz_id": quiz_id,
             "question": item["question"].strip(),
-            "options": item["options"],
+            "kind": item.get("kind", "choice"),
+            "options": item.get("options", []),
             "correct_answer": item["correct_answer"],
             "explanation": item.get("explanation"),
             "points": max(int(item.get("points", 1)), 1),
@@ -270,12 +277,16 @@ async def generate_exercises(
     *, topic: str, level: str, count: int, difficulty: str, context: str = ""
 ) -> list[dict]:
     if not settings.ANTHROPIC_API_KEY:
-        raise HTTPException(status_code=503, detail="Générateur IA non configuré (ANTHROPIC_API_KEY)")
+        raise HTTPException(
+            status_code=503, detail="Générateur IA non configuré (ANTHROPIC_API_KEY)"
+        )
 
     body = {
         "model": settings.AI_MODEL,
         "max_tokens": 4000,
-        "messages": [{"role": "user", "content": build_prompt(topic, level, count, difficulty, context)}],
+        "messages": [
+            {"role": "user", "content": build_prompt(topic, level, count, difficulty, context)}
+        ],
     }
     headers = {
         "x-api-key": settings.ANTHROPIC_API_KEY,
@@ -284,14 +295,18 @@ async def generate_exercises(
     }
     try:
         async with httpx.AsyncClient(timeout=settings.AI_TIMEOUT_SECONDS) as client:
-            response = await client.post("https://api.anthropic.com/v1/messages", json=body, headers=headers)
+            response = await client.post(
+                "https://api.anthropic.com/v1/messages", json=body, headers=headers
+            )
     except httpx.HTTPError as exc:
         raise HTTPException(status_code=502, detail="Service IA injoignable") from exc
     if response.status_code != 200:
         raise HTTPException(status_code=502, detail="Le service IA a refusé la demande")
 
     text = "".join(
-        block.get("text", "") for block in response.json().get("content", []) if block.get("type") == "text"
+        block.get("text", "")
+        for block in response.json().get("content", [])
+        if block.get("type") == "text"
     )
     try:
         return parse_generated(text, max_items=count)

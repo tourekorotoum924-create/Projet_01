@@ -185,6 +185,11 @@ export function checkExpr(input: string, answer: Extract<Answer, { kind: 'expr' 
 const round = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',')
 
 /** Compare des nombres saisis aux nombres attendus (dans l'ordre ou non) ; `exact` : valeurs approchées refusées. */
+/** À 1 % près : assez proche pour signaler un arrondi trop grossier, pas pour accepter la réponse. */
+function near(a: number, b: number): boolean {
+  return Math.abs(a - b) <= Math.max(1e-2 * Math.abs(b), 5e-3)
+}
+
 export function checkNumbers(inputs: string[], values: string[], unordered = false, exact = false): Verdict {
   const got = inputs.map((s) => evalNumber(s))
   if (got.some((v) => v === null)) return { ok: false, message: 'Écris des nombres : 3, −1/2, √2, ln 5, 0,75…' }
@@ -202,7 +207,17 @@ export function checkNumbers(inputs: string[], values: string[], unordered = fal
     }
     return { ok: true }
   }
-  if (!exact) return verdict(close)
+  if (!exact) {
+    const plain = verdict(close)
+    // Trop arrondi (0,67 pour 2/3, 1,41 pour √2) : on le dit, plutôt que « ce n'est pas ça »
+    if (!plain.ok && verdict(near).ok) {
+      return {
+        ok: false,
+        message: 'Presque : ta valeur est trop arrondie. Garde au moins 3 chiffres après la virgule, ou écris la valeur exacte (2/3, √2, ln 5…).',
+      }
+    }
+    return plain
+  }
   const strict = verdict(closeExact)
   // Juste à peu près, mais pas sous forme exacte : on le dit, plutôt que « ce n'est pas ça »
   if (!strict.ok && verdict(close).ok) {

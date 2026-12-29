@@ -4,7 +4,8 @@
  *
  * - opérations + − × / ^, parenthèses, multiplication implicite (2x, 3(x+1), x sin x) ;
  * - fonctions sqrt (√), exp, ln (log), sin, cos, tan, abs ; constantes pi (π) et e ;
- * - virgule décimale (1,5) ; signes typographiques − × · ÷ ² ³ acceptés ;
+ * - virgule décimale (1,5), espaces des milliers (1 000) ; signes typographiques − × · ÷ ² ³ acceptés ;
+ * - valeur absolue |x| ; majuscule ajoutée par le clavier du téléphone ignorée (Ln 5, Sqrt 2, X²) ;
  * - l'exposant englobe un produit implicite : e^-2x se lit e^(−2x), 3^n-1 se lit 3^n − 1.
  *
  * Aucune évaluation de code : l'expression est analysée en arbre puis calculée.
@@ -38,6 +39,7 @@ type Token =
   | { k: 'op'; v: '+' | '-' | '*' | '/' | '^' }
   | { k: '('; v: '(' }
   | { k: ')'; v: ')' }
+  | { k: '|'; v: '|' }
 
 export class ParseError extends Error {}
 
@@ -51,6 +53,8 @@ function normalize(input: string): string {
     .replace(/³/g, '^3')
     .replace(/√/g, ' sqrt ')
     .replace(/π/g, ' pi ')
+    // Espace des milliers (1 000, 12 500) : avant la virgule décimale (1 000,5)
+    .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')
     .replace(/(\d)\s*,\s*(\d)/g, '$1.$2')
     .replace(/\[/g, '(')
     .replace(/]/g, ')')
@@ -71,6 +75,23 @@ function splitWord(word: string, vars: readonly string[]): string[] {
   return out
 }
 
+/**
+ * Le clavier du téléphone met souvent une majuscule au début de la saisie (« Ln 5 », « Sqrt 2 », « X² ») :
+ * si le mot n'est pas reconnu tel quel, on réessaie avec sa première lettre, puis tout le mot, en minuscule.
+ */
+function splitWordCaseTolerant(word: string, vars: readonly string[]): string[] {
+  const tries = [word, word[0].toLowerCase() + word.slice(1), word.toLowerCase()]
+  let first: unknown
+  for (const w of tries) {
+    try {
+      return splitWord(w, vars)
+    } catch (e) {
+      first ??= e
+    }
+  }
+  throw first
+}
+
 function tokenize(input: string, vars: readonly string[]): Token[] {
   const s = normalize(input)
   const tokens: Token[] = []
@@ -86,12 +107,12 @@ function tokenize(input: string, vars: readonly string[]): Token[] {
       i += m[0].length
     } else if (/[a-zA-Z]/.test(ch)) {
       const m = /^[a-zA-Z]+/.exec(s.slice(i))!
-      for (const w of splitWord(m[0], vars)) tokens.push({ k: 'id', v: w })
+      for (const w of splitWordCaseTolerant(m[0], vars)) tokens.push({ k: 'id', v: w })
       i += m[0].length
     } else if ('+-*/^'.includes(ch)) {
       tokens.push({ k: 'op', v: ch as '+' })
       i++
-    } else if (ch === '(' || ch === ')') {
+    } else if (ch === '(' || ch === ')' || ch === '|') {
       tokens.push({ k: ch, v: ch } as Token)
       i++
     } else {
@@ -104,6 +125,8 @@ function tokenize(input: string, vars: readonly string[]): Token[] {
 /** Analyse descendante : somme > produit > signe > puissance > facteur. */
 class Parser {
   private i = 0
+  /** Profondeur dans |…| : à l'intérieur, une barre ferme la valeur absolue au lieu d'en ouvrir une. */
+  private absDepth = 0
   constructor(private readonly tokens: Token[]) {}
 
   parse(): Node {
@@ -125,7 +148,7 @@ class Parser {
   /** Un facteur peut commencer ici (multiplication implicite). */
   private startsFactor(): boolean {
     const t = this.peek()
-    return !!t && (t.k === 'num' || t.k === 'id' || t.k === '(')
+    return !!t && (t.k === 'num' || t.k === 'id' || t.k === '(' || (t.k === '|' && this.absDepth === 0))
   }
 
   private sum(): Node {
@@ -192,6 +215,14 @@ class Parser {
       if (this.peek()?.k !== ')') throw new ParseError('parenthèse non fermée')
       this.i++
       return node
+    }
+    if (t.k === '|') {
+      this.absDepth++
+      const inner = this.sum()
+      if (this.peek()?.k !== '|') throw new ParseError('barre de valeur absolue non fermée')
+      this.i++
+      this.absDepth--
+      return { t: 'fn', name: 'abs', a: inner }
     }
     if (t.k === 'id') {
       if (t.v === 'pi' || t.v === 'e') return { t: 'const', name: t.v }

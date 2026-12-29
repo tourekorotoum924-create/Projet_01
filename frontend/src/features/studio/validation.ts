@@ -2,6 +2,8 @@
 
 export interface QuestionDraft {
   question: string
+  /** « number » : pas de choix, l'élève tape la valeur (18, 2/3, √2…) */
+  kind?: "choice" | "number"
   options: string[]
   correctAnswer: string
   points: number
@@ -19,6 +21,11 @@ export const cleanOptions = (options: string[]): string[] =>
 
 export const getQuestionError = (draft: QuestionDraft): string | null => {
   if (!draft.question.trim()) return "Saisissez l'énoncé de la question."
+  if (draft.kind === "number") {
+    if (!draft.correctAnswer.trim()) return "Saisissez la valeur attendue (ex. 18, 2/3, sqrt(2))."
+    if (!Number.isInteger(draft.points) || draft.points < 1) return "Les points doivent être un entier d'au moins 1."
+    return null
+  }
 
   const options = cleanOptions(draft.options)
   if (options.length < 2) return "Il faut au moins 2 choix de réponse."

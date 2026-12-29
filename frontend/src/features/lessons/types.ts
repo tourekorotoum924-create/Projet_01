@@ -41,3 +41,17 @@ export interface LessonSummary {
   duration: number
   createdAt: string
 }
+
+/** Plan du cours : chapitres, leçons dans l'ordre et quiz rattaché à chaque leçon. */
+export interface OutlineLesson {
+  id: string
+  title: string
+  duration: number
+  quiz: { id: string; title: string } | null
+}
+
+export interface OutlineModule {
+  id: string
+  title: string
+  lessons: OutlineLesson[]
+}

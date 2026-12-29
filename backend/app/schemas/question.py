@@ -1,14 +1,19 @@
+from typing import Literal
 
 from pydantic import BaseModel
 
+# « choice » : QCM (options) ; « number » : l'élève tape une valeur (18, 2/3, √2…), corrigée au serveur
+QuestionKind = Literal["choice", "number"]
+
 
 class QuestionCreate(BaseModel):
-
     quiz_id: str
 
     question: str
 
-    options: list[str]
+    kind: QuestionKind = "choice"
+
+    options: list[str] = []
 
     correct_answer: str
 
@@ -20,10 +25,11 @@ class QuestionCreate(BaseModel):
 
 
 class QuestionUpdate(BaseModel):
-
     quiz_id: str | None = None
 
     question: str | None = None
+
+    kind: QuestionKind | None = None
 
     options: list[str] | None = None
 
@@ -40,12 +46,13 @@ class QuestionUpdate(BaseModel):
 
 # Réponse complète : réservée aux formateurs et administrateurs
 class QuestionResponse(BaseModel):
-
     id: str
 
     quiz_id: str
 
     question: str
+
+    kind: QuestionKind = "choice"
 
     options: list[str]
 
@@ -66,12 +73,13 @@ class QuestionResponse(BaseModel):
 
 # Réponse pour les étudiants : SANS correct_answer ni explanation
 class QuestionPublic(BaseModel):
-
     id: str
 
     quiz_id: str
 
     question: str
+
+    kind: QuestionKind = "choice"
 
     options: list[str]
 

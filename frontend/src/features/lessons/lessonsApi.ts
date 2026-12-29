@@ -1,12 +1,25 @@
 import { apiSlice } from "../../app/api/apiSlice"
 import { invalidatesList, providesList, providesOne } from "../../app/api/tags"
-import type { CreateLessonDto, Lesson, LessonCompletion, LessonSummary, UpdateLessonDto } from "./types"
+import type {
+  CreateLessonDto,
+  Lesson,
+  LessonCompletion,
+  LessonSummary,
+  OutlineModule,
+  UpdateLessonDto,
+} from "./types"
 
 export const lessonsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getLessonsByModule: builder.query<LessonSummary[], string>({
       query: (moduleId) => `/lessons/module/${moduleId}`,
       providesTags: (result) => providesList(result, "Lesson"),
+    }),
+
+    // Plan du cours en un appel (leçons et quiz) : plan, « Leçon suivante », « Passer le quiz »
+    getCourseOutline: builder.query<OutlineModule[], string>({
+      query: (courseId) => `/modules/course/${courseId}/outline`,
+      providesTags: ["Lesson", "Quiz", "Module"],
     }),
 
     getLesson: builder.query<Lesson, string>({
@@ -44,6 +57,7 @@ export const lessonsApi = apiSlice.injectEndpoints({
 })
 
 export const {
+  useGetCourseOutlineQuery,
   useGetLessonsByModuleQuery,
   useGetLessonQuery,
   useCompleteLessonMutation,

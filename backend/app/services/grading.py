@@ -2,6 +2,17 @@
 
 from datetime import datetime, timedelta
 
+from app.services.numeric_answer import same_number
+
+
+def is_right(question: dict, selected: str | None) -> bool:
+    """QCM : l'option choisie ; réponse numérique : la valeur tapée (2/3, 0,667, √2…)."""
+    if selected is None:
+        return False
+    if question.get("kind") == "number":
+        return same_number(selected, question["correct_answer"])
+    return selected == question["correct_answer"]
+
 
 def compute_grade(
     questions: list[dict],
@@ -21,7 +32,7 @@ def compute_grade(
         question_id = str(question.get("_id", question.get("id")))
         points = float(question.get("points", 1))
         selected = answers_by_question.get(question_id)
-        correct = selected is not None and selected == question["correct_answer"]
+        correct = is_right(question, selected)
 
         max_score += points
         if correct:

@@ -15,17 +15,29 @@ const webglDisponible = () => {
 
 const mouvementReduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
+/**
+ * Téléphone ou connexion lente (3G comprise) : la 3D ne part pas d'elle-même, l'illustration
+ * s'affiche tout de suite et le bouton laisse le choix. Sur grand écran et bonne connexion, elle démarre.
+ */
+const chargementAutomatique = () => {
+  const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection
+  const lente = ["slow-2g", "2g", "3g"].includes(conn?.effectiveType ?? "")
+  const grandEcran = window.matchMedia("(min-width: 768px)").matches
+  return grandEcran && !lente && !readDataSaver()
+}
+
 type Etat = "illustration" | "chargement" | "3d"
 
 /**
  * Fond 3D de l'accueil. three.js (≈ 150 Ko compressés) n'est téléchargé que si c'est raisonnable :
- * - économie de données activée : illustration légère, avec un bouton pour afficher la 3D ;
+ * - téléphone, connexion 3G ou plus lente, ou économie de données : illustration légère,
+ *   avec un bouton pour afficher la 3D ;
  * - pas de WebGL : l'illustration reste ;
  * - « réduire les animations » : une seule image fixe.
  */
 const Hero3D = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [autorise, setAutorise] = useState(() => !readDataSaver())
+  const [autorise, setAutorise] = useState(chargementAutomatique)
   const [etat, setEtat] = useState<Etat>("illustration")
   const [possible] = useState(webglDisponible)
 

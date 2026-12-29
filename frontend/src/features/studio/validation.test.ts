@@ -74,4 +74,10 @@ describe("utilitaires", () => {
     expect(parseOptionalInt("")).toBeNull()
     expect(parseOptionalInt(" 12 ")).toBe(12)
   })
+
+  it("une question numérique n'a pas de choix, mais une valeur attendue", () => {
+    const base = { question: "PGCD(252, 198) ?", kind: "number" as const, options: [], points: 1 }
+    expect(getQuestionError({ ...base, correctAnswer: "" })).toMatch(/valeur attendue/)
+    expect(getQuestionError({ ...base, correctAnswer: "18" })).toBeNull()
+  })
 })

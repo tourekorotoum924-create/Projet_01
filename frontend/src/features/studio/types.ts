@@ -3,6 +3,7 @@ export interface QuestionFull {
   id: string
   quizId: string
   question: string
+  kind?: "choice" | "number"
   options: string[]
   correctAnswer: string
   explanation?: string | null
@@ -14,6 +15,7 @@ export interface QuestionFull {
 export interface CreateQuestionDto {
   quizId: string
   question: string
+  kind?: "choice" | "number"
   options: string[]
   correctAnswer: string
   explanation?: string

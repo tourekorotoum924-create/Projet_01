@@ -26,6 +26,7 @@ export interface RemediationPlan {
 export interface PracticeQuestion {
   id: string
   question: string
+  kind?: "choice" | "number"
   options: string[]
   solved: boolean
 }

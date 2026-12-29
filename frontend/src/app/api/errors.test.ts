@@ -7,8 +7,32 @@ describe("getErrorMessage", () => {
   })
 
   it("lit detail quand c'est une chaîne", () => {
+    expect(getErrorMessage({ status: 400, data: { detail: "Code de classe invalide" } })).toBe(
+      "Code de classe invalide"
+    )
+  })
+
+  it("traduit les messages anglais du serveur", () => {
     expect(getErrorMessage({ status: 401, data: { detail: "Invalid credentials" } })).toBe(
-      "Invalid credentials"
+      "Identifiant ou mot de passe incorrect."
+    )
+    expect(getErrorMessage({ status: 404, data: { detail: "Course not found" } })).toMatch(/introuvable/)
+    expect(getErrorMessage({ status: 409, data: { detail: "email already exists" } })).toBe(
+      "Adresse e-mail déjà utilisée par un autre compte."
+    )
+  })
+
+  it("traduit la validation des formulaires", () => {
+    const error = {
+      status: 422,
+      data: { detail: [{ loc: ["body", "password"], msg: "String should have at least 8 characters" }] },
+    }
+    expect(getErrorMessage(error)).toBe("Au moins 8 caractères.")
+  })
+
+  it("explique une coupure de réseau", () => {
+    expect(getErrorMessage({ status: "FETCH_ERROR", error: "TypeError: Failed to fetch" })).toMatch(
+      /connexion internet/
     )
   })
 

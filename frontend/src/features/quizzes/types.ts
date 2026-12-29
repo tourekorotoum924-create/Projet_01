@@ -20,6 +20,8 @@ export interface Question {
   id: string
   quizId: string
   question: string
+  /** « choice » : QCM ; « number » : l'élève tape une valeur, corrigée par le serveur */
+  kind?: "choice" | "number"
   options: string[]
   points: number
   order: number

@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Badge, Box, Button, HStack, RadioGroup, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { MathText } from "../../lessons/components/RichContent"
+import NumberAnswer from "../../quizzes/components/NumberAnswer"
 import { useCheckPracticeMutation } from "../remediationApi"
 import type { PracticeQuestion as Question, PracticeResult } from "../types"
 
@@ -30,28 +31,50 @@ const PracticeQuestion = ({ chapterId, question, index }: { chapterId: string; q
       </HStack>
       {!solved && (
         <Stack gap="3" mt="3">
-          <RadioGroup.Root
-            value={answer}
-            onValueChange={(e) => {
-              if (e.value) {
-                setAnswer(e.value)
+          {question.kind === "number" ? (
+            <NumberAnswer
+              value={answer}
+              onChange={(value) => {
+                setAnswer(value)
                 setResult(null)
-              }
-            }}
-          >
-            <Stack gap="2">
-              {question.options.map((option) => (
-                <RadioGroup.Item key={option} value={option}>
-                  <RadioGroup.ItemHiddenInput />
-                  <RadioGroup.ItemIndicator />
-                  <RadioGroup.ItemText>
-                    <MathText text={option} />
-                  </RadioGroup.ItemText>
-                </RadioGroup.Item>
-              ))}
-            </Stack>
-          </RadioGroup.Root>
-          <Button size="sm" alignSelf="start" disabled={!answer} loading={isLoading} onClick={submit}>
+              }}
+              onSubmit={() => answer.trim() && void submit()}
+            />
+          ) : (
+            <RadioGroup.Root
+              value={answer}
+              onValueChange={(e) => {
+                if (e.value) {
+                  setAnswer(e.value)
+                  setResult(null)
+                }
+              }}
+            >
+              <Stack gap="2">
+                {question.options.map((option) => (
+                  <RadioGroup.Item
+                    key={option}
+                    value={option}
+                    // Toute la ligne se touche : 44 px de haut au moins, avec un cadre
+                    minH="11"
+                    px="3"
+                    py="2"
+                    borderWidth="1px"
+                    borderRadius="md"
+                    cursor="pointer"
+                    _checked={{ borderColor: "colorPalette.solid", bg: "colorPalette.subtle" }}
+                  >
+                    <RadioGroup.ItemHiddenInput />
+                    <RadioGroup.ItemIndicator />
+                    <RadioGroup.ItemText>
+                      <MathText text={option} />
+                    </RadioGroup.ItemText>
+                  </RadioGroup.Item>
+                ))}
+              </Stack>
+            </RadioGroup.Root>
+          )}
+          <Button size="sm" alignSelf="start" disabled={!answer.trim()} loading={isLoading} onClick={submit}>
             Vérifier
           </Button>
           <ErrorAlert error={error} />

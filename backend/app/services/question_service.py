@@ -5,6 +5,7 @@ from fastapi import HTTPException, status
 from app.core.database import drafts_collection, questions_collection, quizzes_collection
 from app.schemas.question import QuestionCreate, QuestionUpdate
 from app.services.common import not_found, now, oid, serialize, to_list
+from app.services.numeric_answer import UnreadableAnswer, read_number
 
 
 def _invalid(detail: str) -> HTTPException:
@@ -18,6 +19,19 @@ def _validate_choices(options: list[str], correct_answer: str) -> None:
         raise _invalid("correct_answer must be one of the options")
 
 
+def _validate_answer(kind: str, options: list[str], correct_answer: str) -> None:
+    if kind == "number":
+        # Réponse numérique : pas d'options, et une bonne réponse que le correcteur sait lire
+        if options:
+            raise _invalid("a number question has no options")
+        try:
+            read_number(correct_answer)
+        except UnreadableAnswer:
+            raise _invalid("correct_answer must be a number such as 18, 2/3 or sqrt(2)") from None
+        return
+    _validate_choices(options, correct_answer)
+
+
 def _validate_points(points: int | None) -> None:
     if points is not None and points < 1:
         raise _invalid("points must be at least 1")
@@ -26,12 +40,13 @@ def _validate_points(points: int | None) -> None:
 async def create_question(data: QuestionCreate) -> str:
     if not await quizzes_collection.find_one({"_id": oid(data.quiz_id, "quiz id")}):
         raise not_found("Quiz")
-    _validate_choices(data.options, data.correct_answer)
+    _validate_answer(data.kind, data.options, data.correct_answer)
     _validate_points(data.points)
 
     doc = {
         "quiz_id": data.quiz_id,
         "question": data.question.strip(),
+        "kind": data.kind,
         "options": data.options,
         "correct_answer": data.correct_answer,
         "explanation": data.explanation,
@@ -61,9 +76,13 @@ async def update_question(question_id: str, data: QuestionUpdate) -> bool:
     ):
         raise not_found("Quiz")
 
-    # La bonne réponse doit toujours faire partie des options, même après modification partielle
-    if "options" in changes or "correct_answer" in changes:
-        _validate_choices(
+    # La bonne réponse doit rester valable (dans les options, ou lisible), même après modification partielle
+    if {"options", "correct_answer", "kind"} & changes.keys():
+        kind = changes.get("kind", current.get("kind", "choice"))
+        if kind == "number" and "options" not in changes:
+            changes["options"] = []
+        _validate_answer(
+            kind,
             changes.get("options", current["options"]),
             changes.get("correct_answer", current["correct_answer"]),
         )

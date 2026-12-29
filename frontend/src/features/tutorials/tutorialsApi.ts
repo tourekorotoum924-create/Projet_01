@@ -11,7 +11,47 @@ export const tutorialsApi = apiSlice.injectEndpoints({
       query: (path) => `/tutorials/guided/${path}`,
       keepUnusedDataFor: 3600,
     }),
+
+    // Progression de l'élève dans le chapitre, par exercice (reprise après un rechargement)
+    getGuidedProgress: builder.query<Record<string, GuidedProblemProgress>, string>({
+      query: (path) => `/tutorials/guided-progress/${path}`,
+    }),
+
+    saveGuidedProgress: builder.mutation<
+      { tracked: boolean } & Partial<GuidedProblemProgress>,
+      { path: string; problemId: string; stepsDone: number; shown: number }
+    >({
+      query: ({ path, problemId, stepsDone, shown }) => ({
+        url: "/tutorials/guided-progress",
+        method: "POST",
+        body: { path, problemId, stepsDone, shown },
+      }),
+      // Pas d'invalidation : l'écran sait déjà où en est l'élève ; on met juste le cache à jour
+      async onQueryStarted({ path, problemId }, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled
+          if (!data.tracked) return
+          dispatch(
+            tutorialsApi.util.updateQueryData("getGuidedProgress", path, (draft) => {
+              draft[problemId] = {
+                stepsDone: data.stepsDone ?? 0,
+                totalSteps: data.totalSteps ?? 0,
+                completed: Boolean(data.completed),
+              }
+            })
+          )
+        } catch {
+          // Hors ligne : la progression n'est pas enregistrée, l'exercice continue normalement
+        }
+      },
+    }),
   }),
 })
 
-export const { useGetGuideQuery } = tutorialsApi
+export interface GuidedProblemProgress {
+  stepsDone: number
+  totalSteps: number
+  completed: boolean
+}
+
+export const { useGetGuideQuery, useGetGuidedProgressQuery, useSaveGuidedProgressMutation } = tutorialsApi

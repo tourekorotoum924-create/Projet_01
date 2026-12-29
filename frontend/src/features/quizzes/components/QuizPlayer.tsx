@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { MathText } from "../../lessons/components/RichContent"
 import { Button, RadioGroup, Stack, Text } from "@chakra-ui/react"
 import QuestionDraft from "../../drafts/components/QuestionDraft"
+import NumberAnswer from "./NumberAnswer"
 import { useGetMyQuizDraftsQuery } from "../../drafts/draftsApi"
 import type { AnswerDto, Question } from "../types"
 
@@ -35,13 +36,15 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }: 
   const [flushing, setFlushing] = useState(false)
 
   const sorted = questions.filter((q) => q.active).sort((a, b) => a.order - b.order)
-  const allAnswered = sorted.every((q) => selected[q.id] !== undefined)
+  // Une réponse numérique vide ne compte pas comme donnée
+  const answered = (id: string) => (selected[id] ?? "").trim() !== ""
+  const allAnswered = sorted.every((q) => answered(q.id))
 
   // Seules les questions répondues sont envoyées ; le serveur compte les autres comme fausses
   const answers = () =>
     sorted
-      .filter((q) => selected[q.id] !== undefined)
-      .map((q) => ({ questionId: q.id, selectedAnswer: selected[q.id] }))
+      .filter((q) => answered(q.id))
+      .map((q) => ({ questionId: q.id, selectedAnswer: selected[q.id].trim() }))
 
   // Les brouillons sont envoyés d'abord : le serveur les fige avec les réponses pour l'enseignant.
   // On n'attend pas plus de 4 s : un réseau lent ne doit pas bloquer la remise.
@@ -73,25 +76,43 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }: 
             </Text>
           </Text>
 
-          <RadioGroup.Root
-            value={selected[q.id] ?? ""}
-            onValueChange={(e) => {
-              const value = e.value
-              if (value) setSelected((prev) => ({ ...prev, [q.id]: value }))
-            }}
-          >
-            <Stack gap="2">
-              {q.options.map((option) => (
-                <RadioGroup.Item key={option} value={option}>
-                  <RadioGroup.ItemHiddenInput />
-                  <RadioGroup.ItemIndicator />
-                  <RadioGroup.ItemText>
-                    <MathText text={option} />
-                  </RadioGroup.ItemText>
-                </RadioGroup.Item>
-              ))}
-            </Stack>
-          </RadioGroup.Root>
+{q.kind === "number" ? (
+            <NumberAnswer
+              value={selected[q.id] ?? ""}
+              onChange={(value) => setSelected((prev) => ({ ...prev, [q.id]: value }))}
+            />
+          ) : (
+            <RadioGroup.Root
+              value={selected[q.id] ?? ""}
+              onValueChange={(e) => {
+                const value = e.value
+                if (value) setSelected((prev) => ({ ...prev, [q.id]: value }))
+              }}
+            >
+              <Stack gap="2">
+                {q.options.map((option) => (
+                  <RadioGroup.Item
+                    key={option}
+                    value={option}
+                    // Toute la ligne se touche : 44 px de haut au moins, avec un cadre
+                    minH="11"
+                    px="3"
+                    py="2"
+                    borderWidth="1px"
+                    borderRadius="md"
+                    cursor="pointer"
+                    _checked={{ borderColor: "colorPalette.solid", bg: "colorPalette.subtle" }}
+                  >
+                    <RadioGroup.ItemHiddenInput />
+                    <RadioGroup.ItemIndicator />
+                    <RadioGroup.ItemText>
+                      <MathText text={option} />
+                    </RadioGroup.ItemText>
+                  </RadioGroup.Item>
+                ))}
+              </Stack>
+            </RadioGroup.Root>
+          )}
 
           <QuestionDraft
             quizId={quizId}

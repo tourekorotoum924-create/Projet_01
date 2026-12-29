@@ -7,7 +7,7 @@ import { BackLink } from '../Congruence/components/BackLink'
 import { evalNumber, parse, toTex } from './expr'
 import { getErrorMessage } from '../../../app/api/errors'
 import { GUIDED_PATHS } from '../catalog'
-import { useGetGuideQuery } from '../tutorialsApi'
+import { useGetGuideQuery, useGetGuidedProgressQuery, useSaveGuidedProgressMutation } from '../tutorialsApi'
 import { GENERATORS } from './generators'
 import { CalculatriceScientifique } from './CalculatriceScientifique'
 import { checkExpr, checkNumbers, requiresExact, type GuideContent, type Problem, type Step, type Verdict } from './types'
@@ -37,15 +37,20 @@ const PLACEHOLDER: Record<string, string> = {
 /** Champ texte + validation par Entrée ; toucher le champ ouvre la calculatrice (`onActive`). */
 function TextInput({ value, onChange, onSubmit, placeholder, label, width = '220px', inputRef, onActive, noSystemKeyboard }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder?: string; label?: string; width?: string; inputRef?: (el: HTMLInputElement | null) => void; onActive?: () => void; noSystemKeyboard?: boolean }) {
   return (
-    <HStack gap="2">
+    <HStack gap="2" maxW="full" flexWrap="wrap">
       {label && <MathText text={label} />}
       <Input
         ref={inputRef}
         aria-label={label ?? 'réponse'}
         width={width}
+        maxW="full"
         value={value}
         placeholder={placeholder}
         autoComplete="off"
+        // Le clavier du téléphone ne doit ni mettre de majuscule ni « corriger » ln en In
+        autoCapitalize="off"
+        autoCorrect="off"
+        spellCheck={false}
         // Sur téléphone, la calculatrice remplace le clavier du système (touche ⌨ pour le rouvrir)
         inputMode={noSystemKeyboard ? 'none' : undefined}
         onFocus={onActive}
@@ -205,11 +210,23 @@ function StepInput({ step, exact = false, onDone }: { step: Step; exact?: boolea
 }
 
 /** Les étapes d'un exercice, puis la conclusion. */
-function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?: boolean; onNext?: () => void }) {
-  const [done, setDone] = useState<boolean[]>([]) // true : réponse montrée
+function Steps({ problem, guideExact, onNext, resumeAt = 0, onProgress }: { problem: Problem; guideExact?: boolean; onNext?: () => void; resumeAt?: number; onProgress?: (stepsDone: number, shown: number) => void }) {
+  // Reprise : les étapes déjà faites (enregistrées au serveur) sont affichées comme réussies
+  const [done, setDone] = useState<boolean[]>(() => Array(Math.min(resumeAt, problem.steps.length)).fill(false)) // true : réponse montrée
   const n = problem.steps.length
+  const [resumedAt] = useState(() => Math.min(resumeAt, n)) // lu une fois, à l'ouverture de l'exercice
+  const finish = (shown: boolean) => {
+    const next = [...done, shown]
+    setDone(next)
+    onProgress?.(next.length, next.filter(Boolean).length)
+  }
   return (
     <Stack gap="4">
+      {resumedAt > 0 && done.length === resumedAt && (
+        <Text fontSize="sm" color="fg.muted">
+          Reprise là où tu t'étais arrêté : étape {resumedAt + 1} sur {n}.
+        </Text>
+      )}
       {problem.steps.slice(0, done.length).map((s, i) => (
         <HStack key={i} align="start" gap="2">
           <Text color={done[i] ? 'orange.fg' : 'green.fg'}>{done[i] ? '👉' : '✓'}</Text>
@@ -227,7 +244,7 @@ function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?:
             key={done.length}
             step={problem.steps[done.length]}
             exact={requiresExact(problem.steps[done.length], problem, { exact: guideExact })}
-            onDone={(shown) => setDone((d) => [...d, shown])} />
+            onDone={finish} />
         </Box>
       )}
       {done.length === n && (
@@ -239,7 +256,7 @@ function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?:
               <MathText text={problem.conclusion} />
             </Alert.Description>
             <HStack gap="2">
-              <Button size="xs" variant="outline" onClick={() => setDone([])}>
+              <Button size="xs" variant="outline" onClick={() => setDone([])} minH="9">
                 Recommencer
               </Button>
               {onNext && (
@@ -277,6 +294,13 @@ function GuideView({ guide }: { guide: GuideContent }) {
   }
   const next = index >= 0 && index + 1 < guide.problems.length ? () => choose(guide.problems[index + 1]) : generators.length ? () => generate(generators[0].make) : undefined
 
+  // Progression enregistrée (exercices du chapitre seulement, pas ceux tirés au hasard)
+  const progressQuery = useGetGuidedProgressQuery(guide.path)
+  const progress = progressQuery.data ?? {}
+  const [saveProgress] = useSaveGuidedProgressMutation()
+  const saved = random ? undefined : progress[problem.id]
+  const resumeAt = saved && !saved.completed ? saved.stepsDone : 0
+
   return (
     <Stack gap="4">
       <BackLink />
@@ -289,6 +313,7 @@ function GuideView({ guide }: { guide: GuideContent }) {
       <HStack gap="2" flexWrap="wrap">
         {guide.problems.map((p) => (
           <Button key={p.id} size="xs" variant={p === problem ? 'solid' : 'outline'} colorPalette="teal" onClick={() => choose(p)}>
+            {progress[p.id]?.completed ? '✓ ' : ''}
             {p.label}
           </Button>
         ))}
@@ -320,7 +345,16 @@ function GuideView({ guide }: { guide: GuideContent }) {
               </Text>
               <MathText text={problem.statement} />
             </Box>
-            <Steps key={run + problem.id} problem={problem} guideExact={guide.exact} onNext={next} />
+            {progressQuery.isLoading ? null : (
+              <Steps
+                key={run + problem.id}
+                problem={problem}
+                guideExact={guide.exact}
+                onNext={next}
+                resumeAt={resumeAt}
+                onProgress={random ? undefined : (stepsDone, shown) => saveProgress({ path: guide.path, problemId: problem.id, stepsDone, shown })}
+              />
+            )}
           </Stack>
         </Card.Body>
       </Card.Root>

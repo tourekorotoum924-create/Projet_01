@@ -217,6 +217,14 @@ const ClassroomDashboardPage = () => {
                           À retravailler : {st.reworkChapters.map((ch) => ch.chapterTitle).join(", ")}
                         </Text>
                       )}
+                      {st.guided && (st.guided.done > 0 || st.guided.started > 0) && (
+                        <Text fontSize="xs" color="fg.muted">
+                          Exercices guidés : {st.guided.done} terminé{st.guided.done > 1 ? "s" : ""}
+                          {st.guided.started > 0 && `, ${st.guided.started} en cours`}
+                          {st.guided.shown > 0 &&
+                            ` · ${st.guided.shown} réponse${st.guided.shown > 1 ? "s" : ""} montrée${st.guided.shown > 1 ? "s" : ""}`}
+                        </Text>
+                      )}
                       {(st.blockedQuizzes ?? []).map((bq) => (
                         <HStack key={bq.quizId} gap="2" mt="1" flexWrap="wrap">
                           <Text fontSize="xs" color="red.600">

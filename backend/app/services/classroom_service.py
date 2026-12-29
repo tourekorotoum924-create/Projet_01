@@ -24,6 +24,7 @@ from app.schemas.classroom import ClassroomCreate, ClassroomUpdate
 from app.services.access_service import can_manage_course, course_id_for_quiz, is_admin
 from app.services.classroom_stats import build_class_dashboard
 from app.services.common import not_found, now, oid, to_list
+from app.services.guided_progress_service import summaries as guided_summaries
 from app.services.quiz_grading_service import allowed_attempts
 from app.services.studio_service import _course_tree
 from app.services.studio_stats import aggregate_course_stats
@@ -431,8 +432,10 @@ async def classroom_dashboard(classroom_id: str, viewer: dict) -> dict:
             if a.get("passed"):
                 passed.add(key)
     enrollment_of = {(str(e["user_id"]), e["course_id"]): e for e in enrollments}
+    guided = await guided_summaries([str(row["user_id"]) for row in board["students"]])
     for row in board["students"]:
         uid = str(row["user_id"])
+        row["guided"] = guided.get(uid)
         row["blocked_quizzes"] = [
             {"quiz_id": qid, "title": quiz["title"], "attempts_used": used[(uid, qid)]}
             for qid, quiz in quiz_docs.items()

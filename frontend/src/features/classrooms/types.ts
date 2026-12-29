@@ -64,6 +64,8 @@ export interface DashboardStudent {
   reworkChapters: { chapterId: string; chapterTitle: string }[]
   /** Quiz dont toutes les tentatives sont utilisées sans réussite : l'enseignant peut en rendre une */
   blockedQuizzes?: { quizId: string; title: string; attemptsUsed: number }[]
+  /** Exercices guidés : terminés, commencés, réponses montrées (« Voir la réponse ») */
+  guided?: { done: number; started: number; shown: number; lastAt: string | null } | null
   status: StudentStatus
 }
 

@@ -4,6 +4,7 @@ Tout est recalculé à partir des tentatives de quiz de l'élève : rien à conf
 Seule la progression dans le parcours est enregistrée (collection remediation_progress).
 """
 
+import re
 from datetime import timedelta
 
 from bson import ObjectId
@@ -20,6 +21,7 @@ from app.core.database import (
     remediation_collection,
 )
 from app.services.common import now, to_list
+from app.services.grading import is_right
 from app.services.question_service import shuffled
 from app.services.quiz_grading_service import allowed_attempts
 from app.services.remediation import (
@@ -127,6 +129,23 @@ async def _sync_progress(user_id: str, missed: dict[str, list[str]]) -> dict[str
     return docs
 
 
+def lessons_to_reread(chapter_lessons: list[dict], quiz_docs: list[dict]) -> list[str]:
+    """
+    Leçons à relire : le cours du chapitre (« Leçon : … ») et ses exemples résolus, pas la page
+    « Défis » où le quiz est rattaché. Sans titre reconnaissable : la première leçon du chapitre.
+    """
+    course = [
+        str(le["_id"])
+        for le in chapter_lessons
+        if re.search(r"\bleçon\b|exemples? résolus?", le.get("title", ""), re.IGNORECASE)
+    ]
+    if course:
+        return course
+    if chapter_lessons:
+        return [str(chapter_lessons[0]["_id"])]
+    return list(dict.fromkeys(q.get("lesson_id") for q in quiz_docs if q.get("lesson_id")))
+
+
 async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dict]:
     missed = ctx["missed"]
     if not missed:
@@ -135,11 +154,11 @@ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dic
     lessons = await to_list(
         lessons_collection.find(
             {"module_id": {"$in": list(missed)}},
-            {"title": 1, "module_id": 1, "content": 1, "order": 1},
+            {"title": 1, "module_id": 1, "content": 1, "order": 1, "created_at": 1},
         )
     )
     lessons_by_module: dict[str, list[dict]] = {}
-    for le in sorted(lessons, key=lambda x: x.get("order", 0)):
+    for le in sorted(lessons, key=lambda x: (x.get("order", 0), x.get("created_at") or 0)):
         lessons_by_module.setdefault(le["module_id"], []).append(le)
 
     plans = []
@@ -148,9 +167,7 @@ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dic
         chapter_lessons = lessons_by_module.get(chapter_id, [])
         quiz_ids = list(dict.fromkeys(ctx["questions"][q]["quiz_id"] for q in qids))
         quiz_docs = [ctx["quizzes"][qid] for qid in quiz_ids if qid in ctx["quizzes"]]
-        reread_ids = list(
-            dict.fromkeys(q.get("lesson_id") for q in quiz_docs if q.get("lesson_id"))
-        )
+        reread_ids = lessons_to_reread(chapter_lessons, quiz_docs)
         title_of = {str(le["_id"]): le["title"] for le in chapter_lessons}
         quizzes_out = []
         enrollment = (
@@ -243,6 +260,7 @@ async def chapter_detail(user_id: str, chapter_id: str) -> dict:
         {
             "id": qid,
             "question": ctx["questions"][qid]["question"],
+            "kind": ctx["questions"][qid].get("kind", "choice"),
             "options": shuffled(ctx["questions"][qid].get("options", [])),
             "solved": qid in practiced,
         }
@@ -295,7 +313,9 @@ async def check_practice(user_id: str, chapter_id: str, question_id: str, answer
     await _ensure_doc(user_id, chapter_id)
 
     question = ctx["questions"][question_id]
-    correct = answer.strip() == str(question["correct_answer"]).strip()
+    correct = is_right(
+        {**question, "correct_answer": str(question["correct_answer"]).strip()}, answer.strip()
+    )
     key = {"user_id": user_id, "chapter_id": chapter_id}
     if correct:
         await remediation_collection.update_one(key, {"$addToSet": {"practiced": question_id}})

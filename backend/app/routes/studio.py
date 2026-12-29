@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
@@ -17,7 +19,9 @@ router = APIRouter(prefix="/studio", tags=["Studio"])
 
 class QuestionDraft(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
-    options: list[str] = Field(min_length=2, max_length=8)
+    # QCM : 2 à 8 options ; réponse numérique : aucune (vérifié avec la bonne réponse)
+    kind: Literal["choice", "number"] = "choice"
+    options: list[str] = Field(default_factory=list, max_length=8)
     correct_answer: str
     explanation: str | None = Field(default=None, max_length=1000)
     points: int = Field(default=1, ge=1, le=100)

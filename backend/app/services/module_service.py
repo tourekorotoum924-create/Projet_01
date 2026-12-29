@@ -1,6 +1,11 @@
 from fastapi import HTTPException
 
-from app.core.database import courses_collection, modules_collection
+from app.core.database import (
+    courses_collection,
+    lessons_collection,
+    modules_collection,
+    quizzes_collection,
+)
 from app.schemas.module import ModuleCreate, ModuleUpdate
 from app.services.common import not_found, now, oid, serialize, to_list
 from app.services.content_cleanup import delete_modules_tree
@@ -34,6 +39,45 @@ async def get_module(module_id: str) -> dict:
 async def list_modules_by_course(course_id: str) -> list[dict]:
     cursor = modules_collection.find({"course_id": course_id}).sort("order", 1)
     return [serialize(m) for m in await to_list(cursor)]
+
+
+async def course_outline(course_id: str) -> list[dict]:
+    """
+    Plan du cours en un appel : chapitres dans l'ordre, leçons dans l'ordre, et le quiz de chaque leçon.
+    Sert au plan du cours (quiz visibles) et aux boutons « Leçon suivante » / « Passer le quiz ».
+    Titres seulement : le contenu reste derrière la route de lecture des leçons.
+    """
+    modules = await to_list(modules_collection.find({"course_id": course_id}).sort("order", 1))
+    module_ids = [str(m["_id"]) for m in modules]
+    lessons = await to_list(
+        lessons_collection.find(
+            {"module_id": {"$in": module_ids}},
+            {"title": 1, "module_id": 1, "duration": 1, "created_at": 1},
+        ).sort("created_at", 1)
+    )
+    quizzes = await to_list(
+        quizzes_collection.find(
+            {"lesson_id": {"$in": [str(lesson["_id"]) for lesson in lessons]}},
+            {"title": 1, "lesson_id": 1, "created_at": 1},
+        ).sort("created_at", 1)
+    )
+    quiz_of: dict[str, dict] = {}
+    for quiz in quizzes:
+        quiz_of.setdefault(quiz["lesson_id"], {"id": str(quiz["_id"]), "title": quiz["title"]})
+    by_module: dict[str, list[dict]] = {mid: [] for mid in module_ids}
+    for lesson in lessons:
+        by_module[lesson["module_id"]].append(
+            {
+                "id": str(lesson["_id"]),
+                "title": lesson["title"],
+                "duration": lesson.get("duration", 0),
+                "quiz": quiz_of.get(str(lesson["_id"])),
+            }
+        )
+    return [
+        {"id": str(m["_id"]), "title": m["title"], "lessons": by_module[str(m["_id"])]}
+        for m in modules
+    ]
 
 
 async def update_module(module_id: str, data: ModuleUpdate) -> dict:
