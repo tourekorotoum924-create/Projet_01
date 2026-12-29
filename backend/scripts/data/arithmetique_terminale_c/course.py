@@ -9,6 +9,7 @@ from scripts.data.arithmetique_terminale_c.chapitre6 import CHAPITRE as C6
 from scripts.data.arithmetique_terminale_c.chapitre7 import CHAPITRE as C7
 from scripts.data.arithmetique_terminale_c.chapitre8 import CHAPITRE as C8
 from scripts.data.arithmetique_terminale_c.tutorials import GUIDED_CHAPTERS, LINKS
+from scripts.data.common import number_problems
 from scripts.data.tutorial_links import apply_tutorials, with_guided
 from scripts.data.tutorial_links import problems as tutorial_problems
 
@@ -75,6 +76,10 @@ def validate() -> list[str]:
             problems.append(f"{quiz['title']} : durée invalide")
 
         for q in quiz["questions"]:
+            if q.get("kind") == "number":
+                # Réponse numérique : pas de choix, une valeur que le correcteur sait lire
+                problems.extend(number_problems(quiz["title"], q))
+                continue
             options = q["options"]
             if len(options) < 2 or len(set(options)) != len(options):
                 problems.append(f"{quiz['title']} : options invalides pour « {q['question']} »")

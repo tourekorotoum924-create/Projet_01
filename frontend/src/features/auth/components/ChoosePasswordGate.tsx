@@ -3,7 +3,7 @@ import { Button, Field, Heading, Input, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { useCurrentUser } from "../../../hooks/useCurrentUser"
 import { useChoosePasswordMutation } from "../authApi"
-import { getPasswordError } from "../passwordRules"
+import { getPasswordError, PASSWORD_HINT } from "../passwordRules"
 
 /**
  * Compte créé par une école avec un mot de passe provisoire : tant qu'il n'est pas remplacé, seule cette page
@@ -48,7 +48,7 @@ const ChoosePasswordGate = () => {
         <Field.Root required invalid={Boolean(passwordError) || same}>
           <Field.Label>Nouveau mot de passe</Field.Label>
           <Input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <Field.HelperText>8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</Field.HelperText>
+          <Field.HelperText>{PASSWORD_HINT}</Field.HelperText>
           {passwordError && <Field.ErrorText>{passwordError}</Field.ErrorText>}
           {same && <Field.ErrorText>Choisis un mot de passe différent du provisoire.</Field.ErrorText>}
         </Field.Root>

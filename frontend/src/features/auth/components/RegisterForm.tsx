@@ -8,7 +8,7 @@ import {
   useResendSignupCodeMutation,
   useVerifySignupPhoneMutation,
 } from "../authApi"
-import { getPasswordError } from "../passwordRules"
+import { getPasswordError, PASSWORD_HINT } from "../passwordRules"
 import {
   ChampCodeSms,
   ChampTelephone,
@@ -150,7 +150,7 @@ const RegisterForm = () => {
             <Field.ErrorText>{passwordError}</Field.ErrorText>
           ) : (
             <Field.HelperText>
-              8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.
+              {PASSWORD_HINT}
             </Field.HelperText>
           )}
         </Field.Root>

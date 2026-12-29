@@ -94,7 +94,8 @@ async def seed(email: str, publish: bool) -> int:
                     QuestionCreate(
                         quiz_id=quiz_id,
                         question=q["question"],
-                        options=q["options"],
+                        kind=q.get("kind", "choice"),
+                        options=q.get("options", []),
                         correct_answer=q["answer"],
                         explanation=q.get("explanation"),
                         points=1,

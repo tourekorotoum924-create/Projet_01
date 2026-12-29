@@ -24,6 +24,22 @@ def chapter(title: str, description: str, lessons: list[dict], quiz_data: dict) 
     return {"title": title, "description": description, "lessons": lessons, "quiz": quiz_data}
 
 
+def number_problems(quiz_title: str, q: dict) -> list[str]:
+    """Question à réponse numérique : valeur lisible par le correcteur, explication présente."""
+    from app.services.numeric_answer import UnreadableAnswer, read_number
+
+    problems = []
+    if q.get("options"):
+        problems.append(f"{quiz_title} : une question numérique n'a pas de choix (« {q['question']} »)")
+    try:
+        read_number(q["answer"])
+    except UnreadableAnswer:
+        problems.append(f"{quiz_title} : valeur attendue illisible pour « {q['question']} »")
+    if not q.get("explanation", "").strip():
+        problems.append(f"{quiz_title} : explication manquante pour « {q['question']} »")
+    return problems
+
+
 def validate_modules(modules: list[dict], min_lessons: int = 3, min_questions: int = 4) -> list[str]:
     """Liste des problèmes de structure (vide si tout va bien)."""
     problems: list[str] = []
@@ -52,6 +68,10 @@ def validate_modules(modules: list[dict], min_lessons: int = 3, min_questions: i
         if qz["time_limit"] is not None and qz["time_limit"] < 1:
             problems.append(f"{qz['title']} : durée invalide")
         for q in qz["questions"]:
+            if q.get("kind") == "number":
+                # Réponse numérique : pas de choix, une valeur que le correcteur sait lire
+                problems.extend(number_problems(qz["title"], q))
+                continue
             options = q["options"]
             if len(options) < 2 or len(set(options)) != len(options):
                 problems.append(f"{qz['title']} : options invalides pour « {q['question']} »")

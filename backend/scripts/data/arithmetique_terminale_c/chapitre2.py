@@ -172,6 +172,33 @@ Montrer que, pour tout n ∈ ℕ, la fraction (21n + 4) / (14n + 3) est irréduc
                 "answer": "36",
                 "explanation": "PPCM(12, 18) = 36.",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Calcule PGCD(1 078, 322).",
+                "answer": "14",
+                "explanation": "1 078 = 322 × 3 + 112 ; 322 = 112 × 2 + 98 ; 112 = 98 × 1 + 14 ; "
+                "98 = 14 × 7 + 0. Le dernier reste non nul est 14.",
+            },
+            {
+                "kind": "number",
+                "question": "Calcule PPCM(84, 120).",
+                "answer": "840",
+                "explanation": "PGCD(84, 120) = 12, donc PPCM = (84 × 120) ÷ 12 = 10 080 ÷ 12 = 840.",
+            },
+            {
+                "kind": "number",
+                "question": "PGCD(a, b) = 12 et PPCM(a, b) = 360. Combien vaut a × b ?",
+                "answer": "4320",
+                "explanation": "Pour des entiers naturels, PGCD(a, b) × PPCM(a, b) = a × b, donc a × b = 12 × 360 = 4 320.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien 72 et 108 ont-ils de diviseurs positifs communs ?",
+                "answer": "9",
+                "explanation": "Les diviseurs communs de 72 et 108 sont les diviseurs de PGCD(72, 108) = 36 : "
+                "1, 2, 3, 4, 6, 9, 12, 18, 36, soit 9 diviseurs.",
+            },
         ],
     },
 }

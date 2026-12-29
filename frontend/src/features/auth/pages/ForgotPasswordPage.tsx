@@ -8,7 +8,7 @@ import {
   useResetPasswordPhoneMutation,
 } from "../authApi"
 import { ChampCodeSms, ChampTelephone, ChoixIdentifiant, lireChoix, type Identifiant } from "../components/PhoneFields"
-import { getPasswordError } from "../passwordRules"
+import { getPasswordError, PASSWORD_HINT } from "../passwordRules"
 
 /** Par e-mail : un lien de réinitialisation. */
 const ParEmail = () => {
@@ -127,7 +127,7 @@ const ParTelephone = () => {
               <Field.ErrorText>{passwordError}</Field.ErrorText>
             ) : (
               <Field.HelperText>
-                8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.
+                {PASSWORD_HINT}
               </Field.HelperText>
             )}
           </Field.Root>

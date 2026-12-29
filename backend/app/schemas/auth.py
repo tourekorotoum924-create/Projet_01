@@ -1,6 +1,5 @@
 # app/schemas/auth.py
 
-import re
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
@@ -11,25 +10,72 @@ from app.core.phone import Telephone
 # ===================================
 
 
+# Mots de passe trop courants, refusés même s'ils sont assez longs (comparés en minuscules)
+COMMON_PASSWORDS = frozenset(
+    {
+        "1234567890",
+        "12345678910",
+        "0123456789",
+        "1111111111",
+        "0000000000",
+        "9876543210",
+        "azertyuiop",
+        "qwertyuiop",
+        "azerty1234",
+        "azerty12345",
+        "qwerty1234",
+        "qwerty12345",
+        "motdepasse",
+        "motdepasse1",
+        "motdepasse123",
+        "password12",
+        "password123",
+        "password1234",
+        "passw0rd123",
+        "bonjour123",
+        "bonjour1234",
+        "soleil1234",
+        "iloveyou12",
+        "jetaime123",
+        "abcdef1234",
+        "abcdefghij",
+        "azerty123456",
+        "sira123456",
+        "siramathlab",
+        "mathlab123",
+        "mathematiques",
+        "mathematique",
+        "bamako1234",
+        "bamako2026",
+        "mali123456",
+        "mali2026!",
+        "welcome123",
+        "admin12345",
+        "administrateur",
+        "football123",
+        "1q2w3e4r5t",
+        "a1b2c3d4e5",
+    }
+)
+
+
 def validate_password_strength(password: str) -> str:
-    if len(password) < 8:
-        raise ValueError("Password must contain at least 8 characters")
+    """
+    Règle simple, facile à taper sur un téléphone : 10 caractères au moins, sans majuscule ni
+    caractère spécial imposés (la longueur protège mieux que la complexité), mais pas un mot de passe
+    courant ni une suite de quelques caractères répétés.
+    """
+    if len(password) < 10:
+        raise ValueError("Le mot de passe doit faire au moins 10 caractères.")
 
     # bcrypt ignore ou refuse tout ce qui dépasse 72 octets
     if len(password.encode("utf-8")) > 72:
-        raise ValueError("Password must not exceed 72 bytes")
+        raise ValueError("Le mot de passe est trop long (72 octets au plus).")
 
-    if not re.search(r"[A-Z]", password):
-        raise ValueError("Password must contain at least one uppercase letter")
-
-    if not re.search(r"[a-z]", password):
-        raise ValueError("Password must contain at least one lowercase letter")
-
-    if not re.search(r"\d", password):
-        raise ValueError("Password must contain at least one digit")
-
-    if not re.search(r"[!@#$%^&*()_+\-=\[\]{};':\"\\|,.<>/?]", password):
-        raise ValueError("Password must contain at least one special character")
+    if password.lower() in COMMON_PASSWORDS or len(set(password.lower())) < 4:
+        raise ValueError(
+            "Ce mot de passe est trop courant : choisis-en un autre, par exemple une petite phrase."
+        )
 
     return password
 

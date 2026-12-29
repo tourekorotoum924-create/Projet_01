@@ -19,7 +19,14 @@ const MyEnrollmentsPage = () => {
       <ErrorAlert error={error} />
 
       {enrollments?.length === 0 && (
-        <EmptyState message="Vous n'êtes inscrit à aucun cours pour le moment." />
+        <EmptyState
+          message="Tu ne suis encore aucun cours. Choisis-en un pour commencer : l'inscription aux cours gratuits prend un clic."
+          action={
+            <Button asChild minH="11">
+              <RouterLink to="/courses">Voir les cours</RouterLink>
+            </Button>
+          }
+        />
       )}
 
       <Stack gap="4">

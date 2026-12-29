@@ -3,7 +3,7 @@ import { Link as RouterLink, useSearchParams } from "react-router-dom"
 import { Alert, Button, Field, Heading, Input, Stack } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { useResetPasswordMutation } from "../authApi"
-import { getPasswordError } from "../passwordRules"
+import { getPasswordError, PASSWORD_HINT } from "../passwordRules"
 
 const ResetPasswordPage = () => {
   const [params] = useSearchParams()
@@ -72,7 +72,7 @@ const ResetPasswordPage = () => {
               {passwordError ? (
                 <Field.ErrorText>{passwordError}</Field.ErrorText>
               ) : (
-                <Field.HelperText>8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</Field.HelperText>
+                <Field.HelperText>{PASSWORD_HINT}</Field.HelperText>
               )}
             </Field.Root>
             <Field.Root required invalid={mismatch}>

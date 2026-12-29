@@ -1,10 +1,15 @@
-import { Box, Text } from "@chakra-ui/react"
+import type { ReactNode } from "react"
+import { Box, Stack, Text } from "@chakra-ui/react"
 
-const EmptyState = ({ message }: { message: string }) => (
+/** Zone vide ; `action` : la suite à proposer (un bouton), pour ne pas laisser l'utilisateur sans issue. */
+const EmptyState = ({ message, action }: { message: string; action?: ReactNode }) => (
   <Box borderWidth="1px" borderStyle="dashed" borderRadius="md" p="8">
-    <Text color="fg.muted" textAlign="center">
-      {message}
-    </Text>
+    <Stack gap="4" align="center">
+      <Text color="fg.muted" textAlign="center">
+        {message}
+      </Text>
+      {action}
+    </Stack>
   </Box>
 )
 

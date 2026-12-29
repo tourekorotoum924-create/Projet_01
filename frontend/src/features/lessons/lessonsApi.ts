@@ -58,6 +58,7 @@ export const lessonsApi = apiSlice.injectEndpoints({
 
 export const {
   useGetCourseOutlineQuery,
+  useLazyGetCourseOutlineQuery,
   useGetLessonsByModuleQuery,
   useGetLessonQuery,
   useCompleteLessonMutation,

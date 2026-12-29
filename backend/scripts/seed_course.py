@@ -89,7 +89,8 @@ async def seed_one(data, instructor_id: str, publish: bool) -> bool:
                 QuestionCreate(
                     quiz_id=quiz_id,
                     question=q["question"],
-                    options=q["options"],
+                    kind=q.get("kind", "choice"),
+                    options=q.get("options", []),
                     correct_answer=q["answer"],
                     explanation=q.get("explanation"),
                     points=1,

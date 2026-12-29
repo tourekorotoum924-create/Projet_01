@@ -18,3 +18,9 @@ dist/
 backups/
 
 .DS_Store
+
+# Sauvegardes de .env, fichiers de test locaux et correctifs : jamais dans le dépôt
+.env.*
+!.env.example
+docker-compose.api-port.yml
+*.patch

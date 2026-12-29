@@ -135,13 +135,14 @@ export function CalculatriceScientifique({ champ, valeur, onChange, variable, ex
           {resultat}
         </Text>
       </HStack>
-      <Grid templateColumns="repeat(6, 1fr)" gap="1">
+      <Grid templateColumns="repeat(6, 1fr)" gap={{ base: '1.5', md: '1' }}>
         {touches.map((t) => (
           <Button
             key={t.label + (t.action ?? '')}
             type="button"
             size="sm"
-            h="9"
+            // 44 px sur téléphone (taille conseillée pour le doigt), plus compact à la souris
+            h={{ base: '11', md: '9' }}
             minW="0"
             px="1"
             fontSize={t.genre === 'fonction' ? 'xs' : 'md'}
