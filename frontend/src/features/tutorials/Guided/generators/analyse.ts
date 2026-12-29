@@ -62,7 +62,7 @@ function randomExpEquation(): Problem {
     statement: L`Résoudre $e^{${lhs}}=${c}$.`,
     steps: [
       num(L`Applique $\ln$ : $${lhs}=\;?$`, `ln(${c})`, L`$e^X=${c}\iff X=\ln${c}$`, { hint: L`Tape ln(${c}).` }),
-      num(L`Isole $x$ (valeur exacte ou approchée).`, `(ln(${c})-${p(b)})/${p(a)}`, L`$x=\dfrac{\ln${c}${b ? (b > 0 ? `-${b}` : `+${-b}`) : ''}}{${a}}\approx${n(Math.round(((Math.log(c) - b) / a) * 1000) / 1000)}$`),
+      num(L`Isole $x$ (valeur exacte ou approchée).`, `(ln(${c})-${p(b)})/${p(a)}`, L`$x=\dfrac{\ln${c}${b ? (b > 0 ? `-${b}` : `+${-b}`) : ''}}{${a}}\approx${n(Math.round(((Math.log(c) - b) / a) * 1000) / 1000)}$`, { exact: false }),
     ],
     conclusion: L`$x=\dfrac{\ln${c}${b ? (b > 0 ? `-${b}` : `+${-b}`) : ''}}{${a}}$.`,
   }

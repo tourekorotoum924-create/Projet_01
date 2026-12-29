@@ -69,6 +69,8 @@ const limites: GuideContent = {
 
 const derivation: GuideContent = {
   path: 'analyse/derivation',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$ ; $(\sqrt u)'=\frac{u'}{2\sqrt u}$ ; tangente en $a$ : $y=f'(a)(x-a)+f(a)$. Le signe de $f'$ donne les variations.`,
   problems: [
     {
@@ -130,6 +132,8 @@ const derivation: GuideContent = {
 
 const lnExp: GuideContent = {
   path: 'analyse/ln-exp',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$e^a=b\iff a=\ln b$ ($b>0$) ; $\ln$ et $\exp$ sont croissantes. $(\ln u)'=\frac{u'}u$, $(e^u)'=u'e^u$. Croissances comparées : $\frac{e^x}{x}\to+\infty$, $\frac{\ln x}{x}\to0$.`,
   problems: [
     {
@@ -189,6 +193,8 @@ const lnExp: GuideContent = {
 
 const integration: GuideContent = {
   path: 'analyse/integration',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$\int_a^bf=F(b)-F(a)$ avec $F'=f$. Par parties : $\int uv'=[uv]-\int u'v$. Valeur moyenne : $\frac1{b-a}\int_a^bf$. Aire entre $C_f$ et $C_g$ ($f\ge g$) : $\int(f-g)$.`,
   problems: [
     {
@@ -248,6 +254,8 @@ const integration: GuideContent = {
 
 const equationsDifferentielles: GuideContent = {
   path: 'analyse/equations-differentielles',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$y'=ay$ : $y=Ce^{ax}$. $y'=ay+b$ : $y=Ce^{ax}-\frac ba$. $y''+\omega^2y=0$ : $y=A\cos\omega x+B\sin\omega x$. La condition initiale fixe les constantes.`,
   problems: [
     {
@@ -301,7 +309,7 @@ const equationsDifferentielles: GuideContent = {
       steps: [
         num(L`Les solutions sont $T(t)=20+Ce^{-kt}$. Avec $T(0)=90$, donne $C$.`, 70, L`$20+C=90$ donc $C=70$ : $T(t)=20+70e^{-kt}$.`),
         num(L`$T(10)=50$ : calcule $e^{-10k}$.`, '3/7', L`$70e^{-10k}=30$ donc $e^{-10k}=\frac37$.`),
-        num(L`Déduis-en $k$ (exact ou 4 décimales).`, 'ln(7/3)/10', L`$-10k=\ln\frac37$ donc $k=\dfrac{\ln(7/3)}{10}\approx0{,}0847$.`),
+        num(L`Déduis-en $k$ (exact ou 4 décimales).`, 'ln(7/3)/10', L`$-10k=\ln\frac37$ donc $k=\dfrac{\ln(7/3)}{10}\approx0{,}0847$.`, { exact: false }),
       ],
       conclusion: L`$k=\dfrac{\ln(7/3)}{10}\approx0{,}0847$ par minute.`,
     },
@@ -310,6 +318,8 @@ const equationsDifferentielles: GuideContent = {
 
 const etudeFonctions: GuideContent = {
   path: 'analyse/etude-fonctions',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$f''\ge0$ : $f$ convexe (au-dessus de ses tangentes) ; $f''\le0$ : concave. Asymptote oblique $y=ax+b$ si $f(x)-(ax+b)\to0$.`,
   problems: [
     {
@@ -350,7 +360,7 @@ const etudeFonctions: GuideContent = {
       steps: [
         fx(L`Calcule $f'(x)$ (dérivée d'un produit).`, '(2x-x^2)e^(-x)', L`$f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}$`, { label: "$f'(x)=$" }),
         nums(L`Où $f'$ s'annule-t-elle ?`, ['', ''], [0, 2], L`$x=0$ et $x=2$ ; $f'<0$ sur $]-\infty,0[$, $>0$ sur $]0,2[$, $<0$ ensuite.`, { unordered: true }),
-        num(L`Calcule $f(2)$ (exact ou approché).`, '4/e^2', L`$f(2)=\frac4{e^2}\approx0{,}541$`),
+        num(L`Calcule $f(2)$ (exact ou approché).`, '4/e^2', L`$f(2)=\frac4{e^2}\approx0{,}541$`, { exact: false }),
         num(L`Limite en $+\infty$ ?`, 0, L`Croissances comparées : $\frac{x^2}{e^x}\to0$.`),
       ],
       conclusion: L`$f$ décroît sur $]-\infty,0]$, croît sur $[0,2]$, décroît sur $[2,+\infty[$ ; $f(0)=0$, $f(2)=\frac4{e^2}$, $\lim_{+\infty}f=0$.`,

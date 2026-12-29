@@ -1,6 +1,7 @@
 {
  "algebre/complexes-algebrique": {
   "path": "algebre/complexes-algebrique",
+  "exact": true,
   "method": "$i^2=-1$. Pour un quotient, on multiplie haut et bas par le conjugué du dénominateur : $(c+id)(c-id)=c^2+d^2$. Pour une équation en $z$ et $\\bar z$, on pose $z=a+ib$ et on identifie parties réelles et imaginaires.",
   "problems": [
    {
@@ -203,6 +204,7 @@
  },
  "algebre/complexes-exponentielle": {
   "path": "algebre/complexes-exponentielle",
+  "exact": true,
   "method": "$z=re^{i\\theta}$ avec $r=|z|$, $\\cos\\theta=\\frac ar$, $\\sin\\theta=\\frac br$. Puissances : $(re^{i\\theta})^n=r^ne^{in\\theta}$. Équation $z^n=Re^{i\\alpha}$ : $r=R^{1/n}$ et $\\theta=\\frac{\\alpha+2k\\pi}{n}$.",
   "problems": [
    {
@@ -753,6 +755,7 @@
  },
  "algebre/matrices-3x3": {
   "path": "algebre/matrices-3x3",
+  "exact": true,
   "method": "Sarrus : $\\det=aei+bfg+cdh-ceg-afh-bdi$. $\\det(kA)=k^3\\det A$ pour une matrice 3×3. Inverse d'une diagonale : inverser chaque coefficient.",
   "problems": [
    {
@@ -1317,6 +1320,7 @@
  },
  "algebre/suites": {
   "path": "algebre/suites",
+  "exact": true,
   "method": "Arithmétique : $u_n=u_0+nr$, somme $=\\text{nb de termes}\\times\\frac{\\text{premier}+\\text{dernier}}2$. Géométrique : $u_n=u_0q^n$, somme $=u_0\\frac{1-q^{N}}{1-q}$ ($N$ termes). Récurrence : initialisation, puis hérédité.",
   "problems": [
    {
@@ -1632,6 +1636,7 @@
  },
  "analyse/derivation": {
   "path": "analyse/derivation",
+  "exact": true,
   "method": "$\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$ ; $(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$ ; tangente en $a$ : $y=f'(a)(x-a)+f(a)$. Le signe de $f'$ donne les variations.",
   "problems": [
    {
@@ -1869,6 +1874,7 @@
  },
  "analyse/equations-differentielles": {
   "path": "analyse/equations-differentielles",
+  "exact": true,
   "method": "$y'=ay$ : $y=Ce^{ax}$. $y'=ay+b$ : $y=Ce^{ax}-\\frac ba$. $y''+\\omega^2y=0$ : $y=A\\cos\\omega x+B\\sin\\omega x$. La condition initiale fixe les constantes.",
   "problems": [
    {
@@ -2078,7 +2084,8 @@
        "kind": "number",
        "value": "ln(7/3)/10"
       },
-      "explain": "$-10k=\\ln\\frac37$ donc $k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$."
+      "explain": "$-10k=\\ln\\frac37$ donc $k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$.",
+      "exact": false
      }
     ],
     "conclusion": "$k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$ par minute."
@@ -2087,6 +2094,7 @@
  },
  "analyse/etude-fonctions": {
   "path": "analyse/etude-fonctions",
+  "exact": true,
   "method": "$f''\\ge0$ : $f$ convexe (au-dessus de ses tangentes) ; $f''\\le0$ : concave. Asymptote oblique $y=ax+b$ si $f(x)-(ax+b)\\to0$.",
   "problems": [
    {
@@ -2238,7 +2246,8 @@
        "kind": "number",
        "value": "4/e^2"
       },
-      "explain": "$f(2)=\\frac4{e^2}\\approx0{,}541$"
+      "explain": "$f(2)=\\frac4{e^2}\\approx0{,}541$",
+      "exact": false
      },
      {
       "prompt": "Limite en $+\\infty$ ?",
@@ -2296,6 +2305,7 @@
  },
  "analyse/integration": {
   "path": "analyse/integration",
+  "exact": true,
   "method": "$\\int_a^bf=F(b)-F(a)$ avec $F'=f$. Par parties : $\\int uv'=[uv]-\\int u'v$. Valeur moyenne : $\\frac1{b-a}\\int_a^bf$. Aire entre $C_f$ et $C_g$ ($f\\ge g$) : $\\int(f-g)$.",
   "problems": [
    {
@@ -2637,6 +2647,7 @@
  },
  "analyse/ln-exp": {
   "path": "analyse/ln-exp",
+  "exact": true,
   "method": "$e^a=b\\iff a=\\ln b$ ($b>0$) ; $\\ln$ et $\\exp$ sont croissantes. $(\\ln u)'=\\frac{u'}u$, $(e^u)'=u'e^u$. Croissances comparées : $\\frac{e^x}{x}\\to+\\infty$, $\\frac{\\ln x}{x}\\to0$.",
   "problems": [
    {
@@ -3804,6 +3815,7 @@
  },
  "geometrie/barycentres": {
   "path": "geometrie/barycentres",
+  "exact": true,
   "method": "$G$ barycentre de $(A,a),(B,b)$ ($a+b\\ne0$) : $\\overrightarrow{AG}=\\frac b{a+b}\\overrightarrow{AB}$ et, pour tout $M$, $a\\overrightarrow{MA}+b\\overrightarrow{MB}=(a+b)\\overrightarrow{MG}$.",
   "problems": [
    {
@@ -3960,6 +3972,7 @@
  },
  "geometrie/coniques": {
   "path": "geometrie/coniques",
+  "exact": true,
   "method": "Parabole $y^2=2px$ : foyer $\\left(\\frac p2,0\\right)$, directrice $x=-\\frac p2$. Ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ : $c^2=a^2-b^2$, $MF+MF'=2a$. Hyperbole $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$ : $c^2=a^2+b^2$, asymptotes $y=\\pm\\frac bax$. $e=\\frac ca$.",
   "problems": [
    {
@@ -4123,6 +4136,7 @@
  },
  "geometrie/droites-cercles": {
   "path": "geometrie/droites-cercles",
+  "exact": true,
   "method": "Cercle de centre $\\Omega(a,b)$, rayon $R$ : $(x-a)^2+(y-b)^2=R^2$. Distance de $A$ à $ax+by+c=0$ : $\\dfrac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}}$. La tangente en $A$ est perpendiculaire à $(\\Omega A)$.",
   "problems": [
    {
@@ -4295,6 +4309,7 @@
  },
  "geometrie/espace": {
   "path": "geometrie/espace",
+  "exact": true,
   "method": "Plan de vecteur normal $\\vec n(a,b,c)$ : $ax+by+cz+d=0$. Distance de $A$ au plan : $\\dfrac{|ax_A+by_A+cz_A+d|}{\\sqrt{a^2+b^2+c^2}}$. Orthogonalité : produit scalaire nul.",
   "problems": [
    {
@@ -4470,7 +4485,8 @@
        "kind": "number",
        "value": "54.7356"
       },
-      "explain": "$\\theta\\approx54{,}7^\\circ$"
+      "explain": "$\\theta\\approx54{,}7^\\circ$",
+      "exact": false
      }
     ],
     "conclusion": "$\\cos\\theta=\\frac1{\\sqrt3}$, soit $\\theta\\approx54{,}7^\\circ$."
@@ -4479,6 +4495,7 @@
  },
  "geometrie/produit-scalaire": {
   "path": "geometrie/produit-scalaire",
+  "exact": true,
   "method": "$\\vec u\\cdot\\vec v=xx'+yy'=\\|\\vec u\\|\\|\\vec v\\|\\cos\\theta$. $\\|\\vec u+\\vec v\\|^2=\\|\\vec u\\|^2+2\\vec u\\cdot\\vec v+\\|\\vec v\\|^2$. Al-Kashi : $c^2=a^2+b^2-2ab\\cos\\hat C$.",
   "problems": [
    {
@@ -4635,6 +4652,7 @@
  },
  "geometrie/similitudes-indirectes": {
   "path": "geometrie/similitudes-indirectes",
+  "exact": true,
   "method": "$z'=a\\bar z+b$ ($a\\ne0$) : similitude indirecte de rapport $|a|$. Si $|a|=1$ c'est une symétrie axiale (s'il y a un point fixe) ; sinon un unique point fixe $\\omega=a\\bar\\omega+b$.",
   "problems": [
    {

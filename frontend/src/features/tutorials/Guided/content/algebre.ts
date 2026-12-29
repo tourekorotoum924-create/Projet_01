@@ -70,6 +70,8 @@ const secondDegre: GuideContent = {
 
 const complexesAlgebrique: GuideContent = {
   path: 'algebre/complexes-algebrique',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$i^2=-1$. Pour un quotient, on multiplie haut et bas par le conjugué du dénominateur : $(c+id)(c-id)=c^2+d^2$. Pour une équation en $z$ et $\bar z$, on pose $z=a+ib$ et on identifie parties réelles et imaginaires.`,
   problems: [
     {
@@ -132,6 +134,8 @@ const complexesAlgebrique: GuideContent = {
 
 const complexesExponentielle: GuideContent = {
   path: 'algebre/complexes-exponentielle',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$z=re^{i\theta}$ avec $r=|z|$, $\cos\theta=\frac ar$, $\sin\theta=\frac br$. Puissances : $(re^{i\theta})^n=r^ne^{in\theta}$. Équation $z^n=Re^{i\alpha}$ : $r=R^{1/n}$ et $\theta=\frac{\alpha+2k\pi}{n}$.`,
   problems: [
     {
@@ -193,6 +197,8 @@ const complexesExponentielle: GuideContent = {
 
 const suites: GuideContent = {
   path: 'algebre/suites',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`Arithmétique : $u_n=u_0+nr$, somme $=\text{nb de termes}\times\frac{\text{premier}+\text{dernier}}2$. Géométrique : $u_n=u_0q^n$, somme $=u_0\frac{1-q^{N}}{1-q}$ ($N$ termes). Récurrence : initialisation, puis hérédité.`,
   problems: [
     {
@@ -432,6 +438,8 @@ const variablesAleatoires: GuideContent = {
 
 const matrices3: GuideContent = {
   path: 'algebre/matrices-3x3',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`Sarrus : $\det=aei+bfg+cdh-ceg-afh-bdi$. $\det(kA)=k^3\det A$ pour une matrice 3×3. Inverse d'une diagonale : inverser chaque coefficient.`,
   problems: [
     {

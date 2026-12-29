@@ -25,7 +25,7 @@ function randomAngle(): Problem {
         num(L`Calcule $\vec u\cdot\vec v=xx'+yy'$.`, dot, L`$\vec u\cdot\vec v=${p(a)}\times${p(c)}+${p(b)}\times${p(d)}=${dot}$`),
         nums(L`Calcule $\|\vec u\|$ et $\|\vec v\|$ (tape sqrt(…) si besoin).`, [L`$\|\vec u\|=$`, L`$\|\vec v\|=$`], [`sqrt(${nu})`, `sqrt(${nv})`], L`$\|\vec u\|=\sqrt{${nu}}$ et $\|\vec v\|=\sqrt{${nv}}$`),
         num(L`$\cos\theta=\dfrac{\vec u\cdot\vec v}{\|\vec u\|\|\vec v\|}$ : calcule-le.`, `${dot}/sqrt(${nu * nv})`, L`$\cos\theta=\dfrac{${dot}}{\sqrt{${nu * nv}}}\approx${n(Math.round((dot / Math.sqrt(nu * nv)) * 1000) / 1000)}$`),
-        num(L`Donne $\theta$ en degrés (deux décimales).`, angle, L`$\theta\approx${n(Math.round(angle * 100) / 100)}^\circ$`),
+        num(L`Donne $\theta$ en degrés (deux décimales).`, angle, L`$\theta\approx${n(Math.round(angle * 100) / 100)}^\circ$`, { exact: false }),
       ],
       conclusion: L`L'angle vaut environ $${n(Math.round(angle * 10) / 10)}^\circ$.`,
     }

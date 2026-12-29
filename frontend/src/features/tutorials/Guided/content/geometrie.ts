@@ -11,6 +11,8 @@ const L = String.raw
 
 const produitScalaire: GuideContent = {
   path: 'geometrie/produit-scalaire',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$\vec u\cdot\vec v=xx'+yy'=\|\vec u\|\|\vec v\|\cos\theta$. $\|\vec u+\vec v\|^2=\|\vec u\|^2+2\vec u\cdot\vec v+\|\vec v\|^2$. Al-Kashi : $c^2=a^2+b^2-2ab\cos\hat C$.`,
   problems: [
     {
@@ -67,6 +69,8 @@ const produitScalaire: GuideContent = {
 
 const espace: GuideContent = {
   path: 'geometrie/espace',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`Plan de vecteur normal $\vec n(a,b,c)$ : $ax+by+cz+d=0$. Distance de $A$ au plan : $\dfrac{|ax_A+by_A+cz_A+d|}{\sqrt{a^2+b^2+c^2}}$. Orthogonalité : produit scalaire nul.`,
   problems: [
     {
@@ -118,7 +122,7 @@ const espace: GuideContent = {
         nums(L`Dans le repère $(A;\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE})$, donne les coordonnées de $\overrightarrow{AG}$.`, ['', '', ''], [1, 1, 1], L`$\overrightarrow{AG}(1,1,1)$ et $\overrightarrow{AB}(1,0,0)$`),
         nums(L`Calcule $\overrightarrow{AG}\cdot\overrightarrow{AB}$ et $AG$.`, [L`$\overrightarrow{AG}\cdot\overrightarrow{AB}=$`, '$AG=$'], [1, 'sqrt(3)'], L`Produit scalaire $1$ et $AG=\sqrt3$.`),
         num(L`Calcule $\cos\theta$.`, '1/sqrt(3)', L`$\cos\theta=\dfrac1{\sqrt3\times1}$`),
-        num(L`Donne $\theta$ en degrés (une décimale).`, 54.7356, L`$\theta\approx54{,}7^\circ$`),
+        num(L`Donne $\theta$ en degrés (une décimale).`, 54.7356, L`$\theta\approx54{,}7^\circ$`, { exact: false }),
       ],
       conclusion: L`$\cos\theta=\frac1{\sqrt3}$, soit $\theta\approx54{,}7^\circ$.`,
     },
@@ -127,6 +131,8 @@ const espace: GuideContent = {
 
 const barycentres: GuideContent = {
   path: 'geometrie/barycentres',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$G$ barycentre de $(A,a),(B,b)$ ($a+b\ne0$) : $\overrightarrow{AG}=\frac b{a+b}\overrightarrow{AB}$ et, pour tout $M$, $a\overrightarrow{MA}+b\overrightarrow{MB}=(a+b)\overrightarrow{MG}$.`,
   problems: [
     {
@@ -181,6 +187,8 @@ const barycentres: GuideContent = {
 
 const droitesCercles: GuideContent = {
   path: 'geometrie/droites-cercles',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`Cercle de centre $\Omega(a,b)$, rayon $R$ : $(x-a)^2+(y-b)^2=R^2$. Distance de $A$ à $ax+by+c=0$ : $\dfrac{|ax_A+by_A+c|}{\sqrt{a^2+b^2}}$. La tangente en $A$ est perpendiculaire à $(\Omega A)$.`,
   problems: [
     {
@@ -240,6 +248,8 @@ const droitesCercles: GuideContent = {
 
 const coniques: GuideContent = {
   path: 'geometrie/coniques',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`Parabole $y^2=2px$ : foyer $\left(\frac p2,0\right)$, directrice $x=-\frac p2$. Ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ : $c^2=a^2-b^2$, $MF+MF'=2a$. Hyperbole $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ : $c^2=a^2+b^2$, asymptotes $y=\pm\frac bax$. $e=\frac ca$.`,
   problems: [
     {
@@ -300,6 +310,8 @@ const coniques: GuideContent = {
 
 const similitudes: GuideContent = {
   path: 'geometrie/similitudes-indirectes',
+  // Valeurs exactes exigées (ln 5, √2, 2π/3…) ; une étape peut faire exception avec { exact: false }
+  exact: true,
   method: L`$z'=a\bar z+b$ ($a\ne0$) : similitude indirecte de rapport $|a|$. Si $|a|=1$ c'est une symétrie axiale (s'il y a un point fixe) ; sinon un unique point fixe $\omega=a\bar\omega+b$.`,
   problems: [
     {

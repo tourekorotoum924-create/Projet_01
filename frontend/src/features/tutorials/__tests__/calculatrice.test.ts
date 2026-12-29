@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { calculer, effacer, formater, inserer } from '../Guided/calculatrice'
 import { evalNumber } from '../Guided/expr'
 import { checkNumbers, num, nums, requiresExact } from '../Guided/types'
+import { GUIDE_CONTENT } from '../Guided/content'
+import { GENERATORS } from '../Guided/generators'
 
 describe('calculatrice : insertion des touches', () => {
   it('insère au curseur et place le curseur après', () => {
@@ -118,5 +120,35 @@ describe('réglage « valeur exacte »', () => {
   it('sans réglage, le contenu exporté ne change pas (pas de clé « exact » ajoutée)', () => {
     expect(JSON.stringify(num('?', 1, ''))).not.toContain('exact')
     expect(JSON.stringify(nums('?', ['a'], [1], ''))).not.toContain('exact')
+  })
+})
+
+describe('réglage « valeur exacte » dans le contenu', () => {
+  // Une étape qui demande des décimales ou accepte une valeur approchée ne peut pas exiger la valeur exacte
+  const demandeApprochee = /décimale|approch/i
+  const etapes = function* () {
+    for (const g of GUIDE_CONTENT) {
+      for (const p of g.problems) for (const s of p.steps) yield { g, p, s, ou: `${g.path} ${p.id}` }
+      for (const gen of GENERATORS[g.path] ?? []) {
+        for (let k = 0; k < 20; k++) {
+          const p = gen.make()
+          for (const s of p.steps) yield { g, p, s, ou: `${g.path} 🎲 ${gen.label}` }
+        }
+      }
+    }
+  }
+
+  it('aucune étape « valeur approchée » ou « décimales » n’exige la valeur exacte', () => {
+    for (const { g, p, s, ou } of etapes()) {
+      if (demandeApprochee.test(s.prompt)) expect(requiresExact(s, p, g), `${ou} : ${s.prompt}`).toBe(false)
+    }
+  })
+
+  it('en mode exact, la réponse attendue est elle-même acceptée', () => {
+    for (const { g, p, s, ou } of etapes()) {
+      const a = s.answer
+      const vals = a.kind === 'number' ? [a.value] : a.kind === 'numbers' ? a.values : a.kind === 'complex' ? [a.re, a.im] : []
+      if (vals.length && requiresExact(s, p, g)) expect(checkNumbers(vals, vals, false, true).ok, ou).toBe(true)
+    }
   })
 })
