@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, Box, Button, Card, Field, Heading, HStack, Input, Spinner, Stack, Text } from '@chakra-ui/react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { MathText } from '../../lessons/components/RichContent'
@@ -9,6 +9,7 @@ import { getErrorMessage } from '../../../app/api/errors'
 import { GUIDED_PATHS } from '../catalog'
 import { useGetGuideQuery } from '../tutorialsApi'
 import { GENERATORS } from './generators'
+import { CalculatriceScientifique } from './CalculatriceScientifique'
 import { checkExpr, checkNumbers, type GuideContent, type Problem, type Step, type Verdict } from './types'
 
 /** Ce que le lecteur a compris de la saisie (aide à repérer une parenthèse oubliée). */
@@ -32,12 +33,25 @@ const PLACEHOLDER: Record<string, string> = {
   expr: 'ex. 3e^(-2x), 1/(x+1)',
 }
 
-/** Champ texte + validation par Entrée. */
-function TextInput({ value, onChange, onSubmit, placeholder, label, width = '220px' }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder?: string; label?: string; width?: string }) {
+/** Champ texte + validation par Entrée ; toucher le champ ouvre la calculatrice (`onActive`). */
+function TextInput({ value, onChange, onSubmit, placeholder, label, width = '220px', inputRef, onActive, noSystemKeyboard }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder?: string; label?: string; width?: string; inputRef?: (el: HTMLInputElement | null) => void; onActive?: () => void; noSystemKeyboard?: boolean }) {
   return (
     <HStack gap="2">
       {label && <MathText text={label} />}
-      <Input aria-label={label ?? 'réponse'} width={width} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && onSubmit()} />
+      <Input
+        ref={inputRef}
+        aria-label={label ?? 'réponse'}
+        width={width}
+        value={value}
+        placeholder={placeholder}
+        autoComplete="off"
+        // Sur téléphone, la calculatrice remplace le clavier du système (touche ⌨ pour le rouvrir)
+        inputMode={noSystemKeyboard ? 'none' : undefined}
+        onFocus={onActive}
+        onClick={onActive}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && onSubmit()}
+      />
     </HStack>
   )
 }
@@ -50,6 +64,11 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
   const [error, setError] = useState<string | null>(null)
   const [fails, setFails] = useState(0)
   const [hint, setHint] = useState(false)
+  // Calculatrice : champ de réponse actif (null = fermée) et clavier du téléphone ouvert à sa place
+  const fields = useRef<(HTMLInputElement | null)[]>([])
+  const [active, setActive] = useState<number | null>(null)
+  const [systemKeyboard, setSystemKeyboard] = useState(false)
+  const touch = useMemo(() => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches, [])
 
   const verdict = (choice?: number): Verdict => {
     switch (a.kind) {
@@ -117,6 +136,11 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
                 onSubmit={() => submit()}
                 placeholder={a.kind === 'complex' ? label : PLACEHOLDER[a.kind === 'expr' ? 'expr' : 'number']}
                 width={a.kind === 'expr' ? '260px' : a.kind === 'number' ? '220px' : '150px'}
+                inputRef={(el) => {
+                  fields.current[i] = el
+                }}
+                onActive={() => setActive(i)}
+                noSystemKeyboard={touch && active !== null && !systemKeyboard}
               />
             </Stack>
           ))}
@@ -127,6 +151,20 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
         </HStack>
         {a.kind === 'expr' && <Preview text={texts[0]} vars={vars} />}
         {a.kind === 'number' && texts[0] && evalNumber(texts[0]) === null && <Preview text={texts[0]} vars={[]} />}
+        {active !== null && (
+          <CalculatriceScientifique
+            champ={{ current: fields.current[active] ?? null }}
+            valeur={texts[active] ?? ''}
+            onChange={edit(active)}
+            variable={a.kind === 'expr' ? a.variable : undefined}
+            clavierSysteme={systemKeyboard}
+            onClavierSysteme={setSystemKeyboard}
+            onFermer={() => {
+              setActive(null)
+              setSystemKeyboard(false)
+            }}
+          />
+        )}
       </Stack>
     )
   }
