@@ -199,6 +199,31 @@ Montrer que, pour tout n ∈ ℕ, la fraction (21n + 4) / (14n + 3) est irréduc
                 "explanation": "Les diviseurs communs de 72 et 108 sont les diviseurs de PGCD(72, 108) = 36 : "
                 "1, 2, 3, 4, 6, 9, 12, 18, 36, soit 9 diviseurs.",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Calcule PGCD(2 024, 2 026).",
+                "answer": "2",
+                "explanation": "PGCD(2 024, 2 026) = PGCD(2 024, 2) = 2 : deux nombres pairs consécutifs ont pour PGCD 2.",
+            },
+            {
+                "kind": "number",
+                "question": "Calcule PPCM(15, 35).",
+                "answer": "105",
+                "explanation": "PGCD(15, 35) = 5, donc PPCM = (15 × 35) ÷ 5 = 105.",
+            },
+            {
+                "kind": "number",
+                "question": "Que vaut PGCD(n, n + 1) pour tout entier naturel n non nul ?",
+                "answer": "1",
+                "explanation": "Un diviseur commun de n et de n + 1 divise leur différence 1 : deux entiers consécutifs sont premiers entre eux.",
+            },
+            {
+                "kind": "number",
+                "question": "Calcule PGCD(3 528, 3 780).",
+                "answer": "252",
+                "explanation": "3 780 = 3 528 × 1 + 252 et 3 528 = 252 × 14 + 0 : le dernier reste non nul est 252.",
+            },
         ],
     },
 }

@@ -5,16 +5,16 @@ from app.core.config import settings
 from app.core.database import (
     enrollments_collection,
     lessons_collection,
-    questions_collection,
     quiz_attempts_collection,
     quizzes_collection,
     remediation_collection,
 )
 from app.services.access_service import course_id_for_quiz, get_course_doc
-from app.services.common import not_found, now, oid, to_list
+from app.services.common import not_found, now, oid
 from app.services.gamification_service import on_quiz_passed
 from app.services.grading import compute_grade, deadline_for, is_late
 from app.services.progress_service import evaluate_completion
+from app.services.quiz_draw_service import close_draw, drawn_questions
 from app.services.subscription_service import ensure_access_valid
 
 
@@ -179,6 +179,7 @@ async def grade_quiz(
                 {"_id": open_attempt["_id"]},
                 {"$set": {"status": "expired", "submitted_at": current}},
             )
+            await close_draw(user_id, quiz_id)
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Temps écoulé : la réponse est arrivée après l'heure limite.",
@@ -192,9 +193,8 @@ async def grade_quiz(
     else:
         await _ensure_attempt_left(user_id, quiz, enrollment)
 
-    questions = await to_list(
-        questions_collection.find({"quiz_id": quiz_id, "active": {"$ne": False}})
-    )
+    # Correction sur les questions de la tentative : le tirage montré à l'élève, ou toutes
+    questions = await drawn_questions(user_id, quiz)
     if not questions:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail="Ce quiz n'a pas encore de questions"
@@ -223,6 +223,8 @@ async def grade_quiz(
             {"user_id": user_id, "quiz_id": quiz_id, "enrollment_id": enrollment_id, **fields}
         )
         attempt_id = result.inserted_id
+    # Tentative corrigée : la suivante tirera d'autres questions
+    await close_draw(user_id, quiz_id)
 
     # Un quiz réussi peut terminer le cours et délivrer l'attestation
     if grade["passed"]:

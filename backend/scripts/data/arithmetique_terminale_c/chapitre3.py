@@ -190,6 +190,37 @@ Donc a + b est premier avec a et avec b, donc avec leur produit ab (corollaire 2
                 "answer": "9",
                 "explanation": "9 divise 4n et PGCD(9, 4) = 1 : d'après le théorème de Gauss, 9 divise n. La plus petite valeur strictement positive est n = 9.",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Trouve l'entier v tel que 7 × 3 + 10v = 1.",
+                "answer": "-2",
+                "explanation": "21 + 10v = 1 donne 10v = −20, donc v = −2 : 7 et 10 sont premiers entre eux.",
+            },
+            {
+                "question": "Les entiers 35 et 18 sont :",
+                "options": ['premiers entre eux', 'tous deux pairs', "multiples l'un de l'autre", 'de PGCD égal à 7'],
+                "answer": "premiers entre eux",
+                "explanation": "35 = 5 × 7 et 18 = 2 × 3² n'ont aucun facteur premier commun : PGCD(35, 18) = 1.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le plus petit entier n > 0 divisible à la fois par 6 et par 35 ?",
+                "answer": "210",
+                "explanation": "6 et 35 sont premiers entre eux : n doit être un multiple de 6 × 35 = 210.",
+            },
+            {
+                "kind": "number",
+                "question": "Trouve l'entier u, avec 0 < u < 13, tel que 5u ≡ 1 [13].",
+                "answer": "8",
+                "explanation": "5 × 8 = 40 = 3 × 13 + 1 : d'où l'identité de Bézout 5 × 8 + 13 × (−3) = 1.",
+            },
+            {
+                "kind": "number",
+                "question": "a et b sont premiers entre eux, 1 < a < b et a × b = 72. Combien de couples (a, b) conviennent ?",
+                "answer": "1",
+                "explanation": "72 = 2³ × 3² : les deux facteurs premiers doivent être séparés, d'où a = 8 et b = 9. Un seul couple.",
+            },
         ],
     },
 }

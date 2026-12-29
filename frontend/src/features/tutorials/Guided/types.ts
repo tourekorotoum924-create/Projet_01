@@ -12,7 +12,7 @@
  * Il se pose sur un chapitre (GuideContent), un exercice (Problem) ou une étape (Step, via les constructeurs :
  * num(…, { exact: true })) ; le réglage le plus précis l'emporte (une étape peut mettre `exact: false`).
  */
-import { compile, evalNumber } from './expr'
+import { compile, evalNumber, simplificationIssue } from './expr'
 
 export type Answer =
   /** un nombre (valeur exacte ou approchée à 0,2 % près) */
@@ -222,6 +222,13 @@ export function checkNumbers(inputs: string[], values: string[], unordered = fal
   // Juste à peu près, mais pas sous forme exacte : on le dit, plutôt que « ce n'est pas ça »
   if (!strict.ok && verdict(close).ok) {
     return { ok: false, message: 'Bonne valeur approchée, mais la valeur exacte est demandée (ex. ln 5, √2, 2/3).' }
+  }
+  if (strict.ok) {
+    // Valeur exacte et juste : encore faut-il que ses fractions soient simplifiées (2/3 et non 4/6)
+    for (const input of inputs) {
+      const issue = simplificationIssue(input)
+      if (issue) return { ok: false, message: `C'est la bonne valeur, mais elle n'est pas simplifiée : ${issue}.` }
+    }
   }
   return strict
 }

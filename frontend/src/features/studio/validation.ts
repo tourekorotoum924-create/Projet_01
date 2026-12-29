@@ -14,6 +14,7 @@ export interface QuizDraft {
   passingScore: number
   maxAttempts: number
   timeLimit: number | null
+  questionsPerAttempt?: number | null
 }
 
 export const cleanOptions = (options: string[]): string[] =>
@@ -45,6 +46,10 @@ export const getQuizError = (draft: QuizDraft): string | null => {
   }
   if (draft.timeLimit !== null && (!Number.isInteger(draft.timeLimit) || draft.timeLimit < 1)) {
     return "La limite de temps doit être d'au moins 1 minute."
+  }
+  const perAttempt = draft.questionsPerAttempt ?? null
+  if (perAttempt !== null && (!Number.isInteger(perAttempt) || perAttempt < 1 || perAttempt > 50)) {
+    return "Le nombre de questions par tentative doit être compris entre 1 et 50 (vide : toutes)."
   }
   return null
 }

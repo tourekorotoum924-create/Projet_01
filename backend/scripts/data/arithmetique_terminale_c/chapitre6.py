@@ -196,6 +196,37 @@ Réponse : 7.
                 "answer": "3",
                 "explanation": "L'équation a des solutions si et seulement si PGCD(9, 15) = 3 divise c. Le plus petit c strictement positif est 3 (par exemple 9 × 2 + 15 × (−1) = 3).",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Combien de couples (x, y) d'entiers naturels vérifient 2x + 5y = 30 ?",
+                "answer": "4",
+                "explanation": "x doit être multiple de 5 : (0, 6), (5, 4), (10, 2) et (15, 0), soit 4 couples.",
+            },
+            {
+                "kind": "number",
+                "question": "Les solutions de 3x + 4y = 1 sont x = −1 + 4k et y = 1 − 3k (k ∈ ℤ). Pour k = 1, que vaut y ?",
+                "answer": "-2",
+                "explanation": "Pour k = 1 : x = 3 et y = −2. Vérification : 3 × 3 + 4 × (−2) = 1.",
+            },
+            {
+                "question": "L'équation 10x + 15y = 7 a-t-elle des solutions entières ?",
+                "options": ['Non, car PGCD(10, 15) = 5 ne divise pas 7', 'Oui, une seule', 'Oui, une infinité', 'Seulement si x = y'],
+                "answer": "Non, car PGCD(10, 15) = 5 ne divise pas 7",
+                "explanation": "10x + 15y est toujours un multiple de 5, et 7 n'en est pas un.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le plus petit entier c > 0 pour lequel 12x + 18y = c a des solutions entières ?",
+                "answer": "6",
+                "explanation": "Il faut et il suffit que PGCD(12, 18) = 6 divise c : le plus petit c strictement positif est 6.",
+            },
+            {
+                "kind": "number",
+                "question": "On cherche une solution de 4x + 7y = 1 avec 0 ≤ x ≤ 6. Que vaut x ?",
+                "answer": "2",
+                "explanation": "4x ≡ 1 [7] : 4 × 2 = 8 ≡ 1 [7], donc x = 2 et y = (1 − 8) ÷ 7 = −1.",
+            },
         ],
     },
 }

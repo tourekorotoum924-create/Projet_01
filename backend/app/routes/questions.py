@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
+from app.core.database import quizzes_collection
 from app.core.permissions import require_admin, require_instructor
 from app.core.security import get_current_user_payload
 from app.schemas.question import (
@@ -13,6 +14,7 @@ from app.services.access_service import (
     ensure_can_edit_course,
     ensure_can_read_course_content,
 )
+from app.services.common import not_found, oid, serialize
 from app.services.question_service import (
     create_question,
     delete_question,
@@ -22,6 +24,7 @@ from app.services.question_service import (
     shuffled,
     update_question,
 )
+from app.services.quiz_draw_service import drawn_questions
 
 router = APIRouter(prefix="/questions", tags=["Questions"])
 
@@ -49,8 +52,13 @@ async def get_all():
 @router.get("/quiz/{quiz_id}", response_model=list[QuestionPublic])
 async def by_quiz(quiz_id: str, token: dict = Depends(get_current_user_payload)):
     await ensure_can_read_course_content(await course_id_for_quiz(quiz_id), token)
-    # Choix mélangés à chaque chargement : la bonne réponse n'a pas de place fixe
-    return [{**q, "options": shuffled(q["options"])} for q in await list_questions_by_quiz(quiz_id)]
+    quiz = await quizzes_collection.find_one({"_id": oid(quiz_id, "quiz id")})
+    if not quiz:
+        raise not_found("Quiz")
+    # Questions de la tentative (tirage au hasard si le quiz en prévoit un), choix mélangés :
+    # ni la place de la bonne réponse ni l'ordre des questions ne se retiennent
+    questions = await drawn_questions(token["sub"], quiz)
+    return [{**serialize(q), "options": shuffled(q.get("options", []))} for q in questions]
 
 
 # Formateurs : liste complète avec les bonnes réponses

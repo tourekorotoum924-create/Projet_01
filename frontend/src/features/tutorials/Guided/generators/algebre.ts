@@ -3,7 +3,7 @@
  * ce sont des méthodes, pas le contenu du cours (celui-ci est servi par l'API, voir ../content).
  */
 import { cplx, num, nums, type Generator, type Problem } from '../types'
-import { coefVar, cx, frac, n, p, pick, poly, randInt, randNonZero, termVar } from '../tex'
+import { coefVar, cx, frac, fracAnswer, n, p, pick, poly, randInt, randNonZero, termVar } from '../tex'
 
 const L = String.raw
 
@@ -245,7 +245,7 @@ function randomContinuous(): Problem {
       label: 'Loi continue',
       statement: L`$X$ suit la loi uniforme sur $[${a},${b}]$. Calculer $P(X\le${c})$ et $E(X)$.`,
       steps: [
-        num(L`$P(X\le${c})=\dfrac{${c}-${a}}{${b}-${a}}$.`, `${c - a}/${b - a}`, L`$P(X\le${c})=${frac(c - a, b - a)}$`),
+        num(L`$P(X\le${c})=\dfrac{${c}-${a}}{${b}-${a}}$.`, fracAnswer(c - a, b - a), L`$P(X\le${c})=${frac(c - a, b - a)}$`),
         num(L`$E(X)=\dfrac{a+b}2$.`, (a + b) / 2, L`$E(X)=${n((a + b) / 2)}$`),
       ],
       conclusion: L`$P(X\le${c})=${frac(c - a, b - a)}$ et $E(X)=${n((a + b) / 2)}$.`,

@@ -180,6 +180,37 @@ Solution : n = 1.
                 "answer": "15",
                 "explanation": "Le crible d'Ératosthène donne 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 : 15 nombres premiers.",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Combien 2²⁰ a-t-il de diviseurs positifs ?",
+                "answer": "21",
+                "explanation": "Les diviseurs de 2²⁰ sont 2⁰, 2¹, …, 2²⁰ : il y en a 20 + 1 = 21.",
+            },
+            {
+                "kind": "number",
+                "question": "Quelle est la somme des facteurs premiers distincts de 2 310 ?",
+                "answer": "28",
+                "explanation": "2 310 = 2 × 3 × 5 × 7 × 11, et 2 + 3 + 5 + 7 + 11 = 28.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le plus petit nombre premier supérieur à 100 ?",
+                "answer": "101",
+                "explanation": "101 n'est divisible ni par 2, 3, 5 ni par 7, et 11² = 121 > 101 : 101 est premier.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien de nombres premiers sont pairs ?",
+                "answer": "1",
+                "explanation": "Seul 2 est premier et pair : tout autre nombre pair est divisible par 2.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est l'exposant de 2 dans la décomposition de 10! en facteurs premiers ?",
+                "answer": "8",
+                "explanation": "Multiples de 2 jusqu'à 10 : 5 ; de 4 : 2 ; de 8 : 1. Total 5 + 2 + 1 = 8, donc 2⁸ divise exactement 10!.",
+            },
         ],
     },
 }

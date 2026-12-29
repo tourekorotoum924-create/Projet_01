@@ -174,6 +174,13 @@ CONSEILS
                 "answer": "17",
                 "explanation": "Les entiers ≡ 2 [5] sont 2, 7, 12, 17… ; le premier qui vérifie aussi n ≡ 1 [4] est 17 (17 = 4 × 4 + 1).",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Quel est le reste de 13²⁰²⁶ dans la division par 12 ?",
+                "answer": "1",
+                "explanation": "13 ≡ 1 [12], donc 13²⁰²⁶ ≡ 1 [12].",
+            },
         ],
     },
 }

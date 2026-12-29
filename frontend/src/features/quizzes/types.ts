@@ -7,6 +7,8 @@ export interface Quiz {
   passingScore: number // pourcentage requis
   timeLimit?: number | null // supposé en minutes
   maxAttempts: number
+  /** Questions tirées au hasard à chaque tentative ; null : toutes les questions */
+  questionsPerAttempt?: number | null
   active: boolean
   createdAt?: string | null
   updatedAt?: string | null

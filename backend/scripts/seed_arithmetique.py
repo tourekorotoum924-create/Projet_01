@@ -19,6 +19,7 @@ import asyncio
 import sys
 
 from scripts.data.arithmetique_terminale_c.course import COURSE, MODULES, validate
+from scripts.data.common import QUESTIONS_PER_ATTEMPT
 
 
 async def seed(email: str, publish: bool) -> int:
@@ -87,6 +88,8 @@ async def seed(email: str, publish: bool) -> int:
                     passing_score=quiz["passing_score"],
                     time_limit=quiz["time_limit"],
                     max_attempts=quiz["max_attempts"],
+                    # 8 questions tirées au hasard par tentative (toutes si la banque en a moins)
+                    questions_per_attempt=quiz.get("questions_per_attempt", QUESTIONS_PER_ATTEMPT),
                 )
             )
             for position, q in enumerate(quiz["questions"], start=1):

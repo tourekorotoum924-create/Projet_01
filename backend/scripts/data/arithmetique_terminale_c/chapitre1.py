@@ -190,6 +190,37 @@ D'après le cours, n² est de la forme 3k ou 3k + 1. Alors n² + 1 est de la for
                 "answer": "3",
                 "explanation": "Les diviseurs positifs de 21 sont 1, 3, 7 et 21. Comme n ≥ 0, n + 3 ≥ 3, donc n + 3 vaut 3, 7 ou 21 : n = 0, 4 ou 18, soit 3 entiers.",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Quel est le reste de la division euclidienne de 100 par 7 ?",
+                "answer": "2",
+                "explanation": "100 = 7 × 14 + 2 avec 0 ≤ 2 < 7.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le quotient de la division euclidienne de 2 026 par 17 ?",
+                "answer": "119",
+                "explanation": "17 × 119 = 2 023 et 2 026 = 17 × 119 + 3, avec 0 ≤ 3 < 17.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien 84 a-t-il de diviseurs positifs ?",
+                "answer": "12",
+                "explanation": "Les diviseurs de 84 sont 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84 : il y en a 12.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le reste de la division euclidienne de −100 par 9 ?",
+                "answer": "8",
+                "explanation": "−100 = 9 × (−12) + 8 avec 0 ≤ 8 < 9 : le reste est 8 (et non −1, car un reste est positif).",
+            },
+            {
+                "question": "Si a divise b et b divise a (a et b entiers naturels non nuls), alors :",
+                "options": ['a = b', 'a = −b', 'a divise 1', 'b = 0'],
+                "answer": "a = b",
+                "explanation": "b = ka et a = k'b donnent kk' = 1 ; comme a et b sont positifs, k = k' = 1, donc a = b.",
+            },
         ],
     },
 }

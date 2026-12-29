@@ -5,6 +5,10 @@ def lesson(title: str, duration: int, content: str) -> dict:
     return {"title": title, "duration": duration, "video_url": None, "content": content}
 
 
+# Questions tirées au hasard à chaque tentative de quiz (toutes si la banque en a moins)
+QUESTIONS_PER_ATTEMPT = 8
+
+
 def question(text: str, options: list[str], answer: str, explanation: str) -> dict:
     return {"question": text, "options": options, "answer": answer, "explanation": explanation}
 

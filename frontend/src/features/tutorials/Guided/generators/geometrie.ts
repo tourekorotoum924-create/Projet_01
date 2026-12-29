@@ -3,7 +3,7 @@
  * ce sont des méthodes, pas le contenu du cours (celui-ci est servi par l'API, voir ../content).
  */
 import { cplx, num, nums, type Generator, type Problem } from '../types'
-import { coefVar, cx, frac, n, p, pick, randInt, randNonZero, termVar } from '../tex'
+import { coefVar, cx, frac, fracAnswer, n, p, pick, randInt, randNonZero, termVar } from '../tex'
 
 const L = String.raw
 
@@ -54,7 +54,7 @@ function randomPlaneDistance(): Problem {
     steps: [
       num(L`Calcule $ax_A+by_A+cz_A+d$.`, v, L`$${a}\times${p(x)}+${p(b)}\times${p(y)}+${c}\times${p(z)}+${p(d)}=${v}$`),
       num(L`Calcule $\sqrt{a^2+b^2+c^2}$.`, norm, L`$\sqrt{${a * a}+${b * b}+${c * c}}=${norm}$`),
-      num(L`Distance $=\dfrac{|ax_A+by_A+cz_A+d|}{\sqrt{a^2+b^2+c^2}}$.`, `${Math.abs(v)}/${norm}`, L`$d=\dfrac{${Math.abs(v)}}{${norm}}=${frac(Math.abs(v), norm)}$`),
+      num(L`Distance $=\dfrac{|ax_A+by_A+cz_A+d|}{\sqrt{a^2+b^2+c^2}}$.`, fracAnswer(Math.abs(v), norm), L`$d=\dfrac{${Math.abs(v)}}{${norm}}=${frac(Math.abs(v), norm)}$`),
     ],
     conclusion: L`La distance vaut $${frac(Math.abs(v), norm)}$${v === 0 ? ' : A est dans le plan' : ''}.`,
   }
@@ -105,7 +105,7 @@ function randomPointLine(): Problem {
     steps: [
       num(L`Calcule $ax_A+by_A+c$.`, v, L`$${a}\times${p(x)}+${p(b)}\times${p(y)}+${p(c)}=${v}$`),
       num(L`Calcule $\sqrt{a^2+b^2}$.`, normValue, L`$\sqrt{${a * a}+${b * b}}=${normTex}$`),
-      num(L`Distance $=\dfrac{|ax_A+by_A+c|}{\sqrt{a^2+b^2}}$.`, `${Math.abs(v)}/${normValue}`, L`$d=\dfrac{${Math.abs(v)}}{${normTex}}$`),
+      num(L`Distance $=\dfrac{|ax_A+by_A+c|}{\sqrt{a^2+b^2}}$.`, typeof normValue === 'number' ? fracAnswer(Math.abs(v), normValue) : `${Math.abs(v)}/${normValue}`, L`$d=\dfrac{${Math.abs(v)}}{${normTex}}$`),
     ],
     conclusion: L`$d=\dfrac{${Math.abs(v)}}{${normTex}}\approx${n(Math.round((Math.abs(v) / (norm || Math.SQRT2)) * 1000) / 1000)}$.`,
   }
@@ -128,7 +128,7 @@ function randomEllipse(): Problem {
     statement: L`Ellipse de foyers $(\pm${c},0)$ et de demi-grand axe $a=${a}$ : équation et excentricité ?`,
     steps: [
       num(L`Calcule $b^2=a^2-c^2$.`, b * b, L`$b^2=${a * a}-${c * c}=${b * b}$`),
-      num(L`Excentricité $e=\dfrac ca$.`, `${c}/${a}`, L`$e=${frac(c, a)}$`),
+      num(L`Excentricité $e=\dfrac ca$.`, fracAnswer(c, a), L`$e=${frac(c, a)}$`),
     ],
     conclusion: L`$\dfrac{x^2}{${a * a}}+\dfrac{y^2}{${b * b}}=1$ et $e=${frac(c, a)}$.`,
   }

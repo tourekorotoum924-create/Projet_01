@@ -33,6 +33,18 @@ export const frac = (p: number, q: number): string => {
   return `${a < 0 ? '-' : ''}\\frac{${Math.abs(a)}}{${b}}`
 }
 
+/** Fraction p/q réduite, écrite comme un élève la tape (« 2/3 », « -1/2 », « 4 ») : valeur attendue. */
+export const fracAnswer = (p: number, q: number): string => {
+  const g = gcd(p, q) || 1
+  let a = p / g
+  let b = q / g
+  if (b < 0) {
+    a = -a
+    b = -b
+  }
+  return b === 1 ? String(a) : `${a}/${b}`
+}
+
 /** Monôme c·v^d pour un polynôme (sans le signe du premier terme géré à part). */
 function mono(c: number, v: string, d: number): string {
   const a = Math.abs(c)

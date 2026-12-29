@@ -327,3 +327,56 @@ export function toTex(node: Node): string {
       return `${wrap(node.a, 1)} ${node.op} ${node.op === '-' ? wrap(node.b, 2) : wrap(node.b, 1)}`
   }
 }
+
+const gcdInt = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcdInt(b, a % b))
+const isInt = (n: Node): n is { t: 'num'; v: number } => n.t === 'num' && Number.isInteger(n.v)
+
+/** Coefficient entier en tête d'un produit (4 dans 4√2, 4 dans 4·π) ; null s'il n'y en a pas. */
+function leadingInt(n: Node): number | null {
+  if (isInt(n)) return n.v
+  if (n.t === 'neg') return leadingInt(n.a)
+  if (n.t === 'bin' && n.op === '*') return leadingInt(n.a)
+  return null
+}
+
+/**
+ * Mode « valeur exacte » : la valeur est juste, mais ses fractions sont-elles simplifiées ?
+ * Renvoie ce qu'il faut simplifier (« 4/6 = 2/3 », « 6/3 = 2 »), ou null si l'écriture convient.
+ * Les racines ne sont pas concernées : plusieurs exercices demandent √8 tel quel (« tape sqrt(…) »).
+ */
+export function simplificationIssue(input: string): string | null {
+  let tree: Node
+  try {
+    tree = parse(input)
+  } catch {
+    return null
+  }
+  let issue: string | null = null
+  const visit = (n: Node): void => {
+    if (issue) return
+    if (n.t === 'bin' && n.op === '/') {
+      const top = leadingInt(n.a)
+      const bottom = isInt(n.b) ? n.b.v : null
+      if (bottom !== null && top !== null) {
+        if (bottom === 1) {
+          issue = `inutile de diviser par 1 : écris ${top}`
+          return
+        }
+        const g = gcdInt(top, bottom)
+        if (g > 1) {
+          issue = isInt(n.a)
+            ? `${top}/${bottom} = ${top / g}/${bottom / g}${bottom / g === 1 ? ` = ${top / g}` : ''}`
+            : `simplifie la fraction : ${top} et ${bottom} sont tous deux divisibles par ${g}`
+          return
+        }
+      }
+    }
+    if (n.t === 'neg' || n.t === 'fn') visit(n.a)
+    if (n.t === 'bin') {
+      visit(n.a)
+      visit(n.b)
+    }
+  }
+  visit(tree)
+  return issue
+}

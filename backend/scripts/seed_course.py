@@ -16,6 +16,8 @@ import asyncio
 import importlib
 import sys
 
+from scripts.data.common import QUESTIONS_PER_ATTEMPT
+
 COURSES = {
     "arithmetique": "scripts.data.arithmetique_terminale_c.course",
     "algebre": "scripts.data.algebre_terminale_c.course",
@@ -82,6 +84,8 @@ async def seed_one(data, instructor_id: str, publish: bool) -> bool:
                 passing_score=qz["passing_score"],
                 time_limit=qz["time_limit"],
                 max_attempts=qz["max_attempts"],
+                # 8 questions tirées au hasard par tentative (toutes si la banque en a moins)
+                questions_per_attempt=qz.get("questions_per_attempt", QUESTIONS_PER_ATTEMPT),
             )
         )
         for position, q in enumerate(qz["questions"], start=1):

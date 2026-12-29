@@ -3,7 +3,7 @@
  * ce sont des méthodes, pas le contenu du cours (celui-ci est servi par l'API, voir ../content).
  */
 import { fx, num, nums, qcm, type Generator, type Problem } from '../types'
-import { frac, n, p, pick, plus, poly, randInt, randNonZero } from '../tex'
+import { frac, fracAnswer, n, p, pick, plus, poly, randInt, randNonZero } from '../tex'
 
 const L = String.raw
 
@@ -20,8 +20,8 @@ function randomHomographic(): Problem {
       label: 'Asymptotes',
       statement: L`Donner les asymptotes de $f(x)=\dfrac{${num_}}{${den}}$.`,
       steps: [
-        num(L`En $\pm\infty$, $f(x)$ se comporte comme le quotient des termes de plus haut degré : limite ?`, `${a}/${c}`, L`$\lim_{\pm\infty}f=\dfrac{${a}}{${c}}=${frac(a, c)}$ : asymptote horizontale $y=${frac(a, c)}$.`),
-        num(L`Le dénominateur s'annule en $x=\;?$ (le numérateur, lui, ne s'y annule pas).`, `${-d}/${c}`, L`$${den}=0\iff x=${frac(-d, c)}$ : asymptote verticale $x=${frac(-d, c)}$.`),
+        num(L`En $\pm\infty$, $f(x)$ se comporte comme le quotient des termes de plus haut degré : limite ?`, fracAnswer(a, c), L`$\lim_{\pm\infty}f=\dfrac{${a}}{${c}}=${frac(a, c)}$ : asymptote horizontale $y=${frac(a, c)}$.`),
+        num(L`Le dénominateur s'annule en $x=\;?$ (le numérateur, lui, ne s'y annule pas).`, fracAnswer(-d, c), L`$${den}=0\iff x=${frac(-d, c)}$ : asymptote verticale $x=${frac(-d, c)}$.`),
       ],
       conclusion: L`Asymptotes : $y=${frac(a, c)}$ et $x=${frac(-d, c)}$.`,
     }

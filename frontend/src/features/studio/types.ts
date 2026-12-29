@@ -30,6 +30,7 @@ export interface CreateQuizDto {
   passingScore: number
   maxAttempts: number
   timeLimit: number | null
+  questionsPerAttempt?: number | null
 }
 
 export interface UpdateQuizDto {
@@ -39,6 +40,7 @@ export interface UpdateQuizDto {
   passingScore?: number
   maxAttempts?: number
   timeLimit?: number | null
+  questionsPerAttempt?: number | null
   active?: boolean
 }
 
@@ -49,6 +51,8 @@ export interface QuizFormValues {
   passingScore: number
   maxAttempts: number
   timeLimit: number | null
+  /** Questions tirées au hasard à chaque tentative ; null : toutes */
+  questionsPerAttempt: number | null
 }
 
 // --- Tableau de bord analytique ---

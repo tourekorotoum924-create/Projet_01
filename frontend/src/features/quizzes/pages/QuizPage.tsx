@@ -56,6 +56,8 @@ const QuizPage = () => {
     if (!enrollment) return
     try {
       await submitAttempt({ quizId, enrollmentId: enrollment.id, answers }).unwrap()
+      // La tentative suivante tire de nouvelles questions : on recharge le tirage
+      questions.refetch()
     } catch {
       // Affiché via ErrorAlert (temps dépassé, par exemple)
     } finally {
@@ -81,6 +83,9 @@ const QuizPage = () => {
       <Text fontSize="sm">
         Score minimum pour réussir : {quiz.data.passingScore} % · {quiz.data.maxAttempts}{" "}
         tentative{quiz.data.maxAttempts > 1 ? "s" : ""} maximum
+        {quiz.data.questionsPerAttempt
+          ? ` · ${quiz.data.questionsPerAttempt} questions tirées au hasard, nouvelles à chaque tentative`
+          : ""}
         {quiz.data.timeLimit ? ` · Durée : ${quiz.data.timeLimit} min` : ""}
       </Text>
 

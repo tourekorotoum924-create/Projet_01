@@ -21,6 +21,7 @@ const EMPTY: QuizFormValues = {
   passingScore: 70,
   maxAttempts: 3,
   timeLimit: null,
+  questionsPerAttempt: 8,
 }
 
 const QuizForm = ({ initialValues = EMPTY, submitLabel, isLoading, error, onSubmit, onCancel }: Props) => {
@@ -30,6 +31,9 @@ const QuizForm = ({ initialValues = EMPTY, submitLabel, isLoading, error, onSubm
   const [maxAttempts, setMaxAttempts] = useState(String(initialValues.maxAttempts))
   const [timeLimit, setTimeLimit] = useState(
     initialValues.timeLimit === null ? "" : String(initialValues.timeLimit)
+  )
+  const [perAttempt, setPerAttempt] = useState(
+    initialValues.questionsPerAttempt == null ? "" : String(initialValues.questionsPerAttempt)
   )
   const [localError, setLocalError] = useState<string | null>(null)
 
@@ -41,6 +45,7 @@ const QuizForm = ({ initialValues = EMPTY, submitLabel, isLoading, error, onSubm
       passingScore: Number(passingScore),
       maxAttempts: Number(maxAttempts),
       timeLimit: parseOptionalInt(timeLimit),
+      questionsPerAttempt: parseOptionalInt(perAttempt),
     }
     const problem = getQuizError(values)
     setLocalError(problem)
@@ -80,7 +85,14 @@ const QuizForm = ({ initialValues = EMPTY, submitLabel, isLoading, error, onSubm
           <Field.Root maxW="40">
             <Field.Label>Durée (min, facultatif)</Field.Label>
             <Input type="number" min={1} value={timeLimit} onChange={(e) => setTimeLimit(e.target.value)} />
-            <Field.HelperText>Enregistrée, pas encore imposée.</Field.HelperText>
+            <Field.HelperText>Imposée par le serveur dès le clic sur « Commencer ».</Field.HelperText>
+          </Field.Root>
+          <Field.Root maxW="56">
+            <Field.Label>Questions par tentative</Field.Label>
+            <Input type="number" min={1} max={50} value={perAttempt} onChange={(e) => setPerAttempt(e.target.value)} />
+            <Field.HelperText>
+              Tirées au hasard dans les questions du quiz, nouvelles à chaque tentative. Vide : toutes.
+            </Field.HelperText>
           </Field.Root>
         </HStack>
         <HStack gap="3">

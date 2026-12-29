@@ -35,3 +35,35 @@ describe('saisies des élèves', () => {
     expect(faux.ok ? '' : faux.message).toBe("Ce n'est pas ça.")
   })
 })
+
+describe('valeur exacte : forme simplifiée exigée', () => {
+  const exact = (input: string, want: string) => checkNumbers([input], [want], false, true)
+
+  it('refuse une fraction non simplifiée et donne la forme attendue', () => {
+    const v = exact('4/6', '2/3')
+    expect(v.ok).toBe(false)
+    expect(v.ok ? '' : v.message).toContain('4/6 = 2/3')
+    expect(exact('2/3', '2/3').ok).toBe(true)
+    expect(exact('-4/6', '-2/3').ok).toBe(false)
+    expect(exact('6/3', '2').ok).toBe(false)
+    expect(exact('2', '2').ok).toBe(true)
+  })
+
+  it('simplifie aussi le coefficient d’une racine, sans toucher à la racine elle-même', () => {
+    const v = exact('4√2/6', '2*sqrt(2)/3')
+    expect(v.ok ? '' : v.message).toContain('divisibles par 2')
+    expect(exact('2√2/3', '2*sqrt(2)/3').ok).toBe(true)
+    expect(exact('√8', 'sqrt(8)').ok).toBe(true)
+  })
+
+  it('accepte les écritures déjà simplifiées', () => {
+    expect(exact('3√2/2', '3*sqrt(2)/2').ok).toBe(true)
+    expect(exact('ln 5', 'ln(5)').ok).toBe(true)
+    expect(exact('π/4', 'pi/4').ok).toBe(true)
+    expect(exact('-1/2', '-1/2').ok).toBe(true)
+  })
+
+  it('ne touche pas au mode approché', () => {
+    expect(checkNumbers(['4/6'], ['2/3']).ok).toBe(true)
+  })
+})

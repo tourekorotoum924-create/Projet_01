@@ -198,6 +198,37 @@ Les entiers sont 23 (= (32)₇) et 46 (= (64)₇).
                 "answer": "10",
                 "explanation": "2⁹ = 512 ≤ 1 000 < 1 024 = 2¹⁰ : l'écriture binaire a 10 chiffres (1 000 = (1111101000)₂).",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Que vaut (777)₈ en base 10 ?",
+                "answer": "511",
+                "explanation": "7 × 64 + 7 × 8 + 7 = 511 (c'est 8³ − 1).",
+            },
+            {
+                "kind": "number",
+                "question": "Combien de chiffres a l'écriture de 100 en base 3 ?",
+                "answer": "5",
+                "explanation": "3⁴ = 81 ≤ 100 < 243 = 3⁵ : 5 chiffres. En effet 100 = (10201)₃.",
+            },
+            {
+                "kind": "number",
+                "question": "Que vaut (FF)₁₆ en base 10 ? (En base 16, F vaut 15.)",
+                "answer": "255",
+                "explanation": "15 × 16 + 15 = 255 (c'est 16² − 1).",
+            },
+            {
+                "kind": "number",
+                "question": "Combien de chiffres 1 compte l'écriture de 2 026 en base 2 ?",
+                "answer": "8",
+                "explanation": "2 026 = (11111101010)₂ : on y compte huit chiffres 1.",
+            },
+            {
+                "kind": "number",
+                "question": "Que vaut (123)₄ en base 10 ?",
+                "answer": "27",
+                "explanation": "1 × 16 + 2 × 4 + 3 = 27.",
+            },
         ],
     },
 }

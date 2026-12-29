@@ -50,6 +50,7 @@ const QuizEditorPage = () => {
           <Badge>seuil {data.passingScore} %</Badge>
           <Badge>{data.maxAttempts} tentative{data.maxAttempts > 1 ? "s" : ""}</Badge>
           {data.timeLimit ? <Badge>{data.timeLimit} min</Badge> : null}
+          {data.questionsPerAttempt ? <Badge>{data.questionsPerAttempt} questions tirées au hasard</Badge> : null}
         </HStack>
         <Heading as="h2" size="2xl">
           {data.title}
@@ -86,6 +87,7 @@ const QuizEditorPage = () => {
               passingScore: data.passingScore,
               maxAttempts: data.maxAttempts,
               timeLimit: data.timeLimit ?? null,
+              questionsPerAttempt: data.questionsPerAttempt ?? null,
             }}
             onCancel={() => setEditing(false)}
             onSubmit={async (values) => {

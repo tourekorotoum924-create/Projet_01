@@ -190,6 +190,31 @@ Montrer que, pour tout n ∈ ℕ, 7 divise 2³ⁿ⁺² + 3.
                 "answer": "1",
                 "explanation": "Un entier est congru à la somme de ses chiffres modulo 9 : 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28 et 28 = 9 × 3 + 1. Le reste est 1.",
             },
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {
+                "kind": "number",
+                "question": "Quel est le reste de 2²⁰²⁶ dans la division par 5 ?",
+                "answer": "4",
+                "explanation": "Les puissances de 2 modulo 5 sont 2, 4, 3, 1 (période 4). 2 026 = 4 × 506 + 2, donc 2²⁰²⁶ ≡ 2² = 4 [5].",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le dernier chiffre de 7¹⁰⁰ ?",
+                "answer": "1",
+                "explanation": "Les puissances de 7 modulo 10 sont 7, 9, 3, 1 (période 4). 100 est un multiple de 4, donc 7¹⁰⁰ ≡ 1 [10].",
+            },
+            {
+                "kind": "number",
+                "question": "Trouve l'entier x, entre 0 et 6, tel que 3x ≡ 5 [7].",
+                "answer": "4",
+                "explanation": "3 × 4 = 12 = 7 + 5 : x = 4.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le reste de 10¹⁰⁰ dans la division par 3 ?",
+                "answer": "1",
+                "explanation": "10 ≡ 1 [3], donc 10¹⁰⁰ ≡ 1¹⁰⁰ = 1 [3].",
+            },
         ],
     },
 }

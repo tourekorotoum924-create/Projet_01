@@ -10,7 +10,9 @@ def _invalid(detail: str) -> HTTPException:
     return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=detail)
 
 
-def _validate(passing_score, max_attempts, time_limit) -> None:
+def _validate(passing_score, max_attempts, time_limit, per_attempt=None) -> None:
+    if per_attempt is not None and not 1 <= per_attempt <= 50:
+        raise _invalid("questions_per_attempt must be between 1 and 50")
     if passing_score is not None and not 0 <= passing_score <= 100:
         raise _invalid("passing_score must be between 0 and 100")
     if max_attempts is not None and max_attempts < 1:
@@ -26,7 +28,7 @@ async def _ensure_lesson(lesson_id: str) -> None:
 
 async def create_quiz(data: QuizCreate) -> str:
     await _ensure_lesson(data.lesson_id)
-    _validate(data.passing_score, data.max_attempts, data.time_limit)
+    _validate(data.passing_score, data.max_attempts, data.time_limit, data.questions_per_attempt)
 
     doc = {
         "lesson_id": data.lesson_id,
@@ -35,6 +37,7 @@ async def create_quiz(data: QuizCreate) -> str:
         "passing_score": data.passing_score,
         "time_limit": data.time_limit,
         "max_attempts": data.max_attempts,
+        "questions_per_attempt": data.questions_per_attempt,
         "active": True,
         "created_at": now(),
         "updated_at": None,
@@ -53,11 +56,20 @@ async def update_quiz(quiz_id: str, data: QuizUpdate) -> bool:
         return False
 
     changes = data.model_dump(exclude_unset=True)
-    # time_limit peut être remis à None (pas de limite) ; les autres champs ne le peuvent pas
-    changes = {k: v for k, v in changes.items() if v is not None or k == "time_limit"}
+    # time_limit et questions_per_attempt peuvent être remis à None ; les autres champs ne le peuvent pas
+    changes = {
+        k: v
+        for k, v in changes.items()
+        if v is not None or k in ("time_limit", "questions_per_attempt")
+    }
     if "lesson_id" in changes:
         await _ensure_lesson(changes["lesson_id"])
-    _validate(changes.get("passing_score"), changes.get("max_attempts"), changes.get("time_limit"))
+    _validate(
+        changes.get("passing_score"),
+        changes.get("max_attempts"),
+        changes.get("time_limit"),
+        changes.get("questions_per_attempt"),
+    )
     if not changes:
         return True
 

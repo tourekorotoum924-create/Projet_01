@@ -1,4 +1,4 @@
-"""Ajoute aux quiz d'un cours DÉJÀ chargé les questions nouvelles de ses données.
+"""Met à jour les quiz d'un cours DÉJÀ chargé : questions nouvelles et nombre de questions tirées.
 
 `seed_course` ignore un cours qui existe déjà : ce script complète ses quiz, sans rien effacer
 ni modifier. Une question est reconnue à son énoncé ; une question déjà présente est laissée telle quelle.
@@ -10,6 +10,7 @@ Usage (depuis backend/, ou dans le conteneur : docker compose exec api python -m
 import asyncio
 import sys
 
+from scripts.data.common import QUESTIONS_PER_ATTEMPT
 from scripts.seed_course import COURSES, load
 
 
@@ -48,6 +49,13 @@ async def sync_one(data, dry_run: bool) -> int:
             print(f"  quiz introuvable, ignoré : {module['quiz']['title']}")
             continue
         quiz_id = str(quiz["_id"])
+        per_attempt = module["quiz"].get("questions_per_attempt", QUESTIONS_PER_ATTEMPT)
+        if quiz.get("questions_per_attempt") != per_attempt:
+            print(f"  ~ {module['quiz']['title']} : {per_attempt} questions tirées par tentative")
+            if not dry_run:
+                await quizzes_collection.update_one(
+                    {"_id": quiz["_id"]}, {"$set": {"questions_per_attempt": per_attempt}}
+                )
         existing = {
             q["question"].strip()
             async for q in questions_collection.find(

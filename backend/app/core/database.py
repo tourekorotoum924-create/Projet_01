@@ -45,6 +45,8 @@ parent_contacts_collection = db["parent_contacts"]
 remediation_collection = db["remediation_progress"]
 # Exercices guidés : une ligne par (élève, chapitre, exercice), étapes faites et réponses montrées
 guided_progress_collection = db["guided_progress"]
+# Tirage au hasard des questions d'une tentative de quiz : un par (élève, quiz)
+quiz_draws_collection = db["quiz_draws"]
 organizations_collection = db["organizations"]  # écoles sous licence
 simulated_payments_collection = db["simulated_payments"]  # CinetPay simulé (développement)
 
@@ -121,6 +123,9 @@ async def ensure_indexes() -> None:
     # Remédiation : une progression par (élève, chapitre)
     await remediation_collection.create_index(
         [("user_id", ASCENDING), ("chapter_id", ASCENDING)], unique=True
+    )
+    await quiz_draws_collection.create_index(
+        [("user_id", ASCENDING), ("quiz_id", ASCENDING)], unique=True
     )
     await guided_progress_collection.create_index(
         [("user_id", ASCENDING), ("path", ASCENDING), ("problem_id", ASCENDING)], unique=True
