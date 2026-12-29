@@ -171,6 +171,25 @@ Donc a + b est premier avec a et avec b, donc avec leur produit ab (corollaire 2
                 "answer": "15 divise n",
                 "explanation": "Si a et b sont premiers entre eux et divisent c, alors ab divise c.",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Trouve l'entier u tel que 17u − 50 = 1.",
+                "answer": "3",
+                "explanation": "17u = 51, donc u = 3. On obtient l'identité de Bézout 17 × 3 + 5 × (−10) = 1 : 17 et 5 sont premiers entre eux.",
+            },
+            {
+                "kind": "number",
+                "question": "On cherche des entiers u et v tels que 11u + 7v = 1, avec 0 < u < 7. Que vaut u ?",
+                "answer": "2",
+                "explanation": "11u + 7v = 1 impose 11u ≡ 1 [7], soit 4u ≡ 1 [7]. Pour u = 2 : 4 × 2 = 8 ≡ 1 [7]. Alors v = (1 − 22) ÷ 7 = −3 : 11 × 2 + 7 × (−3) = 1.",
+            },
+            {
+                "kind": "number",
+                "question": "n est un entier strictement positif tel que 9 divise 4n. Quelle est la plus petite valeur possible de n ?",
+                "answer": "9",
+                "explanation": "9 divise 4n et PGCD(9, 4) = 1 : d'après le théorème de Gauss, 9 divise n. La plus petite valeur strictement positive est n = 9.",
+            },
         ],
     },
 }

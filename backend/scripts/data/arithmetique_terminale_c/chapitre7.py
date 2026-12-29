@@ -179,6 +179,25 @@ Les entiers sont 23 (= (32)₇) et 46 (= (64)₇).
                 "answer": "son dernier chiffre est 0",
                 "explanation": "Le dernier chiffre est le reste de la division par 7.",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Que vaut (1101101)₂ en base 10 ?",
+                "answer": "109",
+                "explanation": "64 + 32 + 8 + 4 + 1 = 109.",
+            },
+            {
+                "kind": "number",
+                "question": "Que vaut (2A)₁₆ en base 10 ? (En base 16, A vaut 10.)",
+                "answer": "42",
+                "explanation": "2 × 16 + 10 = 42.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien de chiffres a l'écriture de 1 000 en base 2 ?",
+                "answer": "10",
+                "explanation": "2⁹ = 512 ≤ 1 000 < 1 024 = 2¹⁰ : l'écriture binaire a 10 chiffres (1 000 = (1111101000)₂).",
+            },
         ],
     },
 }

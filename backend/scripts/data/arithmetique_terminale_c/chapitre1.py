@@ -171,6 +171,25 @@ D'après le cours, n² est de la forme 3k ou 3k + 1. Alors n² + 1 est de la for
                 "answer": "3k ou 3k + 1",
                 "explanation": "On étudie les trois cas n = 3k, 3k + 1, 3k + 2.",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Quel est le quotient de la division euclidienne de −47 par 6 ?",
+                "answer": "-8",
+                "explanation": "−47 = 6 × (−8) + 1 avec 0 ≤ 1 < 6 : le quotient est −8 et le reste 1 (le reste doit être positif, d'où −8 et non −7).",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le reste de la division euclidienne de 2 027 par 13 ?",
+                "answer": "12",
+                "explanation": "13 × 155 = 2 015 et 2 027 − 2 015 = 12, avec 0 ≤ 12 < 13 : le reste est 12.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien d'entiers naturels n vérifient : (n + 3) divise 21 ?",
+                "answer": "3",
+                "explanation": "Les diviseurs positifs de 21 sont 1, 3, 7 et 21. Comme n ≥ 0, n + 3 ≥ 3, donc n + 3 vaut 3, 7 ou 21 : n = 0, 4 ou 18, soit 3 entiers.",
+            },
         ],
     },
 }

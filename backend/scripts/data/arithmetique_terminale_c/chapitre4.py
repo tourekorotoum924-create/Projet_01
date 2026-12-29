@@ -161,6 +161,25 @@ Solution : n = 1.
                 "answer": "14",
                 "explanation": "√211 ≈ 14,5 : on teste 2, 3, 5, 7, 11 et 13.",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Combien 1 008 a-t-il de diviseurs positifs ?",
+                "answer": "30",
+                "explanation": "1 008 = 2⁴ × 3² × 7. Le nombre de diviseurs est (4 + 1)(2 + 1)(1 + 1) = 5 × 3 × 2 = 30.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le plus grand facteur premier de 2 431 ?",
+                "answer": "17",
+                "explanation": "2 431 = 11 × 221 = 11 × 13 × 17 : le plus grand facteur premier est 17.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien y a-t-il de nombres premiers inférieurs à 50 ?",
+                "answer": "15",
+                "explanation": "Le crible d'Ératosthène donne 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 : 15 nombres premiers.",
+            },
         ],
     },
 }

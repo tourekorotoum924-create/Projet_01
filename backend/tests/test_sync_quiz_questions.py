@@ -24,9 +24,12 @@ async def test_new_numeric_questions_are_added_once():
     assert await seed_one(old, str(prof["_id"]), True)
     assert await questions_collection.count_documents({"kind": "number"}) == 0
 
-    assert await sync_one(full, dry_run=False) == 4
+    expected = sum(q.get("kind") == "number" for m in full.MODULES for q in m["quiz"]["questions"])
+    assert expected >= 4
+    assert await sync_one(full, dry_run=False) == expected
     numbers = [q async for q in questions_collection.find({"kind": "number"})]
-    assert sorted(q["correct_answer"] for q in numbers) == ["14", "4320", "840", "9"]
+    assert len(numbers) == expected
+    assert {"14", "4320", "840", "9"} <= {q["correct_answer"] for q in numbers}
     assert all(q["options"] == [] for q in numbers)
 
     # Deuxième passage : rien de plus

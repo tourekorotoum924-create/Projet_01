@@ -155,6 +155,25 @@ CONSEILS
                 "answer": "n ≡ 8 [15]",
                 "explanation": "8 = 3 × 2 + 2 = 5 × 1 + 3, et les solutions sont les entiers congrus à 8 modulo 15.",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Quel est le reste de 5²⁰²⁶ dans la division par 13 ?",
+                "answer": "12",
+                "explanation": "5² = 25 ≡ −1 [13], donc 5⁴ ≡ 1 [13]. 2 026 = 4 × 506 + 2, d'où 5²⁰²⁶ ≡ 5² ≡ 12 [13].",
+            },
+            {
+                "kind": "number",
+                "question": "Calcule PPCM(126, 210).",
+                "answer": "630",
+                "explanation": "PGCD(126, 210) = 42, donc PPCM = (126 × 210) ÷ 42 = 630.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le plus petit entier n > 0 tel que n ≡ 1 [4] et n ≡ 2 [5] ?",
+                "answer": "17",
+                "explanation": "Les entiers ≡ 2 [5] sont 2, 7, 12, 17… ; le premier qui vérifie aussi n ≡ 1 [4] est 17 (17 = 4 × 4 + 1).",
+            },
         ],
     },
 }

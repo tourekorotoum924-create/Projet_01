@@ -177,6 +177,25 @@ Réponse : 7.
                 "answer": "2",
                 "explanation": "Les solutions positives sont (4, 4) et (11, 1).",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Dans l'équation 5x + 3y = 1, on prend x = 2. Que vaut y ?",
+                "answer": "-3",
+                "explanation": "5 × 2 + 3y = 1 donne 3y = −9, donc y = −3 : (2, −3) est une solution particulière.",
+            },
+            {
+                "kind": "number",
+                "question": "Combien de couples (x, y) d'entiers naturels vérifient 3x + 5y = 47 ?",
+                "answer": "3",
+                "explanation": "Solution particulière (4, 7) ; solution générale x = 4 + 5k, y = 7 − 3k. Avec x ≥ 0 et y ≥ 0 : k = 0, 1 ou 2, soit (4, 7), (9, 4) et (14, 1).",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le plus petit entier c > 0 pour lequel 9x + 15y = c a des solutions entières ?",
+                "answer": "3",
+                "explanation": "L'équation a des solutions si et seulement si PGCD(9, 15) = 3 divise c. Le plus petit c strictement positif est 3 (par exemple 9 × 2 + 15 × (−1) = 3).",
+            },
         ],
     },
 }

@@ -171,6 +171,25 @@ Montrer que, pour tout n ∈ ℕ, 7 divise 2³ⁿ⁺² + 3.
                 "answer": "1",
                 "explanation": "Petit théorème de Fermat : 11 est premier et ne divise pas 2, donc 2¹⁰ ≡ 1 [11].",
             },
+            # Réponses numériques : l'élève tape la valeur, impossible de la deviner parmi des choix
+            {
+                "kind": "number",
+                "question": "Quel est le reste de 3¹⁰⁰ dans la division par 7 ?",
+                "answer": "4",
+                "explanation": "Les puissances de 3 modulo 7 sont 3, 2, 6, 4, 5, 1 : elles se répètent tous les 6 rangs. 100 = 6 × 16 + 4, donc 3¹⁰⁰ ≡ 3⁴ ≡ 4 [7].",
+            },
+            {
+                "kind": "number",
+                "question": "Trouve l'entier x, entre 0 et 10, tel que 4x ≡ 3 [11].",
+                "answer": "9",
+                "explanation": "4 × 3 = 12 ≡ 1 [11] : l'inverse de 4 modulo 11 est 3. Donc x ≡ 3 × 3 = 9 [11]. Vérification : 4 × 9 = 36 = 3 × 11 + 3.",
+            },
+            {
+                "kind": "number",
+                "question": "Quel est le reste de 1 234 567 dans la division par 9 ?",
+                "answer": "1",
+                "explanation": "Un entier est congru à la somme de ses chiffres modulo 9 : 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28 et 28 = 9 × 3 + 1. Le reste est 1.",
+            },
         ],
     },
 }
