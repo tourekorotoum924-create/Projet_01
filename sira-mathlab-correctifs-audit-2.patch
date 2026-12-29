@@ -1,0 +1,2350 @@
+diff --git a/backend/app/core/database.py b/backend/app/core/database.py
+index 26b66f1..ae9e3f4 100644
+--- a/backend/app/core/database.py
++++ b/backend/app/core/database.py
+@@ -43,6 +43,8 @@ classroom_members_collection = db["classroom_members"]  # une ligne par (classe,
+ # Un parent par élève (bilan du dimanche) ; parcours de remédiation : un par (élève, chapitre)
+ parent_contacts_collection = db["parent_contacts"]
+ remediation_collection = db["remediation_progress"]
++# Exercices guidés : une ligne par (élève, chapitre, exercice), étapes faites et réponses montrées
++guided_progress_collection = db["guided_progress"]
+ organizations_collection = db["organizations"]  # écoles sous licence
+ simulated_payments_collection = db["simulated_payments"]  # CinetPay simulé (développement)
+ 
+@@ -120,6 +122,9 @@ async def ensure_indexes() -> None:
+     await remediation_collection.create_index(
+         [("user_id", ASCENDING), ("chapter_id", ASCENDING)], unique=True
+     )
++    await guided_progress_collection.create_index(
++        [("user_id", ASCENDING), ("path", ASCENDING), ("problem_id", ASCENDING)], unique=True
++    )
+ 
+     # Parents : un contact par élève ; le jeton des liens SMS est unique
+     await parent_contacts_collection.create_index("user_id", unique=True)
+diff --git a/backend/app/routes/modules.py b/backend/app/routes/modules.py
+index c20f41f..e1cdac2 100644
+--- a/backend/app/routes/modules.py
++++ b/backend/app/routes/modules.py
+@@ -1,6 +1,10 @@
+ from fastapi import APIRouter, Depends, status
+ 
+-from app.core.permissions import get_optional_user_payload, require_instructor
++from app.core.permissions import (
++    get_current_user_payload,
++    get_optional_user_payload,
++    require_instructor,
++)
+ from app.schemas.module import ModuleCreate, ModuleResponse, ModuleUpdate
+ from app.services.access_service import (
+     course_id_for_module,
+@@ -8,6 +12,7 @@ from app.services.access_service import (
+     ensure_course_visible,
+ )
+ from app.services.module_service import (
++    course_outline,
+     create_module,
+     delete_module,
+     get_module,
+@@ -35,6 +40,13 @@ async def course_modules(
+     return await list_modules_by_course(course_id)
+ 
+ 
++# Plan complet (chapitres, leçons, quiz) pour un utilisateur connecté : titres seulement
++@router.get("/course/{course_id}/outline")
++async def outline(course_id: str, token: dict = Depends(get_current_user_payload)):
++    await ensure_course_visible(course_id, token)
++    return await course_outline(course_id)
++
++
+ @router.get("/{module_id}", response_model=ModuleResponse)
+ async def get_one(
+     module_id: str,
+diff --git a/backend/app/routes/studio.py b/backend/app/routes/studio.py
+index 7dc0948..6ad514a 100644
+--- a/backend/app/routes/studio.py
++++ b/backend/app/routes/studio.py
+@@ -1,3 +1,5 @@
++from typing import Literal
++
+ from fastapi import APIRouter, Depends, Query
+ from pydantic import BaseModel, Field
+ 
+@@ -17,7 +19,9 @@ router = APIRouter(prefix="/studio", tags=["Studio"])
+ 
+ class QuestionDraft(BaseModel):
+     question: str = Field(min_length=1, max_length=1000)
+-    options: list[str] = Field(min_length=2, max_length=8)
++    # QCM : 2 à 8 options ; réponse numérique : aucune (vérifié avec la bonne réponse)
++    kind: Literal["choice", "number"] = "choice"
++    options: list[str] = Field(default_factory=list, max_length=8)
+     correct_answer: str
+     explanation: str | None = Field(default=None, max_length=1000)
+     points: int = Field(default=1, ge=1, le=100)
+diff --git a/backend/app/routes/tutorials.py b/backend/app/routes/tutorials.py
+index dc91427..07a7dbe 100644
+--- a/backend/app/routes/tutorials.py
++++ b/backend/app/routes/tutorials.py
+@@ -1,6 +1,9 @@
+ from fastapi import APIRouter, Depends, HTTPException, status
++from pydantic import BaseModel, Field
+ 
++from app.core.permissions import get_current_user_id
+ from app.core.rate_limit import read_content
++from app.services.guided_progress_service import chapter_progress, save_progress
+ from app.services.guided_service import get_guide
+ 
+ router = APIRouter(prefix="/tutorials", tags=["Tutorials"])
+@@ -14,3 +17,25 @@ async def guided(path: str, _payload: dict = Depends(read_content)) -> dict:
+     if guide is None:
+         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Tutoriel introuvable")
+     return guide
++
++
++class GuidedProgressIn(BaseModel):
++    path: str = Field(min_length=3, max_length=80)
++    problem_id: str = Field(min_length=1, max_length=40)
++    steps_done: int = Field(ge=0, le=100)
++    shown: int = Field(default=0, ge=0, le=100)
++
++
++# Progression de l'élève : enregistrée à chaque étape, relue à l'ouverture du chapitre
++@router.post("/guided-progress")
++async def save_guided_progress(
++    payload: GuidedProgressIn, user_id: str = Depends(get_current_user_id)
++) -> dict:
++    return await save_progress(
++        user_id, payload.path, payload.problem_id, payload.steps_done, payload.shown
++    )
++
++
++@router.get("/guided-progress/{path:path}")
++async def guided_progress(path: str, user_id: str = Depends(get_current_user_id)) -> dict:
++    return await chapter_progress(user_id, path)
+diff --git a/backend/app/schemas/question.py b/backend/app/schemas/question.py
+index fbaa146..b113af9 100644
+--- a/backend/app/schemas/question.py
++++ b/backend/app/schemas/question.py
+@@ -1,14 +1,19 @@
++from typing import Literal
+ 
+ from pydantic import BaseModel
+ 
++# « choice » : QCM (options) ; « number » : l'élève tape une valeur (18, 2/3, √2…), corrigée au serveur
++QuestionKind = Literal["choice", "number"]
+ 
+-class QuestionCreate(BaseModel):
+ 
++class QuestionCreate(BaseModel):
+     quiz_id: str
+ 
+     question: str
+ 
+-    options: list[str]
++    kind: QuestionKind = "choice"
++
++    options: list[str] = []
+ 
+     correct_answer: str
+ 
+@@ -20,11 +25,12 @@ class QuestionCreate(BaseModel):
+ 
+ 
+ class QuestionUpdate(BaseModel):
+-
+     quiz_id: str | None = None
+ 
+     question: str | None = None
+ 
++    kind: QuestionKind | None = None
++
+     options: list[str] | None = None
+ 
+     correct_answer: str | None = None
+@@ -40,13 +46,14 @@ class QuestionUpdate(BaseModel):
+ 
+ # Réponse complète : réservée aux formateurs et administrateurs
+ class QuestionResponse(BaseModel):
+-
+     id: str
+ 
+     quiz_id: str
+ 
+     question: str
+ 
++    kind: QuestionKind = "choice"
++
+     options: list[str]
+ 
+     correct_answer: str
+@@ -66,13 +73,14 @@ class QuestionResponse(BaseModel):
+ 
+ # Réponse pour les étudiants : SANS correct_answer ni explanation
+ class QuestionPublic(BaseModel):
+-
+     id: str
+ 
+     quiz_id: str
+ 
+     question: str
+ 
++    kind: QuestionKind = "choice"
++
+     options: list[str]
+ 
+     points: int
+diff --git a/backend/app/services/classroom_service.py b/backend/app/services/classroom_service.py
+index 049a6fa..4636d4b 100644
+--- a/backend/app/services/classroom_service.py
++++ b/backend/app/services/classroom_service.py
+@@ -24,6 +24,7 @@ from app.schemas.classroom import ClassroomCreate, ClassroomUpdate
+ from app.services.access_service import can_manage_course, course_id_for_quiz, is_admin
+ from app.services.classroom_stats import build_class_dashboard
+ from app.services.common import not_found, now, oid, to_list
++from app.services.guided_progress_service import summaries as guided_summaries
+ from app.services.quiz_grading_service import allowed_attempts
+ from app.services.studio_service import _course_tree
+ from app.services.studio_stats import aggregate_course_stats
+@@ -431,8 +432,10 @@ async def classroom_dashboard(classroom_id: str, viewer: dict) -> dict:
+             if a.get("passed"):
+                 passed.add(key)
+     enrollment_of = {(str(e["user_id"]), e["course_id"]): e for e in enrollments}
++    guided = await guided_summaries([str(row["user_id"]) for row in board["students"]])
+     for row in board["students"]:
+         uid = str(row["user_id"])
++        row["guided"] = guided.get(uid)
+         row["blocked_quizzes"] = [
+             {"quiz_id": qid, "title": quiz["title"], "attempts_used": used[(uid, qid)]}
+             for qid, quiz in quiz_docs.items()
+diff --git a/backend/app/services/grading.py b/backend/app/services/grading.py
+index 55f65c2..bc0f731 100644
+--- a/backend/app/services/grading.py
++++ b/backend/app/services/grading.py
+@@ -2,6 +2,17 @@
+ 
+ from datetime import datetime, timedelta
+ 
++from app.services.numeric_answer import same_number
++
++
++def is_right(question: dict, selected: str | None) -> bool:
++    """QCM : l'option choisie ; réponse numérique : la valeur tapée (2/3, 0,667, √2…)."""
++    if selected is None:
++        return False
++    if question.get("kind") == "number":
++        return same_number(selected, question["correct_answer"])
++    return selected == question["correct_answer"]
++
+ 
+ def compute_grade(
+     questions: list[dict],
+@@ -21,7 +32,7 @@ def compute_grade(
+         question_id = str(question.get("_id", question.get("id")))
+         points = float(question.get("points", 1))
+         selected = answers_by_question.get(question_id)
+-        correct = selected is not None and selected == question["correct_answer"]
++        correct = is_right(question, selected)
+ 
+         max_score += points
+         if correct:
+diff --git a/backend/app/services/guided_progress_service.py b/backend/app/services/guided_progress_service.py
+new file mode 100644
+index 0000000..ca7f8da
+--- /dev/null
++++ b/backend/app/services/guided_progress_service.py
+@@ -0,0 +1,88 @@
++"""Progression dans les exercices guidés : reprise après un rechargement, suivi par l'enseignant.
++
++Seuls les exercices du contenu (ex1, ex2, bronze…) sont suivis ; les exercices tirés au hasard
++changent à chaque fois et ne laissent pas de trace. Le nombre d'étapes vient du contenu du serveur,
++jamais du navigateur.
++"""
++
++from fastapi import HTTPException, status
++
++from app.core.database import guided_progress_collection
++from app.services.common import now, to_list
++from app.services.guided_service import get_guide
++
++
++def _total_steps(path: str, problem_id: str) -> int | None:
++    guide = get_guide(path)
++    if guide is None:
++        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Tutoriel introuvable")
++    problem = next((p for p in guide["problems"] if p["id"] == problem_id), None)
++    return len(problem["steps"]) if problem else None
++
++
++async def save_progress(
++    user_id: str, path: str, problem_id: str, steps_done: int, shown: int
++) -> dict:
++    total = _total_steps(path, problem_id)
++    if total is None:
++        return {"tracked": False}
++    steps_done = max(0, min(steps_done, total))
++    shown = max(0, min(shown, steps_done))
++    current = now()
++    previous = await guided_progress_collection.find_one(
++        {"user_id": user_id, "path": path, "problem_id": problem_id}
++    )
++    completed = steps_done >= total or bool(previous and previous.get("completed"))
++    update: dict = {
++        "$set": {
++            "steps_done": steps_done,
++            "total_steps": total,
++            "shown": shown,
++            "completed": completed,
++            "updated_at": current,
++        },
++        "$setOnInsert": {"created_at": current},
++    }
++    if steps_done >= total:
++        # Exercice fini : nombre de fois, et réponses montrées lors de la meilleure réussite
++        update["$inc"] = {"times_completed": 1}
++        update["$min"] = {"best_shown": shown}
++        if not (previous and previous.get("completed_at")):
++            update["$set"]["completed_at"] = current
++    await guided_progress_collection.update_one(
++        {"user_id": user_id, "path": path, "problem_id": problem_id}, update, upsert=True
++    )
++    return {"tracked": True, "steps_done": steps_done, "total_steps": total, "completed": completed}
++
++
++async def chapter_progress(user_id: str, path: str) -> dict[str, dict]:
++    """Progression de l'élève dans un chapitre, par exercice."""
++    docs = await to_list(guided_progress_collection.find({"user_id": user_id, "path": path}))
++    return {
++        d["problem_id"]: {
++            "steps_done": d.get("steps_done", 0),
++            "total_steps": d.get("total_steps", 0),
++            "completed": bool(d.get("completed")),
++        }
++        for d in docs
++    }
++
++
++async def summaries(user_ids: list[str]) -> dict[str, dict]:
++    """Pour le tableau de bord d'une classe : exercices terminés, commencés, réponses montrées."""
++    out = {uid: {"done": 0, "started": 0, "shown": 0, "last_at": None} for uid in user_ids}
++    if not user_ids:
++        return out
++    for d in await to_list(guided_progress_collection.find({"user_id": {"$in": user_ids}})):
++        row = out.get(d["user_id"])
++        if row is None:
++            continue
++        if d.get("completed"):
++            row["done"] += 1
++            row["shown"] += d.get("best_shown", d.get("shown", 0))
++        elif d.get("steps_done", 0) > 0:
++            row["started"] += 1
++        at = d.get("updated_at")
++        if at and (row["last_at"] is None or at > row["last_at"]):
++            row["last_at"] = at
++    return out
+diff --git a/backend/app/services/module_service.py b/backend/app/services/module_service.py
+index f79be7a..f6fde9a 100644
+--- a/backend/app/services/module_service.py
++++ b/backend/app/services/module_service.py
+@@ -1,6 +1,11 @@
+ from fastapi import HTTPException
+ 
+-from app.core.database import courses_collection, modules_collection
++from app.core.database import (
++    courses_collection,
++    lessons_collection,
++    modules_collection,
++    quizzes_collection,
++)
+ from app.schemas.module import ModuleCreate, ModuleUpdate
+ from app.services.common import not_found, now, oid, serialize, to_list
+ from app.services.content_cleanup import delete_modules_tree
+@@ -36,6 +41,45 @@ async def list_modules_by_course(course_id: str) -> list[dict]:
+     return [serialize(m) for m in await to_list(cursor)]
+ 
+ 
++async def course_outline(course_id: str) -> list[dict]:
++    """
++    Plan du cours en un appel : chapitres dans l'ordre, leçons dans l'ordre, et le quiz de chaque leçon.
++    Sert au plan du cours (quiz visibles) et aux boutons « Leçon suivante » / « Passer le quiz ».
++    Titres seulement : le contenu reste derrière la route de lecture des leçons.
++    """
++    modules = await to_list(modules_collection.find({"course_id": course_id}).sort("order", 1))
++    module_ids = [str(m["_id"]) for m in modules]
++    lessons = await to_list(
++        lessons_collection.find(
++            {"module_id": {"$in": module_ids}},
++            {"title": 1, "module_id": 1, "duration": 1, "created_at": 1},
++        ).sort("created_at", 1)
++    )
++    quizzes = await to_list(
++        quizzes_collection.find(
++            {"lesson_id": {"$in": [str(lesson["_id"]) for lesson in lessons]}},
++            {"title": 1, "lesson_id": 1, "created_at": 1},
++        ).sort("created_at", 1)
++    )
++    quiz_of: dict[str, dict] = {}
++    for quiz in quizzes:
++        quiz_of.setdefault(quiz["lesson_id"], {"id": str(quiz["_id"]), "title": quiz["title"]})
++    by_module: dict[str, list[dict]] = {mid: [] for mid in module_ids}
++    for lesson in lessons:
++        by_module[lesson["module_id"]].append(
++            {
++                "id": str(lesson["_id"]),
++                "title": lesson["title"],
++                "duration": lesson.get("duration", 0),
++                "quiz": quiz_of.get(str(lesson["_id"])),
++            }
++        )
++    return [
++        {"id": str(m["_id"]), "title": m["title"], "lessons": by_module[str(m["_id"])]}
++        for m in modules
++    ]
++
++
+ async def update_module(module_id: str, data: ModuleUpdate) -> dict:
+     module_oid = oid(module_id, "module id")
+     module = await modules_collection.find_one({"_id": module_oid})
+diff --git a/backend/app/services/numeric_answer.py b/backend/app/services/numeric_answer.py
+new file mode 100644
+index 0000000..c4134d0
+--- /dev/null
++++ b/backend/app/services/numeric_answer.py
+@@ -0,0 +1,99 @@
++"""Réponses numériques des quiz : lecture sûre de ce que tape l'élève, puis comparaison.
++
++Écritures acceptées : 18, -3, 0,75 (virgule), 1 000 (espace des milliers), 2/3, √2, 2√3, sqrt(2),
++3π/4, pi, e, ln 5, ln(5), exp(2), 2^10, 5², (1+√5)/2. Rien n'est exécuté : l'expression est
++analysée par `ast`, et seuls les nombres, les quatre opérations, la puissance et quelques fonctions
++sont acceptés.
++
++Même règle que les exercices guidés : une réponse entière doit être exacte ; sinon un écart
++de 0,2 % est toléré (5e-4 près de zéro).
++"""
++
++import ast
++import math
++import operator
++import re
++
++_FUNCTIONS = {"sqrt": math.sqrt, "ln": math.log, "log": math.log, "exp": math.exp}
++_CONSTANTS = {"pi": math.pi, "e": math.e}
++_BINARY = {
++    ast.Add: operator.add,
++    ast.Sub: operator.sub,
++    ast.Mult: operator.mul,
++    ast.Div: operator.truediv,
++    ast.Pow: operator.pow,
++}
++_MAX_LENGTH = 60
++
++
++class UnreadableAnswer(ValueError):
++    pass
++
++
++def _normalize(text: str) -> str:
++    s = text.strip()
++    s = re.sub(r"[−–]", "-", s)
++    s = re.sub(r"[×·∙⋅]", "*", s)
++    s = s.replace("÷", "/").replace("²", "^2").replace("³", "^3")
++    s = s.replace("π", " pi ").replace("√", " sqrt ")
++    # Espace des milliers, puis virgule décimale : « 1 000,5 » -> 1000.5
++    s = re.sub(r"(\d)[ \u00a0\u202f](?=\d{3}(?!\d))", r"\1", s)
++    s = re.sub(r"(\d)\s*,\s*(\d)", r"\1.\2", s)
++    s = s.lower().replace("racine", "sqrt").replace("^", "**")
++    # Fonction sans parenthèses : « sqrt 2 », « ln 5 » -> sqrt(2), ln(5)
++    s = re.sub(r"\b(sqrt|ln|log|exp)\s*(\d+(?:\.\d+)?|pi|e)\b", r"\1(\2)", s)
++    # Multiplication implicite : 2pi, 2sqrt(3), 3(1+x), )( , pi e
++    s = re.sub(r"(\d|\))\s*(?=[a-z(])", r"\1*", s)
++    s = re.sub(r"\b(pi|e)\b\s*(?=[a-z(\d])", r"\1*", s)
++    return s.strip()
++
++
++def _eval(node: ast.AST) -> float:
++    if isinstance(node, ast.Expression):
++        return _eval(node.body)
++    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
++        return float(node.value)
++    if isinstance(node, ast.Name) and node.id in _CONSTANTS:
++        return _CONSTANTS[node.id]
++    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
++        value = _eval(node.operand)
++        return -value if isinstance(node.op, ast.USub) else value
++    if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
++        left, right = _eval(node.left), _eval(node.right)
++        if isinstance(node.op, ast.Pow) and (abs(right) > 100 or abs(left) > 1e6):
++            raise UnreadableAnswer("puissance trop grande")
++        return _BINARY[type(node.op)](left, right)
++    if (
++        isinstance(node, ast.Call)
++        and isinstance(node.func, ast.Name)
++        and node.func.id in _FUNCTIONS
++        and len(node.args) == 1
++        and not node.keywords
++    ):
++        return _FUNCTIONS[node.func.id](_eval(node.args[0]))
++    raise UnreadableAnswer("écriture non reconnue")
++
++
++def read_number(text: str) -> float:
++    """Valeur de ce que l'élève a tapé ; UnreadableAnswer si ce n'est pas un nombre lisible."""
++    if not text or len(text) > _MAX_LENGTH:
++        raise UnreadableAnswer("réponse vide ou trop longue")
++    try:
++        tree = ast.parse(_normalize(text), mode="eval")
++        value = _eval(tree)
++    except (SyntaxError, ValueError, ZeroDivisionError, OverflowError, TypeError) as exc:
++        raise UnreadableAnswer(str(exc)) from None
++    if not math.isfinite(value):
++        raise UnreadableAnswer("valeur infinie")
++    return value
++
++
++def same_number(answer: str, expected: str) -> bool:
++    """La réponse de l'élève vaut-elle la réponse attendue ? (illisible : faux)"""
++    try:
++        got, want = read_number(answer), read_number(expected)
++    except UnreadableAnswer:
++        return False
++    if float(want).is_integer():
++        return abs(got - want) <= 1e-9 * max(1.0, abs(want))
++    return abs(got - want) <= max(2e-3 * abs(want), 5e-4)
+diff --git a/backend/app/services/question_service.py b/backend/app/services/question_service.py
+index 2993812..910638d 100644
+--- a/backend/app/services/question_service.py
++++ b/backend/app/services/question_service.py
+@@ -5,6 +5,7 @@ from fastapi import HTTPException, status
+ from app.core.database import drafts_collection, questions_collection, quizzes_collection
+ from app.schemas.question import QuestionCreate, QuestionUpdate
+ from app.services.common import not_found, now, oid, serialize, to_list
++from app.services.numeric_answer import UnreadableAnswer, read_number
+ 
+ 
+ def _invalid(detail: str) -> HTTPException:
+@@ -18,6 +19,19 @@ def _validate_choices(options: list[str], correct_answer: str) -> None:
+         raise _invalid("correct_answer must be one of the options")
+ 
+ 
++def _validate_answer(kind: str, options: list[str], correct_answer: str) -> None:
++    if kind == "number":
++        # Réponse numérique : pas d'options, et une bonne réponse que le correcteur sait lire
++        if options:
++            raise _invalid("a number question has no options")
++        try:
++            read_number(correct_answer)
++        except UnreadableAnswer:
++            raise _invalid("correct_answer must be a number such as 18, 2/3 or sqrt(2)") from None
++        return
++    _validate_choices(options, correct_answer)
++
++
+ def _validate_points(points: int | None) -> None:
+     if points is not None and points < 1:
+         raise _invalid("points must be at least 1")
+@@ -26,12 +40,13 @@ def _validate_points(points: int | None) -> None:
+ async def create_question(data: QuestionCreate) -> str:
+     if not await quizzes_collection.find_one({"_id": oid(data.quiz_id, "quiz id")}):
+         raise not_found("Quiz")
+-    _validate_choices(data.options, data.correct_answer)
++    _validate_answer(data.kind, data.options, data.correct_answer)
+     _validate_points(data.points)
+ 
+     doc = {
+         "quiz_id": data.quiz_id,
+         "question": data.question.strip(),
++        "kind": data.kind,
+         "options": data.options,
+         "correct_answer": data.correct_answer,
+         "explanation": data.explanation,
+@@ -61,9 +76,13 @@ async def update_question(question_id: str, data: QuestionUpdate) -> bool:
+     ):
+         raise not_found("Quiz")
+ 
+-    # La bonne réponse doit toujours faire partie des options, même après modification partielle
+-    if "options" in changes or "correct_answer" in changes:
+-        _validate_choices(
++    # La bonne réponse doit rester valable (dans les options, ou lisible), même après modification partielle
++    if {"options", "correct_answer", "kind"} & changes.keys():
++        kind = changes.get("kind", current.get("kind", "choice"))
++        if kind == "number" and "options" not in changes:
++            changes["options"] = []
++        _validate_answer(
++            kind,
+             changes.get("options", current["options"]),
+             changes.get("correct_answer", current["correct_answer"]),
+         )
+diff --git a/backend/app/services/remediation_service.py b/backend/app/services/remediation_service.py
+index 18be33a..a28f179 100644
+--- a/backend/app/services/remediation_service.py
++++ b/backend/app/services/remediation_service.py
+@@ -4,6 +4,7 @@ Tout est recalculé à partir des tentatives de quiz de l'élève : rien à conf
+ Seule la progression dans le parcours est enregistrée (collection remediation_progress).
+ """
+ 
++import re
+ from datetime import timedelta
+ 
+ from bson import ObjectId
+@@ -20,6 +21,7 @@ from app.core.database import (
+     remediation_collection,
+ )
+ from app.services.common import now, to_list
++from app.services.grading import is_right
+ from app.services.question_service import shuffled
+ from app.services.quiz_grading_service import allowed_attempts
+ from app.services.remediation import (
+@@ -127,6 +129,23 @@ async def _sync_progress(user_id: str, missed: dict[str, list[str]]) -> dict[str
+     return docs
+ 
+ 
++def lessons_to_reread(chapter_lessons: list[dict], quiz_docs: list[dict]) -> list[str]:
++    """
++    Leçons à relire : le cours du chapitre (« Leçon : … ») et ses exemples résolus, pas la page
++    « Défis » où le quiz est rattaché. Sans titre reconnaissable : la première leçon du chapitre.
++    """
++    course = [
++        str(le["_id"])
++        for le in chapter_lessons
++        if re.search(r"\bleçon\b|exemples? résolus?", le.get("title", ""), re.IGNORECASE)
++    ]
++    if course:
++        return course
++    if chapter_lessons:
++        return [str(chapter_lessons[0]["_id"])]
++    return list(dict.fromkeys(q.get("lesson_id") for q in quiz_docs if q.get("lesson_id")))
++
++
+ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dict]:
+     missed = ctx["missed"]
+     if not missed:
+@@ -135,11 +154,11 @@ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dic
+     lessons = await to_list(
+         lessons_collection.find(
+             {"module_id": {"$in": list(missed)}},
+-            {"title": 1, "module_id": 1, "content": 1, "order": 1},
++            {"title": 1, "module_id": 1, "content": 1, "order": 1, "created_at": 1},
+         )
+     )
+     lessons_by_module: dict[str, list[dict]] = {}
+-    for le in sorted(lessons, key=lambda x: x.get("order", 0)):
++    for le in sorted(lessons, key=lambda x: (x.get("order", 0), x.get("created_at") or 0)):
+         lessons_by_module.setdefault(le["module_id"], []).append(le)
+ 
+     plans = []
+@@ -148,9 +167,7 @@ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dic
+         chapter_lessons = lessons_by_module.get(chapter_id, [])
+         quiz_ids = list(dict.fromkeys(ctx["questions"][q]["quiz_id"] for q in qids))
+         quiz_docs = [ctx["quizzes"][qid] for qid in quiz_ids if qid in ctx["quizzes"]]
+-        reread_ids = list(
+-            dict.fromkeys(q.get("lesson_id") for q in quiz_docs if q.get("lesson_id"))
+-        )
++        reread_ids = lessons_to_reread(chapter_lessons, quiz_docs)
+         title_of = {str(le["_id"]): le["title"] for le in chapter_lessons}
+         quizzes_out = []
+         enrollment = (
+@@ -243,6 +260,7 @@ async def chapter_detail(user_id: str, chapter_id: str) -> dict:
+         {
+             "id": qid,
+             "question": ctx["questions"][qid]["question"],
++            "kind": ctx["questions"][qid].get("kind", "choice"),
+             "options": shuffled(ctx["questions"][qid].get("options", [])),
+             "solved": qid in practiced,
+         }
+@@ -295,7 +313,9 @@ async def check_practice(user_id: str, chapter_id: str, question_id: str, answer
+     await _ensure_doc(user_id, chapter_id)
+ 
+     question = ctx["questions"][question_id]
+-    correct = answer.strip() == str(question["correct_answer"]).strip()
++    correct = is_right(
++        {**question, "correct_answer": str(question["correct_answer"]).strip()}, answer.strip()
++    )
+     key = {"user_id": user_id, "chapter_id": chapter_id}
+     if correct:
+         await remediation_collection.update_one(key, {"$addToSet": {"practiced": question_id}})
+diff --git a/backend/app/services/studio_service.py b/backend/app/services/studio_service.py
+index c5689bb..ae87206 100644
+--- a/backend/app/services/studio_service.py
++++ b/backend/app/services/studio_service.py
+@@ -19,7 +19,7 @@ from app.core.database import (
+ from app.services.access_service import can_manage_course, is_admin
+ from app.services.ai_exercises import GenerationError, build_prompt, parse_generated
+ from app.services.common import not_found, now, oid, to_list
+-from app.services.question_service import _validate_choices
++from app.services.question_service import _validate_answer
+ from app.services.studio_stats import aggregate_course_stats, completion_rate, mean
+ 
+ 
+@@ -172,7 +172,9 @@ async def _manageable_courses(viewer: dict) -> list[dict]:
+     return await to_list(courses_collection.find(query))
+ 
+ 
+-async def search_bank(viewer: dict, text: str = "", course_id: str | None = None, limit: int = 50) -> list[dict]:
++async def search_bank(
++    viewer: dict, text: str = "", course_id: str | None = None, limit: int = 50
++) -> list[dict]:
+     """Questions des cours du formateur (avec bonnes réponses : il en est l'auteur)."""
+     courses = await _manageable_courses(viewer)
+     if course_id:
+@@ -184,7 +186,8 @@ async def search_bank(viewer: dict, text: str = "", course_id: str | None = None
+     lesson_course = {str(le["_id"]): module_course[le["module_id"]] for le in lessons}
+     quizzes = await to_list(quizzes_collection.find({"lesson_id": {"$in": list(lesson_course)}}))
+     quiz_info = {
+-        str(q["_id"]): {"title": q["title"], "course_id": lesson_course[q["lesson_id"]]} for q in quizzes
++        str(q["_id"]): {"title": q["title"], "course_id": lesson_course[q["lesson_id"]]}
++        for q in quizzes
+     }
+     query: dict = {"quiz_id": {"$in": list(quiz_info)}}
+     if text.strip():
+@@ -197,6 +200,7 @@ async def search_bank(viewer: dict, text: str = "", course_id: str | None = None
+             "quiz_title": quiz_info[q["quiz_id"]]["title"],
+             "course_title": course_title[quiz_info[q["quiz_id"]]["course_id"]],
+             "question": q["question"],
++            "kind": q.get("kind", "choice"),
+             "options": q["options"],
+             "correct_answer": q["correct_answer"],
+             "explanation": q.get("explanation"),
+@@ -216,7 +220,9 @@ async def add_questions(quiz_id: str, items: list[dict]) -> int:
+     if not await quizzes_collection.find_one({"_id": oid(quiz_id, "quiz id")}):
+         raise not_found("Quiz")
+     for item in items:
+-        _validate_choices(item["options"], item["correct_answer"])
++        _validate_answer(
++            item.get("kind", "choice"), item.get("options", []), item["correct_answer"]
++        )
+         if not item["question"].strip():
+             raise HTTPException(status_code=422, detail="question must not be empty")
+ 
+@@ -226,7 +232,8 @@ async def add_questions(quiz_id: str, items: list[dict]) -> int:
+         {
+             "quiz_id": quiz_id,
+             "question": item["question"].strip(),
+-            "options": item["options"],
++            "kind": item.get("kind", "choice"),
++            "options": item.get("options", []),
+             "correct_answer": item["correct_answer"],
+             "explanation": item.get("explanation"),
+             "points": max(int(item.get("points", 1)), 1),
+@@ -270,12 +277,16 @@ async def generate_exercises(
+     *, topic: str, level: str, count: int, difficulty: str, context: str = ""
+ ) -> list[dict]:
+     if not settings.ANTHROPIC_API_KEY:
+-        raise HTTPException(status_code=503, detail="Générateur IA non configuré (ANTHROPIC_API_KEY)")
++        raise HTTPException(
++            status_code=503, detail="Générateur IA non configuré (ANTHROPIC_API_KEY)"
++        )
+ 
+     body = {
+         "model": settings.AI_MODEL,
+         "max_tokens": 4000,
+-        "messages": [{"role": "user", "content": build_prompt(topic, level, count, difficulty, context)}],
++        "messages": [
++            {"role": "user", "content": build_prompt(topic, level, count, difficulty, context)}
++        ],
+     }
+     headers = {
+         "x-api-key": settings.ANTHROPIC_API_KEY,
+@@ -284,14 +295,18 @@ async def generate_exercises(
+     }
+     try:
+         async with httpx.AsyncClient(timeout=settings.AI_TIMEOUT_SECONDS) as client:
+-            response = await client.post("https://api.anthropic.com/v1/messages", json=body, headers=headers)
++            response = await client.post(
++                "https://api.anthropic.com/v1/messages", json=body, headers=headers
++            )
+     except httpx.HTTPError as exc:
+         raise HTTPException(status_code=502, detail="Service IA injoignable") from exc
+     if response.status_code != 200:
+         raise HTTPException(status_code=502, detail="Le service IA a refusé la demande")
+ 
+     text = "".join(
+-        block.get("text", "") for block in response.json().get("content", []) if block.get("type") == "text"
++        block.get("text", "")
++        for block in response.json().get("content", [])
++        if block.get("type") == "text"
+     )
+     try:
+         return parse_generated(text, max_items=count)
+diff --git a/backend/tests/test_guided_progress.py b/backend/tests/test_guided_progress.py
+new file mode 100644
+index 0000000..ce8796f
+--- /dev/null
++++ b/backend/tests/test_guided_progress.py
+@@ -0,0 +1,75 @@
++"""Exercices guidés : progression enregistrée, reprise, et résumé pour l'enseignant."""
++
++from app.services.guided_service import get_guide
++from tests.helpers import build_course, login_with_role, new_client
++
++PATH = "algebre/complexes-algebrique"
++
++
++async def test_progress_is_saved_and_read_back():
++    student = new_client()
++    await login_with_role(student, "eleve", "student")
++    total = len(get_guide(PATH)["problems"][0]["steps"])
++
++    r = await student.post(
++        "/api/tutorials/guided-progress",
++        json={"path": PATH, "problem_id": "ex1", "steps_done": 1, "shown": 0},
++    )
++    assert r.status_code == 200, r.text
++    assert r.json()["completed"] is (total <= 1)
++
++    # Le navigateur ne peut pas annoncer plus d'étapes que l'exercice n'en a
++    r = await student.post(
++        "/api/tutorials/guided-progress",
++        json={"path": PATH, "problem_id": "ex1", "steps_done": 99, "shown": 1},
++    )
++    assert r.json()["steps_done"] == total and r.json()["completed"] is True
++
++    progress = (await student.get(f"/api/tutorials/guided-progress/{PATH}")).json()
++    assert progress["ex1"] == {"steps_done": total, "total_steps": total, "completed": True}
++
++
++async def test_unknown_exercise_is_ignored_and_unknown_chapter_refused():
++    student = new_client()
++    await login_with_role(student, "eleve", "student")
++    r = await student.post(
++        "/api/tutorials/guided-progress",
++        json={"path": PATH, "problem_id": "hasard-123", "steps_done": 2},
++    )
++    assert r.json() == {"tracked": False}
++    r = await student.post(
++        "/api/tutorials/guided-progress",
++        json={"path": "nulle/part", "problem_id": "ex1", "steps_done": 1},
++    )
++    assert r.status_code == 404
++
++
++async def test_teacher_sees_guided_work_in_the_class_dashboard():
++    teacher = new_client()
++    await login_with_role(teacher, "prof", "instructor")
++    ids = await build_course(teacher)
++    room = (
++        await teacher.post("/api/classrooms/", json={"name": "TC2", "course_ids": [ids["course"]]})
++    ).json()
++
++    student = new_client()
++    await login_with_role(student, "eleve", "student")
++    assert (
++        await student.post("/api/classrooms/join", json={"code": room["join_code"]})
++    ).status_code == 200
++    await student.post(
++        "/api/tutorials/guided-progress",
++        json={"path": PATH, "problem_id": "ex1", "steps_done": 99, "shown": 1},
++    )
++    await student.post(
++        "/api/tutorials/guided-progress",
++        json={"path": PATH, "problem_id": "ex2", "steps_done": 1, "shown": 0},
++    )
++
++    board = (await teacher.get(f"/api/classrooms/{room['id']}/dashboard")).json()
++    row = board["students"][0]
++    assert row["guided"]["done"] == 1
++    assert row["guided"]["shown"] == 1
++    assert row["guided"]["started"] == (
++        1 if len(get_guide(PATH)["problems"][1]["steps"]) > 1 else 0
++    )
+diff --git a/backend/tests/test_numeric_questions.py b/backend/tests/test_numeric_questions.py
+new file mode 100644
+index 0000000..cfdd933
+--- /dev/null
++++ b/backend/tests/test_numeric_questions.py
+@@ -0,0 +1,94 @@
++"""Questions à réponse numérique : lecture sûre, création, correction au serveur."""
++
++import pytest
++
++from app.services.numeric_answer import UnreadableAnswer, read_number, same_number
++from tests.helpers import build_course, login_with_role, new_client
++
++
++@pytest.mark.parametrize(
++    ("text", "value"),
++    [
++        ("18", 18),
++        ("0,75", 0.75),
++        ("1 000", 1000),
++        ("2/3", 2 / 3),
++        ("√2", 2**0.5),
++        ("2√3", 2 * 3**0.5),
++        ("ln 5", 1.6094379124341003),
++        ("Ln(5)", 1.6094379124341003),
++        ("5²", 25),
++        ("(1+√5)/2", (1 + 5**0.5) / 2),
++    ],
++)
++def test_student_writings_are_read(text, value):
++    assert read_number(text) == pytest.approx(value)
++
++
++@pytest.mark.parametrize(
++    "text", ['__import__("os")', "().__class__", "x", "9**9**9", "a" * 70, "", "1/0"]
++)
++def test_anything_else_is_refused(text):
++    with pytest.raises(UnreadableAnswer):
++        read_number(text)
++
++
++def test_comparison_rules():
++    assert same_number("18", "18") and not same_number("18,001", "18")
++    assert same_number("0,667", "2/3") and not same_number("0,6", "2/3")
++    assert same_number("2√3", "sqrt(12)")
++    assert not same_number("n'importe quoi", "2")
++
++
++async def test_number_question_end_to_end():
++    teacher = new_client()
++    await login_with_role(teacher, "prof", "instructor")
++    ids = await build_course(teacher)
++
++    bad = await teacher.post(
++        "/api/questions/",
++        json={
++            "quiz_id": ids["quiz"],
++            "question": "PGCD ?",
++            "kind": "number",
++            "correct_answer": "dix-huit",
++        },
++    )
++    assert bad.status_code == 422
++    r = await teacher.post(
++        "/api/questions/",
++        json={
++            "quiz_id": ids["quiz"],
++            "question": "Que vaut 2 ÷ 3 ?",
++            "kind": "number",
++            "correct_answer": "2/3",
++            "explanation": "2 ÷ 3 = 2/3 ≈ 0,667",
++            "order": 2,
++        },
++    )
++    assert r.status_code == 201, r.text
++    qid = r.json()["question_id"]
++
++    student = new_client()
++    await login_with_role(student, "eleve", "student")
++    enrollment = (
++        await student.post("/api/enrollments/", json={"course_id": ids["course"]})
++    ).json()["id"]
++    public = (await student.get(f"/api/questions/quiz/{ids['quiz']}")).json()
++    q = next(x for x in public if x["id"] == qid)
++    assert q["kind"] == "number" and q["options"] == []
++
++    body = (
++        await student.post(
++            f"/api/attempts/{ids['quiz']}/submit",
++            params={"enrollment_id": enrollment},
++            json={
++                "answers": [
++                    {"question_id": ids["question"], "selected_answer": "4"},
++                    {"question_id": qid, "selected_answer": "0,667"},
++                ]
++            },
++        )
++    ).json()
++    assert body["score"] == body["max_score"]
++    assert {c["question_id"]: c["is_correct"] for c in body["corrections"]}[qid] is True
+diff --git a/backend/tests/test_remediation_reread.py b/backend/tests/test_remediation_reread.py
+new file mode 100644
+index 0000000..3f7afc7
+--- /dev/null
++++ b/backend/tests/test_remediation_reread.py
+@@ -0,0 +1,27 @@
++"""« Relire la leçon » : le cours du chapitre, pas la page « Défis » qui porte le quiz."""
++
++from app.services.remediation_service import lessons_to_reread
++
++
++def _lesson(i: str, title: str) -> dict:
++    return {"_id": i, "title": title}
++
++
++def test_course_lessons_and_examples_are_chosen():
++    chapter = [
++        _lesson("a", "2.1 Leçon : PGCD et algorithme d'Euclide"),
++        _lesson("b", "2.2 Leçon : PPCM"),
++        _lesson("c", "2.3 Exemples résolus pas à pas"),
++        _lesson("d", "2.4 Exercices corrigés (avec indices)"),
++        _lesson("e", "2.5 Défis : Bronze, Argent, Or"),
++    ]
++    assert lessons_to_reread(chapter, [{"lesson_id": "e"}]) == ["a", "b", "c"]
++
++
++def test_unrecognised_titles_fall_back_to_the_first_lesson():
++    chapter = [_lesson("a", "Introduction"), _lesson("b", "Quiz final")]
++    assert lessons_to_reread(chapter, [{"lesson_id": "b"}]) == ["a"]
++
++
++def test_no_lesson_keeps_the_quiz_lesson():
++    assert lessons_to_reread([], [{"lesson_id": "z"}]) == ["z"]
+diff --git a/frontend/src/app/api/errors.test.ts b/frontend/src/app/api/errors.test.ts
+index e3f6efd..f337fd6 100644
+--- a/frontend/src/app/api/errors.test.ts
++++ b/frontend/src/app/api/errors.test.ts
+@@ -7,8 +7,32 @@ describe("getErrorMessage", () => {
+   })
+ 
+   it("lit detail quand c'est une chaîne", () => {
++    expect(getErrorMessage({ status: 400, data: { detail: "Code de classe invalide" } })).toBe(
++      "Code de classe invalide"
++    )
++  })
++
++  it("traduit les messages anglais du serveur", () => {
+     expect(getErrorMessage({ status: 401, data: { detail: "Invalid credentials" } })).toBe(
+-      "Invalid credentials"
++      "Identifiant ou mot de passe incorrect."
++    )
++    expect(getErrorMessage({ status: 404, data: { detail: "Course not found" } })).toMatch(/introuvable/)
++    expect(getErrorMessage({ status: 409, data: { detail: "email already exists" } })).toBe(
++      "Adresse e-mail déjà utilisée par un autre compte."
++    )
++  })
++
++  it("traduit la validation des formulaires", () => {
++    const error = {
++      status: 422,
++      data: { detail: [{ loc: ["body", "password"], msg: "String should have at least 8 characters" }] },
++    }
++    expect(getErrorMessage(error)).toBe("Au moins 8 caractères.")
++  })
++
++  it("explique une coupure de réseau", () => {
++    expect(getErrorMessage({ status: "FETCH_ERROR", error: "TypeError: Failed to fetch" })).toMatch(
++      /connexion internet/
+     )
+   })
+ 
+diff --git a/frontend/src/app/api/errors.ts b/frontend/src/app/api/errors.ts
+index 4d9b4cd..0792e37 100644
+--- a/frontend/src/app/api/errors.ts
++++ b/frontend/src/app/api/errors.ts
+@@ -2,13 +2,96 @@ import type { FetchBaseQueryError } from "@reduxjs/toolkit/query"
+ import type { SerializedError } from "@reduxjs/toolkit"
+ import type { ApiErrorBody } from "./types"
+ 
+-/** Messages du serveur liés au téléphone, traduits pour les élèves */
++/**
++ * Messages du serveur traduits pour les élèves et les enseignants. Le serveur garde des messages
++ * en anglais (journaux, tests) ; ceux que l'utilisateur peut voir sont traduits ici.
++ */
+ const TRADUCTIONS: Record<string, string> = {
++  // Téléphone
+   "Phone not verified": "Ce numéro n'est pas encore confirmé : saisis le code reçu par SMS.",
+   "Phone already exists": "Ce numéro est déjà utilisé par un autre compte.",
+   "Add an email address before removing your phone":
+     "Ajoute d'abord une adresse e-mail : sans elle, tu ne pourrais plus te connecter.",
+   "No phone awaiting a code": "Aucun numéro n'attend de code.",
++  // Connexion et compte
++  "Invalid credentials": "Identifiant ou mot de passe incorrect.",
++  "Account disabled": "Ce compte est désactivé. Contacte l'administrateur.",
++  "Invalid or expired token": "Ce lien n'est plus valable. Demande-en un nouveau.",
++  "Invalid token": "Ce lien n'est pas valable.",
++  "Current password is incorrect": "Le mot de passe actuel est incorrect.",
++  "Current password is required to change the e-mail address":
++    "Saisis ton mot de passe actuel pour changer d'adresse e-mail.",
++  "New password must be different": "Le nouveau mot de passe doit être différent de l'ancien.",
++  "Password change required": "Choisis un nouveau mot de passe pour continuer.",
++  "Temporary password expired": "Le mot de passe provisoire a expiré. Demande-en un nouveau.",
++  "Two-factor already enabled": "La double authentification est déjà activée.",
++  "Invalid two-factor code": "Code incorrect. Vérifie l'heure de ton téléphone et réessaie.",
++  "Login expired, start again": "La connexion a expiré : recommence.",
++  "Setup expired, start again": "La configuration a expiré : recommence.",
++  "No email address": "Aucune adresse e-mail sur ce compte.",
++  "Access token missing": "Ta session a expiré : reconnecte-toi.",
++  "Refresh token missing": "Ta session a expiré : reconnecte-toi.",
++  "Retry later": "Réessaie dans quelques instants.",
++  // Cours, inscriptions, paiements
++  "Already enrolled": "Tu es déjà inscrit à ce cours.",
++  "Not enrolled": "Inscris-toi d'abord à ce cours.",
++  "Enrollment required": "Inscris-toi d'abord à ce cours.",
++  "Enrollment does not match this quiz": "Ce quiz n'appartient pas à ce cours.",
++  "Payment required": "Ce cours est payant : règle-le d'abord ou prends un abonnement.",
++  "This course is free: enroll directly": "Ce cours est gratuit : inscris-toi directement.",
++  "Course already paid": "Ce cours est déjà payé.",
++  "This transaction reference was already used": "Cette référence de paiement a déjà été utilisée.",
++  "Amount mismatch": "Le montant payé ne correspond pas au prix.",
++  "Subscriptions are not enabled": "Les abonnements ne sont pas encore ouverts.",
++  "Subscription expired": "Ton abonnement a expiré.",
++  "School licence expired": "La licence de ton établissement a expiré.",
++  "The course is not completed": "Termine d'abord le cours pour obtenir l'attestation.",
++  // Quiz (anciens messages du serveur)
++  "Maximum number of attempts reached":
++    "Tu as utilisé toutes tes tentatives. Termine « À retravailler » pour en débloquer une.",
++  "Time limit exceeded": "Temps écoulé : la réponse est arrivée après l'heure limite.",
++  "Quiz has no questions": "Ce quiz n'a pas encore de questions.",
++  // Enseignants et administration
++  "Course is archived: restore it first": "Ce cours est archivé : restaure-le d'abord.",
++  "Course has enrollments: deactivate it instead":
++    "Des élèves suivent ce cours : désactive-le plutôt que de le supprimer.",
++  "Cannot remove the last active administrator": "Impossible de retirer le dernier administrateur actif.",
++  "A certificate was issued for this enrollment": "Une attestation a déjà été délivrée pour cette inscription.",
++  "Invalid role": "Rôle invalide.",
++  "Not found": "Introuvable.",
++}
++
++const CHAMPS: Record<string, string> = {
++  email: "Adresse e-mail déjà utilisée",
++  username: "Nom d'utilisateur déjà utilisé",
++  phone: "Numéro déjà utilisé",
++}
++
++type Motif = [RegExp, (m: RegExpMatchArray) => string]
++
++/** Messages construits par le serveur (« Course not found », « email already exists »…) */
++const MOTIFS: Motif[] = [
++  [/^\w+ not found$/, () => "Élément introuvable : il a peut-être été supprimé."],
++  [/^(email|username|phone) already exists$/i, (m) => `${CHAMPS[m[1].toLowerCase()]} par un autre compte.`],
++  [/^Payment is \w+$/, () => "Ce paiement n'est pas encore confirmé."],
++  [/^Invalid ObjectId format$/, () => "Lien invalide."],
++]
++
++/** Messages de validation de Pydantic (formulaires) */
++const VALIDATION: Motif[] = [
++  [/^String should have at least (\d+) characters?$/, (m) => `Au moins ${m[1]} caractères.`],
++  [/^String should have at most (\d+) characters?$/, (m) => `Au plus ${m[1]} caractères.`],
++  [/^Field required$/, () => "Champ obligatoire."],
++  [/^value is not a valid email address/, () => "Adresse e-mail invalide."],
++]
++
++const traduire = (message: string, motifs: Motif[] = MOTIFS): string => {
++  if (TRADUCTIONS[message]) return TRADUCTIONS[message]
++  for (const [motif, texte] of motifs) {
++    const m = message.match(motif)
++    if (m) return texte(m)
++  }
++  return message
+ }
+ 
+ export const getErrorMessage = (
+@@ -18,11 +101,13 @@ export const getErrorMessage = (
+ 
+   if ("status" in error) {
+     const data = error.data as ApiErrorBody | undefined
+-    if (typeof data?.detail === "string") return TRADUCTIONS[data.detail] ?? data.detail
++    if (typeof data?.detail === "string") return traduire(data.detail)
+     if (Array.isArray(data?.detail)) {
+       // Pydantic préfixe les messages des validateurs : « Value error, Numéro… »
+-      return data.detail.map((d) => d.msg.replace(/^Value error, /, "")).join(", ")
++      return data.detail.map((d) => traduire(d.msg.replace(/^Value error, /, ""), VALIDATION)).join(", ")
+     }
++    if (error.status === "FETCH_ERROR") return "Connexion impossible : vérifie ta connexion internet."
++    if (error.status === 429) return "Trop de demandes d'un coup : réessaie dans une minute."
+     return data?.message ?? `Erreur ${error.status}`
+   }
+ 
+diff --git a/frontend/src/features/classrooms/pages/ClassroomDashboardPage.tsx b/frontend/src/features/classrooms/pages/ClassroomDashboardPage.tsx
+index febe593..d1ce289 100644
+--- a/frontend/src/features/classrooms/pages/ClassroomDashboardPage.tsx
++++ b/frontend/src/features/classrooms/pages/ClassroomDashboardPage.tsx
+@@ -217,6 +217,14 @@ const ClassroomDashboardPage = () => {
+                           À retravailler : {st.reworkChapters.map((ch) => ch.chapterTitle).join(", ")}
+                         </Text>
+                       )}
++                      {st.guided && (st.guided.done > 0 || st.guided.started > 0) && (
++                        <Text fontSize="xs" color="fg.muted">
++                          Exercices guidés : {st.guided.done} terminé{st.guided.done > 1 ? "s" : ""}
++                          {st.guided.started > 0 && `, ${st.guided.started} en cours`}
++                          {st.guided.shown > 0 &&
++                            ` · ${st.guided.shown} réponse${st.guided.shown > 1 ? "s" : ""} montrée${st.guided.shown > 1 ? "s" : ""}`}
++                        </Text>
++                      )}
+                       {(st.blockedQuizzes ?? []).map((bq) => (
+                         <HStack key={bq.quizId} gap="2" mt="1" flexWrap="wrap">
+                           <Text fontSize="xs" color="red.600">
+diff --git a/frontend/src/features/classrooms/types.ts b/frontend/src/features/classrooms/types.ts
+index 88fee8a..3a146bb 100644
+--- a/frontend/src/features/classrooms/types.ts
++++ b/frontend/src/features/classrooms/types.ts
+@@ -64,6 +64,8 @@ export interface DashboardStudent {
+   reworkChapters: { chapterId: string; chapterTitle: string }[]
+   /** Quiz dont toutes les tentatives sont utilisées sans réussite : l'enseignant peut en rendre une */
+   blockedQuizzes?: { quizId: string; title: string; attemptsUsed: number }[]
++  /** Exercices guidés : terminés, commencés, réponses montrées (« Voir la réponse ») */
++  guided?: { done: number; started: number; shown: number; lastAt: string | null } | null
+   status: StudentStatus
+ }
+ 
+diff --git a/frontend/src/features/lessons/components/LessonList.tsx b/frontend/src/features/lessons/components/LessonList.tsx
+index fb9c9a8..3d67ca5 100644
+--- a/frontend/src/features/lessons/components/LessonList.tsx
++++ b/frontend/src/features/lessons/components/LessonList.tsx
+@@ -1,36 +1,60 @@
+ import { Link as RouterLink } from "react-router-dom"
+-import { Link, Spinner, Stack, Text } from "@chakra-ui/react"
+-import { useGetLessonsByModuleQuery } from "../lessonsApi"
++import { Badge, Flex, Spinner, Stack, Text } from "@chakra-ui/react"
++import { useGetCourseOutlineQuery } from "../lessonsApi"
+ 
+ interface Props {
+   courseId: string
+   moduleId: string
+ }
+ 
++// Lignes du plan : 44 px de haut au moins, la taille conseillée pour le doigt sur téléphone
++const ROW = {
++  minH: "11",
++  px: "3",
++  py: "2",
++  borderRadius: "md",
++  alignItems: "center",
++  gap: "2",
++  _hover: { bg: "bg.muted" },
++} as const
++
+ const LessonList = ({ courseId, moduleId }: Props) => {
+-  const { data: lessons, isLoading, isError } = useGetLessonsByModuleQuery(moduleId)
++  // Un seul appel pour tout le cours (mis en cache) : chaque chapitre y prend ses leçons
++  const { data: outline, isLoading, isError } = useGetCourseOutlineQuery(courseId)
+ 
+   if (isLoading) return <Spinner size="sm" />
+   if (isError) return <Text color="fg.error">Impossible de charger les leçons.</Text>
+-  if (!lessons?.length) return <Text color="fg.muted">Aucune leçon dans ce module.</Text>
+-
+-  // Pas de champ d'ordre sur les leçons : tri par date de création
+-  const sorted = [...lessons].sort((a, b) => a.createdAt.localeCompare(b.createdAt))
++  const lessons = outline?.find((m) => m.id === moduleId)?.lessons ?? []
++  if (!lessons.length) return <Text color="fg.muted">Aucune leçon dans ce module.</Text>
+ 
+   return (
+-    <Stack gap="1" as="ul" listStyleType="none">
+-      {sorted.map((lesson) => (
++    <Stack gap="1" as="ul" listStyleType="none" mx="-3">
++      {lessons.map((lesson) => (
+         <li key={lesson.id}>
+-          <Link asChild>
++          <Flex asChild {...ROW}>
+             <RouterLink to={`/courses/${courseId}/lessons/${lesson.id}`}>
+-              {lesson.title}
++              <Text flex="1" textDecoration="underline" textUnderlineOffset="3px">
++                {lesson.title}
++              </Text>
++              {lesson.duration > 0 && (
++                <Text as="span" color="fg.muted" fontSize="sm" flexShrink={0}>
++                  {lesson.duration} min
++                </Text>
++              )}
+             </RouterLink>
+-          </Link>
+-          {lesson.duration > 0 && (
+-            <Text as="span" color="fg.muted" fontSize="sm">
+-              {" "}
+-              ({lesson.duration} min)
+-            </Text>
++          </Flex>
++          {/* Le quiz du chapitre apparaît dans le plan, sous la leçon qui le porte */}
++          {lesson.quiz && (
++            <Flex asChild {...ROW} ms="4">
++              <RouterLink to={`/courses/${courseId}/quizzes/${lesson.quiz.id}`}>
++                <Badge colorPalette="purple" flexShrink={0}>
++                  Quiz
++                </Badge>
++                <Text flex="1" fontWeight="medium">
++                  {lesson.quiz.title}
++                </Text>
++              </RouterLink>
++            </Flex>
+           )}
+         </li>
+       ))}
+diff --git a/frontend/src/features/lessons/lessonsApi.ts b/frontend/src/features/lessons/lessonsApi.ts
+index d5bc3c5..8da468d 100644
+--- a/frontend/src/features/lessons/lessonsApi.ts
++++ b/frontend/src/features/lessons/lessonsApi.ts
+@@ -1,6 +1,13 @@
+ import { apiSlice } from "../../app/api/apiSlice"
+ import { invalidatesList, providesList, providesOne } from "../../app/api/tags"
+-import type { CreateLessonDto, Lesson, LessonCompletion, LessonSummary, UpdateLessonDto } from "./types"
++import type {
++  CreateLessonDto,
++  Lesson,
++  LessonCompletion,
++  LessonSummary,
++  OutlineModule,
++  UpdateLessonDto,
++} from "./types"
+ 
+ export const lessonsApi = apiSlice.injectEndpoints({
+   endpoints: (builder) => ({
+@@ -9,6 +16,12 @@ export const lessonsApi = apiSlice.injectEndpoints({
+       providesTags: (result) => providesList(result, "Lesson"),
+     }),
+ 
++    // Plan du cours en un appel (leçons et quiz) : plan, « Leçon suivante », « Passer le quiz »
++    getCourseOutline: builder.query<OutlineModule[], string>({
++      query: (courseId) => `/modules/course/${courseId}/outline`,
++      providesTags: ["Lesson", "Quiz", "Module"],
++    }),
++
+     getLesson: builder.query<Lesson, string>({
+       query: (id) => `/lessons/${id}`,
+       providesTags: (_res, _err, id) => providesOne("Lesson", id),
+@@ -44,6 +57,7 @@ export const lessonsApi = apiSlice.injectEndpoints({
+ })
+ 
+ export const {
++  useGetCourseOutlineQuery,
+   useGetLessonsByModuleQuery,
+   useGetLessonQuery,
+   useCompleteLessonMutation,
+diff --git a/frontend/src/features/lessons/pages/LessonPage.tsx b/frontend/src/features/lessons/pages/LessonPage.tsx
+index 80076d0..45254cf 100644
+--- a/frontend/src/features/lessons/pages/LessonPage.tsx
++++ b/frontend/src/features/lessons/pages/LessonPage.tsx
+@@ -1,17 +1,25 @@
+-import { Link as RouterLink, useParams } from "react-router-dom"
+-import { Box, Button, Heading, Stack, Text } from "@chakra-ui/react"
++import { Link as RouterLink, useNavigate, useParams } from "react-router-dom"
++import { Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react"
+ import ErrorAlert from "../../../components/common/ErrorAlert"
+ import PageLoader from "../../../components/common/PageLoader"
+-import QuizList from "../../quizzes/components/QuizList"
+ import RichContent from "../components/RichContent"
+ import { readDataSaver } from "../../offline/dataSaver"
+-import { useCompleteLessonMutation, useGetLessonQuery } from "../lessonsApi"
++import { useCompleteLessonMutation, useGetCourseOutlineQuery, useGetLessonQuery } from "../lessonsApi"
+ 
+-const LessonPage = () => {
++const LessonView = () => {
+   const { courseId = "", lessonId = "" } = useParams()
+   const { data: lesson, isLoading, error } = useGetLessonQuery(lessonId)
+   const [completeLesson, { data: completion, isLoading: completing, error: completeError }] =
+     useCompleteLessonMutation()
++  const { data: outline } = useGetCourseOutlineQuery(courseId)
++  const navigate = useNavigate()
++
++  // Leçons du cours à la suite, chapitre après chapitre : précédente, suivante et quiz de la leçon
++  const ordered = (outline ?? []).flatMap((m) => m.lessons)
++  const index = ordered.findIndex((l) => l.id === lessonId)
++  const previous = index > 0 ? ordered[index - 1] : undefined
++  const next = index >= 0 ? ordered[index + 1] : undefined
++  const quiz = index >= 0 ? ordered[index].quiz : null
+ 
+   if (isLoading) return <PageLoader />
+   if (error || !lesson) return <ErrorAlert error={error} title="Leçon introuvable" />
+@@ -55,15 +63,56 @@ const LessonPage = () => {
+         <ErrorAlert error={completeError} title="Action impossible" />
+       </Stack>
+ 
+-      {/* Les quiz sont rattachés aux leçons dans le backend */}
+-      <Stack gap="3">
+-        <Heading as="h3" size="lg">
+-          Quiz de cette leçon
+-        </Heading>
+-        <QuizList courseId={courseId} lessonId={lesson.id} />
+-      </Stack>
++      {/* Le quiz du chapitre est rattaché à sa dernière leçon : on le propose ici, bien visible */}
++      {quiz && (
++        <Stack gap="2" borderWidth="1px" borderRadius="md" p="4" bg="purple.subtle">
++          <Text fontWeight="semibold">Quiz du chapitre</Text>
++          <Text fontSize="sm" color="fg.muted">
++            {quiz.title}
++          </Text>
++          <Button asChild colorPalette="purple" alignSelf="start" minH="11">
++            <RouterLink to={`/courses/${courseId}/quizzes/${quiz.id}`}>Passer le quiz</RouterLink>
++          </Button>
++        </Stack>
++      )}
++
++      {/* Navigation entre leçons : « Leçon suivante » enregistre aussi la leçon comme terminée */}
++      <Flex gap="3" justify="space-between" wrap="wrap">
++        {previous ? (
++          <Button asChild variant="outline" minH="11" maxW="full" h="auto" whiteSpace="normal">
++            <RouterLink to={`/courses/${courseId}/lessons/${previous.id}`}>← Leçon précédente</RouterLink>
++          </Button>
++        ) : (
++          <span />
++        )}
++        {next ? (
++          <Button
++            minH="11"
++            maxW="full"
++            h="auto"
++            whiteSpace="normal"
++            textAlign="start"
++            onClick={() => {
++              if (!completion) completeLesson(lesson.id)
++              navigate(`/courses/${courseId}/lessons/${next.id}`)
++            }}
++          >
++            Leçon suivante : {next.title} →
++          </Button>
++        ) : (
++          <Button asChild variant="outline" minH="11">
++            <RouterLink to={`/courses/${courseId}`}>Fin du cours : retour au plan</RouterLink>
++          </Button>
++        )}
++      </Flex>
+     </Stack>
+   )
+ }
+ 
++// Une instance par leçon : en passant à la suivante, l'état « Leçon terminée » repart de zéro
++const LessonPage = () => {
++  const { lessonId = "" } = useParams()
++  return <LessonView key={lessonId} />
++}
++
+ export default LessonPage
+diff --git a/frontend/src/features/lessons/types.ts b/frontend/src/features/lessons/types.ts
+index 2b60cb5..f017f3d 100644
+--- a/frontend/src/features/lessons/types.ts
++++ b/frontend/src/features/lessons/types.ts
+@@ -41,3 +41,17 @@ export interface LessonSummary {
+   duration: number
+   createdAt: string
+ }
++
++/** Plan du cours : chapitres, leçons dans l'ordre et quiz rattaché à chaque leçon. */
++export interface OutlineLesson {
++  id: string
++  title: string
++  duration: number
++  quiz: { id: string; title: string } | null
++}
++
++export interface OutlineModule {
++  id: string
++  title: string
++  lessons: OutlineLesson[]
++}
+diff --git a/frontend/src/features/quizzes/components/NumberAnswer.tsx b/frontend/src/features/quizzes/components/NumberAnswer.tsx
+new file mode 100644
+index 0000000..a585afe
+--- /dev/null
++++ b/frontend/src/features/quizzes/components/NumberAnswer.tsx
+@@ -0,0 +1,33 @@
++import { Field, Input } from "@chakra-ui/react"
++
++interface Props {
++  value: string
++  onChange: (value: string) => void
++  onSubmit?: () => void
++}
++
++/**
++ * Réponse numérique d'une question de quiz : l'élève tape une valeur, corrigée par le serveur
++ * (18, 2/3, √2, 0,75, ln 5…). Pas de majuscule ni de correction automatique du clavier du téléphone.
++ */
++const NumberAnswer = ({ value, onChange, onSubmit }: Props) => (
++  <Field.Root>
++    <Input
++      value={value}
++      onChange={(e) => onChange(e.target.value)}
++      onKeyDown={(e) => e.key === "Enter" && onSubmit?.()}
++      placeholder="Ta réponse"
++      aria-label="Ta réponse"
++      maxW="xs"
++      minH="11"
++      autoComplete="off"
++      autoCapitalize="off"
++      autoCorrect="off"
++      spellCheck={false}
++      maxLength={60}
++    />
++    <Field.HelperText>Écris un nombre : 18, −3, 2/3, √2, 0,75, ln 5…</Field.HelperText>
++  </Field.Root>
++)
++
++export default NumberAnswer
+diff --git a/frontend/src/features/quizzes/components/QuizList.tsx b/frontend/src/features/quizzes/components/QuizList.tsx
+deleted file mode 100644
+index 4d4d6a8..0000000
+--- a/frontend/src/features/quizzes/components/QuizList.tsx
++++ /dev/null
+@@ -1,39 +0,0 @@
+-import { Link as RouterLink } from "react-router-dom"
+-import { Link, Spinner, Stack, Text } from "@chakra-ui/react"
+-import { useGetQuizzesByLessonQuery } from "../quizzesApi"
+-
+-interface Props {
+-  courseId: string
+-  lessonId: string
+-}
+-
+-const QuizList = ({ courseId, lessonId }: Props) => {
+-  const { data: quizzes, isLoading } = useGetQuizzesByLessonQuery(lessonId)
+-
+-  if (isLoading) return <Spinner size="sm" />
+-
+-  const active = quizzes?.filter((q) => q.active) ?? []
+-  if (active.length === 0) {
+-    return <Text color="fg.muted">Aucun quiz pour cette leçon.</Text>
+-  }
+-
+-  return (
+-    <Stack gap="1" as="ul" listStyleType="none">
+-      {active.map((quiz) => (
+-        <li key={quiz.id}>
+-          <Link asChild>
+-            <RouterLink to={`/courses/${courseId}/quizzes/${quiz.id}`}>
+-              {quiz.title}
+-            </RouterLink>
+-          </Link>
+-          <Text as="span" color="fg.muted" fontSize="sm">
+-            {" "}
+-            (réussite à {quiz.passingScore} %)
+-          </Text>
+-        </li>
+-      ))}
+-    </Stack>
+-  )
+-}
+-
+-export default QuizList
+diff --git a/frontend/src/features/quizzes/components/QuizPlayer.tsx b/frontend/src/features/quizzes/components/QuizPlayer.tsx
+index 92f3e38..3ab1a1a 100644
+--- a/frontend/src/features/quizzes/components/QuizPlayer.tsx
++++ b/frontend/src/features/quizzes/components/QuizPlayer.tsx
+@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+ import { MathText } from "../../lessons/components/RichContent"
+ import { Button, RadioGroup, Stack, Text } from "@chakra-ui/react"
+ import QuestionDraft from "../../drafts/components/QuestionDraft"
++import NumberAnswer from "./NumberAnswer"
+ import { useGetMyQuizDraftsQuery } from "../../drafts/draftsApi"
+ import type { AnswerDto, Question } from "../types"
+ 
+@@ -35,13 +36,15 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }:
+   const [flushing, setFlushing] = useState(false)
+ 
+   const sorted = questions.filter((q) => q.active).sort((a, b) => a.order - b.order)
+-  const allAnswered = sorted.every((q) => selected[q.id] !== undefined)
++  // Une réponse numérique vide ne compte pas comme donnée
++  const answered = (id: string) => (selected[id] ?? "").trim() !== ""
++  const allAnswered = sorted.every((q) => answered(q.id))
+ 
+   // Seules les questions répondues sont envoyées ; le serveur compte les autres comme fausses
+   const answers = () =>
+     sorted
+-      .filter((q) => selected[q.id] !== undefined)
+-      .map((q) => ({ questionId: q.id, selectedAnswer: selected[q.id] }))
++      .filter((q) => answered(q.id))
++      .map((q) => ({ questionId: q.id, selectedAnswer: selected[q.id].trim() }))
+ 
+   // Les brouillons sont envoyés d'abord : le serveur les fige avec les réponses pour l'enseignant.
+   // On n'attend pas plus de 4 s : un réseau lent ne doit pas bloquer la remise.
+@@ -73,25 +76,43 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }:
+             </Text>
+           </Text>
+ 
+-          <RadioGroup.Root
+-            value={selected[q.id] ?? ""}
+-            onValueChange={(e) => {
+-              const value = e.value
+-              if (value) setSelected((prev) => ({ ...prev, [q.id]: value }))
+-            }}
+-          >
+-            <Stack gap="2">
+-              {q.options.map((option) => (
+-                <RadioGroup.Item key={option} value={option}>
+-                  <RadioGroup.ItemHiddenInput />
+-                  <RadioGroup.ItemIndicator />
+-                  <RadioGroup.ItemText>
+-                    <MathText text={option} />
+-                  </RadioGroup.ItemText>
+-                </RadioGroup.Item>
+-              ))}
+-            </Stack>
+-          </RadioGroup.Root>
++{q.kind === "number" ? (
++            <NumberAnswer
++              value={selected[q.id] ?? ""}
++              onChange={(value) => setSelected((prev) => ({ ...prev, [q.id]: value }))}
++            />
++          ) : (
++            <RadioGroup.Root
++              value={selected[q.id] ?? ""}
++              onValueChange={(e) => {
++                const value = e.value
++                if (value) setSelected((prev) => ({ ...prev, [q.id]: value }))
++              }}
++            >
++              <Stack gap="2">
++                {q.options.map((option) => (
++                  <RadioGroup.Item
++                    key={option}
++                    value={option}
++                    // Toute la ligne se touche : 44 px de haut au moins, avec un cadre
++                    minH="11"
++                    px="3"
++                    py="2"
++                    borderWidth="1px"
++                    borderRadius="md"
++                    cursor="pointer"
++                    _checked={{ borderColor: "colorPalette.solid", bg: "colorPalette.subtle" }}
++                  >
++                    <RadioGroup.ItemHiddenInput />
++                    <RadioGroup.ItemIndicator />
++                    <RadioGroup.ItemText>
++                      <MathText text={option} />
++                    </RadioGroup.ItemText>
++                  </RadioGroup.Item>
++                ))}
++              </Stack>
++            </RadioGroup.Root>
++          )}
+ 
+           <QuestionDraft
+             quizId={quizId}
+diff --git a/frontend/src/features/quizzes/types.ts b/frontend/src/features/quizzes/types.ts
+index 6357fda..2da42dc 100644
+--- a/frontend/src/features/quizzes/types.ts
++++ b/frontend/src/features/quizzes/types.ts
+@@ -20,6 +20,8 @@ export interface Question {
+   id: string
+   quizId: string
+   question: string
++  /** « choice » : QCM ; « number » : l'élève tape une valeur, corrigée par le serveur */
++  kind?: "choice" | "number"
+   options: string[]
+   points: number
+   order: number
+diff --git a/frontend/src/features/remediation/components/PracticeQuestion.tsx b/frontend/src/features/remediation/components/PracticeQuestion.tsx
+index 552cfa7..ed549cd 100644
+--- a/frontend/src/features/remediation/components/PracticeQuestion.tsx
++++ b/frontend/src/features/remediation/components/PracticeQuestion.tsx
+@@ -2,6 +2,7 @@ import { useState } from "react"
+ import { Badge, Box, Button, HStack, RadioGroup, Stack, Text } from "@chakra-ui/react"
+ import ErrorAlert from "../../../components/common/ErrorAlert"
+ import { MathText } from "../../lessons/components/RichContent"
++import NumberAnswer from "../../quizzes/components/NumberAnswer"
+ import { useCheckPracticeMutation } from "../remediationApi"
+ import type { PracticeQuestion as Question, PracticeResult } from "../types"
+ 
+@@ -30,28 +31,50 @@ const PracticeQuestion = ({ chapterId, question, index }: { chapterId: string; q
+       </HStack>
+       {!solved && (
+         <Stack gap="3" mt="3">
+-          <RadioGroup.Root
+-            value={answer}
+-            onValueChange={(e) => {
+-              if (e.value) {
+-                setAnswer(e.value)
++          {question.kind === "number" ? (
++            <NumberAnswer
++              value={answer}
++              onChange={(value) => {
++                setAnswer(value)
+                 setResult(null)
+-              }
+-            }}
+-          >
+-            <Stack gap="2">
+-              {question.options.map((option) => (
+-                <RadioGroup.Item key={option} value={option}>
+-                  <RadioGroup.ItemHiddenInput />
+-                  <RadioGroup.ItemIndicator />
+-                  <RadioGroup.ItemText>
+-                    <MathText text={option} />
+-                  </RadioGroup.ItemText>
+-                </RadioGroup.Item>
+-              ))}
+-            </Stack>
+-          </RadioGroup.Root>
+-          <Button size="sm" alignSelf="start" disabled={!answer} loading={isLoading} onClick={submit}>
++              }}
++              onSubmit={() => answer.trim() && void submit()}
++            />
++          ) : (
++            <RadioGroup.Root
++              value={answer}
++              onValueChange={(e) => {
++                if (e.value) {
++                  setAnswer(e.value)
++                  setResult(null)
++                }
++              }}
++            >
++              <Stack gap="2">
++                {question.options.map((option) => (
++                  <RadioGroup.Item
++                    key={option}
++                    value={option}
++                    // Toute la ligne se touche : 44 px de haut au moins, avec un cadre
++                    minH="11"
++                    px="3"
++                    py="2"
++                    borderWidth="1px"
++                    borderRadius="md"
++                    cursor="pointer"
++                    _checked={{ borderColor: "colorPalette.solid", bg: "colorPalette.subtle" }}
++                  >
++                    <RadioGroup.ItemHiddenInput />
++                    <RadioGroup.ItemIndicator />
++                    <RadioGroup.ItemText>
++                      <MathText text={option} />
++                    </RadioGroup.ItemText>
++                  </RadioGroup.Item>
++                ))}
++              </Stack>
++            </RadioGroup.Root>
++          )}
++          <Button size="sm" alignSelf="start" disabled={!answer.trim()} loading={isLoading} onClick={submit}>
+             Vérifier
+           </Button>
+           <ErrorAlert error={error} />
+diff --git a/frontend/src/features/remediation/types.ts b/frontend/src/features/remediation/types.ts
+index bb9c0e4..0b79482 100644
+--- a/frontend/src/features/remediation/types.ts
++++ b/frontend/src/features/remediation/types.ts
+@@ -26,6 +26,7 @@ export interface RemediationPlan {
+ export interface PracticeQuestion {
+   id: string
+   question: string
++  kind?: "choice" | "number"
+   options: string[]
+   solved: boolean
+ }
+diff --git a/frontend/src/features/site/components/hero3d/Hero3D.tsx b/frontend/src/features/site/components/hero3d/Hero3D.tsx
+index d526498..6099529 100644
+--- a/frontend/src/features/site/components/hero3d/Hero3D.tsx
++++ b/frontend/src/features/site/components/hero3d/Hero3D.tsx
+@@ -15,17 +15,29 @@ const webglDisponible = () => {
+ 
+ const mouvementReduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+ 
++/**
++ * Téléphone ou connexion lente (3G comprise) : la 3D ne part pas d'elle-même, l'illustration
++ * s'affiche tout de suite et le bouton laisse le choix. Sur grand écran et bonne connexion, elle démarre.
++ */
++const chargementAutomatique = () => {
++  const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection
++  const lente = ["slow-2g", "2g", "3g"].includes(conn?.effectiveType ?? "")
++  const grandEcran = window.matchMedia("(min-width: 768px)").matches
++  return grandEcran && !lente && !readDataSaver()
++}
++
+ type Etat = "illustration" | "chargement" | "3d"
+ 
+ /**
+  * Fond 3D de l'accueil. three.js (≈ 150 Ko compressés) n'est téléchargé que si c'est raisonnable :
+- * - économie de données activée : illustration légère, avec un bouton pour afficher la 3D ;
++ * - téléphone, connexion 3G ou plus lente, ou économie de données : illustration légère,
++ *   avec un bouton pour afficher la 3D ;
+  * - pas de WebGL : l'illustration reste ;
+  * - « réduire les animations » : une seule image fixe.
+  */
+ const Hero3D = () => {
+   const canvasRef = useRef<HTMLCanvasElement>(null)
+-  const [autorise, setAutorise] = useState(() => !readDataSaver())
++  const [autorise, setAutorise] = useState(chargementAutomatique)
+   const [etat, setEtat] = useState<Etat>("illustration")
+   const [possible] = useState(webglDisponible)
+ 
+diff --git a/frontend/src/features/studio/components/QuestionForm.tsx b/frontend/src/features/studio/components/QuestionForm.tsx
+index 079a60d..ac588e4 100644
+--- a/frontend/src/features/studio/components/QuestionForm.tsx
++++ b/frontend/src/features/studio/components/QuestionForm.tsx
+@@ -7,6 +7,7 @@ import { cleanOptions, getQuestionError } from "../validation"
+ 
+ export interface QuestionFormValues {
+   question: string
++  kind: "choice" | "number"
+   options: string[]
+   correctAnswer: string
+   explanation: string
+@@ -24,6 +25,7 @@ const MAX_OPTIONS = 6
+ 
+ const QuestionForm = ({ isLoading, error, onSubmit, onCancel }: Props) => {
+   const [question, setQuestion] = useState("")
++  const [kind, setKind] = useState<"choice" | "number">("choice")
+   const [options, setOptions] = useState<string[]>(["", ""])
+   const [correctAnswer, setCorrectAnswer] = useState("")
+   const [explanation, setExplanation] = useState("")
+@@ -45,7 +47,8 @@ const QuestionForm = ({ isLoading, error, onSubmit, onCancel }: Props) => {
+     e.preventDefault()
+     const values: QuestionFormValues = {
+       question: question.trim(),
+-      options: filled,
++      kind,
++      options: kind === "number" ? [] : filled,
+       correctAnswer: correctAnswer.trim(),
+       explanation: explanation.trim(),
+       points: Number(points),
+@@ -73,58 +76,91 @@ const QuestionForm = ({ isLoading, error, onSubmit, onCancel }: Props) => {
+           <Textarea rows={2} value={question} onChange={(e) => setQuestion(e.target.value)} />
+         </Field.Root>
+ 
+-        <Stack gap="2">
+-          <Field.Root>
+-            <Field.Label>Choix de réponse (2 à {MAX_OPTIONS})</Field.Label>
+-          </Field.Root>
+-          {options.map((option, index) => (
+-            <HStack key={index} gap="2">
+-              <Input
+-                aria-label={`Choix ${index + 1}`}
+-                placeholder={`Choix ${index + 1}`}
+-                value={option}
+-                onChange={(e) => setOption(index, e.target.value)}
+-              />
+-              {options.length > 2 && (
+-                <IconButton
+-                  aria-label={`Retirer le choix ${index + 1}`}
+-                  size="sm"
+-                  variant="outline"
+-                  onClick={() => removeOption(index)}
+-                >
+-                  ✕
+-                </IconButton>
+-              )}
+-            </HStack>
+-          ))}
+-          {options.length < MAX_OPTIONS && (
+-            <Button
+-              type="button"
+-              size="xs"
+-              variant="outline"
+-              alignSelf="start"
+-              onClick={() => setOptions((prev) => [...prev, ""])}
++        <Field.Root maxW="sm">
++          <Field.Label>Type de réponse</Field.Label>
++          <NativeSelect.Root>
++            <NativeSelect.Field
++              value={kind}
++              onChange={(e) => {
++                setKind(e.currentTarget.value as "choice" | "number")
++                setCorrectAnswer("")
++              }}
+             >
+-              Ajouter un choix
+-            </Button>
+-          )}
+-        </Stack>
++              <option value="choice">Choix multiple (QCM)</option>
++              <option value="number">Réponse numérique (l'élève tape la valeur)</option>
++            </NativeSelect.Field>
++            <NativeSelect.Indicator />
++          </NativeSelect.Root>
++        </Field.Root>
++
++        {kind === "choice" && (
++          <Stack gap="2">
++            <Field.Root>
++              <Field.Label>Choix de réponse (2 à {MAX_OPTIONS})</Field.Label>
++            </Field.Root>
++            {options.map((option, index) => (
++              <HStack key={index} gap="2">
++                <Input
++                  aria-label={`Choix ${index + 1}`}
++                  placeholder={`Choix ${index + 1}`}
++                  value={option}
++                  onChange={(e) => setOption(index, e.target.value)}
++                />
++                {options.length > 2 && (
++                  <IconButton
++                    aria-label={`Retirer le choix ${index + 1}`}
++                    size="sm"
++                    variant="outline"
++                    onClick={() => removeOption(index)}
++                  >
++                    ✕
++                  </IconButton>
++                )}
++              </HStack>
++            ))}
++            {options.length < MAX_OPTIONS && (
++              <Button
++                type="button"
++                size="xs"
++                variant="outline"
++                alignSelf="start"
++                onClick={() => setOptions((prev) => [...prev, ""])}
++              >
++                Ajouter un choix
++              </Button>
++            )}
++          </Stack>
++        )}
+ 
+         <HStack gap="3" align="start" wrap="wrap">
+-          <Field.Root required maxW="64">
+-            <Field.Label>Bonne réponse</Field.Label>
+-            <NativeSelect.Root>
+-              <NativeSelect.Field value={correctAnswer} onChange={(e) => setCorrectAnswer(e.currentTarget.value)}>
+-                <option value="">Choisir…</option>
+-                {filled.map((option) => (
+-                  <option key={option} value={option}>
+-                    {option}
+-                  </option>
+-                ))}
+-              </NativeSelect.Field>
+-              <NativeSelect.Indicator />
+-            </NativeSelect.Root>
+-          </Field.Root>
++          {kind === "number" ? (
++            <Field.Root required maxW="64">
++              <Field.Label>Valeur attendue</Field.Label>
++              <Input
++                value={correctAnswer}
++                placeholder="18, 2/3, sqrt(2), ln(5)…"
++                onChange={(e) => setCorrectAnswer(e.target.value)}
++              />
++              <Field.HelperText>
++                Entier : réponse exacte exigée. Sinon, 0,2 % d'écart toléré (0,667 accepté pour 2/3).
++              </Field.HelperText>
++            </Field.Root>
++          ) : (
++            <Field.Root required maxW="64">
++              <Field.Label>Bonne réponse</Field.Label>
++              <NativeSelect.Root>
++                <NativeSelect.Field value={correctAnswer} onChange={(e) => setCorrectAnswer(e.currentTarget.value)}>
++                  <option value="">Choisir…</option>
++                  {filled.map((option) => (
++                    <option key={option} value={option}>
++                      {option}
++                    </option>
++                  ))}
++                </NativeSelect.Field>
++                <NativeSelect.Indicator />
++              </NativeSelect.Root>
++            </Field.Root>
++          )}
+           <Field.Root maxW="24">
+             <Field.Label>Points</Field.Label>
+             <Input type="number" min={1} value={points} onChange={(e) => setPoints(e.target.value)} />
+@@ -134,7 +170,7 @@ const QuestionForm = ({ isLoading, error, onSubmit, onCancel }: Props) => {
+         <Field.Root>
+           <Field.Label>Explication (facultatif)</Field.Label>
+           <Textarea rows={2} value={explanation} onChange={(e) => setExplanation(e.target.value)} />
+-          <Field.HelperText>Réservée au formateur pour l'instant.</Field.HelperText>
++          <Field.HelperText>Montrée à l'élève quand il réussit le quiz, et dans « À retravailler ».</Field.HelperText>
+         </Field.Root>
+ 
+         <HStack gap="3">
+diff --git a/frontend/src/features/studio/pages/QuizEditorPage.tsx b/frontend/src/features/studio/pages/QuizEditorPage.tsx
+index 2ea16ad..a0ad4e9 100644
+--- a/frontend/src/features/studio/pages/QuizEditorPage.tsx
++++ b/frontend/src/features/studio/pages/QuizEditorPage.tsx
+@@ -140,6 +140,7 @@ const QuizEditorPage = () => {
+                 await createQuestion({
+                   quizId: data.id,
+                   question: values.question,
++                  kind: values.kind,
+                   options: values.options,
+                   correctAnswer: values.correctAnswer,
+                   explanation: values.explanation || undefined,
+@@ -177,6 +178,11 @@ const QuizEditorPage = () => {
+                 Supprimer
+               </Button>
+             </Flex>
++            {q.kind === "number" && (
++              <Text pl="2" color="fg.success" fontWeight="semibold">
++                ✓ Réponse numérique attendue : <MathText text={q.correctAnswer} />
++              </Text>
++            )}
+             <Stack gap="1" as="ul" listStyleType="none" pl="2">
+               {q.options.map((option) => (
+                 <li key={option}>
+diff --git a/frontend/src/features/studio/types.ts b/frontend/src/features/studio/types.ts
+index 9ac68de..4dd0b6c 100644
+--- a/frontend/src/features/studio/types.ts
++++ b/frontend/src/features/studio/types.ts
+@@ -3,6 +3,7 @@ export interface QuestionFull {
+   id: string
+   quizId: string
+   question: string
++  kind?: "choice" | "number"
+   options: string[]
+   correctAnswer: string
+   explanation?: string | null
+@@ -14,6 +15,7 @@ export interface QuestionFull {
+ export interface CreateQuestionDto {
+   quizId: string
+   question: string
++  kind?: "choice" | "number"
+   options: string[]
+   correctAnswer: string
+   explanation?: string
+diff --git a/frontend/src/features/studio/validation.test.ts b/frontend/src/features/studio/validation.test.ts
+index 4e39694..ea74b03 100644
+--- a/frontend/src/features/studio/validation.test.ts
++++ b/frontend/src/features/studio/validation.test.ts
+@@ -74,4 +74,10 @@ describe("utilitaires", () => {
+     expect(parseOptionalInt("")).toBeNull()
+     expect(parseOptionalInt(" 12 ")).toBe(12)
+   })
++
++  it("une question numérique n'a pas de choix, mais une valeur attendue", () => {
++    const base = { question: "PGCD(252, 198) ?", kind: "number" as const, options: [], points: 1 }
++    expect(getQuestionError({ ...base, correctAnswer: "" })).toMatch(/valeur attendue/)
++    expect(getQuestionError({ ...base, correctAnswer: "18" })).toBeNull()
++  })
+ })
+diff --git a/frontend/src/features/studio/validation.ts b/frontend/src/features/studio/validation.ts
+index c9edd02..d13dc76 100644
+--- a/frontend/src/features/studio/validation.ts
++++ b/frontend/src/features/studio/validation.ts
+@@ -2,6 +2,8 @@
+ 
+ export interface QuestionDraft {
+   question: string
++  /** « number » : pas de choix, l'élève tape la valeur (18, 2/3, √2…) */
++  kind?: "choice" | "number"
+   options: string[]
+   correctAnswer: string
+   points: number
+@@ -19,6 +21,11 @@ export const cleanOptions = (options: string[]): string[] =>
+ 
+ export const getQuestionError = (draft: QuestionDraft): string | null => {
+   if (!draft.question.trim()) return "Saisissez l'énoncé de la question."
++  if (draft.kind === "number") {
++    if (!draft.correctAnswer.trim()) return "Saisissez la valeur attendue (ex. 18, 2/3, sqrt(2))."
++    if (!Number.isInteger(draft.points) || draft.points < 1) return "Les points doivent être un entier d'au moins 1."
++    return null
++  }
+ 
+   const options = cleanOptions(draft.options)
+   if (options.length < 2) return "Il faut au moins 2 choix de réponse."
+diff --git a/frontend/src/features/tutorials/Guided/GuidedPage.tsx b/frontend/src/features/tutorials/Guided/GuidedPage.tsx
+index 14a520c..54e1dec 100644
+--- a/frontend/src/features/tutorials/Guided/GuidedPage.tsx
++++ b/frontend/src/features/tutorials/Guided/GuidedPage.tsx
+@@ -7,7 +7,7 @@ import { BackLink } from '../Congruence/components/BackLink'
+ import { evalNumber, parse, toTex } from './expr'
+ import { getErrorMessage } from '../../../app/api/errors'
+ import { GUIDED_PATHS } from '../catalog'
+-import { useGetGuideQuery } from '../tutorialsApi'
++import { useGetGuideQuery, useGetGuidedProgressQuery, useSaveGuidedProgressMutation } from '../tutorialsApi'
+ import { GENERATORS } from './generators'
+ import { CalculatriceScientifique } from './CalculatriceScientifique'
+ import { checkExpr, checkNumbers, requiresExact, type GuideContent, type Problem, type Step, type Verdict } from './types'
+@@ -37,15 +37,20 @@ const PLACEHOLDER: Record<string, string> = {
+ /** Champ texte + validation par Entrée ; toucher le champ ouvre la calculatrice (`onActive`). */
+ function TextInput({ value, onChange, onSubmit, placeholder, label, width = '220px', inputRef, onActive, noSystemKeyboard }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder?: string; label?: string; width?: string; inputRef?: (el: HTMLInputElement | null) => void; onActive?: () => void; noSystemKeyboard?: boolean }) {
+   return (
+-    <HStack gap="2">
++    <HStack gap="2" maxW="full" flexWrap="wrap">
+       {label && <MathText text={label} />}
+       <Input
+         ref={inputRef}
+         aria-label={label ?? 'réponse'}
+         width={width}
++        maxW="full"
+         value={value}
+         placeholder={placeholder}
+         autoComplete="off"
++        // Le clavier du téléphone ne doit ni mettre de majuscule ni « corriger » ln en In
++        autoCapitalize="off"
++        autoCorrect="off"
++        spellCheck={false}
+         // Sur téléphone, la calculatrice remplace le clavier du système (touche ⌨ pour le rouvrir)
+         inputMode={noSystemKeyboard ? 'none' : undefined}
+         onFocus={onActive}
+@@ -205,11 +210,23 @@ function StepInput({ step, exact = false, onDone }: { step: Step; exact?: boolea
+ }
+ 
+ /** Les étapes d'un exercice, puis la conclusion. */
+-function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?: boolean; onNext?: () => void }) {
+-  const [done, setDone] = useState<boolean[]>([]) // true : réponse montrée
++function Steps({ problem, guideExact, onNext, resumeAt = 0, onProgress }: { problem: Problem; guideExact?: boolean; onNext?: () => void; resumeAt?: number; onProgress?: (stepsDone: number, shown: number) => void }) {
++  // Reprise : les étapes déjà faites (enregistrées au serveur) sont affichées comme réussies
++  const [done, setDone] = useState<boolean[]>(() => Array(Math.min(resumeAt, problem.steps.length)).fill(false)) // true : réponse montrée
+   const n = problem.steps.length
++  const [resumedAt] = useState(() => Math.min(resumeAt, n)) // lu une fois, à l'ouverture de l'exercice
++  const finish = (shown: boolean) => {
++    const next = [...done, shown]
++    setDone(next)
++    onProgress?.(next.length, next.filter(Boolean).length)
++  }
+   return (
+     <Stack gap="4">
++      {resumedAt > 0 && done.length === resumedAt && (
++        <Text fontSize="sm" color="fg.muted">
++          Reprise là où tu t'étais arrêté : étape {resumedAt + 1} sur {n}.
++        </Text>
++      )}
+       {problem.steps.slice(0, done.length).map((s, i) => (
+         <HStack key={i} align="start" gap="2">
+           <Text color={done[i] ? 'orange.fg' : 'green.fg'}>{done[i] ? '👉' : '✓'}</Text>
+@@ -227,7 +244,7 @@ function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?:
+             key={done.length}
+             step={problem.steps[done.length]}
+             exact={requiresExact(problem.steps[done.length], problem, { exact: guideExact })}
+-            onDone={(shown) => setDone((d) => [...d, shown])} />
++            onDone={finish} />
+         </Box>
+       )}
+       {done.length === n && (
+@@ -239,7 +256,7 @@ function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?:
+               <MathText text={problem.conclusion} />
+             </Alert.Description>
+             <HStack gap="2">
+-              <Button size="xs" variant="outline" onClick={() => setDone([])}>
++              <Button size="xs" variant="outline" onClick={() => setDone([])} minH="9">
+                 Recommencer
+               </Button>
+               {onNext && (
+@@ -277,6 +294,13 @@ function GuideView({ guide }: { guide: GuideContent }) {
+   }
+   const next = index >= 0 && index + 1 < guide.problems.length ? () => choose(guide.problems[index + 1]) : generators.length ? () => generate(generators[0].make) : undefined
+ 
++  // Progression enregistrée (exercices du chapitre seulement, pas ceux tirés au hasard)
++  const progressQuery = useGetGuidedProgressQuery(guide.path)
++  const progress = progressQuery.data ?? {}
++  const [saveProgress] = useSaveGuidedProgressMutation()
++  const saved = random ? undefined : progress[problem.id]
++  const resumeAt = saved && !saved.completed ? saved.stepsDone : 0
++
+   return (
+     <Stack gap="4">
+       <BackLink />
+@@ -289,6 +313,7 @@ function GuideView({ guide }: { guide: GuideContent }) {
+       <HStack gap="2" flexWrap="wrap">
+         {guide.problems.map((p) => (
+           <Button key={p.id} size="xs" variant={p === problem ? 'solid' : 'outline'} colorPalette="teal" onClick={() => choose(p)}>
++            {progress[p.id]?.completed ? '✓ ' : ''}
+             {p.label}
+           </Button>
+         ))}
+@@ -320,7 +345,16 @@ function GuideView({ guide }: { guide: GuideContent }) {
+               </Text>
+               <MathText text={problem.statement} />
+             </Box>
+-            <Steps key={run + problem.id} problem={problem} guideExact={guide.exact} onNext={next} />
++            {progressQuery.isLoading ? null : (
++              <Steps
++                key={run + problem.id}
++                problem={problem}
++                guideExact={guide.exact}
++                onNext={next}
++                resumeAt={resumeAt}
++                onProgress={random ? undefined : (stepsDone, shown) => saveProgress({ path: guide.path, problemId: problem.id, stepsDone, shown })}
++              />
++            )}
+           </Stack>
+         </Card.Body>
+       </Card.Root>
+diff --git a/frontend/src/features/tutorials/Guided/expr.ts b/frontend/src/features/tutorials/Guided/expr.ts
+index 295756f..f51fc56 100644
+--- a/frontend/src/features/tutorials/Guided/expr.ts
++++ b/frontend/src/features/tutorials/Guided/expr.ts
+@@ -4,7 +4,8 @@
+  *
+  * - opérations + − × / ^, parenthèses, multiplication implicite (2x, 3(x+1), x sin x) ;
+  * - fonctions sqrt (√), exp, ln (log), sin, cos, tan, abs ; constantes pi (π) et e ;
+- * - virgule décimale (1,5) ; signes typographiques − × · ÷ ² ³ acceptés ;
++ * - virgule décimale (1,5), espaces des milliers (1 000) ; signes typographiques − × · ÷ ² ³ acceptés ;
++ * - valeur absolue |x| ; majuscule ajoutée par le clavier du téléphone ignorée (Ln 5, Sqrt 2, X²) ;
+  * - l'exposant englobe un produit implicite : e^-2x se lit e^(−2x), 3^n-1 se lit 3^n − 1.
+  *
+  * Aucune évaluation de code : l'expression est analysée en arbre puis calculée.
+@@ -38,6 +39,7 @@ type Token =
+   | { k: 'op'; v: '+' | '-' | '*' | '/' | '^' }
+   | { k: '('; v: '(' }
+   | { k: ')'; v: ')' }
++  | { k: '|'; v: '|' }
+ 
+ export class ParseError extends Error {}
+ 
+@@ -51,6 +53,8 @@ function normalize(input: string): string {
+     .replace(/³/g, '^3')
+     .replace(/√/g, ' sqrt ')
+     .replace(/π/g, ' pi ')
++    // Espace des milliers (1 000, 12 500) : avant la virgule décimale (1 000,5)
++    .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')
+     .replace(/(\d)\s*,\s*(\d)/g, '$1.$2')
+     .replace(/\[/g, '(')
+     .replace(/]/g, ')')
+@@ -71,6 +75,23 @@ function splitWord(word: string, vars: readonly string[]): string[] {
+   return out
+ }
+ 
++/**
++ * Le clavier du téléphone met souvent une majuscule au début de la saisie (« Ln 5 », « Sqrt 2 », « X² ») :
++ * si le mot n'est pas reconnu tel quel, on réessaie avec sa première lettre, puis tout le mot, en minuscule.
++ */
++function splitWordCaseTolerant(word: string, vars: readonly string[]): string[] {
++  const tries = [word, word[0].toLowerCase() + word.slice(1), word.toLowerCase()]
++  let first: unknown
++  for (const w of tries) {
++    try {
++      return splitWord(w, vars)
++    } catch (e) {
++      first ??= e
++    }
++  }
++  throw first
++}
++
+ function tokenize(input: string, vars: readonly string[]): Token[] {
+   const s = normalize(input)
+   const tokens: Token[] = []
+@@ -86,12 +107,12 @@ function tokenize(input: string, vars: readonly string[]): Token[] {
+       i += m[0].length
+     } else if (/[a-zA-Z]/.test(ch)) {
+       const m = /^[a-zA-Z]+/.exec(s.slice(i))!
+-      for (const w of splitWord(m[0], vars)) tokens.push({ k: 'id', v: w })
++      for (const w of splitWordCaseTolerant(m[0], vars)) tokens.push({ k: 'id', v: w })
+       i += m[0].length
+     } else if ('+-*/^'.includes(ch)) {
+       tokens.push({ k: 'op', v: ch as '+' })
+       i++
+-    } else if (ch === '(' || ch === ')') {
++    } else if (ch === '(' || ch === ')' || ch === '|') {
+       tokens.push({ k: ch, v: ch } as Token)
+       i++
+     } else {
+@@ -104,6 +125,8 @@ function tokenize(input: string, vars: readonly string[]): Token[] {
+ /** Analyse descendante : somme > produit > signe > puissance > facteur. */
+ class Parser {
+   private i = 0
++  /** Profondeur dans |…| : à l'intérieur, une barre ferme la valeur absolue au lieu d'en ouvrir une. */
++  private absDepth = 0
+   constructor(private readonly tokens: Token[]) {}
+ 
+   parse(): Node {
+@@ -125,7 +148,7 @@ class Parser {
+   /** Un facteur peut commencer ici (multiplication implicite). */
+   private startsFactor(): boolean {
+     const t = this.peek()
+-    return !!t && (t.k === 'num' || t.k === 'id' || t.k === '(')
++    return !!t && (t.k === 'num' || t.k === 'id' || t.k === '(' || (t.k === '|' && this.absDepth === 0))
+   }
+ 
+   private sum(): Node {
+@@ -193,6 +216,14 @@ class Parser {
+       this.i++
+       return node
+     }
++    if (t.k === '|') {
++      this.absDepth++
++      const inner = this.sum()
++      if (this.peek()?.k !== '|') throw new ParseError('barre de valeur absolue non fermée')
++      this.i++
++      this.absDepth--
++      return { t: 'fn', name: 'abs', a: inner }
++    }
+     if (t.k === 'id') {
+       if (t.v === 'pi' || t.v === 'e') return { t: 'const', name: t.v }
+       const fn = FUNCTIONS[t.v]
+diff --git a/frontend/src/features/tutorials/Guided/saisie.test.ts b/frontend/src/features/tutorials/Guided/saisie.test.ts
+new file mode 100644
+index 0000000..1218ac9
+--- /dev/null
++++ b/frontend/src/features/tutorials/Guided/saisie.test.ts
+@@ -0,0 +1,37 @@
++import { describe, expect, it } from 'vitest'
++import { evalNumber, parse, toTex } from './expr'
++import { checkExpr, checkNumbers } from './types'
++
++describe('saisies des élèves', () => {
++  it('lit les espaces des milliers', () => {
++    expect(evalNumber('1 000')).toBe(1000)
++    expect(evalNumber('12 500')).toBe(12500)
++    expect(evalNumber('1 000,5')).toBe(1000.5)
++    expect(evalNumber('1 000 000')).toBe(1e6)
++  })
++
++  it('ignore la majuscule mise par le clavier du téléphone', () => {
++    expect(evalNumber('Ln(5)')).toBeCloseTo(Math.log(5))
++    expect(evalNumber('LN 5')).toBeCloseTo(Math.log(5))
++    expect(evalNumber('Sqrt(2)')).toBeCloseTo(Math.SQRT2)
++    expect(checkExpr('X^2', { kind: 'expr', variable: 'x', value: 'x^2', domain: [-3, 3] }).ok).toBe(true)
++  })
++
++  it('comprend la valeur absolue |…|', () => {
++    expect(evalNumber('|−2|')).toBe(2)
++    expect(evalNumber('2|1-3|')).toBe(4)
++    expect(evalNumber('|1-3|+|2-5|')).toBe(5)
++    expect(checkExpr('ln|x|', { kind: 'expr', variable: 'x', value: 'ln(x)', domain: [0.5, 4] }).ok).toBe(true)
++    expect(toTex(parse('|x|', ['x']))).toContain('x')
++    expect(() => parse('|x', ['x'])).toThrow()
++  })
++
++  it('signale une valeur trop arrondie au lieu de « ce n’est pas ça »', () => {
++    const v = checkNumbers(['0,67'], ['2/3'])
++    expect(v.ok).toBe(false)
++    expect(v.ok ? '' : v.message).toMatch(/trop arrondie/)
++    expect(checkNumbers(['0,6667'], ['2/3']).ok).toBe(true)
++    const faux = checkNumbers(['0,5'], ['2/3'])
++    expect(faux.ok ? '' : faux.message).toBe("Ce n'est pas ça.")
++  })
++})
+diff --git a/frontend/src/features/tutorials/Guided/types.ts b/frontend/src/features/tutorials/Guided/types.ts
+index 8bf684c..9ae742d 100644
+--- a/frontend/src/features/tutorials/Guided/types.ts
++++ b/frontend/src/features/tutorials/Guided/types.ts
+@@ -185,6 +185,11 @@ export function checkExpr(input: string, answer: Extract<Answer, { kind: 'expr'
+ const round = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',')
+ 
+ /** Compare des nombres saisis aux nombres attendus (dans l'ordre ou non) ; `exact` : valeurs approchées refusées. */
++/** À 1 % près : assez proche pour signaler un arrondi trop grossier, pas pour accepter la réponse. */
++function near(a: number, b: number): boolean {
++  return Math.abs(a - b) <= Math.max(1e-2 * Math.abs(b), 5e-3)
++}
++
+ export function checkNumbers(inputs: string[], values: string[], unordered = false, exact = false): Verdict {
+   const got = inputs.map((s) => evalNumber(s))
+   if (got.some((v) => v === null)) return { ok: false, message: 'Écris des nombres : 3, −1/2, √2, ln 5, 0,75…' }
+@@ -202,7 +207,17 @@ export function checkNumbers(inputs: string[], values: string[], unordered = fal
+     }
+     return { ok: true }
+   }
+-  if (!exact) return verdict(close)
++  if (!exact) {
++    const plain = verdict(close)
++    // Trop arrondi (0,67 pour 2/3, 1,41 pour √2) : on le dit, plutôt que « ce n'est pas ça »
++    if (!plain.ok && verdict(near).ok) {
++      return {
++        ok: false,
++        message: 'Presque : ta valeur est trop arrondie. Garde au moins 3 chiffres après la virgule, ou écris la valeur exacte (2/3, √2, ln 5…).',
++      }
++    }
++    return plain
++  }
+   const strict = verdict(closeExact)
+   // Juste à peu près, mais pas sous forme exacte : on le dit, plutôt que « ce n'est pas ça »
+   if (!strict.ok && verdict(close).ok) {
+diff --git a/frontend/src/features/tutorials/tutorialsApi.ts b/frontend/src/features/tutorials/tutorialsApi.ts
+index 9ef41ec..811f659 100644
+--- a/frontend/src/features/tutorials/tutorialsApi.ts
++++ b/frontend/src/features/tutorials/tutorialsApi.ts
+@@ -11,7 +11,47 @@ export const tutorialsApi = apiSlice.injectEndpoints({
+       query: (path) => `/tutorials/guided/${path}`,
+       keepUnusedDataFor: 3600,
+     }),
++
++    // Progression de l'élève dans le chapitre, par exercice (reprise après un rechargement)
++    getGuidedProgress: builder.query<Record<string, GuidedProblemProgress>, string>({
++      query: (path) => `/tutorials/guided-progress/${path}`,
++    }),
++
++    saveGuidedProgress: builder.mutation<
++      { tracked: boolean } & Partial<GuidedProblemProgress>,
++      { path: string; problemId: string; stepsDone: number; shown: number }
++    >({
++      query: ({ path, problemId, stepsDone, shown }) => ({
++        url: "/tutorials/guided-progress",
++        method: "POST",
++        body: { path, problemId, stepsDone, shown },
++      }),
++      // Pas d'invalidation : l'écran sait déjà où en est l'élève ; on met juste le cache à jour
++      async onQueryStarted({ path, problemId }, { dispatch, queryFulfilled }) {
++        try {
++          const { data } = await queryFulfilled
++          if (!data.tracked) return
++          dispatch(
++            tutorialsApi.util.updateQueryData("getGuidedProgress", path, (draft) => {
++              draft[problemId] = {
++                stepsDone: data.stepsDone ?? 0,
++                totalSteps: data.totalSteps ?? 0,
++                completed: Boolean(data.completed),
++              }
++            })
++          )
++        } catch {
++          // Hors ligne : la progression n'est pas enregistrée, l'exercice continue normalement
++        }
++      },
++    }),
+   }),
+ })
+ 
+-export const { useGetGuideQuery } = tutorialsApi
++export interface GuidedProblemProgress {
++  stepsDone: number
++  totalSteps: number
++  completed: boolean
++}
++
++export const { useGetGuideQuery, useGetGuidedProgressQuery, useSaveGuidedProgressMutation } = tutorialsApi
