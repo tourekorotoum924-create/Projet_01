@@ -85,7 +85,20 @@ const TutorialLink = ({ path }: { path: string }) => {
   const url = tutorialUrl(path)
   if (!url) return null
   return (
-    <Button asChild size="sm" variant="subtle" colorPalette="teal" alignSelf="start">
+    // Titre long sur téléphone : le texte passe à la ligne au lieu d'élargir toute la page
+    <Button
+      asChild
+      size="sm"
+      variant="subtle"
+      colorPalette="teal"
+      alignSelf="start"
+      maxW="full"
+      h="auto"
+      minH="8"
+      py="1.5"
+      whiteSpace="normal"
+      textAlign="start"
+    >
       <RouterLink to={url} target="_blank" rel="noopener" title={tutorialLabel(path)}>
         Revoir la méthode pas à pas : {tutorialLabel(path)} <LuExternalLink />
       </RouterLink>

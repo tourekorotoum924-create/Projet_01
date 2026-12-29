@@ -20,6 +20,8 @@ from app.core.database import (
     remediation_collection,
 )
 from app.services.common import now, to_list
+from app.services.question_service import shuffled
+from app.services.quiz_grading_service import allowed_attempts
 from app.services.remediation import (
     MANUAL_STEPS,
     build_steps,
@@ -30,6 +32,7 @@ from app.services.remediation import (
 )
 
 RESOLVED_SHOWN_DAYS = 30
+
 EXPLANATION_AFTER_WRONG = 2
 
 
@@ -150,11 +153,17 @@ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dic
         )
         title_of = {str(le["_id"]): le["title"] for le in chapter_lessons}
         quizzes_out = []
+        enrollment = (
+            await enrollments_collection.find_one(
+                {"user_id": user_id, "course_id": module["course_id"]}
+            )
+            or {}
+        )
         for quiz in quiz_docs:
             used = await quiz_attempts_collection.count_documents(
                 {"user_id": user_id, "quiz_id": str(quiz["_id"])}
             )
-            max_attempts = quiz.get("max_attempts", 3)
+            max_attempts = allowed_attempts(quiz, enrollment)
             quizzes_out.append(
                 {
                     "quiz_id": str(quiz["_id"]),
@@ -234,7 +243,7 @@ async def chapter_detail(user_id: str, chapter_id: str) -> dict:
         {
             "id": qid,
             "question": ctx["questions"][qid]["question"],
-            "options": ctx["questions"][qid].get("options", []),
+            "options": shuffled(ctx["questions"][qid].get("options", [])),
             "solved": qid in practiced,
         }
         for qid in ctx["missed"][chapter_id]

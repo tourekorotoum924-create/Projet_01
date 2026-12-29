@@ -1,3 +1,5 @@
+from random import SystemRandom
+
 from fastapi import HTTPException, status
 
 from app.core.database import drafts_collection, questions_collection, quizzes_collection
@@ -84,6 +86,16 @@ async def delete_question(question_id: str) -> bool:
 async def list_questions() -> list[dict]:
     cursor = questions_collection.find({}).sort([("quiz_id", 1), ("order", 1)])
     return [serialize(q) for q in await to_list(cursor)]
+
+
+_random = SystemRandom()
+
+
+def shuffled(options: list[str]) -> list[str]:
+    """Les choix dans un ordre au hasard : la place de la bonne réponse ne doit rien révéler."""
+    copy = list(options)
+    _random.shuffle(copy)
+    return copy
 
 
 async def list_questions_by_quiz(quiz_id: str) -> list[dict]:

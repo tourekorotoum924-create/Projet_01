@@ -64,6 +64,14 @@ async def remove_student(
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
+# Rendre une tentative de quiz à un élève de la classe
+@router.post("/{classroom_id}/students/{user_id}/quizzes/{quiz_id}/attempts")
+async def grant_attempt(
+    classroom_id: str, user_id: str, quiz_id: str, viewer: dict = Depends(require_instructor)
+):
+    return await classroom_service.grant_attempt(classroom_id, user_id, quiz_id, viewer)
+
+
 @router.get("/{classroom_id}/dashboard")
 async def dashboard(classroom_id: str, viewer: dict = Depends(require_instructor)):
     return await classroom_service.classroom_dashboard(classroom_id, viewer)

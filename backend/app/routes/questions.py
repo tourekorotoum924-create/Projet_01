@@ -19,6 +19,7 @@ from app.services.question_service import (
     get_question,
     list_questions,
     list_questions_by_quiz,
+    shuffled,
     update_question,
 )
 
@@ -48,7 +49,8 @@ async def get_all():
 @router.get("/quiz/{quiz_id}", response_model=list[QuestionPublic])
 async def by_quiz(quiz_id: str, token: dict = Depends(get_current_user_payload)):
     await ensure_can_read_course_content(await course_id_for_quiz(quiz_id), token)
-    return await list_questions_by_quiz(quiz_id)
+    # Choix mélangés à chaque chargement : la bonne réponse n'a pas de place fixe
+    return [{**q, "options": shuffled(q["options"])} for q in await list_questions_by_quiz(quiz_id)]
 
 
 # Formateurs : liste complète avec les bonnes réponses

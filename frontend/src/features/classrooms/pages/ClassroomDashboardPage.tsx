@@ -21,6 +21,7 @@ import {
   useGetClassroomQuery,
   useRegenerateClassroomCodeMutation,
   useRemoveClassroomStudentMutation,
+  useGrantQuizAttemptMutation,
   useUpdateClassroomMutation,
 } from "../classroomsApi"
 import ClassroomForm from "../components/ClassroomForm"
@@ -43,6 +44,7 @@ const ClassroomDashboardPage = () => {
   const [updateClassroom, update] = useUpdateClassroomMutation()
   const [regenerateCode, regen] = useRegenerateClassroomCodeMutation()
   const [removeStudent, removal] = useRemoveClassroomStudentMutation()
+  const [grantAttempt, granting] = useGrantQuizAttemptMutation()
   const [deleteClassroom, deletion] = useDeleteClassroomMutation()
   const [editing, setEditing] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -117,7 +119,7 @@ const ClassroomDashboardPage = () => {
           </Button>
         </Flex>
       </Flex>
-      <ErrorAlert error={update.error ?? deletion.error ?? regen.error ?? removal.error} />
+      <ErrorAlert error={update.error ?? deletion.error ?? regen.error ?? removal.error ?? granting.error} />
 
       {editing && (
         <Stack borderWidth="1px" borderRadius="md" p="6">
@@ -215,6 +217,21 @@ const ClassroomDashboardPage = () => {
                           À retravailler : {st.reworkChapters.map((ch) => ch.chapterTitle).join(", ")}
                         </Text>
                       )}
+                      {(st.blockedQuizzes ?? []).map((bq) => (
+                        <HStack key={bq.quizId} gap="2" mt="1" flexWrap="wrap">
+                          <Text fontSize="xs" color="red.600">
+                            Bloqué : {bq.title} ({bq.attemptsUsed} tentatives)
+                          </Text>
+                          <Button
+                            size="2xs"
+                            variant="outline"
+                            loading={granting.isLoading && granting.originalArgs?.quizId === bq.quizId}
+                            onClick={() => grantAttempt({ id: c.id, userId: st.userId, quizId: bq.quizId })}
+                          >
+                            Rendre une tentative
+                          </Button>
+                        </HStack>
+                      ))}
                     </Table.Cell>
                     <Table.Cell>
                       <Badge colorPalette={STATUS_COLOR[st.status]} title={STATUS_HELP[st.status]}>

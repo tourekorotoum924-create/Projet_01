@@ -52,6 +52,15 @@ export const classroomsApi = apiSlice.injectEndpoints({
       invalidatesTags: (_res, _err, { id }) => [...providesOne("Classroom", id), ...invalidatesList("Classroom")],
     }),
 
+    // Rendre une tentative de quiz à un élève bloqué
+    grantQuizAttempt: builder.mutation<void, { id: string; userId: string; quizId: string }>({
+      query: ({ id, userId, quizId }) => ({
+        url: `/classrooms/${id}/students/${userId}/quizzes/${quizId}/attempts`,
+        method: "POST",
+      }),
+      invalidatesTags: (_res, _err, { id }) => providesOne("Classroom", id),
+    }),
+
     // --- Élève ---
     getMyClassrooms: builder.query<StudentClassroom[], void>({
       query: () => "/classrooms/mine",
@@ -79,6 +88,7 @@ export const {
   useDeleteClassroomMutation,
   useRegenerateClassroomCodeMutation,
   useRemoveClassroomStudentMutation,
+  useGrantQuizAttemptMutation,
   useGetMyClassroomsQuery,
   useJoinClassroomMutation,
   useLeaveClassroomMutation,

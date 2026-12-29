@@ -1,11 +1,14 @@
+from bson import ObjectId
 from fastapi import HTTPException, status
 
 from app.core.config import settings
 from app.core.database import (
     enrollments_collection,
+    lessons_collection,
     questions_collection,
     quiz_attempts_collection,
     quizzes_collection,
+    remediation_collection,
 )
 from app.services.access_service import course_id_for_quiz, get_course_doc
 from app.services.common import not_found, now, oid, to_list
@@ -39,6 +42,71 @@ async def _context(user_id: str, quiz_id: str, enrollment_id: str) -> tuple[dict
     return quiz, enrollment
 
 
+TOO_MANY_ATTEMPTS = (
+    "Tu as utilisé toutes tes tentatives pour ce quiz. Termine l'entraînement « À retravailler » "
+    "de ce chapitre pour en débloquer une, ou demande à ton enseignant."
+)
+
+
+def allowed_attempts(quiz: dict, enrollment: dict) -> int:
+    """Tentatives prévues par le quiz, plus celles rendues (par l'entraînement ou par l'enseignant)."""
+    extra = (enrollment.get("extra_attempts") or {}).get(str(quiz["_id"]), 0)
+    return int(quiz.get("max_attempts", 3)) + int(extra)
+
+
+async def _chapter_of_quiz(quiz: dict) -> str | None:
+    lesson_id = quiz.get("lesson_id")
+    if not lesson_id or not ObjectId.is_valid(str(lesson_id)):
+        return None
+    lesson = await lessons_collection.find_one({"_id": ObjectId(str(lesson_id))}, {"module_id": 1})
+    return lesson.get("module_id") if lesson else None
+
+
+async def _unlock_after_practice(user_id: str, quiz: dict, enrollment: dict) -> bool:
+    """
+    Une tentative de plus quand l'élève a refait juste, dans « À retravailler », toutes les questions
+    ratées à sa dernière tentative. Une seule par tentative ratée : un nouvel échec retire ces questions
+    de l'entraînement (voir grade_quiz), il faut donc s'entraîner de nouveau.
+    """
+    quiz_id = str(quiz["_id"])
+    last = await quiz_attempts_collection.find_one(
+        {"user_id": user_id, "quiz_id": quiz_id, "status": "graded"}, sort=[("submitted_at", -1)]
+    )
+    if not last or last.get("passed"):
+        return False
+    if (enrollment.get("unlocked_by") or {}).get(quiz_id) == str(last["_id"]):
+        return False
+    wrong = {a["question_id"] for a in last.get("answers", []) if not a.get("is_correct")}
+    chapter_id = await _chapter_of_quiz(quiz)
+    if not wrong or not chapter_id:
+        return False
+    doc = await remediation_collection.find_one({"user_id": user_id, "chapter_id": chapter_id})
+    if not doc or not wrong <= set(doc.get("practiced", [])):
+        return False
+    await enrollments_collection.update_one(
+        {"_id": enrollment["_id"]},
+        {
+            "$inc": {f"extra_attempts.{quiz_id}": 1},
+            "$set": {f"unlocked_by.{quiz_id}": str(last["_id"])},
+        },
+    )
+    enrollment.setdefault("extra_attempts", {})[quiz_id] = (
+        enrollment.get("extra_attempts", {}).get(quiz_id, 0) + 1
+    )
+    return True
+
+
+async def _ensure_attempt_left(user_id: str, quiz: dict, enrollment: dict) -> None:
+    used = await quiz_attempts_collection.count_documents(
+        {"user_id": user_id, "quiz_id": str(quiz["_id"])}
+    )
+    if used < allowed_attempts(quiz, enrollment):
+        return
+    if await _unlock_after_practice(user_id, quiz, enrollment):
+        return
+    raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=TOO_MANY_ATTEMPTS)
+
+
 async def _open_attempt(user_id: str, quiz_id: str) -> dict | None:
     return await quiz_attempts_collection.find_one(
         {"user_id": user_id, "quiz_id": quiz_id, "status": "in_progress"}
@@ -62,7 +130,7 @@ async def start_attempt(*, user_id: str, quiz_id: str, enrollment_id: str) -> di
     Idempotent : si une tentative est déjà en cours et dans les temps, on la reprend
     (recharger la page ne remet pas le chronomètre à zéro).
     """
-    quiz, _ = await _context(user_id, quiz_id, enrollment_id)
+    quiz, enrollment = await _context(user_id, quiz_id, enrollment_id)
     current = now()
 
     open_attempt = await _open_attempt(user_id, quiz_id)
@@ -74,11 +142,7 @@ async def start_attempt(*, user_id: str, quiz_id: str, enrollment_id: str) -> di
             {"_id": open_attempt["_id"]}, {"$set": {"status": "expired", "submitted_at": current}}
         )
 
-    used = await quiz_attempts_collection.count_documents({"user_id": user_id, "quiz_id": quiz_id})
-    if used >= quiz.get("max_attempts", 3):
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Maximum number of attempts reached"
-        )
+    await _ensure_attempt_left(user_id, quiz, enrollment)
 
     attempt = {
         "user_id": user_id,
@@ -105,33 +169,36 @@ async def grade_quiz(
     enrollment_id: str,
     submitted_answers: list[dict],
 ) -> dict:
-    quiz, _ = await _context(user_id, quiz_id, enrollment_id)
+    quiz, enrollment = await _context(user_id, quiz_id, enrollment_id)
     current = now()
 
     open_attempt = await _open_attempt(user_id, quiz_id)
     if open_attempt:
         if is_late(current, open_attempt.get("deadline"), settings.QUIZ_TIME_GRACE_SECONDS):
             await quiz_attempts_collection.update_one(
-                {"_id": open_attempt["_id"]}, {"$set": {"status": "expired", "submitted_at": current}}
+                {"_id": open_attempt["_id"]},
+                {"$set": {"status": "expired", "submitted_at": current}},
             )
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Time limit exceeded")
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Temps écoulé : la réponse est arrivée après l'heure limite.",
+            )
     elif quiz.get("time_limit"):
         # Un quiz chronométré ne se remet pas sans départ : sinon la limite serait contournable
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Start the quiz first: it has a time limit"
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Ce quiz est chronométré : clique d'abord sur « Commencer le quiz ».",
         )
     else:
-        used = await quiz_attempts_collection.count_documents({"user_id": user_id, "quiz_id": quiz_id})
-        if used >= quiz.get("max_attempts", 3):
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT, detail="Maximum number of attempts reached"
-            )
+        await _ensure_attempt_left(user_id, quiz, enrollment)
 
     questions = await to_list(
         questions_collection.find({"quiz_id": quiz_id, "active": {"$ne": False}})
     )
     if not questions:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Quiz has no questions")
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Ce quiz n'a pas encore de questions"
+        )
 
     grade = compute_grade(
         questions,
@@ -161,7 +228,15 @@ async def grade_quiz(
     if grade["passed"]:
         await on_quiz_passed(user_id, quiz_id, grade["percentage"])
         await evaluate_completion(enrollment_id)
+    else:
+        # Questions de nouveau ratées : à refaire dans l'entraînement avant de débloquer une tentative
+        wrong = [a["question_id"] for a in grade["answers"] if not a["is_correct"]]
+        if wrong:
+            await remediation_collection.update_many(
+                {"user_id": user_id}, {"$pull": {"practiced": {"$in": wrong}}}
+            )
 
+    used = await quiz_attempts_collection.count_documents({"user_id": user_id, "quiz_id": quiz_id})
     return {
         "id": str(attempt_id),
         "score": grade["score"],
@@ -169,4 +244,31 @@ async def grade_quiz(
         "percentage": grade["percentage"],
         "passed": grade["passed"],
         "submitted_at": current,
+        "attempts_used": used,
+        "attempts_allowed": allowed_attempts(quiz, enrollment),
+        "corrections": corrections(questions, grade["answers"], reveal=grade["passed"]),
     }
+
+
+def corrections(questions: list[dict], graded: list[dict], *, reveal: bool) -> list[dict]:
+    """
+    Correction question par question, dans l'ordre du quiz. Juste ou faux toujours ;
+    la bonne réponse et l'explication seulement quand le quiz est réussi : sinon l'élève
+    pourrait recopier les réponses à la tentative suivante sans avoir compris.
+    """
+    by_id = {a["question_id"]: a for a in graded}
+    out = []
+    for q in sorted(questions, key=lambda x: x.get("order", 0)):
+        qid = str(q["_id"])
+        answer = by_id.get(qid, {})
+        out.append(
+            {
+                "question_id": qid,
+                "question": q["question"],
+                "selected_answer": answer.get("selected_answer"),
+                "is_correct": bool(answer.get("is_correct")),
+                "correct_answer": q["correct_answer"] if reveal else None,
+                "explanation": q.get("explanation") if reveal else None,
+            }
+        )
+    return out

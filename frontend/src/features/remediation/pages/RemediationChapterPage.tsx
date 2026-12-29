@@ -9,6 +9,9 @@ import { useGetRemediationChapterQuery, useMarkRemediationStepMutation } from ".
 import { STEP_LABEL, stepProgress } from "../steps"
 import type { RemediationStep, StepKey } from "../types"
 
+/** Titres longs sur téléphone : le texte passe à la ligne au lieu d'élargir la page */
+const WRAP = { maxW: "full", h: "auto", minH: "8", py: "1.5", whiteSpace: "normal", textAlign: "start" } as const
+
 const StepCard = ({
   index,
   step,
@@ -92,7 +95,7 @@ const RemediationChapterPage = () => {
                 <Text>Relisez la leçon liée aux questions ratées, en particulier la méthode et les exemples.</Text>
                 <Flex gap="2" wrap="wrap">
                   {step.lessons.map((lesson) => (
-                    <Button key={lesson.id} asChild size="sm" variant={current ? "solid" : "outline"}>
+                    <Button key={lesson.id} asChild size="sm" variant={current ? "solid" : "outline"} {...WRAP}>
                       <RouterLink
                         to={`/courses/${data.courseId}/lessons/${lesson.id}`}
                         onClick={() => mark("lesson")}
@@ -117,7 +120,7 @@ const RemediationChapterPage = () => {
                   {step.tutorials
                     .filter((path) => tutorialUrl(path))
                     .map((path) => (
-                      <Button key={path} asChild size="sm" variant={current ? "solid" : "outline"}>
+                      <Button key={path} asChild size="sm" variant={current ? "solid" : "outline"} {...WRAP}>
                         <a
                           href={tutorialUrl(path)!}
                           target="_blank"
@@ -152,7 +155,7 @@ const RemediationChapterPage = () => {
                 {step.quizzes.map((quiz) => (
                   <HStack key={quiz.quizId} gap="3" wrap="wrap">
                     {quiz.attemptsLeft > 0 ? (
-                      <Button asChild size="sm" variant={current ? "solid" : "outline"}>
+                      <Button asChild size="sm" variant={current ? "solid" : "outline"} {...WRAP}>
                         <RouterLink to={`/courses/${data.courseId}/quizzes/${quiz.quizId}`}>{quiz.title}</RouterLink>
                       </Button>
                     ) : (

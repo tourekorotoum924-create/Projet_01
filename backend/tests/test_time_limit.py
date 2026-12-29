@@ -28,7 +28,7 @@ async def test_timed_quiz_cannot_be_submitted_without_starting(client):
     try:
         r = await submit(student, ids, enrollment_id, "4")
         assert r.status_code == 409
-        assert "Start the quiz first" in r.json()["detail"]
+        assert "chronométré" in r.json()["detail"]
     finally:
         await student.__aexit__(None, None, None)
 
@@ -79,7 +79,7 @@ async def test_late_submission_is_rejected_and_the_attempt_is_consumed(client):
         )
 
         r = await submit(student, ids, enrollment_id, "4")
-        assert r.status_code == 409 and "Time limit exceeded" in r.json()["detail"]
+        assert r.status_code == 409 and "Temps écoulé" in r.json()["detail"]
 
         doc = await quiz_attempts_collection.find_one({"_id": ObjectId(started["attempt_id"])})
         assert doc["status"] == "expired"

@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from pydantic import Field
+
 from app.schemas.base import BaseSchema
 
 
@@ -17,6 +19,16 @@ class QuizSubmit(BaseSchema):
     answers: list[SubmittedAnswer]
 
 
+class QuestionCorrection(BaseSchema):
+    question_id: str
+    question: str
+    selected_answer: str | None = None
+    is_correct: bool
+    # Bonne réponse et explication : seulement quand le quiz est réussi
+    correct_answer: str | None = None
+    explanation: str | None = None
+
+
 class QuizAttemptResponse(BaseSchema):
     id: str
     score: float
@@ -24,6 +36,9 @@ class QuizAttemptResponse(BaseSchema):
     percentage: float
     passed: bool
     submitted_at: datetime
+    attempts_used: int = 0
+    attempts_allowed: int = 0
+    corrections: list[QuestionCorrection] = Field(default_factory=list)
 
 
 # Départ d'un quiz chronométré

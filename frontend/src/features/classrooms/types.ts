@@ -62,6 +62,8 @@ export interface DashboardStudent {
   averageQuizScore: number | null
   lastActivity: string | null
   reworkChapters: { chapterId: string; chapterTitle: string }[]
+  /** Quiz dont toutes les tentatives sont utilisées sans réussite : l'enseignant peut en rendre une */
+  blockedQuizzes?: { quizId: string; title: string; attemptsUsed: number }[]
   status: StudentStatus
 }
 

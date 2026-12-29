@@ -21,9 +21,10 @@ from app.core.database import (
     users_collection,
 )
 from app.schemas.classroom import ClassroomCreate, ClassroomUpdate
-from app.services.access_service import can_manage_course, is_admin
+from app.services.access_service import can_manage_course, course_id_for_quiz, is_admin
 from app.services.classroom_stats import build_class_dashboard
 from app.services.common import not_found, now, oid, to_list
+from app.services.quiz_grading_service import allowed_attempts
 from app.services.studio_service import _course_tree
 from app.services.studio_stats import aggregate_course_stats
 
@@ -224,6 +225,27 @@ async def remove_student(classroom_id: str, user_id: str, viewer: dict) -> None:
         raise not_found("Student")
 
 
+async def grant_attempt(classroom_id: str, user_id: str, quiz_id: str, viewer: dict) -> dict:
+    """L'enseignant rend une tentative à un élève de sa classe (par exemple après trois échecs)."""
+    classroom = await _get_owned(classroom_id, viewer)
+    member = await classroom_members_collection.find_one(
+        {"classroom_id": classroom_id, "user_id": user_id}
+    )
+    if not member:
+        raise not_found("Student")
+    course_id = await course_id_for_quiz(quiz_id)
+    if course_id not in classroom.get("course_ids", []):
+        raise _forbidden()
+    enrollment = await enrollments_collection.find_one({"user_id": user_id, "course_id": course_id})
+    if not enrollment:
+        raise not_found("Enrollment")
+    await enrollments_collection.update_one(
+        {"_id": enrollment["_id"]}, {"$inc": {f"extra_attempts.{quiz_id}": 1}}
+    )
+    extra = (enrollment.get("extra_attempts") or {}).get(quiz_id, 0) + 1
+    return {"quiz_id": quiz_id, "user_id": user_id, "extra_attempts": extra}
+
+
 # --- Élève ------------------------------------------------------------------------------------
 
 
@@ -328,12 +350,17 @@ async def classroom_dashboard(classroom_id: str, viewer: dict) -> dict:
     # Contenu des cours : pour relier chaque réponse à son chapitre
     question_meta: dict[str, dict] = {}
     quiz_ids: list[str] = []
+    quiz_docs: dict[str, dict] = {}
+    quiz_course: dict[str, str] = {}
     module_titles: dict[str, str] = {}
     lesson_titles: dict[str, str] = {}
     module_course: dict[str, str] = {}
     for course_id in course_ids:
         tree = await _course_tree(course_id)
         quiz_ids += [str(q["_id"]) for q in tree["quizzes"]]
+        for q in tree["quizzes"]:
+            quiz_docs[str(q["_id"])] = q
+            quiz_course[str(q["_id"])] = course_id
         lesson_by_id = {str(le["_id"]): le for le in tree["lessons"]}
         quiz_lesson = {str(q["_id"]): q["lesson_id"] for q in tree["quizzes"]}
         for m in tree["modules"]:
@@ -387,6 +414,32 @@ async def classroom_dashboard(classroom_id: str, viewer: dict) -> dict:
         row["rework_chapters"] = [
             {"chapter_id": ch, "chapter_title": module_titles.get(ch, "")}
             for ch in row["rework_chapters"]
+        ]
+
+    # Quiz bloqués : toutes les tentatives utilisées sans réussite (l'enseignant peut en rendre une)
+    used: dict[tuple[str, str], int] = {}
+    passed: set[tuple[str, str]] = set()
+    if user_ids and quiz_ids:
+        for a in await to_list(
+            quiz_attempts_collection.find(
+                {"user_id": {"$in": user_ids}, "quiz_id": {"$in": quiz_ids}},
+                {"user_id": 1, "quiz_id": 1, "passed": 1},
+            )
+        ):
+            key = (str(a["user_id"]), a["quiz_id"])
+            used[key] = used.get(key, 0) + 1
+            if a.get("passed"):
+                passed.add(key)
+    enrollment_of = {(str(e["user_id"]), e["course_id"]): e for e in enrollments}
+    for row in board["students"]:
+        uid = str(row["user_id"])
+        row["blocked_quizzes"] = [
+            {"quiz_id": qid, "title": quiz["title"], "attempts_used": used[(uid, qid)]}
+            for qid, quiz in quiz_docs.items()
+            if (uid, qid) in used
+            and (uid, qid) not in passed
+            and used[(uid, qid)]
+            >= allowed_attempts(quiz, enrollment_of.get((uid, quiz_course[qid]), {}))
         ]
 
     stats = aggregate_course_stats(attempts, question_meta)

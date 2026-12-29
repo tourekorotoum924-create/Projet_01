@@ -5,6 +5,7 @@ import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
 import { useGetMyEnrollmentsQuery } from "../../enrollments/enrollmentsApi"
 import { useStartAttemptMutation, useSubmitAttemptMutation } from "../attemptsApi"
+import QuizCorrection from "../components/QuizCorrection"
 import QuizPlayer from "../components/QuizPlayer"
 import QuizTimer from "../components/QuizTimer"
 import { useGetQuestionsQuery, useGetQuizQuery } from "../quizzesApi"
@@ -63,7 +64,9 @@ const QuizPage = () => {
     }
   }
 
-  const showPlayer = Boolean(enrollment && questions.data && (!timed || running))
+  // Plus de tentative : le quiz ne se rejoue qu'après l'entraînement (ou une tentative rendue par l'enseignant)
+  const exhausted = Boolean(result && !result.passed && result.attemptsUsed >= result.attemptsAllowed)
+  const showPlayer = Boolean(enrollment && questions.data && (!timed || running) && !exhausted)
 
   return (
     <Stack gap="6" maxW="3xl" mx="auto">
@@ -101,13 +104,28 @@ const QuizPage = () => {
           <Alert.Content>
             <Alert.Title>{result.passed ? "Quiz réussi" : "Quiz non validé"}</Alert.Title>
             <Alert.Description>
-              Score : {result.score} / {result.maxScore} points ({result.percentage} %).
-              {!result.passed && " Vous pouvez réessayer si des tentatives restent."}
+              Score : {result.score} / {result.maxScore} points ({result.percentage} %). Tentatives
+              utilisées : {result.attemptsUsed} sur {result.attemptsAllowed}.
+              {!result.passed &&
+                (exhausted
+                  ? " Tu as utilisé toutes tes tentatives : termine l'entraînement « À retravailler » de ce chapitre pour en débloquer une."
+                  : " Regarde la correction ci-dessous, puis réessaie.")}
             </Alert.Description>
             {(() => {
               const plan = planForQuiz(remediation.data?.chapters ?? [], quizId)
               return plan ? (
-                <Button asChild size="sm" mt="3" colorPalette={result.passed ? "gray" : "orange"}>
+                <Button
+                  asChild
+                  size="sm"
+                  mt="3"
+                  maxW="full"
+                  h="auto"
+                  minH="8"
+                  py="1.5"
+                  whiteSpace="normal"
+                  textAlign="start"
+                  colorPalette={result.passed ? "gray" : "orange"}
+                >
                   <RouterLink to={`/retravailler/${plan.chapterId}`}>
                     Retravailler « {plan.chapterTitle} » ({plan.missedCount} question{plan.missedCount > 1 ? "s" : ""} à reprendre)
                   </RouterLink>
@@ -118,8 +136,10 @@ const QuizPage = () => {
         </Alert.Root>
       )}
 
+      {result && <QuizCorrection corrections={result.corrections ?? []} passed={result.passed} />}
+
       {/* Quiz chronométré : le chronomètre ne démarre qu'au clic, et continue si on quitte la page */}
-      {timed && !running && enrollment && (
+      {timed && !running && enrollment && !exhausted && (
         <Stack gap="3" borderWidth="1px" borderRadius="md" p="5">
           <Text>
             Ce quiz est chronométré : vous disposez de <strong>{quiz.data.timeLimit} minutes</strong> à partir

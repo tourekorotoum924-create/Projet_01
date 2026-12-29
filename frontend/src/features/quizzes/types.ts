@@ -38,6 +38,16 @@ export interface SubmitAttemptDto {
   answers: AnswerDto[]
 }
 
+/** Correction d'une question : la bonne réponse et l'explication seulement quand le quiz est réussi. */
+export interface QuestionCorrection {
+  questionId: string
+  question: string
+  selectedAnswer: string | null
+  isCorrect: boolean
+  correctAnswer: string | null
+  explanation: string | null
+}
+
 /** QuizAttemptResponse du backend. */
 export interface QuizResult {
   id: string
@@ -46,6 +56,9 @@ export interface QuizResult {
   percentage: number
   passed: boolean
   submittedAt: string
+  attemptsUsed: number
+  attemptsAllowed: number
+  corrections: QuestionCorrection[]
 }
 
 /** Départ d'un quiz chronométré : l'heure limite est fixée par le serveur. */
