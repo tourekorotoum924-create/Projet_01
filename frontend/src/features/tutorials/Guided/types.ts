@@ -6,6 +6,11 @@
  *
  * Les réponses attendues s'écrivent comme l'élève les taperait (« ln(7/3)/10 », « -7/(x-3)^2 ») :
  * elles passent par le même lecteur (expr.ts), ce que vérifie le test guides.test.ts.
+ *
+ * Réglage « valeur exacte » (`exact: true`) : une réponse numérique n'est acceptée que sous forme exacte
+ * (ln 5, √2, 2/3…), pas en valeur approchée (1,609…), et la touche = de la calculatrice est désactivée.
+ * Il se pose sur un chapitre (GuideContent), un exercice (Problem) ou une étape (Step, via les constructeurs :
+ * num(…, { exact: true })) ; le réglage le plus précis l'emporte (une étape peut mettre `exact: false`).
  */
 import { compile, evalNumber } from './expr'
 
@@ -31,6 +36,8 @@ export interface Step {
   explain: string
   /** aide proposée après deux erreurs */
   hint?: string
+  /** valeur exacte exigée pour cette étape (sinon : réglage de l'exercice, puis du chapitre) */
+  exact?: boolean
 }
 
 export interface Problem {
@@ -41,6 +48,8 @@ export interface Problem {
   steps: Step[]
   /** phrase finale (la réponse à l'exercice) */
   conclusion: string
+  /** valeur exacte exigée à toutes les étapes de l'exercice (sauf réglage contraire d'une étape) */
+  exact?: boolean
 }
 
 export interface Generator {
@@ -58,11 +67,17 @@ export interface GuideContent {
   /** rappel de méthode affiché au-dessus de l'énoncé */
   method?: string
   problems: Problem[]
+  /** valeur exacte exigée dans tout le chapitre (sauf réglage contraire d'un exercice ou d'une étape) */
+  exact?: boolean
 }
+
+/** Réglage « valeur exacte » qui s'applique à une étape : le plus précis l'emporte. */
+export const requiresExact = (step: Step, problem?: Pick<Problem, 'exact'>, guide?: Pick<GuideContent, 'exact'>): boolean =>
+  step.exact ?? problem?.exact ?? guide?.exact ?? false
 
 /* ---------- Constructeurs (rendent les données lisibles) ---------- */
 
-type Opt = { hint?: string }
+type Opt = { hint?: string; exact?: boolean }
 
 export const num = (prompt: string, value: string | number, explain: string, opt: Opt = {}): Step => ({
   prompt,
@@ -82,6 +97,7 @@ export const nums = (
   answer: { kind: 'numbers', labels, values: values.map(String), unordered: opt.unordered },
   explain,
   hint: opt.hint,
+  exact: opt.exact,
 })
 
 export const fx = (
@@ -94,6 +110,7 @@ export const fx = (
   answer: { kind: 'expr', variable: opt.variable ?? 'x', value, domain: opt.domain ?? [-3, 3], label: opt.label, upToConstant: opt.upToConstant },
   explain,
   hint: opt.hint,
+  exact: opt.exact,
 })
 
 export const cplx = (prompt: string, re: string | number, im: string | number, explain: string, opt: Opt = {}): Step => ({
@@ -125,6 +142,9 @@ export const proof = (prompt: string, explain: string, opt: Opt = {}): Step => (
  */
 export const close = (a: number, b: number) =>
   Number.isInteger(b) ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)) : Math.abs(a - b) <= Math.max(5e-4, 2e-3 * Math.abs(b))
+
+/** Égalité « exacte » : seule l'erreur d'arrondi du calcul est tolérée (une valeur approchée à 10 chiffres échoue). */
+export const closeExact = (a: number, b: number) => Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(b))
 
 /** Valeur numérique d'une réponse attendue (erreur si elle est mal écrite : bug de données). */
 export function expected(value: string): number {
@@ -164,20 +184,29 @@ export function checkExpr(input: string, answer: Extract<Answer, { kind: 'expr' 
 
 const round = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',')
 
-/** Compare des nombres saisis aux nombres attendus (dans l'ordre ou non). */
-export function checkNumbers(inputs: string[], values: string[], unordered = false): Verdict {
+/** Compare des nombres saisis aux nombres attendus (dans l'ordre ou non) ; `exact` : valeurs approchées refusées. */
+export function checkNumbers(inputs: string[], values: string[], unordered = false, exact = false): Verdict {
   const got = inputs.map((s) => evalNumber(s))
   if (got.some((v) => v === null)) return { ok: false, message: 'Écris des nombres : 3, −1/2, √2, ln 5, 0,75…' }
   const want = values.map(expected)
-  if (!unordered) {
-    const wrong = want.findIndex((w, i) => !close(got[i]!, w))
-    return wrong === -1 ? { ok: true } : { ok: false, message: values.length > 1 ? `La valeur n° ${wrong + 1} ne convient pas.` : "Ce n'est pas ça." }
+  const verdict = (same: (a: number, b: number) => boolean): Verdict => {
+    if (!unordered) {
+      const wrong = want.findIndex((w, i) => !same(got[i]!, w))
+      return wrong === -1 ? { ok: true } : { ok: false, message: values.length > 1 ? `La valeur n° ${wrong + 1} ne convient pas.` : "Ce n'est pas ça." }
+    }
+    const left = [...want]
+    for (const g of got) {
+      const i = left.findIndex((w) => same(g!, w))
+      if (i === -1) return { ok: false, message: 'Au moins une des valeurs ne convient pas.' }
+      left.splice(i, 1)
+    }
+    return { ok: true }
   }
-  const left = [...want]
-  for (const g of got) {
-    const i = left.findIndex((w) => close(g!, w))
-    if (i === -1) return { ok: false, message: 'Au moins une des valeurs ne convient pas.' }
-    left.splice(i, 1)
+  if (!exact) return verdict(close)
+  const strict = verdict(closeExact)
+  // Juste à peu près, mais pas sous forme exacte : on le dit, plutôt que « ce n'est pas ça »
+  if (!strict.ok && verdict(close).ok) {
+    return { ok: false, message: 'Bonne valeur approchée, mais la valeur exacte est demandée (ex. ln 5, √2, 2/3).' }
   }
-  return { ok: true }
+  return strict
 }

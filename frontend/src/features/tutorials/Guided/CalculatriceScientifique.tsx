@@ -24,6 +24,8 @@ type Props = {
   valeur: string
   onChange: (valeur: string) => void
   variable?: string
+  /** Valeur exacte exigée : la touche = (valeur approchée) est désactivée */
+  exact?: boolean
   /** Le clavier du téléphone est-il ouvert à la place de la calculatrice ? */
   clavierSysteme: boolean
   onClavierSysteme: (ouvert: boolean) => void
@@ -33,9 +35,10 @@ type Props = {
 /**
  * Calculatrice scientifique des exercices guidés. Elle s'ouvre quand l'élève touche un champ de réponse.
  * Les touches écrivent dans ce champ ; « = » donne la valeur approchée du calcul sans toucher au champ.
+ * Quand l'étape exige une valeur exacte, « = » est désactivée : les autres touches servent à écrire.
  * Les angles sont en radians, comme dans les exercices.
  */
-export function CalculatriceScientifique({ champ, valeur, onChange, variable, clavierSysteme, onClavierSysteme, onFermer }: Props) {
+export function CalculatriceScientifique({ champ, valeur, onChange, variable, exact = false, clavierSysteme, onClavierSysteme, onFermer }: Props) {
   const [resultat, setResultat] = useState<string | null>(null)
   const [erreur, setErreur] = useState(false)
 
@@ -46,7 +49,7 @@ export function CalculatriceScientifique({ champ, valeur, onChange, variable, cl
     { label: '4', genre: 'chiffre' }, { label: '5', genre: 'chiffre' }, { label: '6', genre: 'chiffre' }, { label: '×', nom: 'fois', insere: '*', genre: 'operation' }, { label: 'e', nom: 'e, base du logarithme népérien', genre: 'operation' },
     variable ? { label: variable, nom: `variable ${variable}`, genre: 'operation' } : { label: '1/x', nom: 'inverse', insere: '1/(|)', genre: 'operation' },
     { label: '1', genre: 'chiffre' }, { label: '2', genre: 'chiffre' }, { label: '3', genre: 'chiffre' }, { label: '−', nom: 'moins', insere: '-', genre: 'operation' }, { label: '◂', nom: 'curseur à gauche', action: 'gauche', genre: 'action' }, { label: '▸', nom: 'curseur à droite', action: 'droite', genre: 'action' },
-    { label: '0', genre: 'chiffre' }, { label: ',', nom: 'virgule', genre: 'chiffre' }, { label: '+', nom: 'plus', genre: 'operation' }, { label: '=', nom: 'calculer', action: 'egal', genre: 'egal' },
+    { label: '0', genre: 'chiffre' }, { label: ',', nom: 'virgule', genre: 'chiffre' }, { label: '+', nom: 'plus', genre: 'operation' }, { label: '=', nom: exact ? 'calcul approché désactivé : valeur exacte demandée' : 'calculer', action: 'egal', genre: 'egal' },
     { label: '⌨', nom: clavierSysteme ? 'revenir à la calculatrice' : 'clavier du téléphone', action: 'clavier', genre: 'action' }, { label: '✕', nom: 'fermer la calculatrice', action: 'fermer', genre: 'action' },
   ]
 
@@ -119,7 +122,7 @@ export function CalculatriceScientifique({ champ, valeur, onChange, variable, cl
     >
       <HStack justify="space-between" mb="2" minH="7" px="1">
         <Text fontSize="xs" color="fg.muted">
-          Calculatrice · angles en radians
+          {exact ? 'Calculatrice · valeur exacte demandée' : 'Calculatrice · angles en radians'}
         </Text>
         <Text
           aria-live="polite"
@@ -143,6 +146,8 @@ export function CalculatriceScientifique({ champ, valeur, onChange, variable, cl
             px="1"
             fontSize={t.genre === 'fonction' ? 'xs' : 'md'}
             aria-label={t.nom ?? t.label}
+            disabled={exact && t.action === 'egal'}
+            title={exact && t.action === 'egal' ? 'Valeur exacte demandée : pas de calcul approché' : undefined}
             onPointerDown={garderFocus}
             onClick={() => appuyer(t)}
             {...couleur(t.genre)}

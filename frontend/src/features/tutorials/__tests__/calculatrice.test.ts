@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { calculer, effacer, formater, inserer } from '../Guided/calculatrice'
 import { evalNumber } from '../Guided/expr'
+import { checkNumbers, num, nums, requiresExact } from '../Guided/types'
 
 describe('calculatrice : insertion des touches', () => {
   it('insère au curseur et place le curseur après', () => {
@@ -78,5 +79,44 @@ describe('calculatrice : affichage', () => {
   it('le résultat recopié reste une réponse lisible et juste', () => {
     const r = calculer('ln(5)')
     expect(r.ok && evalNumber(r.affichage)).toBeCloseTo(Math.log(5), 8)
+  })
+})
+
+describe('réglage « valeur exacte »', () => {
+  it('sans réglage, une valeur approchée suffit', () => {
+    expect(checkNumbers(['1,609'], ['ln(5)'])).toEqual({ ok: true })
+  })
+
+  it('avec réglage, la forme exacte passe et la valeur approchée est refusée avec un message clair', () => {
+    expect(checkNumbers(['ln5'], ['ln(5)'], false, true)).toEqual({ ok: true })
+    expect(checkNumbers(['ln(10)-ln(2)'], ['ln(5)'], false, true)).toEqual({ ok: true })
+    expect(checkNumbers(['1,609'], ['ln(5)'], false, true)).toMatchObject({ ok: false, message: expect.stringContaining('valeur exacte est demandée') })
+    // même le résultat à 10 chiffres de la touche = est refusé
+    const r = calculer('ln(5)')
+    expect(checkNumbers([r.ok ? r.affichage : ''], ['ln(5)'], false, true).ok).toBe(false)
+    expect(checkNumbers(['2'], ['ln(5)'], false, true)).toEqual({ ok: false, message: "Ce n'est pas ça." })
+  })
+
+  it('une valeur décimale exacte reste acceptée', () => {
+    expect(checkNumbers(['0,75'], ['3/4'], false, true)).toEqual({ ok: true })
+  })
+
+  it('fonctionne aussi sans ordre imposé', () => {
+    expect(checkNumbers(['-√2', '√2'], ['sqrt(2)', '-sqrt(2)'], true, true)).toEqual({ ok: true })
+    expect(checkNumbers(['-1,414', '1,414'], ['sqrt(2)', '-sqrt(2)'], true, true)).toMatchObject({ ok: false, message: expect.stringContaining('exacte') })
+  })
+
+  it('le réglage le plus précis l’emporte : étape, puis exercice, puis chapitre', () => {
+    const step = num('?', 'ln(5)', '')
+    expect(requiresExact(step)).toBe(false)
+    expect(requiresExact(step, {}, { exact: true })).toBe(true)
+    expect(requiresExact(step, { exact: true }, { exact: false })).toBe(true)
+    expect(requiresExact(num('?', 'ln(5)', '', { exact: false }), { exact: true }, { exact: true })).toBe(false)
+    expect(requiresExact(nums('?', ['a'], ['1'], '', { exact: true }))).toBe(true)
+  })
+
+  it('sans réglage, le contenu exporté ne change pas (pas de clé « exact » ajoutée)', () => {
+    expect(JSON.stringify(num('?', 1, ''))).not.toContain('exact')
+    expect(JSON.stringify(nums('?', ['a'], [1], ''))).not.toContain('exact')
   })
 })

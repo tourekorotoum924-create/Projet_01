@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { Alert, Box, Button, Card, Field, Heading, HStack, Input, Spinner, Stack, Text } from '@chakra-ui/react'
+import { Alert, Badge, Box, Button, Card, Field, Heading, HStack, Input, Spinner, Stack, Text } from '@chakra-ui/react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { MathText } from '../../lessons/components/RichContent'
 import { TUTORIAL_LIST } from '../catalog'
@@ -10,7 +10,7 @@ import { GUIDED_PATHS } from '../catalog'
 import { useGetGuideQuery } from '../tutorialsApi'
 import { GENERATORS } from './generators'
 import { CalculatriceScientifique } from './CalculatriceScientifique'
-import { checkExpr, checkNumbers, type GuideContent, type Problem, type Step, type Verdict } from './types'
+import { checkExpr, checkNumbers, requiresExact, type GuideContent, type Problem, type Step, type Verdict } from './types'
 
 /** Ce que le lecteur a compris de la saisie (aide à repérer une parenthèse oubliée). */
 function Preview({ text, vars }: { text: string; vars: string[] }) {
@@ -30,6 +30,7 @@ function Preview({ text, vars }: { text: string; vars: string[] }) {
 
 const PLACEHOLDER: Record<string, string> = {
   number: 'ex. -1/2, √2, ln(5)',
+  exact: 'valeur exacte : ln(5), √2, 2/3',
   expr: 'ex. 3e^(-2x), 1/(x+1)',
 }
 
@@ -57,7 +58,7 @@ function TextInput({ value, onChange, onSubmit, placeholder, label, width = '220
 }
 
 /** Saisie et vérification d'une étape ; `onDone(shown)` : réussie, ou réponse montrée. */
-function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => void }) {
+function StepInput({ step, exact = false, onDone }: { step: Step; exact?: boolean; onDone: (shown: boolean) => void }) {
   const a = step.answer
   const size = a.kind === 'numbers' ? a.labels.length : a.kind === 'complex' ? 2 : 1
   const [texts, setTexts] = useState<string[]>(Array(size).fill(''))
@@ -73,11 +74,11 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
   const verdict = (choice?: number): Verdict => {
     switch (a.kind) {
       case 'number':
-        return checkNumbers(texts, [a.value])
+        return checkNumbers(texts, [a.value], false, exact)
       case 'numbers':
-        return checkNumbers(texts, a.values, a.unordered)
+        return checkNumbers(texts, a.values, a.unordered, exact)
       case 'complex':
-        return checkNumbers(texts.map((t) => t || '0'), [a.re, a.im])
+        return checkNumbers(texts.map((t) => t || '0'), [a.re, a.im], false, exact)
       case 'expr':
         return checkExpr(texts[0], a)
       case 'choice':
@@ -126,6 +127,11 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
     const vars = a.kind === 'expr' ? [a.variable] : []
     input = (
       <Stack gap="2">
+        {exact && a.kind !== 'expr' && (
+          <Badge colorPalette="purple" variant="subtle" alignSelf="start">
+            Valeur exacte attendue (pas de valeur approchée)
+          </Badge>
+        )}
         <HStack gap="3" flexWrap="wrap" align="center">
           {labels.map((label, i) => (
             <Stack key={i} gap="1">
@@ -134,7 +140,7 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
                 value={texts[i]}
                 onChange={edit(i)}
                 onSubmit={() => submit()}
-                placeholder={a.kind === 'complex' ? label : PLACEHOLDER[a.kind === 'expr' ? 'expr' : 'number']}
+                placeholder={a.kind === 'complex' ? label : PLACEHOLDER[a.kind === 'expr' ? 'expr' : exact ? 'exact' : 'number']}
                 width={a.kind === 'expr' ? '260px' : a.kind === 'number' ? '220px' : '150px'}
                 inputRef={(el) => {
                   fields.current[i] = el
@@ -157,6 +163,7 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
             valeur={texts[active] ?? ''}
             onChange={edit(active)}
             variable={a.kind === 'expr' ? a.variable : undefined}
+            exact={exact}
             clavierSysteme={systemKeyboard}
             onClavierSysteme={setSystemKeyboard}
             onFermer={() => {
@@ -198,7 +205,7 @@ function StepInput({ step, onDone }: { step: Step; onDone: (shown: boolean) => v
 }
 
 /** Les étapes d'un exercice, puis la conclusion. */
-function Steps({ problem, onNext }: { problem: Problem; onNext?: () => void }) {
+function Steps({ problem, guideExact, onNext }: { problem: Problem; guideExact?: boolean; onNext?: () => void }) {
   const [done, setDone] = useState<boolean[]>([]) // true : réponse montrée
   const n = problem.steps.length
   return (
@@ -216,7 +223,11 @@ function Steps({ problem, onNext }: { problem: Problem; onNext?: () => void }) {
           <Text fontSize="xs" color="fg.muted" mb="1">
             Étape {done.length + 1} sur {n}
           </Text>
-          <StepInput key={done.length} step={problem.steps[done.length]} onDone={(shown) => setDone((d) => [...d, shown])} />
+          <StepInput
+            key={done.length}
+            step={problem.steps[done.length]}
+            exact={requiresExact(problem.steps[done.length], problem, { exact: guideExact })}
+            onDone={(shown) => setDone((d) => [...d, shown])} />
         </Box>
       )}
       {done.length === n && (
@@ -309,7 +320,7 @@ function GuideView({ guide }: { guide: GuideContent }) {
               </Text>
               <MathText text={problem.statement} />
             </Box>
-            <Steps key={run + problem.id} problem={problem} onNext={next} />
+            <Steps key={run + problem.id} problem={problem} guideExact={guide.exact} onNext={next} />
           </Stack>
         </Card.Body>
       </Card.Root>
