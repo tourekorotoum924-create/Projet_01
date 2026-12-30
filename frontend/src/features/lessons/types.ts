@@ -26,6 +26,18 @@ export interface UpdateLessonDto {
   duration?: number
 }
 
+/** Ce qui valide une leçon, et où en est l'élève (GET /progress/lessons/{id}/status). */
+export interface LessonStatus {
+  completed: boolean
+  /** « exercises » : validée par le serveur quand ses exercices guidés sont terminés ; « reading » : par la lecture */
+  mode: "reading" | "exercises"
+  /** temps minimal passé sur la page avant qu'une leçon à lire soit validée */
+  readingSeconds: number
+  exercises: { path: string; problemId: string; label: string; completed: boolean }[]
+  /** progression du cours quand l'ouverture vient de valider la leçon */
+  progress: number | null
+}
+
 export interface LessonCompletion {
   success: boolean
   progress: number

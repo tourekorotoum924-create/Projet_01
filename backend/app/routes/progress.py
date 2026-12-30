@@ -8,7 +8,7 @@ from app.core.permissions import (
 )
 from app.core.security import get_current_user_payload
 from app.services.enrollment_service import get_enrollment
-from app.services.lesson_progress_service import mark_lesson_completed
+from app.services.lesson_progress_service import lesson_status, mark_lesson_completed
 from app.services.progress_service import (
     award_certificate,
     calculate_course_progress,
@@ -27,6 +27,13 @@ async def complete_lesson(
     user_id: str = Depends(get_current_user_id),
 ):
     return await mark_lesson_completed(user_id, lesson_id)
+
+
+# Ce qui valide la leçon (lecture ou exercices guidés) et où en est l'élève. Une leçon d'exercices
+# déjà tous faits est validée au passage.
+@router.get("/lessons/{lesson_id}/status")
+async def status_of_lesson(lesson_id: str, user_id: str = Depends(get_current_user_id)):
+    return await lesson_status(user_id, lesson_id)
 
 
 @router.get("/me")

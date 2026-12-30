@@ -4,6 +4,7 @@ import type {
   CreateLessonDto,
   Lesson,
   LessonCompletion,
+  LessonStatus,
   LessonSummary,
   OutlineModule,
   UpdateLessonDto,
@@ -37,6 +38,12 @@ export const lessonsApi = apiSlice.injectEndpoints({
       invalidatesTags: (_res, _err, { id }) => providesOne("Lesson", id),
     }),
 
+    // Ce qui valide la leçon ; rattaché aux inscriptions : une validation le recalcule
+    getLessonStatus: builder.query<LessonStatus, string>({
+      query: (lessonId) => `/progress/lessons/${lessonId}/status`,
+      providesTags: invalidatesList("Enrollment"),
+    }),
+
     // Fait avancer la progression de l'inscription (calculée par le serveur)
     completeLesson: builder.mutation<LessonCompletion, string>({
       query: (lessonId) => ({
@@ -61,6 +68,7 @@ export const {
   useLazyGetCourseOutlineQuery,
   useGetLessonsByModuleQuery,
   useGetLessonQuery,
+  useGetLessonStatusQuery,
   useCompleteLessonMutation,
   useCreateLessonMutation,
   useUpdateLessonMutation,

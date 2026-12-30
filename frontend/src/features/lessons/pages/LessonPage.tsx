@@ -1,10 +1,17 @@
-import { Link as RouterLink, useNavigate, useParams } from "react-router-dom"
+import { useEffect, useRef, useState } from "react"
+import { Link as RouterLink, useParams } from "react-router-dom"
 import { Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
+import LessonValidation from "../components/LessonValidation"
 import RichContent from "../components/RichContent"
 import { readDataSaver } from "../../offline/dataSaver"
-import { useCompleteLessonMutation, useGetCourseOutlineQuery, useGetLessonQuery } from "../lessonsApi"
+import {
+  useCompleteLessonMutation,
+  useGetCourseOutlineQuery,
+  useGetLessonQuery,
+  useGetLessonStatusQuery,
+} from "../lessonsApi"
 
 const LessonView = () => {
   const { courseId = "", lessonId = "" } = useParams()
@@ -12,7 +19,33 @@ const LessonView = () => {
   const [completeLesson, { data: completion, isLoading: completing, error: completeError }] =
     useCompleteLessonMutation()
   const { data: outline } = useGetCourseOutlineQuery(courseId)
-  const navigate = useNavigate()
+  // Ce qui valide la leçon ; une leçon d'exercices déjà tous faits est validée par cet appel
+  const { data: status } = useGetLessonStatusQuery(lessonId, { refetchOnMountOrArgChange: true })
+  const done = Boolean(status?.completed || completion)
+  const progress = completion?.progress ?? status?.progress ?? null
+
+  // Leçon à lire : validée quand la fin du texte a été vue, après un temps de lecture minimal
+  const endRef = useRef<HTMLDivElement>(null)
+  const [openedAt] = useState(() => Date.now())
+  const [reachedEnd, setReachedEnd] = useState(false)
+  const sent = useRef(false)
+  const hasContent = Boolean(lesson)
+  useEffect(() => {
+    const end = endRef.current
+    if (!end || reachedEnd) return
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setReachedEnd(true))
+    observer.observe(end)
+    return () => observer.disconnect()
+  }, [hasContent, reachedEnd])
+  useEffect(() => {
+    if (!status || status.mode !== "reading" || done || !reachedEnd || sent.current) return
+    const wait = Math.max(0, status.readingSeconds * 1000 - (Date.now() - openedAt))
+    const timer = window.setTimeout(() => {
+      sent.current = true
+      completeLesson(lessonId)
+    }, wait)
+    return () => window.clearTimeout(timer)
+  }, [status, done, reachedEnd, openedAt, lessonId, completeLesson])
 
   // Leçons du cours à la suite, chapitre après chapitre : précédente, suivante et quiz de la leçon
   const ordered = (outline ?? []).flatMap((m) => m.lessons)
@@ -46,21 +79,12 @@ const LessonView = () => {
       )}
 
       <RichContent content={lesson.content} />
+      {/* Fin du texte : la voir (assez longtemps) valide une leçon à lire */}
+      <Box ref={endRef} h="1px" aria-hidden />
 
-      <Stack gap="3" alignItems="start">
-        <Button
-          loading={completing}
-          disabled={!!completion}
-          onClick={() => completeLesson(lesson.id)}
-        >
-          {completion ? "Leçon terminée" : "Marquer comme terminée"}
-        </Button>
-        {completion && (
-          <Text fontSize="sm" color="fg.muted">
-            Progression du cours : {completion.progress} %
-          </Text>
-        )}
-        <ErrorAlert error={completeError} title="Action impossible" />
+      <Stack gap="3" alignItems="start" aria-live="polite" aria-busy={completing}>
+        <LessonValidation status={status} done={done} progress={progress} reachedEnd={reachedEnd} />
+        <ErrorAlert error={completeError} title="Validation impossible" />
       </Stack>
 
       {/* Le quiz du chapitre est rattaché à sa dernière leçon : on le propose ici, bien visible */}
@@ -76,7 +100,7 @@ const LessonView = () => {
         </Stack>
       )}
 
-      {/* Navigation entre leçons : « Leçon suivante » enregistre aussi la leçon comme terminée */}
+      {/* Navigation entre leçons : passer à la suivante ne valide rien, c'est la lecture ou les exercices */}
       <Flex gap="3" justify="space-between" wrap="wrap">
         {previous ? (
           <Button asChild variant="outline" minH="11" maxW="full" h="auto" whiteSpace="normal">
@@ -86,18 +110,8 @@ const LessonView = () => {
           <span />
         )}
         {next ? (
-          <Button
-            minH="11"
-            maxW="full"
-            h="auto"
-            whiteSpace="normal"
-            textAlign="start"
-            onClick={() => {
-              if (!completion) completeLesson(lesson.id)
-              navigate(`/courses/${courseId}/lessons/${next.id}`)
-            }}
-          >
-            Leçon suivante : {next.title} →
+          <Button asChild minH="11" maxW="full" h="auto" whiteSpace="normal" textAlign="start">
+            <RouterLink to={`/courses/${courseId}/lessons/${next.id}`}>Leçon suivante : {next.title} →</RouterLink>
           </Button>
         ) : (
           <Button asChild variant="outline" minH="11">

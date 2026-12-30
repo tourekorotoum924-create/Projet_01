@@ -18,7 +18,7 @@ export const tutorialsApi = apiSlice.injectEndpoints({
     }),
 
     saveGuidedProgress: builder.mutation<
-      { tracked: boolean } & Partial<GuidedProblemProgress>,
+      { tracked: boolean; lessonsCompleted?: string[] } & Partial<GuidedProblemProgress>,
       { path: string; problemId: string; stepsDone: number; shown: number }
     >({
       query: ({ path, problemId, stepsDone, shown }) => ({
@@ -26,7 +26,12 @@ export const tutorialsApi = apiSlice.injectEndpoints({
         method: "POST",
         body: { path, problemId, stepsDone, shown },
       }),
-      // Pas d'invalidation : l'écran sait déjà où en est l'élève ; on met juste le cache à jour
+      // Un exercice qui termine une leçon la valide au serveur : progression et points sont à relire
+      invalidatesTags: (result) =>
+        result?.lessonsCompleted?.length
+          ? [{ type: "Enrollment" as const, id: "LIST" }, { type: "Gamification" as const, id: "ME" }]
+          : [],
+      // Sinon pas d'invalidation : l'écran sait déjà où en est l'élève ; on met juste le cache à jour
       async onQueryStarted({ path, problemId }, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled

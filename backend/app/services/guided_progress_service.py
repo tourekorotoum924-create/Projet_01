@@ -10,6 +10,7 @@ from fastapi import HTTPException, status
 from app.core.database import guided_progress_collection
 from app.services.common import now, to_list
 from app.services.guided_service import get_guide
+from app.services.lesson_progress_service import complete_lessons_after_exercise
 
 
 def _total_steps(path: str, problem_id: str) -> int | None:
@@ -52,7 +53,19 @@ async def save_progress(
     await guided_progress_collection.update_one(
         {"user_id": user_id, "path": path, "problem_id": problem_id}, update, upsert=True
     )
-    return {"tracked": True, "steps_done": steps_done, "total_steps": total, "completed": completed}
+    # Dernier exercice d'une leçon terminé : la leçon est validée
+    lessons = (
+        await complete_lessons_after_exercise(user_id, path, problem_id)
+        if steps_done >= total
+        else []
+    )
+    return {
+        "tracked": True,
+        "steps_done": steps_done,
+        "total_steps": total,
+        "completed": completed,
+        "lessons_completed": lessons,
+    }
 
 
 async def chapter_progress(user_id: str, path: str) -> dict[str, dict]:
