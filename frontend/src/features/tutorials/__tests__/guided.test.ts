@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { GUIDED_PATHS } from '../catalog'
 import { GUIDE_CONTENT } from '../Guided/content'
 import { guidedJson } from '../Guided/content/export'
+import { INDICES } from '../Guided/content/indices'
 import { compile, evalNumber, parse, toTex } from '../Guided/expr'
 import { GENERATORS } from '../Guided/generators'
 
@@ -101,6 +102,30 @@ describe('contenu hors du site', () => {
   it('chaque chapitre du catalogue a son contenu, et chaque générateur un chapitre', () => {
     expect(GUIDE_CONTENT.map((g) => g.path).sort()).toEqual([...GUIDED_PATHS].sort())
     for (const path of Object.keys(GENERATORS)) expect(GUIDED_PATHS).toContain(path)
+  })
+})
+
+describe('indices des exercices guidés', () => {
+  const steps = GUIDE_CONTENT.flatMap((g) => g.problems.flatMap((p) => p.steps.map((s, i) => ({ key: `${g.path}/${p.id}/${i}`, s }))))
+
+  it('chaque étape à réponse a un indice (les démonstrations rédigées n’en ont pas besoin)', () => {
+    expect(steps.filter(({ s }) => s.answer.kind !== 'reveal' && !s.hint).map(({ key }) => key)).toEqual([])
+  })
+
+  it('chaque indice désigne une étape qui existe (une étape déplacée ou supprimée laisse un indice orphelin)', () => {
+    const keys = new Set(steps.map(({ key }) => key))
+    expect(Object.keys(INDICES).filter((k) => !keys.has(k))).toEqual([])
+  })
+
+  it('un indice de indices/ ne recopie pas la réponse attendue', () => {
+    const leaks = steps.filter(({ key, s }) => {
+      if (!INDICES[key] || s.hint !== INDICES[key]) return false
+      const a = s.answer
+      const values = a.kind === 'number' || a.kind === 'expr' ? [a.value] : a.kind === 'choice' ? [a.options[a.correct]] : []
+      const hint = s.hint.replace(/\s/g, '')
+      return values.some((v) => v.length >= 3 && hint.includes(v.replace(/\s/g, '')))
+    })
+    expect(leaks.map(({ key }) => key)).toEqual([])
   })
 })
 

@@ -8,5 +8,18 @@ import { ALGEBRE } from './algebre'
 import { ANALYSE } from './analyse'
 import { ARITHMETIQUE } from './arithmetique'
 import { GEOMETRIE } from './geometrie'
+import { INDICES } from './indices'
 
-export const GUIDE_CONTENT: GuideContent[] = [...ALGEBRE, ...ANALYSE, ...GEOMETRIE, ...ARITHMETIQUE]
+/** Ajoute à chaque étape l'indice de indices/ quand elle n'en a pas déjà un. */
+const withIndices = (g: GuideContent): GuideContent => ({
+  ...g,
+  problems: g.problems.map((p) => ({
+    ...p,
+    steps: p.steps.map((s, i) => {
+      const hint = s.hint ?? INDICES[`${g.path}/${p.id}/${i}`]
+      return hint ? { ...s, hint } : s
+    }),
+  })),
+})
+
+export const GUIDE_CONTENT: GuideContent[] = [...ALGEBRE, ...ANALYSE, ...GEOMETRIE, ...ARITHMETIQUE].map(withIndices)

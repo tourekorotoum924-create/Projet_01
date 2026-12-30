@@ -16,7 +16,8 @@
        "re": "0",
        "im": "2"
       },
-      "explain": "$(1+i)^2=1+2i-1=2i$"
+      "explain": "$(1+i)^2=1+2i-1=2i$",
+      "hint": "Remplace $i^2$ par $-1$ : que reste-t-il de $1+2i+i^2$ ?"
      },
      {
       "prompt": "Déduis-en $(1+i)^4=\\left((1+i)^2\\right)^2$.",
@@ -25,7 +26,8 @@
        "re": "-4",
        "im": "0"
       },
-      "explain": "$(1+i)^4=(2i)^2=4i^2=-4$"
+      "explain": "$(1+i)^4=(2i)^2=4i^2=-4$",
+      "hint": "Élève au carré le résultat précédent, puis remplace $i^2$ par $-1$."
      }
     ],
     "conclusion": "$(1+i)^2=2i$ et $(1+i)^4=-4$."
@@ -51,7 +53,8 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "$(1+2i)(1-2i)=1+4=5$"
+      "explain": "$(1+2i)(1-2i)=1+4=5$",
+      "hint": "$(a+ib)(a-ib)=a^2+b^2$ : ici $a=1$, $b=2$."
      },
      {
       "prompt": "Donne la forme algébrique du quotient.",
@@ -60,7 +63,8 @@
        "re": "-1",
        "im": "-2"
       },
-      "explain": "$\\dfrac{-5-10i}{5}=-1-2i$"
+      "explain": "$\\dfrac{-5-10i}{5}=-1-2i$",
+      "hint": "Divise le numérateur trouvé à la première étape par le dénominateur réel."
      },
      {
       "prompt": "Donne son module.",
@@ -91,7 +95,8 @@
        ],
        "correct": 0
       },
-      "explain": "$z+2\\bar z=a+ib+2a-2ib=3a-ib$"
+      "explain": "$z+2\\bar z=a+ib+2a-2ib=3a-ib$",
+      "hint": "$\\bar z=a-ib$ : calcule $a+ib+2(a-ib)$ et regroupe parties réelle et imaginaire."
      },
      {
       "prompt": "Identifie avec $3+i$ : donne $a$ et $b$.",
@@ -106,7 +111,8 @@
         "-1"
        ]
       },
-      "explain": "$3a=3$ et $-b=1$ : $a=1$, $b=-1$."
+      "explain": "$3a=3$ et $-b=1$ : $a=1$, $b=-1$.",
+      "hint": "Deux complexes sont égaux si leurs parties réelles et imaginaires sont égales."
      }
     ],
     "conclusion": "$z=1-i$."
@@ -122,7 +128,8 @@
        "kind": "number",
        "value": "-3"
       },
-      "explain": "$\\Delta=1-4=-3<0$"
+      "explain": "$\\Delta=1-4=-3<0$",
+      "hint": "$\\Delta=b^2-4ac$ avec $a=b=c=1$."
      },
      {
       "prompt": "$\\Delta=(i\\sqrt3)^2$ : donne la racine de partie imaginaire positive $\\dfrac{-b+i\\sqrt{|\\Delta|}}{2a}$.",
@@ -141,7 +148,8 @@
        "re": "-1/2",
        "im": "-sqrt(3)/2"
       },
-      "explain": "$z_2=\\overline{z_1}=\\dfrac{-1-i\\sqrt3}2$"
+      "explain": "$z_2=\\overline{z_1}=\\dfrac{-1-i\\sqrt3}2$",
+      "hint": "Les racines d'une équation à coefficients réels sont conjuguées."
      }
     ],
     "conclusion": "$z=\\dfrac{-1\\pm i\\sqrt3}{2}$ (ce sont $j$ et $\\bar j$)."
@@ -162,7 +170,8 @@
        ],
        "correct": 0
       },
-      "explain": "$a^2-b^2=3$ et $2ab=4$ ; de plus $|z|^2=|3+4i|$ donne $a^2+b^2=5$."
+      "explain": "$a^2-b^2=3$ et $2ab=4$ ; de plus $|z|^2=|3+4i|$ donne $a^2+b^2=5$.",
+      "hint": "Identifie la partie réelle et la partie imaginaire de $z^2$ avec celles de $3+4i$."
      },
      {
       "prompt": "Avec $a^2-b^2=3$ et $a^2+b^2=5$, calcule $a^2$ et $b^2$.",
@@ -177,7 +186,8 @@
         "1"
        ]
       },
-      "explain": "$2a^2=8$ et $2b^2=2$ : $a^2=4$, $b^2=1$."
+      "explain": "$2a^2=8$ et $2b^2=2$ : $a^2=4$, $b^2=1$.",
+      "hint": "Additionne les deux équations pour trouver $a^2$, soustrais-les pour $b^2$."
      },
      {
       "prompt": "$ab>0$ ($2ab=4$) : donne la racine de partie réelle positive.",
@@ -186,7 +196,8 @@
        "re": "2",
        "im": "1"
       },
-      "explain": "$a=2$ et $b=1$ : $z=2+i$"
+      "explain": "$a=2$ et $b=1$ : $z=2+i$",
+      "hint": "$a^2$ et $b^2$ donnent $a$ et $b$ au signe près ; prends $a>0$, et $b$ du même signe que $a$."
      },
      {
       "prompt": "Donne l'autre racine.",
@@ -195,7 +206,8 @@
        "re": "-2",
        "im": "-1"
       },
-      "explain": "$z=-2-i$ (l'opposée)"
+      "explain": "$z=-2-i$ (l'opposée)",
+      "hint": "Si $z^2=w$, alors $(-z)^2=w$ aussi."
      }
     ],
     "conclusion": "Les racines carrées de $3+4i$ sont $2+i$ et $-2-i$ (vérification : $(2+i)^2=4+4i-1=3+4i$ ✓)."
@@ -218,7 +230,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$|-1+i\\sqrt3|=\\sqrt{1+3}=2$"
+      "explain": "$|-1+i\\sqrt3|=\\sqrt{1+3}=2$",
+      "hint": "$|a+ib|=\\sqrt{a^2+b^2}$ avec $a=-1$ et $b=\\sqrt3$."
      },
      {
       "prompt": "Donne l'argument $\\theta\\in\\,]-\\pi,\\pi]$ (tape par ex. 2pi/3).",
@@ -250,7 +263,8 @@
         "pi/6"
        ]
       },
-      "explain": "$\\sqrt3+i=2e^{i\\pi/6}$"
+      "explain": "$\\sqrt3+i=2e^{i\\pi/6}$",
+      "hint": "$r=\\sqrt{3+1}$ ; puis cherche $\\theta$ tel que $\\cos\\theta=\\frac{\\sqrt3}2$ et $\\sin\\theta=\\frac12$."
      },
      {
       "prompt": "Avec Moivre, $(\\sqrt3+i)^6=r^6e^{6i\\theta}$ : donne $r^6$ et $6\\theta$.",
@@ -265,7 +279,8 @@
         "pi"
        ]
       },
-      "explain": "$(\\sqrt3+i)^6=64e^{i\\pi}$"
+      "explain": "$(\\sqrt3+i)^6=64e^{i\\pi}$",
+      "hint": "Élève $r$ à la puissance 6 et multiplie l'argument par 6."
      },
      {
       "prompt": "Donne la forme algébrique.",
@@ -274,7 +289,8 @@
        "re": "-64",
        "im": "0"
       },
-      "explain": "$64e^{i\\pi}=64\\times(-1)=-64$"
+      "explain": "$64e^{i\\pi}=64\\times(-1)=-64$",
+      "hint": "$e^{i\\pi}=\\cos\\pi+i\\sin\\pi$."
      }
     ],
     "conclusion": "$(\\sqrt3+i)^6=-64$."
@@ -290,7 +306,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$r=2$"
+      "explain": "$r=2$",
+      "hint": "$r$ est un réel positif dont le cube vaut 8."
      },
      {
       "prompt": "Et $3\\theta=2k\\pi$. Les arguments possibles sont…",
@@ -303,7 +320,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\theta=\\frac{2k\\pi}3$ : $0$, $\\frac{2\\pi}3$ et $-\\frac{2\\pi}3$ (modulo $2\\pi$)."
+      "explain": "$\\theta=\\frac{2k\\pi}3$ : $0$, $\\frac{2\\pi}3$ et $-\\frac{2\\pi}3$ (modulo $2\\pi$).",
+      "hint": "Divise $2k\\pi$ par 3 pour $k=0$, 1 et 2, puis ramène dans $]-\\pi,\\pi]$."
      },
      {
       "prompt": "Écris $2e^{2i\\pi/3}$ sous forme algébrique.",
@@ -312,7 +330,8 @@
        "re": "-1",
        "im": "sqrt(3)"
       },
-      "explain": "$2e^{2i\\pi/3}=2\\left(-\\frac12+i\\frac{\\sqrt3}2\\right)=-1+i\\sqrt3$"
+      "explain": "$2e^{2i\\pi/3}=2\\left(-\\frac12+i\\frac{\\sqrt3}2\\right)=-1+i\\sqrt3$",
+      "hint": "$e^{i\\theta}=\\cos\\theta+i\\sin\\theta$ avec $\\cos\\frac{2\\pi}3=-\\frac12$ et $\\sin\\frac{2\\pi}3=\\frac{\\sqrt3}2$."
      },
      {
       "prompt": "Et $2e^{-2i\\pi/3}$.",
@@ -321,7 +340,8 @@
        "re": "-1",
        "im": "-sqrt(3)"
       },
-      "explain": "$2e^{-2i\\pi/3}=-1-i\\sqrt3$"
+      "explain": "$2e^{-2i\\pi/3}=-1-i\\sqrt3$",
+      "hint": "C'est le conjugué du résultat précédent."
      }
     ],
     "conclusion": "$\\mathcal S=\\{2\\,;\\,-1+i\\sqrt3\\,;\\,-1-i\\sqrt3\\}$."
@@ -337,7 +357,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$j^3=e^{2i\\pi}=1$"
+      "explain": "$j^3=e^{2i\\pi}=1$",
+      "hint": "$e^{2i\\pi}=\\cos2\\pi+i\\sin2\\pi$."
      },
      {
       "prompt": "On factorise $j^3-1=0$ : $j^3-1=(j-1)\\times\\ldots$",
@@ -351,7 +372,8 @@
        ],
        "correct": 0
       },
-      "explain": "$j^3-1=(j-1)(1+j+j^2)=0$"
+      "explain": "$j^3-1=(j-1)(1+j+j^2)=0$",
+      "hint": "Identité $a^3-b^3=(a-b)(a^2+ab+b^2)$ avec $a=j$ et $b=1$."
      },
      {
       "prompt": "Conclus : pourquoi le second facteur est-il nul ?",
@@ -395,7 +417,8 @@
        ],
        "label": "$\\cos3\\theta=$"
       },
-      "explain": "$c^3-3c(1-c^2)=4c^3-3c$"
+      "explain": "$c^3-3c(1-c^2)=4c^3-3c$",
+      "hint": "Développe $3c(1-c^2)$, puis regroupe les termes en $c^3$."
      }
     ],
     "conclusion": "$\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta$."
@@ -417,7 +440,8 @@
        "kind": "number",
        "value": "1/4"
       },
-      "explain": "$P(X>4)=\\frac14$"
+      "explain": "$P(X>4)=\\frac14$",
+      "hint": "Loi uniforme : longueur de l'intervalle cherché ÷ longueur de $[1,5]$."
      },
      {
       "prompt": "$E(X)=\\dfrac{1+5}2$.",
@@ -425,7 +449,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$E(X)=3$"
+      "explain": "$E(X)=3$",
+      "hint": "L'espérance d'une loi uniforme est le milieu de l'intervalle."
      }
     ],
     "conclusion": "$P(X>4)=\\frac14$ et $E(X)=3$."
@@ -441,7 +466,8 @@
        "kind": "number",
        "value": "1-e^(-2)"
       },
-      "explain": "$P(X\\le1)=1-e^{-2}\\approx0{,}8647$"
+      "explain": "$P(X\\le1)=1-e^{-2}\\approx0{,}8647$",
+      "hint": "Remplace $\\lambda$ par 2 et $t$ par 1 dans $1-e^{-\\lambda t}$ ; tu peux taper une expression avec e^(…)."
      },
      {
       "prompt": "$E(X)=\\dfrac1\\lambda$.",
@@ -449,7 +475,8 @@
        "kind": "number",
        "value": "0.5"
       },
-      "explain": "$E(X)=\\frac12$"
+      "explain": "$E(X)=\\frac12$",
+      "hint": "Remplace $\\lambda$ par 2."
      }
     ],
     "conclusion": "$P(X\\le1)=1-e^{-2}\\approx0{,}8647$ et $E(X)=\\frac12$."
@@ -470,7 +497,8 @@
        ],
        "correct": 0
       },
-      "explain": "$P(X>t)=1-P(X\\le t)=e^{-\\lambda t}$"
+      "explain": "$P(X>t)=1-P(X\\le t)=e^{-\\lambda t}$",
+      "hint": "$P(X\\le t)=1-e^{-\\lambda t}$ : passe à l'événement contraire."
      },
      {
       "prompt": "$P_{X>s}(X>s+t)=\\dfrac{P(X>s+t)}{P(X>s)}$ car…",
@@ -483,7 +511,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\{X>s+t\\}\\cap\\{X>s\\}=\\{X>s+t\\}$."
+      "explain": "$\\{X>s+t\\}\\cap\\{X>s\\}=\\{X>s+t\\}$.",
+      "hint": "Probabilité conditionnelle : $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$. Que vaut $\\{X>s+t\\}\\cap\\{X>s\\}$ ?"
      },
      {
       "prompt": "Termine le calcul.",
@@ -511,7 +540,8 @@
         3
        ]
       },
-      "explain": "$\\left[\\frac{kx^2}2\\right]_0^2=2k$"
+      "explain": "$\\left[\\frac{kx^2}2\\right]_0^2=2k$",
+      "hint": "Une primitive de $kx$ est $\\frac{kx^2}2$ : calcule-la en 2 puis en 0."
      },
      {
       "prompt": "$2k=1$ : donne $k$.",
@@ -519,7 +549,8 @@
        "kind": "number",
        "value": "1/2"
       },
-      "explain": "$k=\\frac12$"
+      "explain": "$k=\\frac12$",
+      "hint": "Divise les deux membres par 2."
      },
      {
       "prompt": "Calcule $P(X\\le1)=\\int_0^1\\frac x2\\,dx$.",
@@ -527,7 +558,8 @@
        "kind": "number",
        "value": "1/4"
       },
-      "explain": "$\\left[\\frac{x^2}4\\right]_0^1=\\frac14$"
+      "explain": "$\\left[\\frac{x^2}4\\right]_0^1=\\frac14$",
+      "hint": "Une primitive de $\\frac x2$ est $\\frac{x^2}4$ : calcule-la en 1 puis en 0."
      }
     ],
     "conclusion": "$k=\\frac12$ et $P(X\\le1)=\\frac14$."
@@ -549,7 +581,8 @@
        ],
        "correct": 0
       },
-      "explain": "$e^{-\\lambda m}=\\frac12$ donc $\\lambda m=\\ln2$ et $m=\\dfrac{\\ln2}\\lambda$ (inférieure à la moyenne $\\frac1\\lambda$)."
+      "explain": "$e^{-\\lambda m}=\\frac12$ donc $\\lambda m=\\ln2$ et $m=\\dfrac{\\ln2}\\lambda$ (inférieure à la moyenne $\\frac1\\lambda$).",
+      "hint": "Isole $e^{-\\lambda m}$, puis prends le logarithme : $\\ln\\frac12=-\\ln2$."
      },
      {
       "prompt": "Calcule $E(X)=\\int_0^2x\\cdot\\frac x2\\,dx$.",
@@ -557,7 +590,8 @@
        "kind": "number",
        "value": "4/3"
       },
-      "explain": "$\\left[\\frac{x^3}6\\right]_0^2=\\frac86=\\frac43$"
+      "explain": "$\\left[\\frac{x^3}6\\right]_0^2=\\frac86=\\frac43$",
+      "hint": "$x\\cdot\\frac x2=\\frac{x^2}2$ ; une primitive est $\\frac{x^3}6$."
      }
     ],
     "conclusion": "$m=\\dfrac{\\ln2}{\\lambda}$ et $E(X)=\\frac43$."
@@ -579,7 +613,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$\\det A=2\\times1-1\\times1=1$"
+      "explain": "$\\det A=2\\times1-1\\times1=1$",
+      "hint": "$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$."
      },
      {
       "prompt": "Donne les coefficients de $A^{-1}=\\dfrac1{\\det A}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$ (ligne par ligne).",
@@ -598,7 +633,8 @@
         "2"
        ]
       },
-      "explain": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$"
+      "explain": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$",
+      "hint": "Échange $a$ et $d$, change le signe de $b$ et $c$, puis divise par $\\det A$."
      }
     ],
     "conclusion": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$ (on vérifie $AA^{-1}=I$)."
@@ -614,7 +650,8 @@
        "kind": "number",
        "value": "-5"
       },
-      "explain": "$\\det=1\\times1-2\\times3=-5\\ne0$"
+      "explain": "$\\det=1\\times1-2\\times3=-5\\ne0$",
+      "hint": "Déterminant de la matrice des coefficients $\\begin{pmatrix}1&2\\\\3&1\\end{pmatrix}$ : $ad-bc$."
      },
      {
       "prompt": "Avec Cramer, donne $x$ et $y$.",
@@ -629,7 +666,8 @@
         "1"
        ]
       },
-      "explain": "$x=\\dfrac{4\\cdot1-2\\cdot7}{-5}=2$ et $y=\\dfrac{1\\cdot7-4\\cdot3}{-5}=1$"
+      "explain": "$x=\\dfrac{4\\cdot1-2\\cdot7}{-5}=2$ et $y=\\dfrac{1\\cdot7-4\\cdot3}{-5}=1$",
+      "hint": "Pour $x$, remplace la 1ʳᵉ colonne par les seconds membres $(4,7)$ et divise par le déterminant ; pour $y$, la 2ᵉ colonne."
      }
     ],
     "conclusion": "$(x,y)=(2\\,;1)$. Vérification : $2+2=4$ et $6+1=7$ ✓."
@@ -674,7 +712,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$\\det=1\\times4-2\\times2=0$"
+      "explain": "$\\det=1\\times4-2\\times2=0$",
+      "hint": "$ad-bc$ avec $a=1$, $b=2$, $c=2$, $d=4$."
      },
      {
       "prompt": "Conclusion :",
@@ -686,7 +725,8 @@
        ],
        "correct": 1
       },
-      "explain": "Un déterminant nul : pas d'inverse (les colonnes sont proportionnelles)."
+      "explain": "Un déterminant nul : pas d'inverse (les colonnes sont proportionnelles).",
+      "hint": "Une matrice est inversible si et seulement si son déterminant n'est pas nul."
      }
     ],
     "conclusion": "Non : $\\det=0$."
@@ -713,7 +753,8 @@
         "1"
        ]
       },
-      "explain": "$M^2=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$"
+      "explain": "$M^2=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$",
+      "hint": "Coefficient ligne $i$, colonne $j$ : ligne $i$ de $M$ multipliée par colonne $j$ de $M$."
      },
      {
       "prompt": "Continue jusqu'à $M^5$.",
@@ -746,7 +787,8 @@
        ],
        "correct": 0
       },
-      "explain": "$M^n=\\begin{pmatrix}F_{n+1}&F_n\\\\F_n&F_{n-1}\\end{pmatrix}$ (Fibonacci)."
+      "explain": "$M^n=\\begin{pmatrix}F_{n+1}&F_n\\\\F_n&F_{n-1}\\end{pmatrix}$ (Fibonacci).",
+      "hint": "Chaque nombre de la liste est la somme des deux précédents."
      }
     ],
     "conclusion": "$M^5=\\begin{pmatrix}8&5\\\\5&3\\end{pmatrix}$ : des termes consécutifs de la suite de Fibonacci."
@@ -769,7 +811,8 @@
        "kind": "number",
        "value": "225"
       },
-      "explain": "$45+84+96=225$"
+      "explain": "$45+84+96=225$",
+      "hint": "Calcule chacun des trois produits, puis additionne."
      },
      {
       "prompt": "Produits montants $3\\cdot5\\cdot7+1\\cdot6\\cdot8+2\\cdot4\\cdot9$.",
@@ -777,7 +820,8 @@
        "kind": "number",
        "value": "225"
       },
-      "explain": "$105+48+72=225$"
+      "explain": "$105+48+72=225$",
+      "hint": "Calcule chacun des trois produits, puis additionne."
      },
      {
       "prompt": "Déterminant ?",
@@ -785,7 +829,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$\\det=225-225=0$"
+      "explain": "$\\det=225-225=0$",
+      "hint": "Règle de Sarrus : produits descendants moins produits montants."
      },
      {
       "prompt": "La matrice est-elle inversible ?",
@@ -797,7 +842,8 @@
        ],
        "correct": 1
       },
-      "explain": "$\\det=0$ : non (les lignes vérifient $L_3-L_2=L_2-L_1$)."
+      "explain": "$\\det=0$ : non (les lignes vérifient $L_3-L_2=L_2-L_1$).",
+      "hint": "Une matrice est inversible si et seulement si son déterminant n'est pas nul."
      }
     ],
     "conclusion": "$\\det=0$ : la matrice n'est pas inversible."
@@ -813,7 +859,8 @@
        "kind": "number",
        "value": "6"
       },
-      "explain": "$2(x+y+z)=12$ donc $x+y+z=6$."
+      "explain": "$2(x+y+z)=12$ donc $x+y+z=6$.",
+      "hint": "Chaque inconnue apparaît deux fois dans la somme des trois équations."
      },
      {
       "prompt": "Déduis-en $x$, $y$ et $z$.",
@@ -830,7 +877,8 @@
         "3"
        ]
       },
-      "explain": "$z=6-3=3$, $x=6-5=1$, $y=6-4=2$."
+      "explain": "$z=6-3=3$, $x=6-5=1$, $y=6-4=2$.",
+      "hint": "Retranche chaque équation de $x+y+z$ : par exemple $z=(x+y+z)-(x+y)$."
      }
     ],
     "conclusion": "$(x,y,z)=(1\\,;2\\,;3)$. Vérification : $1+2=3$, $2+3=5$, $1+3=4$ ✓."
@@ -855,7 +903,8 @@
         "1"
        ]
       },
-      "explain": "$N^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$ et $N^3=0$."
+      "explain": "$N^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$ et $N^3=0$.",
+      "hint": "Première ligne de $N$ multipliée par chacune des colonnes de $N$."
      },
      {
       "prompt": "Comme $IN=NI$ et $N^3=0$, le binôme donne $A^n=$",
@@ -868,7 +917,8 @@
        ],
        "correct": 0
       },
-      "explain": "$A^n=\\sum\\binom nkN^k=I+nN+\\binom n2N^2$"
+      "explain": "$A^n=\\sum\\binom nkN^k=I+nN+\\binom n2N^2$",
+      "hint": "Binôme de Newton : les termes en $N^3$, $N^4$… sont nuls."
      },
      {
       "prompt": "Le coefficient en haut à droite de $A^n$ en fonction de $n$ :",
@@ -881,7 +931,8 @@
         10
        ]
       },
-      "explain": "C'est $\\binom n2=\\frac{n(n-1)}2$, d'où la matrice annoncée."
+      "explain": "C'est $\\binom n2=\\frac{n(n-1)}2$, d'où la matrice annoncée.",
+      "hint": "Seul le terme en $N^2$ donne un coefficient en haut à droite."
      }
     ],
     "conclusion": "$A^n=\\begin{pmatrix}1&n&\\frac{n(n-1)}2\\\\0&1&n\\\\0&0&1\\end{pmatrix}$ ; pour $n=3$ : $\\begin{pmatrix}1&3&3\\\\0&1&3\\\\0&0&1\\end{pmatrix}$."
@@ -897,7 +948,8 @@
        "kind": "number",
        "value": "8"
       },
-      "explain": "$\\det(2A)=8\\times1=8$"
+      "explain": "$\\det(2A)=8\\times1=8$",
+      "hint": "Calcule $2^3$, puis multiplie par $\\det A$."
      }
     ],
     "conclusion": "$\\det(2A)=8$."
@@ -913,7 +965,8 @@
        "kind": "number",
        "value": "24"
       },
-      "explain": "$\\det D=2\\times3\\times4=24$"
+      "explain": "$\\det D=2\\times3\\times4=24$",
+      "hint": "Multiplie les trois nombres de la diagonale."
      },
      {
       "prompt": "Coefficients diagonaux de $D^{-1}$.",
@@ -930,7 +983,8 @@
         "1/4"
        ]
       },
-      "explain": "$D^{-1}=\\begin{pmatrix}\\frac12&0&0\\\\0&\\frac13&0\\\\0&0&\\frac14\\end{pmatrix}$"
+      "explain": "$D^{-1}=\\begin{pmatrix}\\frac12&0&0\\\\0&\\frac13&0\\\\0&0&\\frac14\\end{pmatrix}$",
+      "hint": "L'inverse d'une matrice diagonale a pour diagonale les inverses des coefficients."
      }
     ],
     "conclusion": "$\\det D=24$ et $D^{-1}=\\operatorname{diag}\\left(\\frac12,\\frac13,\\frac14\\right)$."
@@ -952,7 +1006,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$\\Delta=(-7)^2-4\\times1\\times12=49-48=1$"
+      "explain": "$\\Delta=(-7)^2-4\\times1\\times12=49-48=1$",
+      "hint": "$\\Delta=b^2-4ac$ avec $a=1$, $b=-7$, $c=12$. Attention au carré de $-7$."
      },
      {
       "prompt": "Donne les deux racines.",
@@ -968,7 +1023,8 @@
        ],
        "unordered": true
       },
-      "explain": "$x=\\dfrac{7\\pm1}{2}$ : $3$ et $4$."
+      "explain": "$x=\\dfrac{7\\pm1}{2}$ : $3$ et $4$.",
+      "hint": "$x=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ : ici $-b=7$."
      }
     ],
     "conclusion": "Les solutions sont $3$ et $4$ (on vérifie : $3+4=7$ et $3\\times4=12$)."
@@ -1000,7 +1056,8 @@
        "kind": "number",
        "value": "7"
       },
-      "explain": "$x_1^2+x_2^2=S^2-2P=9-2=7$"
+      "explain": "$x_1^2+x_2^2=S^2-2P=9-2=7$",
+      "hint": "Remplace $x_1+x_2$ par $S$ et $x_1x_2$ par $P$, trouvés à l'étape précédente."
      }
     ],
     "conclusion": "$x_1^2+x_2^2=7$."
@@ -1025,7 +1082,8 @@
        "kind": "number",
        "value": "-1"
       },
-      "explain": "$P(2)=8+4a+2b-6=0$ donc $2a+b=-1$."
+      "explain": "$P(2)=8+4a+2b-6=0$ donc $2a+b=-1$.",
+      "hint": "Remplace $x$ par 2 dans $P(x)$, puis divise l'égalité obtenue par 2."
      },
      {
       "prompt": "Résous le système $\\begin{cases}a+b=5\\\\2a+b=-1\\end{cases}$.",
@@ -1065,7 +1123,8 @@
        ],
        "unordered": true
       },
-      "explain": "$\\Delta=25-16=9$ : $X=\\dfrac{5\\pm3}2$, soit $1$ et $4$."
+      "explain": "$\\Delta=25-16=9$ : $X=\\dfrac{5\\pm3}2$, soit $1$ et $4$.",
+      "hint": "Calcule $\\Delta$ pour $X^2-5X+4$ : $a=1$, $b=-5$, $c=4$."
      },
      {
       "prompt": "Reviens à $x$ : $x^2=1$ ou $x^2=4$. Donne les quatre solutions.",
@@ -1085,7 +1144,8 @@
        ],
        "unordered": true
       },
-      "explain": "$x^2=1\\iff x=\\pm1$ et $x^2=4\\iff x=\\pm2$."
+      "explain": "$x^2=1\\iff x=\\pm1$ et $x^2=4\\iff x=\\pm2$.",
+      "hint": "Chaque équation $x^2=k$ avec $k>0$ a deux solutions : $\\sqrt k$ et $-\\sqrt k$."
      }
     ],
     "conclusion": "$\\mathcal S=\\{-2\\,;-1\\,;1\\,;2\\}$."
@@ -1107,7 +1167,8 @@
        ],
        "correct": 0
       },
-      "explain": "Avec $a>0$, il faut qu'il n'ait aucune racine : $\\Delta<0$."
+      "explain": "Avec $a>0$, il faut qu'il n'ait aucune racine : $\\Delta<0$.",
+      "hint": "Un trinôme garde le signe de $a$ partout où il n'a pas de racine."
      },
      {
       "prompt": "Exprime $\\Delta$ en fonction de $m$.",
@@ -1121,7 +1182,8 @@
        ],
        "label": "$\\Delta=$"
       },
-      "explain": "$\\Delta=m^2-4$"
+      "explain": "$\\Delta=m^2-4$",
+      "hint": "$\\Delta=b^2-4ac$ avec $a=1$, $b=m$, $c=1$."
      },
      {
       "prompt": "$m^2-4<0\\iff \\alpha<m<\\beta$ : donne $\\alpha$ et $\\beta$.",
@@ -1136,7 +1198,8 @@
         "2"
        ]
       },
-      "explain": "$m^2<4\\iff -2<m<2$."
+      "explain": "$m^2<4\\iff -2<m<2$.",
+      "hint": "$m^2<4$ : $m$ est compris entre les deux racines carrées de 4."
      }
     ],
     "conclusion": "Le trinôme est strictement positif pour tout $x$ si et seulement si $-2<m<2$."
@@ -1158,7 +1221,8 @@
        "kind": "number",
        "value": "16"
       },
-      "explain": "$\\bar x=\\dfrac{80}{5}=16$"
+      "explain": "$\\bar x=\\dfrac{80}{5}=16$",
+      "hint": "Additionne les cinq valeurs, puis divise par 5."
      },
      {
       "prompt": "Calcule $\\sum(x_i-\\bar x)^2$.",
@@ -1166,7 +1230,8 @@
        "kind": "number",
        "value": "38"
       },
-      "explain": "$16+1+4+1+16=38$"
+      "explain": "$16+1+4+1+16=38$",
+      "hint": "Pour chaque valeur, calcule l'écart à la moyenne, élève-le au carré, puis additionne."
      },
      {
       "prompt": "Donne la variance.",
@@ -1174,7 +1239,8 @@
        "kind": "number",
        "value": "7.6"
       },
-      "explain": "$V=\\dfrac{38}5=7{,}6$"
+      "explain": "$V=\\dfrac{38}5=7{,}6$",
+      "hint": "Variance = somme des carrés des écarts ÷ nombre de valeurs."
      }
     ],
     "conclusion": "Moyenne $16$ et variance $7{,}6$."
@@ -1190,7 +1256,8 @@
        "kind": "number",
        "value": "62"
       },
-      "explain": "$10\\times2+14\\times3=20+42=62$"
+      "explain": "$10\\times2+14\\times3=20+42=62$",
+      "hint": "Multiplie chaque note par son coefficient, puis additionne."
      },
      {
       "prompt": "Divise par la somme des coefficients.",
@@ -1198,7 +1265,8 @@
        "kind": "number",
        "value": "12.4"
       },
-      "explain": "$\\dfrac{62}{5}=12{,}4$"
+      "explain": "$\\dfrac{62}{5}=12{,}4$",
+      "hint": "La somme des coefficients est $2+3$."
      }
     ],
     "conclusion": "La moyenne pondérée vaut $12{,}4$."
@@ -1214,7 +1282,8 @@
        "kind": "number",
        "value": "19"
       },
-      "explain": "$\\bar y=2\\times8+3=19$"
+      "explain": "$\\bar y=2\\times8+3=19$",
+      "hint": "Remplace $\\bar x$ par 8."
      },
      {
       "prompt": "Calcule $\\sigma_y=|a|\\sigma_x$.",
@@ -1222,7 +1291,8 @@
        "kind": "number",
        "value": "6"
       },
-      "explain": "$\\sigma_y=2\\times3=6$ (ajouter 3 ne change pas la dispersion)."
+      "explain": "$\\sigma_y=2\\times3=6$ (ajouter 3 ne change pas la dispersion).",
+      "hint": "Ajouter une constante ne change pas l'écart-type ; multiplier par $a$ le multiplie par $|a|$."
      }
     ],
     "conclusion": "$\\bar y=19$ et $\\sigma_y=6$."
@@ -1251,7 +1321,8 @@
         "9"
        ]
       },
-      "explain": "$3,4,5,7,9$"
+      "explain": "$3,4,5,7,9$",
+      "hint": "Cherche la plus petite valeur, puis la suivante, et ainsi de suite."
      },
      {
       "prompt": "Donne la médiane (la valeur du milieu).",
@@ -1259,7 +1330,8 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "5 valeurs : la 3ᵉ est la médiane, $5$."
+      "explain": "5 valeurs : la 3ᵉ est la médiane, $5$.",
+      "hint": "Avec 5 valeurs rangées, la médiane est la 3ᵉ."
      }
     ],
     "conclusion": "La médiane vaut $5$."
@@ -1275,7 +1347,8 @@
        "kind": "number",
        "value": "1.75"
       },
-      "explain": "$\\frac{3+0{,}5+0{,}5+3}{4}=1{,}75$"
+      "explain": "$\\frac{3+0{,}5+0{,}5+3}{4}=1{,}75$",
+      "hint": "Les écarts $x_i-\\bar x$ valent $-1{,}5$ ; $-0{,}5$ ; $0{,}5$ ; $1{,}5$. Calcule les $y_i-\\bar y$, multiplie deux à deux, additionne, divise par 4."
      },
      {
       "prompt": "Calcule $V(x)$ et $V(y)$.",
@@ -1290,7 +1363,8 @@
         "2.5"
        ]
       },
-      "explain": "$V(x)=\\frac{5}{4}=1{,}25$ et $V(y)=\\frac{4+1+1+4}4=2{,}5$"
+      "explain": "$V(x)=\\frac{5}{4}=1{,}25$ et $V(y)=\\frac{4+1+1+4}4=2{,}5$",
+      "hint": "Moyenne des carrés des écarts à la moyenne, pour $x$ puis pour $y$."
      },
      {
       "prompt": "Déduis-en $r=\\dfrac{\\operatorname{cov}}{\\sqrt{V(x)}\\sqrt{V(y)}}$ (3 décimales).",
@@ -1298,7 +1372,8 @@
        "kind": "number",
        "value": "1.75/sqrt(1.25*2.5)"
       },
-      "explain": "$r=\\dfrac{1{,}75}{\\sqrt{1{,}25}\\sqrt{2{,}5}}\\approx0{,}990$"
+      "explain": "$r=\\dfrac{1{,}75}{\\sqrt{1{,}25}\\sqrt{2{,}5}}\\approx0{,}990$",
+      "hint": "Calcule le produit $V(x)\\times V(y)$, prends sa racine, puis divise la covariance par ce nombre."
      },
      {
       "prompt": "Interprétation :",
@@ -1311,7 +1386,8 @@
        ],
        "correct": 0
       },
-      "explain": "$r$ est très proche de 1."
+      "explain": "$r$ est très proche de 1.",
+      "hint": "Plus $|r|$ est proche de 1, plus le nuage est proche d'une droite."
      }
     ],
     "conclusion": "$r\\approx0{,}99$ : les points sont presque alignés, l'ajustement affine est excellent."
@@ -1334,7 +1410,8 @@
        "kind": "number",
        "value": "43"
       },
-      "explain": "$u_{10}=3+40=43$"
+      "explain": "$u_{10}=3+40=43$",
+      "hint": "Remplace $u_0$ par 3 et $r$ par 4."
      },
      {
       "prompt": "Combien de termes de $u_0$ à $u_{10}$ ?",
@@ -1342,7 +1419,8 @@
        "kind": "number",
        "value": "11"
       },
-      "explain": "$11$ termes"
+      "explain": "$11$ termes",
+      "hint": "Les indices vont de 0 à 10 : compte aussi le terme d'indice 0."
      },
      {
       "prompt": "Calcule la somme.",
@@ -1350,7 +1428,8 @@
        "kind": "number",
        "value": "253"
       },
-      "explain": "$\\dfrac{11(3+43)}{2}=253$"
+      "explain": "$\\dfrac{11(3+43)}{2}=253$",
+      "hint": "Somme d'une suite arithmétique : nombre de termes × (premier + dernier) ÷ 2."
      }
     ],
     "conclusion": "$u_{10}=43$ et la somme vaut $253$."
@@ -1366,7 +1445,8 @@
        "kind": "number",
        "value": "6"
       },
-      "explain": "De $u_0$ à $u_5$ : $6$ termes."
+      "explain": "De $u_0$ à $u_5$ : $6$ termes.",
+      "hint": "Les indices vont de 0 à 5 : compte aussi le terme d'indice 0."
      },
      {
       "prompt": "Calcule $u_0\\dfrac{1-q^6}{1-q}$.",
@@ -1374,7 +1454,8 @@
        "kind": "number",
        "value": "728"
       },
-      "explain": "$2\\cdot\\dfrac{1-3^6}{1-3}=2\\cdot\\dfrac{-728}{-2}=728$"
+      "explain": "$2\\cdot\\dfrac{1-3^6}{1-3}=2\\cdot\\dfrac{-728}{-2}=728$",
+      "hint": "Calcule d'abord $3^6$, puis $\\frac{1-3^6}{1-3}$, et multiplie par 2."
      }
     ],
     "conclusion": "$u_0+\\dots+u_5=728$."
@@ -1397,7 +1478,8 @@
         "1"
        ]
       },
-      "explain": "$3^0=1\\ge1$ : la propriété est vraie au rang 0."
+      "explain": "$3^0=1\\ge1$ : la propriété est vraie au rang 0.",
+      "hint": "Remplace $n$ par 0 dans $3^n$ et dans $2n+1$."
      },
      {
       "prompt": "Hérédité : on suppose $3^n\\ge2n+1$. Alors $3^{n+1}=3\\times3^n\\ge\\ldots$",
@@ -1410,7 +1492,8 @@
        ],
        "correct": 0
       },
-      "explain": "$3^{n+1}\\ge3(2n+1)=6n+3$"
+      "explain": "$3^{n+1}\\ge3(2n+1)=6n+3$",
+      "hint": "Multiplie les deux membres de l'hypothèse $3^n\\ge2n+1$ par 3."
      },
      {
       "prompt": "Termine : pourquoi $6n+3\\ge2(n+1)+1$ ?",
@@ -1433,7 +1516,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$4^0-1=0$, divisible par 3."
+      "explain": "$4^0-1=0$, divisible par 3.",
+      "hint": "Tout nombre non nul à la puissance 0 vaut 1."
      },
      {
       "prompt": "Hérédité : $4^{n+1}-1=4(4^n-1)+k$. Que vaut $k$ ?",
@@ -1441,7 +1525,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$4^{n+1}-1=4\\cdot4^n-4+3=4(4^n-1)+3$"
+      "explain": "$4^{n+1}-1=4\\cdot4^n-4+3=4(4^n-1)+3$",
+      "hint": "$4^{n+1}=4\\times4^n$ : écris $4\\times4^n-1=4\\times4^n-4+\\ldots$"
      },
      {
       "prompt": "Conclus.",
@@ -1464,7 +1549,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$3\\ell=\\ell+2$ donc $\\ell=1$."
+      "explain": "$3\\ell=\\ell+2$ donc $\\ell=1$.",
+      "hint": "Multiplie par 3 les deux membres de $\\ell=\\frac{\\ell+2}3$, puis isole $\\ell$."
      },
      {
       "prompt": "On pose $v_n=u_n-1$. Alors $v_{n+1}=q\\,v_n$ : donne $q$ et $v_0$.",
@@ -1479,7 +1565,8 @@
         "3"
        ]
       },
-      "explain": "$v_{n+1}=\\dfrac{u_n+2}3-1=\\dfrac{u_n-1}3=\\dfrac{v_n}3$ et $v_0=3$."
+      "explain": "$v_{n+1}=\\dfrac{u_n+2}3-1=\\dfrac{u_n-1}3=\\dfrac{v_n}3$ et $v_0=3$.",
+      "hint": "Calcule $v_{n+1}=u_{n+1}-1$ en remplaçant $u_{n+1}$ par $\\frac{u_n+2}3$ ; et $v_0=u_0-1$."
      },
      {
       "prompt": "Exprime $u_n$ en fonction de $n$.",
@@ -1493,7 +1580,8 @@
        ],
        "label": "$u_n=$"
       },
-      "explain": "$v_n=3\\left(\\frac13\\right)^n$ donc $u_n=1+3^{1-n}$."
+      "explain": "$v_n=3\\left(\\frac13\\right)^n$ donc $u_n=1+3^{1-n}$.",
+      "hint": "$v_n=v_0\\,q^n$ pour une suite géométrique, puis $u_n=v_n+1$."
      },
      {
       "prompt": "Limite de $u_n$ ?",
@@ -1501,7 +1589,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$\\left(\\frac13\\right)^n\\to0$ car $0<\\frac13<1$ : $u_n\\to1$."
+      "explain": "$\\left(\\frac13\\right)^n\\to0$ car $0<\\frac13<1$ : $u_n\\to1$.",
+      "hint": "$q^n$ tend vers 0 quand $-1<q<1$."
      }
     ],
     "conclusion": "$u_n=1+3^{1-n}$ et $\\lim u_n=1$."
@@ -1523,7 +1612,8 @@
        "kind": "number",
        "value": "6"
       },
-      "explain": "$\\binom42=6$"
+      "explain": "$\\binom42=6$",
+      "hint": "$\\binom nk=\\dfrac{n!}{k!\\,(n-k)!}$ : ici $\\dfrac{4\\times3}{2\\times1}$."
      },
      {
       "prompt": "Calcule $\\binom42\\left(\\frac12\\right)^4$.",
@@ -1531,7 +1621,8 @@
        "kind": "number",
        "value": "3/8"
       },
-      "explain": "$\\dfrac{6}{16}=\\dfrac38$"
+      "explain": "$\\dfrac{6}{16}=\\dfrac38$",
+      "hint": "$\\left(\\frac12\\right)^4=\\frac1{16}$ ; multiplie par $\\binom42$ et simplifie."
      }
     ],
     "conclusion": "La probabilité vaut $\\frac38$."
@@ -1547,7 +1638,8 @@
        "kind": "number",
        "value": "0.4"
       },
-      "explain": "$E(X)=-0{,}2+0+0{,}6=0{,}4$"
+      "explain": "$E(X)=-0{,}2+0+0{,}6=0{,}4$",
+      "hint": "$E(X)=\\sum x_i\\,p_i$ : multiplie chaque valeur par sa probabilité, puis additionne."
      },
      {
       "prompt": "Calcule $E(X^2)$.",
@@ -1555,7 +1647,8 @@
        "kind": "number",
        "value": "1.4"
       },
-      "explain": "$E(X^2)=1\\times0{,}2+0+4\\times0{,}3=1{,}4$"
+      "explain": "$E(X^2)=1\\times0{,}2+0+4\\times0{,}3=1{,}4$",
+      "hint": "Même calcul que $E(X)$, avec les carrés des valeurs : $(-1)^2$, $0^2$, $2^2$."
      },
      {
       "prompt": "Déduis-en $V(X)=E(X^2)-E(X)^2$.",
@@ -1563,7 +1656,8 @@
        "kind": "number",
        "value": "1.24"
       },
-      "explain": "$V(X)=1{,}4-0{,}16=1{,}24$"
+      "explain": "$V(X)=1{,}4-0{,}16=1{,}24$",
+      "hint": "Élève $E(X)$ au carré avant de le retrancher."
      }
     ],
     "conclusion": "$E(X)=0{,}4$ et $V(X)=1{,}24$."
@@ -1579,7 +1673,8 @@
        "kind": "number",
        "value": "2.2"
       },
-      "explain": "$3\\times0{,}4+1=2{,}2$"
+      "explain": "$3\\times0{,}4+1=2{,}2$",
+      "hint": "Remplace $E(X)$ par la valeur trouvée à l'exercice précédent."
      },
      {
       "prompt": "$V(3X+1)=9V(X)$.",
@@ -1587,7 +1682,8 @@
        "kind": "number",
        "value": "11.16"
       },
-      "explain": "$9\\times1{,}24=11{,}16$"
+      "explain": "$9\\times1{,}24=11{,}16$",
+      "hint": "Remplace $V(X)$ par la valeur trouvée à l'exercice précédent ; la constante $+1$ ne compte pas."
      }
     ],
     "conclusion": "$E=2{,}2$ et $V=11{,}16$."
@@ -1603,7 +1699,8 @@
        "kind": "number",
        "value": "10"
       },
-      "explain": "$20\\times0{,}5=10$"
+      "explain": "$20\\times0{,}5=10$",
+      "hint": "$n$ est le nombre d'épreuves, $p$ la probabilité de succès."
      }
     ],
     "conclusion": "En moyenne, 10 succès."
@@ -1619,7 +1716,8 @@
        "kind": "number",
        "value": "0.32768"
       },
-      "explain": "$0{,}8^5=0{,}32768$"
+      "explain": "$0{,}8^5=0{,}32768$",
+      "hint": "L'échec a pour probabilité $1-0{,}2$ ; les 5 tirages sont indépendants."
      },
      {
       "prompt": "Passe à l'événement contraire.",
@@ -1627,7 +1725,8 @@
        "kind": "number",
        "value": "0.67232"
       },
-      "explain": "$1-0{,}32768=0{,}67232$"
+      "explain": "$1-0{,}32768=0{,}67232$",
+      "hint": "« Au moins un succès » est le contraire de « aucun succès » : $P=1-P(\\text{aucun})$."
      }
     ],
     "conclusion": "$P(\\text{au moins un succès})=1-0{,}8^5=0{,}67232$."
@@ -1657,7 +1756,8 @@
         "1"
        ]
       },
-      "explain": "$u'=2$ et $v'=1$"
+      "explain": "$u'=2$ et $v'=1$",
+      "hint": "Dérive chaque fonction affine : $(ax+b)'=a$."
      },
      {
       "prompt": "Calcule le numérateur $u'v-uv'$ et simplifie.",
@@ -1671,7 +1771,8 @@
        ],
        "label": "$u'v-uv'=$"
       },
-      "explain": "$2(x-3)-(2x+1)=-7$"
+      "explain": "$2(x-3)-(2x+1)=-7$",
+      "hint": "Remplace $u'$, $v$, $u$ et $v'$, développe, puis regroupe : les termes en $x$ s'annulent."
      },
      {
       "prompt": "Donne $f'(x)$.",
@@ -1708,7 +1809,8 @@
        ],
        "label": "$u'=$"
       },
-      "explain": "$u'=2x$"
+      "explain": "$u'=2x$",
+      "hint": "Dérive $x^2$, puis la constante 1."
      },
      {
       "prompt": "$(\\sqrt u)'=\\dfrac{u'}{2\\sqrt u}$ : donne $f'(x)$ simplifiée.",
@@ -1746,7 +1848,8 @@
         "-1/4"
        ]
       },
-      "explain": "$f(2)=\\frac12$ et $f'(2)=-\\frac14$"
+      "explain": "$f(2)=\\frac12$ et $f'(2)=-\\frac14$",
+      "hint": "Remplace $x$ par 2 dans $\\frac1x$, puis dans $-\\frac1{x^2}$."
      },
      {
       "prompt": "Donne l'équation $y=f'(2)(x-2)+f(2)$ en fonction de $x$.",
@@ -1760,7 +1863,8 @@
        ],
        "label": "$y=$"
       },
-      "explain": "$y=-\\frac14(x-2)+\\frac12=-\\frac x4+1$"
+      "explain": "$y=-\\frac14(x-2)+\\frac12=-\\frac x4+1$",
+      "hint": "Développe $f'(2)(x-2)$, puis ajoute $f(2)$."
      }
     ],
     "conclusion": "La tangente est $y=-\\dfrac x4+1$."
@@ -1782,7 +1886,8 @@
        ],
        "label": "$f'(x)=$"
       },
-      "explain": "$f'(x)=2x-4$"
+      "explain": "$f'(x)=2x-4$",
+      "hint": "$(x^n)'=nx^{n-1}$ et la dérivée d'une constante est nulle."
      },
      {
       "prompt": "Où $f'$ s'annule-t-elle ?",
@@ -1790,7 +1895,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$2x-4=0\\iff x=2$ ; $f'<0$ avant, $f'>0$ après."
+      "explain": "$2x-4=0\\iff x=2$ ; $f'<0$ avant, $f'>0$ après.",
+      "hint": "Résous l'équation $f'(x)=0$."
      },
      {
       "prompt": "Valeur du minimum $f(2)$ ?",
@@ -1798,7 +1904,8 @@
        "kind": "number",
        "value": "-1"
       },
-      "explain": "$f(2)=4-8+3=-1$"
+      "explain": "$f(2)=4-8+3=-1$",
+      "hint": "Remplace $x$ par la valeur trouvée dans $x^2-4x+3$."
      }
     ],
     "conclusion": "$f$ décroît puis croît : son minimum est $f(2)=-1$."
@@ -1820,7 +1927,8 @@
        ],
        "label": "$V(x)=$"
       },
-      "explain": "La base est un carré de côté $12-2x$ et la hauteur vaut $x$ : $V(x)=x(12-2x)^2$."
+      "explain": "La base est un carré de côté $12-2x$ et la hauteur vaut $x$ : $V(x)=x(12-2x)^2$.",
+      "hint": "Volume = aire de la base × hauteur. Une fois les coins pliés, que reste-t-il du côté de 12 cm ?"
      },
      {
       "prompt": "Développe et dérive : $V'(x)=\\;?$",
@@ -1834,7 +1942,8 @@
        ],
        "label": "$V'(x)=$"
       },
-      "explain": "$V(x)=4x^3-48x^2+144x$ donc $V'(x)=12x^2-96x+144=12(x-2)(x-6)$"
+      "explain": "$V(x)=4x^3-48x^2+144x$ donc $V'(x)=12x^2-96x+144=12(x-2)(x-6)$",
+      "hint": "Développe $(12-2x)^2$, multiplie par $x$, puis dérive terme à terme."
      },
      {
       "prompt": "Racines de $V'$ ?",
@@ -1850,7 +1959,8 @@
        ],
        "unordered": true
       },
-      "explain": "$x=2$ et $x=6$ (hors de $]0,6[$)."
+      "explain": "$x=2$ et $x=6$ (hors de $]0,6[$).",
+      "hint": "Factorise par 12 : il reste un trinôme du second degré à résoudre."
      },
      {
       "prompt": "Donne le $x$ optimal et le volume maximal (cm³).",
@@ -1865,7 +1975,8 @@
         "128"
        ]
       },
-      "explain": "$V$ croît puis décroît en 2 : $V(2)=2\\times8^2=128$."
+      "explain": "$V$ croît puis décroît en 2 : $V(2)=2\\times8^2=128$.",
+      "hint": "Garde la racine qui est dans $]0,6[$, puis calcule $V$ en cette valeur."
      }
     ],
     "conclusion": "Volume maximal pour $x=2$ cm : $V(2)=128\\ \\text{cm}^3$."
@@ -1893,7 +2004,8 @@
        ],
        "correct": 0
       },
-      "explain": "$y=Ce^{3x}$, $C\\in\\mathbb R$"
+      "explain": "$y=Ce^{3x}$, $C\\in\\mathbb R$",
+      "hint": "Les solutions de $y'=ay$ sont les fonctions $Ce^{ax}$."
      },
      {
       "prompt": "$y(1)=Ce^3=e^3$ : donne $C$.",
@@ -1901,7 +2013,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$C=1$"
+      "explain": "$C=1$",
+      "hint": "Divise les deux membres par $e^3$."
      },
      {
       "prompt": "Donne la solution.",
@@ -1915,7 +2028,8 @@
        ],
        "label": "$y(x)=$"
       },
-      "explain": "$y=e^{3x}$"
+      "explain": "$y=e^{3x}$",
+      "hint": "Remplace $C$ par sa valeur dans $Ce^{3x}$."
      }
     ],
     "conclusion": "$y=e^{3x}$."
@@ -1931,7 +2045,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$2k=6$ donc $k=3$."
+      "explain": "$2k=6$ donc $k=3$.",
+      "hint": "Si $y=k$ est constante, $y'=0$ : résous $2k=6$."
      },
      {
       "prompt": "Solutions générales :",
@@ -1944,7 +2059,8 @@
        ],
        "correct": 0
       },
-      "explain": "$y=Ce^{-2x}+3$"
+      "explain": "$y=Ce^{-2x}+3$",
+      "hint": "Solutions de $y'=-2y$, plus la solution constante."
      },
      {
       "prompt": "$y(0)=0$ : donne $C$.",
@@ -1952,7 +2068,8 @@
        "kind": "number",
        "value": "-3"
       },
-      "explain": "$C+3=0$ donc $C=-3$."
+      "explain": "$C+3=0$ donc $C=-3$.",
+      "hint": "Remplace $x$ par 0 : $e^0=1$."
      },
      {
       "prompt": "Donne la solution.",
@@ -1966,7 +2083,8 @@
        ],
        "label": "$y(x)=$"
       },
-      "explain": "$y=3-3e^{-2x}$"
+      "explain": "$y=3-3e^{-2x}$",
+      "hint": "Remplace $C$ par sa valeur dans $Ce^{-2x}+3$."
      }
     ],
     "conclusion": "$y=3-3e^{-2x}$."
@@ -1987,7 +2105,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\omega=3$ : $y=A\\cos3x+B\\sin3x$"
+      "explain": "$\\omega=3$ : $y=A\\cos3x+B\\sin3x$",
+      "hint": "Les solutions de $y''+\\omega^2y=0$ sont $A\\cos\\omega x+B\\sin\\omega x$."
      },
      {
       "prompt": "Avec $y(0)=A$ et $y'(0)=3B$, donne $A$ et $B$.",
@@ -2002,7 +2121,8 @@
         "1"
        ]
       },
-      "explain": "$A=0$ et $3B=3$ donc $B=1$."
+      "explain": "$A=0$ et $3B=3$ donc $B=1$.",
+      "hint": "Écris $y(0)=A$ et $y'(0)=3B$, puis utilise les conditions données."
      },
      {
       "prompt": "Donne la solution.",
@@ -2016,7 +2136,8 @@
        ],
        "label": "$y(x)=$"
       },
-      "explain": "$y=\\sin3x$"
+      "explain": "$y=\\sin3x$",
+      "hint": "Remplace $A$ et $B$ dans $A\\cos3x+B\\sin3x$."
      }
     ],
     "conclusion": "$y=\\sin3x$."
@@ -2038,7 +2159,8 @@
        ],
        "label": "$y'=$"
       },
-      "explain": "$y'=-5e^{-x}$"
+      "explain": "$y'=-5e^{-x}$",
+      "hint": "$(e^{ax})'=ae^{ax}$, ici avec $a=-1$."
      },
      {
       "prompt": "Calcule $y'+y$.",
@@ -2052,7 +2174,8 @@
        ],
        "label": "$y'+y=$"
       },
-      "explain": "$y'+y=-5e^{-x}+5e^{-x}=0$ ✓"
+      "explain": "$y'+y=-5e^{-x}+5e^{-x}=0$ ✓",
+      "hint": "Additionne $y'$ et $y=5e^{-x}$."
      }
     ],
     "conclusion": "$y'+y=0$ : $y=5e^{-x}$ est bien solution."
@@ -2068,7 +2191,8 @@
        "kind": "number",
        "value": "70"
       },
-      "explain": "$20+C=90$ donc $C=70$ : $T(t)=20+70e^{-kt}$."
+      "explain": "$20+C=90$ donc $C=70$ : $T(t)=20+70e^{-kt}$.",
+      "hint": "En $t=0$, $e^0=1$ : résous $20+C=90$."
      },
      {
       "prompt": "$T(10)=50$ : calcule $e^{-10k}$.",
@@ -2076,7 +2200,8 @@
        "kind": "number",
        "value": "3/7"
       },
-      "explain": "$70e^{-10k}=30$ donc $e^{-10k}=\\frac37$."
+      "explain": "$70e^{-10k}=30$ donc $e^{-10k}=\\frac37$.",
+      "hint": "Écris $20+70e^{-10k}=50$, puis isole $e^{-10k}$."
      },
      {
       "prompt": "Déduis-en $k$ (exact ou 4 décimales).",
@@ -2085,7 +2210,8 @@
        "value": "ln(7/3)/10"
       },
       "explain": "$-10k=\\ln\\frac37$ donc $k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$.",
-      "exact": false
+      "exact": false,
+      "hint": "Prends le logarithme des deux membres, puis divise par $-10$ ; $-\\ln\\frac37=\\ln\\frac73$."
      }
     ],
     "conclusion": "$k=\\dfrac{\\ln(7/3)}{10}\\approx0{,}0847$ par minute."
@@ -2114,7 +2240,8 @@
        ],
        "label": "$(\\ln x)''=$"
       },
-      "explain": "$(\\ln x)'=\\frac1x$ et $(\\ln x)''=-\\frac1{x^2}$"
+      "explain": "$(\\ln x)'=\\frac1x$ et $(\\ln x)''=-\\frac1{x^2}$",
+      "hint": "$(\\ln x)'=\\frac1x=x^{-1}$ ; dérive encore une fois."
      },
      {
       "prompt": "Signe de $-\\frac1{x^2}$ sur $]0,+\\infty[$ :",
@@ -2127,7 +2254,8 @@
        ],
        "correct": 0
       },
-      "explain": "$-\\frac1{x^2}<0$ : $\\ln$ est concave."
+      "explain": "$-\\frac1{x^2}<0$ : $\\ln$ est concave.",
+      "hint": "Un carré est toujours positif ; regarde le signe moins devant."
      }
     ],
     "conclusion": "$(\\ln x)''<0$ : $\\ln$ est concave sur $]0,+\\infty[$."
@@ -2149,7 +2277,8 @@
        ],
        "label": "$f(x)-x=$"
       },
-      "explain": "$f(x)=x+\\frac1x$ donc $f(x)-x=\\frac1x$"
+      "explain": "$f(x)=x+\\frac1x$ donc $f(x)-x=\\frac1x$",
+      "hint": "Coupe la fraction en deux : $\\frac{x^2}x+\\frac1x$."
      },
      {
       "prompt": "Limite de $\\frac1x$ en $\\pm\\infty$ ?",
@@ -2157,7 +2286,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$\\frac1x\\to0$"
+      "explain": "$\\frac1x\\to0$",
+      "hint": "1 divisé par un nombre de plus en plus grand en valeur absolue…"
      }
     ],
     "conclusion": "La droite $y=x$ est asymptote oblique."
@@ -2179,7 +2309,8 @@
        ],
        "label": "$(e^x)''=$"
       },
-      "explain": "$(e^x)''=e^x>0$ : $\\exp$ est convexe."
+      "explain": "$(e^x)''=e^x>0$ : $\\exp$ est convexe.",
+      "hint": "La dérivée seconde est la dérivée de la dérivée."
      },
      {
       "prompt": "Tangente à $e^x$ en 0 : $y=\\;?$",
@@ -2193,7 +2324,8 @@
        ],
        "label": "$y=$"
       },
-      "explain": "$y=e^0(x-0)+e^0=1+x$"
+      "explain": "$y=e^0(x-0)+e^0=1+x$",
+      "hint": "$y=f'(0)(x-0)+f(0)$ avec $f(0)=f'(0)=e^0$."
      },
      {
       "prompt": "Conclus.",
@@ -2222,7 +2354,8 @@
        ],
        "label": "$f'(x)=$"
       },
-      "explain": "$f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}$"
+      "explain": "$f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}$",
+      "hint": "$(uv)'=u'v+uv'$ avec $u=x^2$ et $v=e^{-x}$, dont la dérivée est $-e^{-x}$."
      },
      {
       "prompt": "Où $f'$ s'annule-t-elle ?",
@@ -2238,7 +2371,8 @@
        ],
        "unordered": true
       },
-      "explain": "$x=0$ et $x=2$ ; $f'<0$ sur $]-\\infty,0[$, $>0$ sur $]0,2[$, $<0$ ensuite."
+      "explain": "$x=0$ et $x=2$ ; $f'<0$ sur $]-\\infty,0[$, $>0$ sur $]0,2[$, $<0$ ensuite.",
+      "hint": "Factorise par $x\\,e^{-x}$ ; $e^{-x}$ ne s'annule jamais."
      },
      {
       "prompt": "Calcule $f(2)$ (exact ou approché).",
@@ -2247,7 +2381,8 @@
        "value": "4/e^2"
       },
       "explain": "$f(2)=\\frac4{e^2}\\approx0{,}541$",
-      "exact": false
+      "exact": false,
+      "hint": "Remplace $x$ par 2 dans $x^2e^{-x}$ ; $e^{-2}=\\frac1{e^2}$."
      },
      {
       "prompt": "Limite en $+\\infty$ ?",
@@ -2255,7 +2390,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "Croissances comparées : $\\frac{x^2}{e^x}\\to0$."
+      "explain": "Croissances comparées : $\\frac{x^2}{e^x}\\to0$.",
+      "hint": "$x^2e^{-x}=\\frac{x^2}{e^x}$ : croissances comparées, l'exponentielle l'emporte."
      }
     ],
     "conclusion": "$f$ décroît sur $]-\\infty,0]$, croît sur $[0,2]$, décroît sur $[2,+\\infty[$ ; $f(0)=0$, $f(2)=\\frac4{e^2}$, $\\lim_{+\\infty}f=0$."
@@ -2276,7 +2412,8 @@
        ],
        "correct": 0
       },
-      "explain": "Concavité : $\\ln\\frac{a+b}2\\ge\\frac12\\ln a+\\frac12\\ln b$."
+      "explain": "Concavité : $\\ln\\frac{a+b}2\\ge\\frac12\\ln a+\\frac12\\ln b$.",
+      "hint": "Pour une fonction concave, la courbe est au-dessus de ses cordes : compare $\\ln$ du milieu et la moyenne des $\\ln$."
      },
      {
       "prompt": "$\\dfrac{\\ln a+\\ln b}2=$",
@@ -2289,7 +2426,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\frac12\\ln(ab)=\\ln\\sqrt{ab}$"
+      "explain": "$\\frac12\\ln(ab)=\\ln\\sqrt{ab}$",
+      "hint": "$\\ln a+\\ln b=\\ln(ab)$ et $\\frac12\\ln X=\\ln\\sqrt X$."
      },
      {
       "prompt": "Conclus.",
@@ -2326,7 +2464,8 @@
        "label": "$F(x)=$",
        "upToConstant": true
       },
-      "explain": "$F(x)=x^3-x^2$"
+      "explain": "$F(x)=x^3-x^2$",
+      "hint": "Une primitive de $x^n$ est $\\frac{x^{n+1}}{n+1}$ : applique-la à chaque terme."
      },
      {
       "prompt": "Calcule $F(2)-F(0)$.",
@@ -2334,7 +2473,8 @@
        "kind": "number",
        "value": "4"
       },
-      "explain": "$(8-4)-0=4$"
+      "explain": "$(8-4)-0=4$",
+      "hint": "Remplace $x$ par 2, puis par 0, dans la primitive."
      }
     ],
     "conclusion": "$\\int_0^2(3x^2-2x)\\,dx=4$."
@@ -2357,7 +2497,8 @@
        "label": "$F(x)=$",
        "upToConstant": true
       },
-      "explain": "$F(x)=-\\cos x$"
+      "explain": "$F(x)=-\\cos x$",
+      "hint": "Quelle fonction a pour dérivée $\\sin x$ ? Rappel : $(\\cos x)'=-\\sin x$."
      },
      {
       "prompt": "Calcule $F(\\pi)-F(0)$.",
@@ -2365,7 +2506,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$[-\\cos x]_0^\\pi=1+1=2$"
+      "explain": "$[-\\cos x]_0^\\pi=1+1=2$",
+      "hint": "$\\cos\\pi=-1$ et $\\cos0=1$ ; attention au signe moins devant."
      }
     ],
     "conclusion": "$\\int_0^\\pi\\sin x\\,dx=2$."
@@ -2386,7 +2528,8 @@
        ],
        "correct": 0
       },
-      "explain": "$u=\\ln x$, $u'=\\frac1x$, $v'=1$, $v=x$."
+      "explain": "$u=\\ln x$, $u'=\\frac1x$, $v'=1$, $v=x$.",
+      "hint": "On dérive ce qui devient plus simple une fois dérivé : $(\\ln x)'=\\frac1x$."
      },
      {
       "prompt": "En déduire une primitive de $\\ln x$.",
@@ -2401,7 +2544,8 @@
        "label": "$F(x)=$",
        "upToConstant": true
       },
-      "explain": "$\\int\\ln x=x\\ln x-\\int x\\cdot\\frac1x=x\\ln x-x$"
+      "explain": "$\\int\\ln x=x\\ln x-\\int x\\cdot\\frac1x=x\\ln x-x$",
+      "hint": "$\\int uv'=uv-\\int u'v$ : ici $u'v=\\frac1x\\times x$."
      },
      {
       "prompt": "Calcule $F(e)-F(1)$.",
@@ -2409,7 +2553,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$(e-e)-(0-1)=1$"
+      "explain": "$(e-e)-(0-1)=1$",
+      "hint": "$\\ln e=1$ et $\\ln1=0$."
      }
     ],
     "conclusion": "$\\int_1^e\\ln x\\,dx=1$."
@@ -2425,7 +2570,8 @@
        "kind": "number",
        "value": "9"
       },
-      "explain": "$\\left[\\frac{x^3}3\\right]_0^3=9$"
+      "explain": "$\\left[\\frac{x^3}3\\right]_0^3=9$",
+      "hint": "Une primitive de $x^2$ est $\\frac{x^3}3$."
      },
      {
       "prompt": "Divise par la longueur de l'intervalle.",
@@ -2433,7 +2579,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$\\frac13\\times9=3$"
+      "explain": "$\\frac13\\times9=3$",
+      "hint": "L'intervalle $[0,3]$ a pour longueur 3."
      }
     ],
     "conclusion": "La valeur moyenne vaut $3$."
@@ -2457,7 +2604,8 @@
        ],
        "unordered": true
       },
-      "explain": "$x(x-2)=0$ : $x=0$ ou $x=2$."
+      "explain": "$x(x-2)=0$ : $x=0$ ou $x=2$.",
+      "hint": "Passe tout du même côté et factorise par $x$."
      },
      {
       "prompt": "Sur $[0,2]$, quelle courbe est au-dessus ?",
@@ -2469,7 +2617,8 @@
        ],
        "correct": 0
       },
-      "explain": "Par exemple en $x=1$ : $2>1$."
+      "explain": "Par exemple en $x=1$ : $2>1$.",
+      "hint": "Compare $2x$ et $x^2$ pour une valeur de $x$ entre 0 et 2, par exemple $x=1$."
      },
      {
       "prompt": "Calcule $\\int_0^2(2x-x^2)\\,dx$.",
@@ -2477,7 +2626,8 @@
        "kind": "number",
        "value": "4/3"
       },
-      "explain": "$\\left[x^2-\\frac{x^3}3\\right]_0^2=4-\\frac83=\\frac43$"
+      "explain": "$\\left[x^2-\\frac{x^3}3\\right]_0^2=4-\\frac83=\\frac43$",
+      "hint": "Une primitive de $2x-x^2$ est $x^2-\\frac{x^3}3$."
      }
     ],
     "conclusion": "L'aire vaut $\\frac43$ unité d'aire."
@@ -2504,7 +2654,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\dfrac{(x+1)-x}{\\sqrt{x+1}+\\sqrt x}=\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$"
+      "explain": "$\\dfrac{(x+1)-x}{\\sqrt{x+1}+\\sqrt x}=\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$",
+      "hint": "Multiplie et divise par $\\sqrt{x+1}+\\sqrt x$ : au numérateur, $(a-b)(a+b)=a^2-b^2$."
      },
      {
       "prompt": "Le dénominateur tend vers $+\\infty$ : limite ?",
@@ -2512,7 +2663,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}\\to0$"
+      "explain": "$\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}\\to0$",
+      "hint": "1 divisé par un nombre de plus en plus grand…"
      }
     ],
     "conclusion": "$\\lim_{x\\to+\\infty}\\left(\\sqrt{x+1}-\\sqrt x\\right)=0$."
@@ -2543,7 +2695,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$Q(1)=1+1+1=3$"
+      "explain": "$Q(1)=1+1+1=3$",
+      "hint": "$Q$ est un polynôme, donc continu : remplace $x$ par 1."
      }
     ],
     "conclusion": "$\\lim_{x\\to1}\\dfrac{x^3-1}{x-1}=3$."
@@ -2564,7 +2717,8 @@
        ],
        "correct": 0
       },
-      "explain": "On ajoute $2x$ puis on divise par $x>0$."
+      "explain": "On ajoute $2x$ puis on divise par $x>0$.",
+      "hint": "Ajoute $2x$ aux trois membres de $-1\\le\\sin x\\le1$, puis divise par $x$, qui est positif."
      },
      {
       "prompt": "Les deux bornes $2\\mp\\frac1x$ tendent vers… ?",
@@ -2572,7 +2726,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$2-\\frac1x\\to2$ et $2+\\frac1x\\to2$"
+      "explain": "$2-\\frac1x\\to2$ et $2+\\frac1x\\to2$",
+      "hint": "$\\frac1x$ tend vers 0 ; puis applique le théorème des gendarmes."
      }
     ],
     "conclusion": "Par le théorème des gendarmes, la limite vaut $2$."
@@ -2588,7 +2743,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$\\dfrac{2x+1}{x-3}\\to\\dfrac21=2$ : asymptote horizontale $y=2$."
+      "explain": "$\\dfrac{2x+1}{x-3}\\to\\dfrac21=2$ : asymptote horizontale $y=2$.",
+      "hint": "En $\\pm\\infty$, garde les termes de plus haut degré : $\\frac{2x}{x}$."
      },
      {
       "prompt": "Valeur interdite (asymptote verticale) ?",
@@ -2596,7 +2752,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$x-3=0\\iff x=3$, et le numérateur vaut $7\\ne0$ : asymptote verticale $x=3$."
+      "explain": "$x-3=0\\iff x=3$, et le numérateur vaut $7\\ne0$ : asymptote verticale $x=3$.",
+      "hint": "Cherche la valeur de $x$ qui annule le dénominateur."
      }
     ],
     "conclusion": "Asymptote horizontale $y=2$ et asymptote verticale $x=3$."
@@ -2623,7 +2780,8 @@
         "3"
        ]
       },
-      "explain": "$f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$"
+      "explain": "$f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$",
+      "hint": "Remplace $x$ dans $x^3-3x+1$ ; par exemple $(-2)^3=-8$."
      },
      {
       "prompt": "Combien de changements de signe vois-tu ?",
@@ -2631,7 +2789,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "Sur $]-2,0[$, $]0,1[$ et $]1,2[$ : le TVI donne une solution dans chacun."
+      "explain": "Sur $]-2,0[$, $]0,1[$ et $]1,2[$ : le TVI donne une solution dans chacun.",
+      "hint": "Parcours les valeurs dans l'ordre et compte les passages du négatif au positif ou l'inverse."
      },
      {
       "prompt": "Pourquoi n'y en a-t-il pas d'autre ?",
@@ -2675,7 +2834,8 @@
        ],
        "correct": 0
       },
-      "explain": "$e^x>5=e^{\\ln5}\\iff x>\\ln5$"
+      "explain": "$e^x>5=e^{\\ln5}\\iff x>\\ln5$",
+      "hint": "$5=e^{\\ln5}$ : compare les exposants."
      }
     ],
     "conclusion": "$\\mathcal S=\\,]\\ln5,+\\infty[$."
@@ -2697,7 +2857,8 @@
        ],
        "label": "$u'=$"
       },
-      "explain": "$u'=2x$"
+      "explain": "$u'=2x$",
+      "hint": "Dérive $x^2$, puis la constante 1."
      },
      {
       "prompt": "$(\\ln u)'=\\dfrac{u'}{u}$ : donne $f'(x)$.",
@@ -2711,7 +2872,8 @@
        ],
        "label": "$f'(x)=$"
       },
-      "explain": "$f'(x)=\\dfrac{2x}{x^2+1}$"
+      "explain": "$f'(x)=\\dfrac{2x}{x^2+1}$",
+      "hint": "Remplace $u'$ et $u$ dans $\\frac{u'}u$."
      }
     ],
     "conclusion": "$f'(x)=\\dfrac{2x}{x^2+1}$."
@@ -2732,7 +2894,8 @@
        ],
        "correct": 0
       },
-      "explain": "$xe^{-x}=\\dfrac x{e^x}=\\dfrac1{e^x/x}$"
+      "explain": "$xe^{-x}=\\dfrac x{e^x}=\\dfrac1{e^x/x}$",
+      "hint": "$e^{-x}=\\frac1{e^x}$, puis divise numérateur et dénominateur par $x$."
      },
      {
       "prompt": "Comme $\\dfrac{e^x}{x}\\to+\\infty$, la limite vaut…",
@@ -2740,7 +2903,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "L'inverse d'une quantité qui tend vers $+\\infty$ tend vers 0."
+      "explain": "L'inverse d'une quantité qui tend vers $+\\infty$ tend vers 0.",
+      "hint": "1 divisé par une quantité qui tend vers $+\\infty$…"
      }
     ],
     "conclusion": "$\\lim_{x\\to+\\infty}xe^{-x}=0$."
@@ -2756,7 +2920,8 @@
        "kind": "number",
        "value": "1/2"
       },
-      "explain": "$x>\\frac12$"
+      "explain": "$x>\\frac12$",
+      "hint": "Résous l'inéquation $2x-1>0$."
      },
      {
       "prompt": "$\\ln X\\le0\\iff$",
@@ -2769,7 +2934,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\ln X\\le\\ln1$ et $\\ln$ croissante : $0<X\\le1$."
+      "explain": "$\\ln X\\le\\ln1$ et $\\ln$ croissante : $0<X\\le1$.",
+      "hint": "$\\ln1=0$ et $\\ln$ est strictement croissante sur $]0,+\\infty[$."
      },
      {
       "prompt": "$2x-1\\le1$ donne $x\\le\\;?$",
@@ -2777,7 +2943,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$x\\le1$"
+      "explain": "$x\\le1$",
+      "hint": "Ajoute 1 aux deux membres, puis divise par 2."
      }
     ],
     "conclusion": "$\\mathcal S=\\left]\\frac12,1\\right]$."
@@ -2799,7 +2966,8 @@
        ],
        "label": "$g'(x)=$"
       },
-      "explain": "$g'(x)=1-\\frac1x=\\frac{x-1}x$"
+      "explain": "$g'(x)=1-\\frac1x=\\frac{x-1}x$",
+      "hint": "Dérive terme à terme : $x$, la constante $-1$, puis $\\ln x$."
      },
      {
       "prompt": "Où $g'$ s'annule-t-elle ?",
@@ -2807,7 +2975,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$g'(1)=0$, $g'<0$ sur $]0,1[$ et $g'>0$ sur $]1,+\\infty[$."
+      "explain": "$g'(1)=0$, $g'<0$ sur $]0,1[$ et $g'>0$ sur $]1,+\\infty[$.",
+      "hint": "Résous $1-\\frac1x=0$."
      },
      {
       "prompt": "Valeur du minimum $g(1)$ ?",
@@ -2815,7 +2984,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$g(1)=1-1-\\ln1=0$"
+      "explain": "$g(1)=1-1-\\ln1=0$",
+      "hint": "Remplace $x$ par 1 ; souviens-toi que $\\ln1=0$."
      }
     ],
     "conclusion": "$g$ a pour minimum $0$ : $g(x)\\ge0$, c'est-à-dire $\\ln x\\le x-1$ pour tout $x>0$."
@@ -2842,7 +3012,8 @@
        ],
        "correct": 0
       },
-      "explain": "$5x$ doit être impair : $x$ impair ; $5x\\le23$ : $x\\le4$."
+      "explain": "$5x$ doit être impair : $x$ impair ; $5x\\le23$ : $x\\le4$.",
+      "hint": "$23-5x$ doit être pair : 23 est impair, donc $5x$ doit l'être aussi. Et $5x$ ne peut pas dépasser 23."
      },
      {
       "prompt": "Pour $x=1$ puis $x=3$, donne $y$.",
@@ -2857,7 +3028,8 @@
         "4"
        ]
       },
-      "explain": "$y=\\frac{23-5}{2}=9$ et $y=\\frac{23-15}2=4$"
+      "explain": "$y=\\frac{23-5}{2}=9$ et $y=\\frac{23-15}2=4$",
+      "hint": "$y=\\dfrac{23-5x}{2}$ : remplace $x$ par 1, puis par 3."
      }
     ],
     "conclusion": "Deux façons : $(1,9)$ et $(3,4)$."
@@ -2878,7 +3050,8 @@
        ],
        "correct": 0
       },
-      "explain": "$y=0$ donne $x=\\frac73$ et $y=1$ donne $x=\\frac23$ : impossible."
+      "explain": "$y=0$ donne $x=\\frac73$ et $y=1$ donne $x=\\frac23$ : impossible.",
+      "hint": "Essaie 0 ou 1 pièce de 5 F et regarde si le reste est un multiple de 3."
      },
      {
       "prompt": "Écris 8, 9 et 10 : nombre de pièces de 5 F dans chacun.",
@@ -2895,7 +3068,8 @@
         "2"
        ]
       },
-      "explain": "$8=3+5$, $9=3\\times3$, $10=5\\times2$"
+      "explain": "$8=3+5$, $9=3\\times3$, $10=5\\times2$",
+      "hint": "Pour chaque montant, essaie 0, 1 puis 2 pièces de 5 F et complète avec des pièces de 3 F."
      },
      {
       "prompt": "Pourquoi tout montant $n\\ge8$ est-il payable ?",
@@ -2924,7 +3098,8 @@
        "kind": "number",
        "value": "22"
       },
-      "explain": "$56\\times22=1\\,232\\le1\\,234<56\\times23=1\\,288$"
+      "explain": "$56\\times22=1\\,232\\le1\\,234<56\\times23=1\\,288$",
+      "hint": "Essaie $56\\times20=1\\,120$, puis ajoute 56 tant que tu restes sous 1 234."
      },
      {
       "prompt": "Calcule le reste $r=1\\,234-56q$.",
@@ -2932,7 +3107,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$r=1\\,234-1\\,232=2$"
+      "explain": "$r=1\\,234-1\\,232=2$",
+      "hint": "Calcule d'abord $56\\times q$ avec le $q$ trouvé, puis retranche-le de 1 234."
      }
     ],
     "conclusion": "$1\\,234=56\\times22+2$ : quotient 22, reste 2."
@@ -2955,7 +3131,8 @@
         "1"
        ]
       },
-      "explain": "$(2k)^2=4k^2$ et $(2k+1)^2=4(k^2+k)+1$ : restes 0 et 1."
+      "explain": "$(2k)^2=4k^2$ et $(2k+1)^2=4(k^2+k)+1$ : restes 0 et 1.",
+      "hint": "Développe $(2k)^2$ et $(2k+1)^2$, puis mets 4 en facteur autant que possible."
      },
      {
       "prompt": "Un entier $4m+3$ peut-il être un carré ?",
@@ -2968,7 +3145,8 @@
        ],
        "correct": 0
       },
-      "explain": "Un carré a pour reste 0 ou 1, jamais 3."
+      "explain": "Un carré a pour reste 0 ou 1, jamais 3.",
+      "hint": "Compare le reste de $4m+3$ par 4 avec les restes possibles d'un carré."
      }
     ],
     "conclusion": "Les restes possibles sont 0 et 1 ; un entier $4m+3$ n'est jamais un carré."
@@ -2984,7 +3162,8 @@
        "kind": "number",
        "value": "4"
       },
-      "explain": "$(n^2+3)-(n^2-1)=4$"
+      "explain": "$(n^2+3)-(n^2-1)=4$",
+      "hint": "Retranche $n^2-1$ de $n^2+3$ : les $n^2$ s'en vont."
      },
      {
       "prompt": "$n-1$ est un diviseur de 4 : $\\pm1,\\pm2,\\pm4$. Donne les six valeurs de $n$.",
@@ -3008,7 +3187,8 @@
        ],
        "unordered": true
       },
-      "explain": "$n-1\\in\\{-4,-2,-1,1,2,4\\}$ donc $n\\in\\{-3,-1,0,2,3,5\\}$."
+      "explain": "$n-1\\in\\{-4,-2,-1,1,2,4\\}$ donc $n\\in\\{-3,-1,0,2,3,5\\}$.",
+      "hint": "Pour chaque diviseur $d$ de 4, résous $n-1=d$, soit $n=d+1$."
      }
     ],
     "conclusion": "$n\\in\\{-3,-1,0,2,3,5\\}$. Vérification ($n=-3$) : $-4\\mid12$ ✓."
@@ -3029,7 +3209,8 @@
        ],
        "correct": 0
       },
-      "explain": "$n=2a+1\\Rightarrow n+1=2(a+1)$, etc."
+      "explain": "$n=2a+1\\Rightarrow n+1=2(a+1)$, etc.",
+      "hint": "Si $n=2a+1$, alors $n+1=2a+2$. Fais de même avec 3 et 4."
      },
      {
       "prompt": "Plus petit multiple commun de 2, 3 et 4 ?",
@@ -3037,7 +3218,8 @@
        "kind": "number",
        "value": "12"
       },
-      "explain": "$\\operatorname{PPCM}(2,3,4)=12$"
+      "explain": "$\\operatorname{PPCM}(2,3,4)=12$",
+      "hint": "Liste les multiples de 4 et garde le premier qui est aussi multiple de 3 (il sera aussi multiple de 2)."
      },
      {
       "prompt": "Déduis-en $n$.",
@@ -3045,7 +3227,8 @@
        "kind": "number",
        "value": "11"
       },
-      "explain": "$n+1=12$ donc $n=11$."
+      "explain": "$n+1=12$ donc $n=11$.",
+      "hint": "Tu connais $n+1$ : retranche 1."
      }
     ],
     "conclusion": "$n=11$. Vérification : $11=2\\times5+1=3\\times3+2=4\\times2+3$ ✓."
@@ -3061,7 +3244,8 @@
        "kind": "number",
        "value": "9"
       },
-      "explain": "$(n+2)(n-2)=n^2-4$ donc $k=9$."
+      "explain": "$(n+2)(n-2)=n^2-4$ donc $k=9$.",
+      "hint": "Développe $(n+2)(n-2)$ avec $(a+b)(a-b)=a^2-b^2$, puis compare à $n^2+5$."
      },
      {
       "prompt": "$n+2$ divise 9 et $n+2\\ge2$ : donne les valeurs de $n$.",
@@ -3077,7 +3261,8 @@
        ],
        "unordered": true
       },
-      "explain": "$n+2\\in\\{3,9\\}$ donc $n=1$ ou $n=7$."
+      "explain": "$n+2\\in\\{3,9\\}$ donc $n=1$ ou $n=7$.",
+      "hint": "Les diviseurs de 9 sont 1, 3 et 9 ; écarte celui qui est $<2$, puis retranche 2."
      }
     ],
     "conclusion": "$n=1$ ou $n=7$. Vérification : $3\\mid6$ et $9\\mid54$ ✓."
@@ -3102,7 +3287,8 @@
         "1"
        ]
       },
-      "explain": "$9k^2$, $9k^2+6k+1$ et $9k^2+12k+4=3(3k^2+4k+1)+1$ : restes 0, 1, 1."
+      "explain": "$9k^2$, $9k^2+6k+1$ et $9k^2+12k+4=3(3k^2+4k+1)+1$ : restes 0, 1, 1.",
+      "hint": "Développe $(3k+1)^2$ et $(3k+2)^2$, puis mets 3 en facteur dans tout ce qui peut l'être."
      },
      {
       "prompt": "Conclus pour $n^2+1$.",
@@ -3131,7 +3317,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$12=2^2\\times3$ et $35=5\\times7$ : PGCD $=1$."
+      "explain": "$12=2^2\\times3$ et $35=5\\times7$ : PGCD $=1$.",
+      "hint": "Décompose 12 et 35 en facteurs premiers et cherche un facteur commun."
      },
      {
       "prompt": "12 divise $35y$ et est premier avec 35. D'après Gauss…",
@@ -3144,7 +3331,8 @@
        ],
        "correct": 0
       },
-      "explain": "$12\\mid y$ : $y=12k$."
+      "explain": "$12\\mid y$ : $y=12k$.",
+      "hint": "Gauss : si $a$ divise $bc$ et $\\operatorname{PGCD}(a,b)=1$, alors $a$ divise $c$."
      },
      {
       "prompt": "Avec $y=12k$, exprime $x$ en fonction de $k$.",
@@ -3158,7 +3346,8 @@
        ],
        "label": "$x=$"
       },
-      "explain": "$12x=420k$ donc $x=35k$."
+      "explain": "$12x=420k$ donc $x=35k$.",
+      "hint": "Remplace $y$ par $12k$ dans $12x=35y$, puis divise par 12."
      }
     ],
     "conclusion": "Les solutions sont les couples $(35k,12k)$, $k\\in\\mathbb Z$."
@@ -3179,7 +3368,8 @@
        ],
        "correct": 0
       },
-      "explain": "$(a+b)+(a-b)=2a$ et $(a+b)-(a-b)=2b$"
+      "explain": "$(a+b)+(a-b)=2a$ et $(a+b)-(a-b)=2b$",
+      "hint": "Calcule $(a+b)+(a-b)$ et $(a+b)-(a-b)$."
      },
      {
       "prompt": "$d$ divise donc $\\operatorname{PGCD}(2a,2b)=2\\operatorname{PGCD}(a,b)=\\;?$",
@@ -3187,7 +3377,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$2\\times1=2$"
+      "explain": "$2\\times1=2$",
+      "hint": "$a$ et $b$ sont premiers entre eux : remplace $\\operatorname{PGCD}(a,b)$ par sa valeur."
      }
     ],
     "conclusion": "$d$ est un diviseur positif de 2 : il vaut 1 ou 2."
@@ -3203,7 +3394,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$\\operatorname{PGCD}(9,14)=1$"
+      "explain": "$\\operatorname{PGCD}(9,14)=1$",
+      "hint": "Décompose 9 et 14 en facteurs premiers et cherche un facteur commun."
      },
      {
       "prompt": "D'après Gauss…",
@@ -3216,7 +3408,8 @@
        ],
        "correct": 0
       },
-      "explain": "$9\\mid14y$ et $\\operatorname{PGCD}(9,14)=1$ : $9\\mid y$, $y=9k$."
+      "explain": "$9\\mid14y$ et $\\operatorname{PGCD}(9,14)=1$ : $9\\mid y$, $y=9k$.",
+      "hint": "9 divise $14y$ : applique Gauss avec $\\operatorname{PGCD}(9,14)$."
      },
      {
       "prompt": "Exprime $x$ en fonction de $k$.",
@@ -3230,7 +3423,8 @@
        ],
        "label": "$x=$"
       },
-      "explain": "$9x=126k$ donc $x=14k$."
+      "explain": "$9x=126k$ donc $x=14k$.",
+      "hint": "Remplace $y$ par $9k$ dans $9x=14y$, puis divise par 9."
      }
     ],
     "conclusion": "Les solutions sont les couples $(14k,9k)$, $k\\in\\mathbb Z$."
@@ -3251,7 +3445,8 @@
        ],
        "correct": 0
       },
-      "explain": "On retranche $a$ : $\\operatorname{PGCD}(a+b,a)=\\operatorname{PGCD}(b,a)=1$ ; de même $\\operatorname{PGCD}(a+b,b)=1$."
+      "explain": "On retranche $a$ : $\\operatorname{PGCD}(a+b,a)=\\operatorname{PGCD}(b,a)=1$ ; de même $\\operatorname{PGCD}(a+b,b)=1$.",
+      "hint": "On ne change pas un PGCD en retranchant un des nombres à l'autre : $\\operatorname{PGCD}(u,v)=\\operatorname{PGCD}(u-v,v)$."
      },
      {
       "prompt": "Conclus avec un corollaire de Gauss.",
@@ -3280,7 +3475,8 @@
        "kind": "number",
        "value": "11"
       },
-      "explain": "$\\sqrt{131}\\approx11{,}4$ : on teste 2, 3, 5, 7, 11."
+      "explain": "$\\sqrt{131}\\approx11{,}4$ : on teste 2, 3, 5, 7, 11.",
+      "hint": "Cherche l'entier dont le carré est juste en dessous de 131."
      },
      {
       "prompt": "Restes de 131 dans les divisions par 7 et par 11.",
@@ -3295,7 +3491,8 @@
         "10"
        ]
       },
-      "explain": "$131=7\\times18+5=11\\times11+10$ ; 2, 3 et 5 ne conviennent pas non plus."
+      "explain": "$131=7\\times18+5=11\\times11+10$ ; 2, 3 et 5 ne conviennent pas non plus.",
+      "hint": "Cherche le plus grand multiple de 7 (puis de 11) inférieur ou égal à 131."
      },
      {
       "prompt": "Conclusion :",
@@ -3307,7 +3504,8 @@
        ],
        "correct": 0
       },
-      "explain": "Aucun premier $\\le11$ ne divise 131."
+      "explain": "Aucun premier $\\le11$ ne divise 131.",
+      "hint": "Aucun reste n'est nul pour les premiers jusqu'à $\\sqrt{131}$ : qu'en conclus-tu ?"
      }
     ],
     "conclusion": "131 est premier."
@@ -3332,7 +3530,8 @@
         "2"
        ]
       },
-      "explain": "$5\\,400=54\\times100=2\\times3^3\\times2^2\\times5^2=2^3\\times3^3\\times5^2$"
+      "explain": "$5\\,400=54\\times100=2\\times3^3\\times2^2\\times5^2=2^3\\times3^3\\times5^2$",
+      "hint": "$5\\,400=54\\times100$ : décompose 54 et 100 séparément, puis regroupe."
      },
      {
       "prompt": "Nombre de diviseurs ?",
@@ -3340,7 +3539,8 @@
        "kind": "number",
        "value": "48"
       },
-      "explain": "$(3+1)(3+1)(2+1)=48$"
+      "explain": "$(3+1)(3+1)(2+1)=48$",
+      "hint": "Avec $2^\\alpha3^\\beta5^\\gamma$, le nombre de diviseurs est $(\\alpha+1)(\\beta+1)(\\gamma+1)$."
      }
     ],
     "conclusion": "$5\\,400=2^3\\times3^3\\times5^2$ a 48 diviseurs positifs."
@@ -3361,7 +3561,8 @@
        ],
        "correct": 0
       },
-      "explain": "$n^2-1=(n-1)(n+1)$"
+      "explain": "$n^2-1=(n-1)(n+1)$",
+      "hint": "Identité remarquable $a^2-b^2$ avec $b=1$."
      },
      {
       "prompt": "Pour être premier, le plus petit facteur $n-1$ doit valoir 1. Donc $n=\\;?$",
@@ -3369,7 +3570,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$n=2$ et $n^2-1=3$ est premier ; $n=0$ ou $1$ donne $-1$ ou $0$."
+      "explain": "$n=2$ et $n^2-1=3$ est premier ; $n=0$ ou $1$ donne $-1$ ou $0$.",
+      "hint": "Résous $n-1=1$ et vérifie que $n^2-1$ est bien premier."
      }
     ],
     "conclusion": "La seule solution est $n=2$."
@@ -3385,7 +3587,8 @@
        "kind": "number",
        "value": "253"
       },
-      "explain": "$2\\,024=2\\times1\\,012=2^2\\times506=2^3\\times253$"
+      "explain": "$2\\,024=2\\times1\\,012=2^2\\times506=2^3\\times253$",
+      "hint": "Divise 2 024 par 2 trois fois de suite."
      },
      {
       "prompt": "Décompose 253 (deux facteurs premiers).",
@@ -3424,7 +3627,8 @@
        ],
        "correct": 0
       },
-      "explain": "Reste 0, 2 ou 4 : $p$ pair. Reste 3 : $3\\mid p$. Il reste 1 et 5."
+      "explain": "Reste 0, 2 ou 4 : $p$ pair. Reste 3 : $3\\mid p$. Il reste 1 et 5.",
+      "hint": "Pour chaque reste de 0 à 5, demande-toi si $p$ serait divisible par 2 ou par 3."
      },
      {
       "prompt": "Conclus.",
@@ -3452,7 +3656,8 @@
        ],
        "correct": 0
       },
-      "explain": "Identité $A^2-B^2=(A+B)(A-B)$."
+      "explain": "Identité $A^2-B^2=(A+B)(A-B)$.",
+      "hint": "Applique $A^2-B^2=(A+B)(A-B)$ avec $A=n^2+2$ et $B=2n$."
      },
      {
       "prompt": "Pour $n\\ge2$, les deux facteurs valent au moins 2. Quel $n$ reste-t-il à tester avec succès ?",
@@ -3460,7 +3665,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$n=0$ : 4 n'est pas premier ; $n=1$ : 5 est premier."
+      "explain": "$n=0$ : 4 n'est pas premier ; $n=1$ : 5 est premier.",
+      "hint": "Il reste $n=0$ et $n=1$ : calcule $n^4+4$ pour chacun."
      }
     ],
     "conclusion": "La seule solution est $n=1$."
@@ -3482,7 +3688,8 @@
        "kind": "number",
        "value": "13"
       },
-      "explain": "$8+4+0+1=13$"
+      "explain": "$8+4+0+1=13$",
+      "hint": "Effectue les produits un par un, puis additionne."
      }
     ],
     "conclusion": "$(1101)_2=13$."
@@ -3511,7 +3718,8 @@
         "1"
        ]
       },
-      "explain": "$1\\,000=5\\times200+0$ ; $200=5\\times40+0$ ; $40=5\\times8+0$ ; $8=5\\times1+3$ ; $1=5\\times0+1$"
+      "explain": "$1\\,000=5\\times200+0$ ; $200=5\\times40+0$ ; $40=5\\times8+0$ ; $8=5\\times1+3$ ; $1=5\\times0+1$",
+      "hint": "Divise 1 000 par 5, puis le quotient par 5, et ainsi de suite jusqu'à un quotient nul."
      },
      {
       "prompt": "Lis les restes de bas en haut (tape les chiffres).",
@@ -3519,7 +3727,8 @@
        "kind": "number",
        "value": "13000"
       },
-      "explain": "$1\\,000=(13000)_5$"
+      "explain": "$1\\,000=(13000)_5$",
+      "hint": "Le dernier reste obtenu est le chiffre de gauche."
      }
     ],
     "conclusion": "$1\\,000=(13000)_5$. Vérification : $625+3\\times125=1\\,000$ ✓."
@@ -3540,7 +3749,8 @@
         12
        ]
       },
-      "explain": "$(3b+5)+(2b+4)=5b+9$"
+      "explain": "$(3b+5)+(2b+4)=5b+9$",
+      "hint": "$(35)_b=3b+5$ : écris de même $(24)_b$, puis additionne."
      },
      {
       "prompt": "$5b+9=6b+2$ : donne $b$.",
@@ -3548,7 +3758,8 @@
        "kind": "number",
        "value": "7"
       },
-      "explain": "$b=7$ (et le plus grand chiffre, 6, est bien $<7$)."
+      "explain": "$b=7$ (et le plus grand chiffre, 6, est bien $<7$).",
+      "hint": "Regroupe les termes en $b$ d'un côté et les nombres de l'autre."
      }
     ],
     "conclusion": "$b=7$. Vérification : $(35)_7=26$, $(24)_7=18$, $26+18=44=(62)_7$ ✓."
@@ -3564,7 +3775,8 @@
        "kind": "number",
        "value": "11"
       },
-      "explain": "$2^{10}=(10000000000)_2$ : un 1 suivi de dix 0."
+      "explain": "$2^{10}=(10000000000)_2$ : un 1 suivi de dix 0.",
+      "hint": "$2=(10)_2$, $4=(100)_2$, $8=(1000)_2$ : combien de zéros pour $2^{10}$ ?"
      }
     ],
     "conclusion": "11 chiffres."
@@ -3587,7 +3799,8 @@
         "1111"
        ]
       },
-      "explain": "$7=(111)_2$ et $15=(1111)_2$"
+      "explain": "$7=(111)_2$ et $15=(1111)_2$",
+      "hint": "$7=4+2+1$ et $15=8+4+2+1$ : écris un 1 pour chaque puissance de 2 présente."
      },
      {
       "prompt": "En général :",
@@ -3600,7 +3813,8 @@
        ],
        "correct": 0
       },
-      "explain": "$2^n-1=2^{n-1}+\\dots+2+1$."
+      "explain": "$2^n-1=2^{n-1}+\\dots+2+1$.",
+      "hint": "$2^n-1=2^{n-1}+2^{n-2}+\\dots+2+1$ : quels chiffres cela donne-t-il ?"
      }
     ],
     "conclusion": "$2^n-1=(\\underbrace{11\\dots1}_{n})_2$."
@@ -3621,7 +3835,8 @@
        ],
        "correct": 0
       },
-      "explain": "$9a=6b$, soit $3a=2b$."
+      "explain": "$9a=6b$, soit $3a=2b$.",
+      "hint": "Regroupe les $a$ d'un côté et les $b$ de l'autre, puis simplifie par 3."
      },
      {
       "prompt": "Avec $b\\le6$ et $a\\ge1$, donne les deux entiers.",
@@ -3637,7 +3852,8 @@
        ],
        "unordered": true
       },
-      "explain": "$(a,b)=(2,3)$ ou $(4,6)$ : 23 et 46."
+      "explain": "$(a,b)=(2,3)$ ou $(4,6)$ : 23 et 46.",
+      "hint": "$3a=2b$ : $a$ est pair. Essaie $a=2$, puis $a=4$, et vérifie que $b\\le6$."
      }
     ],
     "conclusion": "Les entiers sont $23=(32)_7$ et $46=(64)_7$."
@@ -3659,7 +3875,8 @@
        "kind": "number",
        "value": "10"
       },
-      "explain": "$15(a'+b')=150$ donc $a'+b'=10$."
+      "explain": "$15(a'+b')=150$ donc $a'+b'=10$.",
+      "hint": "Remplace $a$ et $b$ dans $a+b=150$, puis divise par 15."
      },
      {
       "prompt": "Couples $(a',b')$ avec $a'\\le b'$, $a'+b'=10$ et $\\operatorname{PGCD}(a',b')=1$ :",
@@ -3672,7 +3889,8 @@
        ],
        "correct": 0
       },
-      "explain": "$(2,8)$, $(4,6)$ et $(5,5)$ ont un PGCD égal à 2, 2 et 5."
+      "explain": "$(2,8)$, $(4,6)$ et $(5,5)$ ont un PGCD égal à 2, 2 et 5.",
+      "hint": "Écris tous les couples de somme 10 et calcule le PGCD de chacun."
      },
      {
       "prompt": "Donne le couple $(a,b)$ venant de $(1,9)$, puis celui venant de $(3,7)$.",
@@ -3691,7 +3909,8 @@
         "105"
        ]
       },
-      "explain": "$(15,135)$ et $(45,105)$"
+      "explain": "$(15,135)$ et $(45,105)$",
+      "hint": "Multiplie chaque nombre du couple $(a',b')$ par 15."
      }
     ],
     "conclusion": "$(a,b)=(15,135)$ ou $(45,105)$."
@@ -3719,7 +3938,8 @@
        ],
        "unordered": true
       },
-      "explain": "$d\\in\\{1,3,7,21\\}$"
+      "explain": "$d\\in\\{1,3,7,21\\}$",
+      "hint": "Cherche tous les entiers qui divisent 21 = 3 × 7."
      },
      {
       "prompt": "Pour chaque $d$, que vaut $a'b'=\\frac{21}d+1$ ?",
@@ -3738,7 +3958,8 @@
         "2"
        ]
       },
-      "explain": "$22$, $8$, $4$ et $2$."
+      "explain": "$22$, $8$, $4$ et $2$.",
+      "hint": "Pour chaque diviseur $d$, calcule $21\\div d$ puis ajoute 1."
      },
      {
       "prompt": "On garde les couples $a'\\le b'$ premiers entre eux : combien de couples $(a,b)$ en tout ?",
@@ -3746,7 +3967,8 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "$d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples."
+      "explain": "$d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples.",
+      "hint": "Pour chaque produit $a'b'$, liste les couples $a'\\le b'$ de ce produit et garde ceux de PGCD 1."
      }
     ],
     "conclusion": "Les couples sont $(1,22)$, $(2,11)$, $(3,24)$, $(7,28)$ et $(21,42)$."
@@ -3762,7 +3984,8 @@
        "kind": "number",
        "value": "6"
       },
-      "explain": "$18=12\\times1+6$, $12=6\\times2$ : PGCD $=6$."
+      "explain": "$18=12\\times1+6$, $12=6\\times2$ : PGCD $=6$.",
+      "hint": "Algorithme d'Euclide : divise 18 par 12, puis 12 par le reste."
      },
      {
       "prompt": "Déduis-en $\\operatorname{PPCM}(12,18)=\\frac{12\\times18}{6}$ (en secondes).",
@@ -3770,7 +3993,8 @@
        "kind": "number",
        "value": "36"
       },
-      "explain": "$\\dfrac{216}6=36$"
+      "explain": "$\\dfrac{216}6=36$",
+      "hint": "$12\\times18=216$ ; divise par le PGCD trouvé."
      }
     ],
     "conclusion": "Ils se rallument ensemble 36 s plus tard, à 20 h 00 min 36 s."
@@ -3791,7 +4015,8 @@
        ],
        "correct": 0
       },
-      "explain": "$d$ divise la différence $(n+2)-n=2$ : $d\\in\\{1,2\\}$."
+      "explain": "$d$ divise la différence $(n+2)-n=2$ : $d\\in\\{1,2\\}$.",
+      "hint": "Si $d$ divise deux nombres, il divise leur différence."
      },
      {
       "prompt": "Donne le PGCD si $n$ est pair, puis si $n$ est impair.",
@@ -3806,7 +4031,8 @@
         "1"
        ]
       },
-      "explain": "$n$ pair : 2 divise $n$ et $n+2$. $n$ impair : non."
+      "explain": "$n$ pair : 2 divise $n$ et $n+2$. $n$ impair : non.",
+      "hint": "Le PGCD vaut 1 ou 2 : regarde si 2 divise à la fois $n$ et $n+2$."
      }
     ],
     "conclusion": "$\\operatorname{PGCD}(n,n+2)=2$ si $n$ est pair, $1$ si $n$ est impair."
@@ -3836,7 +4062,8 @@
         "10/3"
        ]
       },
-      "explain": "$G=\\left(\\frac{2+5}{3},\\frac{4+6}{3}\\right)=\\left(\\frac73,\\frac{10}3\\right)$"
+      "explain": "$G=\\left(\\frac{2+5}{3},\\frac{4+6}{3}\\right)=\\left(\\frac73,\\frac{10}3\\right)$",
+      "hint": "Remplace $x_A$, $x_B$ (puis $y_A$, $y_B$) et calcule chaque fraction."
      }
     ],
     "conclusion": "$G\\left(\\frac73,\\frac{10}3\\right)$."
@@ -3852,7 +4079,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$k=1+2=3$"
+      "explain": "$k=1+2=3$",
+      "hint": "Réduction vectorielle : $a\\overrightarrow{MA}+b\\overrightarrow{MB}=(a+b)\\overrightarrow{MG}$."
      },
      {
       "prompt": "$3MG=3$ : que vaut $MG$ ?",
@@ -3860,7 +4088,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$MG=1$"
+      "explain": "$MG=1$",
+      "hint": "Divise les deux membres par 3."
      },
      {
       "prompt": "L'ensemble cherché est…",
@@ -3874,7 +4103,8 @@
        ],
        "correct": 0
       },
-      "explain": "$MG=1$ : cercle de centre $G$, rayon 1."
+      "explain": "$MG=1$ : cercle de centre $G$, rayon 1.",
+      "hint": "Les points situés à une distance fixe d'un point $G$ forment…"
      }
     ],
     "conclusion": "C'est le cercle de centre $G$ (barycentre de $(A,1),(B,2)$) et de rayon 1."
@@ -3895,7 +4125,8 @@
        ],
        "correct": 0
       },
-      "explain": "Théorème de la médiane."
+      "explain": "Théorème de la médiane.",
+      "hint": "Théorème de la médiane : écris $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$, de même pour $B$, et développe."
      },
      {
       "prompt": "Ici $I=O$ et $AB^2=\\;?$",
@@ -3903,7 +4134,8 @@
        "kind": "number",
        "value": "4"
       },
-      "explain": "$AB=2$ donc $AB^2=4$."
+      "explain": "$AB=2$ donc $AB^2=4$.",
+      "hint": "Distance entre $A(-1,0)$ et $B(1,0)$, puis élève au carré."
      },
      {
       "prompt": "$2MI^2+2=6$ : que vaut $MI^2$ ?",
@@ -3911,7 +4143,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$MI^2=2$"
+      "explain": "$MI^2=2$",
+      "hint": "Retranche 2, puis divise par 2."
      },
      {
       "prompt": "Rayon du cercle ?",
@@ -3919,7 +4152,8 @@
        "kind": "number",
        "value": "sqrt(2)"
       },
-      "explain": "$MI=\\sqrt2$"
+      "explain": "$MI=\\sqrt2$",
+      "hint": "Le rayon est $MI$ : prends la racine carrée."
      }
     ],
     "conclusion": "C'est le cercle de centre $O$ et de rayon $\\sqrt2$."
@@ -3935,7 +4169,8 @@
        "kind": "number",
        "value": "3/5"
       },
-      "explain": "$\\frac{3}{2+3}=\\frac35$"
+      "explain": "$\\frac{3}{2+3}=\\frac35$",
+      "hint": "$a=2$, $b=3$ : calcule $\\frac{b}{a+b}$."
      }
     ],
     "conclusion": "$\\overrightarrow{AG}=\\frac35\\overrightarrow{AB}$."
@@ -3956,7 +4191,8 @@
        ],
        "correct": 0
       },
-      "explain": "On regroupe $(B,1),(C,1)$ en $(A',2)$."
+      "explain": "On regroupe $(B,1),(C,1)$ en $(A',2)$.",
+      "hint": "Associativité : on remplace $(B,1),(C,1)$ par leur barycentre $A'$ affecté de la somme des poids."
      },
      {
       "prompt": "Conclus pour les trois médianes.",
@@ -3986,7 +4222,8 @@
        "kind": "number",
        "value": "6"
       },
-      "explain": "$p=3-(-3)=6$"
+      "explain": "$p=3-(-3)=6$",
+      "hint": "Le foyer est en $x=3$, la directrice en $x=-3$ : écart entre les deux."
      },
      {
       "prompt": "$y^2=2px$ : quel est le coefficient de $x$ ?",
@@ -3994,7 +4231,8 @@
        "kind": "number",
        "value": "12"
       },
-      "explain": "$2p=12$"
+      "explain": "$2p=12$",
+      "hint": "Multiplie $p$ par 2."
      }
     ],
     "conclusion": "$y^2=12x$."
@@ -4010,7 +4248,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$c=3$"
+      "explain": "$c=3$",
+      "hint": "Les foyers sont en $(\\pm c,0)$."
      },
      {
       "prompt": "Calcule $b^2=a^2-c^2$.",
@@ -4018,7 +4257,8 @@
        "kind": "number",
        "value": "16"
       },
-      "explain": "$b^2=25-9=16$"
+      "explain": "$b^2=25-9=16$",
+      "hint": "$a^2=25$ ; retranche $c^2$."
      }
     ],
     "conclusion": "$\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$."
@@ -4039,7 +4279,8 @@
        ],
        "correct": 0
       },
-      "explain": "$y=\\pm\\frac bax=\\pm x$"
+      "explain": "$y=\\pm\\frac bax=\\pm x$",
+      "hint": "Pour $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, les asymptotes sont $y=\\pm\\frac bax$."
      },
      {
       "prompt": "Calcule $c=\\sqrt{a^2+b^2}$.",
@@ -4047,7 +4288,8 @@
        "kind": "number",
        "value": "sqrt(2)"
       },
-      "explain": "$c=\\sqrt2$"
+      "explain": "$c=\\sqrt2$",
+      "hint": "$a^2+b^2=1+1$."
      },
      {
       "prompt": "Excentricité $e=\\frac ca$.",
@@ -4055,7 +4297,8 @@
        "kind": "number",
        "value": "sqrt(2)"
       },
-      "explain": "$e=\\sqrt2$"
+      "explain": "$e=\\sqrt2$",
+      "hint": "Divise $c$ par $a=1$."
      }
     ],
     "conclusion": "Asymptotes $y=\\pm x$ ; $e=\\sqrt2$."
@@ -4079,7 +4322,8 @@
        ],
        "unordered": true
       },
-      "explain": "$y^2=64$ donc $y=\\pm8$."
+      "explain": "$y^2=64$ donc $y=\\pm8$.",
+      "hint": "Remplace $x$ par 8 dans $y^2=8x$, puis prends les deux racines."
      },
      {
       "prompt": "$2p=8$ : abscisse du foyer $\\frac p2$ ?",
@@ -4087,7 +4331,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$p=4$, foyer $(2,0)$, directrice $x=-2$."
+      "explain": "$p=4$, foyer $(2,0)$, directrice $x=-2$.",
+      "hint": "$2p=8$ donne $p$, puis divise par 2."
      },
      {
       "prompt": "$MF$ = distance à la directrice $=x+\\frac p2$.",
@@ -4095,7 +4340,8 @@
        "kind": "number",
        "value": "10"
       },
-      "explain": "$MF=8+2=10$"
+      "explain": "$MF=8+2=10$",
+      "hint": "Sur une parabole, la distance au foyer égale la distance à la directrice $x=-\\frac p2$."
      }
     ],
     "conclusion": "$MF=10$."
@@ -4111,7 +4357,8 @@
        "kind": "number",
        "value": "4"
       },
-      "explain": "$c=\\sqrt{25-9}=4$ : foyers $(\\pm4,0)$."
+      "explain": "$c=\\sqrt{25-9}=4$ : foyers $(\\pm4,0)$.",
+      "hint": "$a^2=25$ et $b^2=9$."
      },
      {
       "prompt": "Calcule $MF_1=MF_2$.",
@@ -4119,7 +4366,8 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "$\\sqrt{16+9}=5$"
+      "explain": "$\\sqrt{16+9}=5$",
+      "hint": "Distance de $M(0,3)$ à $F_1(4,0)$ : $\\sqrt{4^2+3^2}$."
      },
      {
       "prompt": "Somme $MF_1+MF_2$ ?",
@@ -4127,7 +4375,8 @@
        "kind": "number",
        "value": "10"
       },
-      "explain": "$10=2a$ ✓"
+      "explain": "$10=2a$ ✓",
+      "hint": "Additionne les deux distances, égales ici."
      }
     ],
     "conclusion": "$MF_1+MF_2=10=2a$ : la propriété bifocale est vérifiée."
@@ -4155,7 +4404,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\overrightarrow{OA}$ est un vecteur normal."
+      "explain": "$\\overrightarrow{OA}$ est un vecteur normal.",
+      "hint": "Une droite de vecteur normal $\\vec n(a,b)$ a une équation $ax+by+c=0$."
      },
      {
       "prompt": "$A$ est sur la tangente : calcule $c$.",
@@ -4163,7 +4413,8 @@
        "kind": "number",
        "value": "-25"
       },
-      "explain": "$9+16+c=0$ donne $c=-25$."
+      "explain": "$9+16+c=0$ donne $c=-25$.",
+      "hint": "Remplace $x$ et $y$ par les coordonnées de $A$, puis isole $c$."
      }
     ],
     "conclusion": "La tangente est $3x+4y=25$."
@@ -4184,7 +4435,8 @@
        ],
        "correct": 0
       },
-      "explain": "$x^2+(7-x)^2=25\\iff2x^2-14x+24=0\\iff x^2-7x+12=0$"
+      "explain": "$x^2+(7-x)^2=25\\iff2x^2-14x+24=0\\iff x^2-7x+12=0$",
+      "hint": "Développe $(7-x)^2$ avec $(a-b)^2=a^2-2ab+b^2$, puis passe 25 à gauche."
      },
      {
       "prompt": "Résous : valeurs de $x$ ?",
@@ -4200,7 +4452,8 @@
        ],
        "unordered": true
       },
-      "explain": "$x=3$ ou $x=4$"
+      "explain": "$x=3$ ou $x=4$",
+      "hint": "Divise par 2, puis cherche deux nombres de somme 7 et de produit 12."
      }
     ],
     "conclusion": "Les points d'intersection sont $(3,4)$ et $(4,3)$."
@@ -4216,7 +4469,8 @@
        "kind": "number",
        "value": "10"
       },
-      "explain": "$|1-(-9)|=10$"
+      "explain": "$|1-(-9)|=10$",
+      "hint": "$c=1$ et $c'=-9$ : écart entre les deux."
      },
      {
       "prompt": "Calcule $\\sqrt{a^2+b^2}$.",
@@ -4224,7 +4478,8 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "$\\sqrt{9+16}=5$"
+      "explain": "$\\sqrt{9+16}=5$",
+      "hint": "$a=3$, $b=4$ : $\\sqrt{9+16}$."
      },
      {
       "prompt": "Distance ?",
@@ -4232,7 +4487,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$d=\\dfrac{10}5=2$"
+      "explain": "$d=\\dfrac{10}5=2$",
+      "hint": "Divise le premier résultat par le second."
      }
     ],
     "conclusion": "La distance entre les deux droites vaut $2$."
@@ -4248,7 +4504,8 @@
        "kind": "number",
        "value": "4/sqrt(2)"
       },
-      "explain": "$R=\\dfrac{|1-1-4|}{\\sqrt2}=\\dfrac4{\\sqrt2}=2\\sqrt2$"
+      "explain": "$R=\\dfrac{|1-1-4|}{\\sqrt2}=\\dfrac4{\\sqrt2}=2\\sqrt2$",
+      "hint": "$d=\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$ avec le centre $(1,-1)$."
      },
      {
       "prompt": "Calcule $R^2$.",
@@ -4256,7 +4513,8 @@
        "kind": "number",
        "value": "8"
       },
-      "explain": "$R^2=8$"
+      "explain": "$R^2=8$",
+      "hint": "Élève au carré : $\\left(\\frac{4}{\\sqrt2}\\right)^2=\\frac{16}{2}$."
      }
     ],
     "conclusion": "Le cercle a pour équation $(x-1)^2+(y+1)^2=8$."
@@ -4277,7 +4535,8 @@
        ],
        "correct": 0
       },
-      "explain": "Triangle rectangle en $A$ : l'hypoténuse $[BC]$ est un diamètre."
+      "explain": "Triangle rectangle en $A$ : l'hypoténuse $[BC]$ est un diamètre.",
+      "hint": "Un triangle rectangle est inscrit dans le cercle de diamètre son hypoténuse."
      },
      {
       "prompt": "Coordonnées du centre ?",
@@ -4292,7 +4551,8 @@
         "1"
        ]
       },
-      "explain": "Milieu de $[BC]$ : $(2,1)$."
+      "explain": "Milieu de $[BC]$ : $(2,1)$.",
+      "hint": "Milieu : $\\left(\\frac{x_B+x_C}2,\\frac{y_B+y_C}2\\right)$."
      },
      {
       "prompt": "Calcule $R^2=\\Omega A^2$.",
@@ -4300,7 +4560,8 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "$R^2=4+1=5$"
+      "explain": "$R^2=4+1=5$",
+      "hint": "Distance du centre à $A(0,0)$, au carré : $x^2+y^2$."
      }
     ],
     "conclusion": "$(x-2)^2+(y-1)^2=5$. Vérification : $A$, $B$ et $C$ donnent tous $5$ ✓."
@@ -4328,7 +4589,8 @@
        ],
        "correct": 0
       },
-      "explain": "Les coefficients de $x,y,z$ sont ceux de $\\vec n$."
+      "explain": "Les coefficients de $x,y,z$ sont ceux de $\\vec n$.",
+      "hint": "Un plan de vecteur normal $\\vec n(a,b,c)$ a une équation $ax+by+cz+d=0$."
      },
      {
       "prompt": "$A$ est dans le plan : calcule $d$.",
@@ -4336,7 +4598,8 @@
        "kind": "number",
        "value": "-3"
       },
-      "explain": "$2-2+3+d=0$ donne $d=-3$."
+      "explain": "$2-2+3+d=0$ donne $d=-3$.",
+      "hint": "Remplace $x$, $y$, $z$ par les coordonnées de $A$, puis isole $d$."
      }
     ],
     "conclusion": "Le plan a pour équation $2x-y+z-3=0$."
@@ -4352,7 +4615,8 @@
        "kind": "number",
        "value": "-4"
       },
-      "explain": "$1+2+2-9=-4$"
+      "explain": "$1+2+2-9=-4$",
+      "hint": "Remplace $x$, $y$, $z$ par 1 dans $x+2y+2z-9$."
      },
      {
       "prompt": "Calcule $\\sqrt{1^2+2^2+2^2}$.",
@@ -4360,7 +4624,8 @@
        "kind": "number",
        "value": "3"
       },
-      "explain": "$\\sqrt9=3$"
+      "explain": "$\\sqrt9=3$",
+      "hint": "$1+4+4$, puis la racine carrée."
      },
      {
       "prompt": "Déduis-en la distance.",
@@ -4368,7 +4633,8 @@
        "kind": "number",
        "value": "4/3"
       },
-      "explain": "$\\dfrac{|-4|}{3}=\\dfrac43$"
+      "explain": "$\\dfrac{|-4|}{3}=\\dfrac43$",
+      "hint": "Distance = valeur absolue du premier résultat ÷ le second."
      }
     ],
     "conclusion": "La distance vaut $\\frac43$."
@@ -4384,7 +4650,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$3+t=3$ donne $t=0$."
+      "explain": "$3+t=3$ donne $t=0$.",
+      "hint": "Simplifie le membre de gauche : les $t$ et les $-t$ se compensent en partie."
      },
      {
       "prompt": "Coordonnées du point d'intersection ?",
@@ -4401,7 +4668,8 @@
         "0"
        ]
       },
-      "explain": "$t=0$ : le point $(1,2,0)$."
+      "explain": "$t=0$ : le point $(1,2,0)$.",
+      "hint": "Remplace $t$ par sa valeur dans $(1+t,\\ 2-t,\\ t)$."
      }
     ],
     "conclusion": "La droite coupe le plan au point $(1,2,0)$."
@@ -4417,7 +4685,8 @@
        "kind": "number",
        "value": "0"
       },
-      "explain": "$2-2+0=0$"
+      "explain": "$2-2+0=0$",
+      "hint": "$xx'+yy'+zz'$."
      },
      {
       "prompt": "Conclusion :",
@@ -4429,7 +4698,8 @@
        ],
        "correct": 0
       },
-      "explain": "Produit scalaire nul : orthogonaux."
+      "explain": "Produit scalaire nul : orthogonaux.",
+      "hint": "Deux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul."
      }
     ],
     "conclusion": "Oui : leur produit scalaire est nul."
@@ -4454,7 +4724,8 @@
         "1"
        ]
       },
-      "explain": "$\\overrightarrow{AG}(1,1,1)$ et $\\overrightarrow{AB}(1,0,0)$"
+      "explain": "$\\overrightarrow{AG}(1,1,1)$ et $\\overrightarrow{AB}(1,0,0)$",
+      "hint": "Pour aller de $A$ à $G$, on avance d'une arête selon chacune des trois directions."
      },
      {
       "prompt": "Calcule $\\overrightarrow{AG}\\cdot\\overrightarrow{AB}$ et $AG$.",
@@ -4469,7 +4740,8 @@
         "sqrt(3)"
        ]
       },
-      "explain": "Produit scalaire $1$ et $AG=\\sqrt3$."
+      "explain": "Produit scalaire $1$ et $AG=\\sqrt3$.",
+      "hint": "$\\overrightarrow{AB}(1,0,0)$ ; pour la longueur, $\\sqrt{x^2+y^2+z^2}$."
      },
      {
       "prompt": "Calcule $\\cos\\theta$.",
@@ -4477,7 +4749,8 @@
        "kind": "number",
        "value": "1/sqrt(3)"
       },
-      "explain": "$\\cos\\theta=\\dfrac1{\\sqrt3\\times1}$"
+      "explain": "$\\cos\\theta=\\dfrac1{\\sqrt3\\times1}$",
+      "hint": "$\\cos\\theta=\\dfrac{\\overrightarrow{AG}\\cdot\\overrightarrow{AB}}{AG\\times AB}$ avec $AB=1$."
      },
      {
       "prompt": "Donne $\\theta$ en degrés (une décimale).",
@@ -4486,7 +4759,8 @@
        "value": "54.7356"
       },
       "explain": "$\\theta\\approx54{,}7^\\circ$",
-      "exact": false
+      "exact": false,
+      "hint": "Utilise la touche arccos (cos⁻¹) de la calculatrice, en degrés."
      }
     ],
     "conclusion": "$\\cos\\theta=\\frac1{\\sqrt3}$, soit $\\theta\\approx54{,}7^\\circ$."
@@ -4509,7 +4783,8 @@
        "kind": "number",
        "value": "1"
       },
-      "explain": "$1\\times1+1\\times0=1$"
+      "explain": "$1\\times1+1\\times0=1$",
+      "hint": "$\\vec u\\cdot\\vec v=xx'+yy'$."
      },
      {
       "prompt": "Calcule les normes.",
@@ -4524,7 +4799,8 @@
         "1"
        ]
       },
-      "explain": "$\\|\\vec u\\|=\\sqrt2$ et $\\|\\vec v\\|=1$"
+      "explain": "$\\|\\vec u\\|=\\sqrt2$ et $\\|\\vec v\\|=1$",
+      "hint": "$\\|\\vec u\\|=\\sqrt{x^2+y^2}$ ; tape sqrt(…) ou √."
      },
      {
       "prompt": "Calcule $\\cos\\theta$.",
@@ -4532,7 +4808,8 @@
        "kind": "number",
        "value": "1/sqrt(2)"
       },
-      "explain": "$\\cos\\theta=\\frac1{\\sqrt2}=\\frac{\\sqrt2}2$"
+      "explain": "$\\cos\\theta=\\frac1{\\sqrt2}=\\frac{\\sqrt2}2$",
+      "hint": "$\\cos\\theta=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec u\\|\\,\\|\\vec v\\|}$."
      },
      {
       "prompt": "Donne $\\theta$ en degrés.",
@@ -4540,7 +4817,8 @@
        "kind": "number",
        "value": "45"
       },
-      "explain": "$\\theta=45^\\circ$"
+      "explain": "$\\theta=45^\\circ$",
+      "hint": "Quel angle remarquable a un cosinus égal à $\\frac{\\sqrt2}2$ ?"
      }
     ],
     "conclusion": "$\\theta=45^\\circ$."
@@ -4556,7 +4834,8 @@
        "kind": "number",
        "value": "37"
       },
-      "explain": "$9+12+16=37$"
+      "explain": "$9+12+16=37$",
+      "hint": "Élève chaque norme au carré, puis ajoute deux fois le produit scalaire."
      },
      {
       "prompt": "Déduis-en $\\|\\vec u+\\vec v\\|$.",
@@ -4564,7 +4843,8 @@
        "kind": "number",
        "value": "sqrt(37)"
       },
-      "explain": "$\\|\\vec u+\\vec v\\|=\\sqrt{37}$"
+      "explain": "$\\|\\vec u+\\vec v\\|=\\sqrt{37}$",
+      "hint": "Prends la racine carrée du résultat précédent."
      }
     ],
     "conclusion": "$\\|\\vec u+\\vec v\\|=\\sqrt{37}$."
@@ -4585,7 +4865,8 @@
        ],
        "correct": 0
       },
-      "explain": "$c^2=a^2+b^2-2ab\\cos\\hat C$"
+      "explain": "$c^2=a^2+b^2-2ab\\cos\\hat C$",
+      "hint": "Al-Kashi : $c^2=a^2+b^2-2ab\\cos\\hat C$. Isole $\\cos\\hat C$."
      },
      {
       "prompt": "Calcule $\\cos\\hat C$.",
@@ -4593,7 +4874,8 @@
        "kind": "number",
        "value": "1/4"
       },
-      "explain": "$\\dfrac{36+49-64}{2\\cdot6\\cdot7}=\\dfrac{21}{84}=\\dfrac14$"
+      "explain": "$\\dfrac{36+49-64}{2\\cdot6\\cdot7}=\\dfrac{21}{84}=\\dfrac14$",
+      "hint": "Calcule $a^2+b^2-c^2$, puis divise par $2ab$ et simplifie la fraction."
      }
     ],
     "conclusion": "$\\cos\\hat C=\\frac14$."
@@ -4615,7 +4897,8 @@
        ],
        "correct": 0
       },
-      "explain": "$MA^2-MB^2=0\\iff\\overrightarrow{MI}\\cdot\\overrightarrow{AB}=0$ ($I$ milieu) : c'est la médiatrice."
+      "explain": "$MA^2-MB^2=0\\iff\\overrightarrow{MI}\\cdot\\overrightarrow{AB}=0$ ($I$ milieu) : c'est la médiatrice.",
+      "hint": "Pense à la droite qui coupe $[AB]$ perpendiculairement en son milieu."
      }
     ],
     "conclusion": "C'est la médiatrice de $[AB]$."
@@ -4636,7 +4919,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BD}=\\overrightarrow{AD}-\\overrightarrow{AB}$."
+      "explain": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BD}=\\overrightarrow{AD}-\\overrightarrow{AB}$.",
+      "hint": "Relation de Chasles, et dans un parallélogramme $\\overrightarrow{BC}=\\overrightarrow{AD}$."
      },
      {
       "prompt": "Développe $AC^2$ et $BD^2$ puis additionne.",
@@ -4667,7 +4951,8 @@
        "re": "1",
        "im": "-2"
       },
-      "explain": "$\\overline{1+2i}=1-2i$"
+      "explain": "$\\overline{1+2i}=1-2i$",
+      "hint": "Le conjugué change le signe de la partie imaginaire."
      },
      {
       "prompt": "Image par $z'=i\\bar z$ ?",
@@ -4676,7 +4961,8 @@
        "re": "2",
        "im": "1"
       },
-      "explain": "$i(1-2i)=i+2=2+i$"
+      "explain": "$i(1-2i)=i+2=2+i$",
+      "hint": "Multiplie le conjugué trouvé par $i$, puis remplace $i^2$ par $-1$."
      }
     ],
     "conclusion": "$1-2i$, puis $2+i$ (symétrique de $1+2i$ par rapport à la droite $y=x$ ✓)."
@@ -4692,7 +4978,8 @@
        "kind": "number",
        "value": "sqrt(2)"
       },
-      "explain": "$|1-i|=\\sqrt2$"
+      "explain": "$|1-i|=\\sqrt2$",
+      "hint": "$|a+ib|=\\sqrt{a^2+b^2}$."
      },
      {
       "prompt": "Argument de $1-i$ (tape par ex. -pi/4) ?",
@@ -4700,7 +4987,8 @@
        "kind": "number",
        "value": "-pi/4"
       },
-      "explain": "$1-i=\\sqrt2\\,e^{-i\\pi/4}$"
+      "explain": "$1-i=\\sqrt2\\,e^{-i\\pi/4}$",
+      "hint": "$\\cos\\theta=\\frac{\\sqrt2}2$ et $\\sin\\theta=-\\frac{\\sqrt2}2$ : quatrième quadrant."
      },
      {
       "prompt": "Point fixe ?",
@@ -4713,7 +5001,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\omega=0$ convient et il est unique car $|a|\\ne1$."
+      "explain": "$\\omega=0$ convient et il est unique car $|a|\\ne1$.",
+      "hint": "Cherche $\\omega$ tel que $\\omega=(1-i)\\bar\\omega$ ; essaie d'abord $\\omega=0$."
      }
     ],
     "conclusion": "Similitude indirecte de centre $O$, de rapport $\\sqrt2$ : composée de l'homothétie $(O,\\sqrt2)$ et de la symétrie d'axe de direction $-\\frac\\pi8$."
@@ -4734,7 +5023,8 @@
        ],
        "correct": 0
       },
-      "explain": "$x+iy=3x-3iy+2-4i$"
+      "explain": "$x+iy=3x-3iy+2-4i$",
+      "hint": "$\\bar\\omega=x-iy$ : développe $3(x-iy)$, puis identifie parties réelles et imaginaires."
      },
      {
       "prompt": "Donne $\\omega$.",
@@ -4743,7 +5033,8 @@
        "re": "-1",
        "im": "-1"
       },
-      "explain": "$-2x=2$ et $4y=-4$ : $\\omega=-1-i$."
+      "explain": "$-2x=2$ et $4y=-4$ : $\\omega=-1-i$.",
+      "hint": "Résous séparément les deux équations du premier degré."
      }
     ],
     "conclusion": "$\\omega=-1-i$. Vérification : $3\\overline{(-1-i)}+2-4i=-3+3i+2-4i=-1-i$ ✓."
@@ -4759,7 +5050,8 @@
        "kind": "number",
        "value": "2"
       },
-      "explain": "$|2i|=2$"
+      "explain": "$|2i|=2$",
+      "hint": "Le module de $bi$ ($b$ réel) est $|b|$."
      }
     ],
     "conclusion": "Le rapport vaut 2."
@@ -4781,7 +5073,8 @@
        ],
        "correct": 0
       },
-      "explain": "$\\overline{\\bar z}=z$ donc $z''=iz$."
+      "explain": "$\\overline{\\bar z}=z$ donc $z''=iz$.",
+      "hint": "Le conjugué du conjugué de $z$ est $z$ lui-même."
      },
      {
       "prompt": "$z''=iz$ est une rotation de centre $O$ : d'angle (tape pi/2…) ?",
@@ -4789,7 +5082,8 @@
        "kind": "number",
        "value": "pi/2"
       },
-      "explain": "$i=e^{i\\pi/2}$ : angle $\\frac\\pi2$"
+      "explain": "$i=e^{i\\pi/2}$ : angle $\\frac\\pi2$",
+      "hint": "Écris $i$ sous forme exponentielle $e^{i\\theta}$."
      }
     ],
     "conclusion": "Rotation de centre $O$ et d'angle $\\frac\\pi2$, le double de l'angle $\\frac\\pi4$ entre les deux axes."
