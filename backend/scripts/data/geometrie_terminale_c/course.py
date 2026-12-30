@@ -80,6 +80,15 @@ $AC^2+BD^2=(AB^2+2\,\overrightarrow{AB}\cdot\overrightarrow{AD}+AD^2)+(AD^2-2\,\
             q("Deux vecteurs sont orthogonaux si :", ["leur produit scalaire est nul", "leurs normes sont égales", "leur produit scalaire vaut 1", "ils sont colinéaires"], "leur produit scalaire est nul", "Définition de l'orthogonalité."),
             q("Que vaut $\\|(3,4)\\|$ ?", ["5", "7", "25", "1"], "5", "√(9 + 16) = 5."),
             q("Dans un triangle, $a^2=$ ?", ["b² + c² − 2bc cos A", "b² + c² + 2bc cos A", "b² − c²", "(b + c)²"], "b² + c² − 2bc cos A", "Théorème d'Al-Kashi."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Que vaut $\\vec u\\cdot\\vec v$ pour $\\vec u(2,-3)$ et $\\vec v(4,1)$ ?", "answer": "5", "explanation": "xx′ + yy′ = 2 × 4 + (−3) × 1 = 5."},
+            {"kind": "number", "question": "$\\|\\vec u\\|=3$, $\\|\\vec v\\|=4$ et l'angle $(\\vec u,\\vec v)$ vaut $\\frac\\pi3$. Que vaut $\\vec u\\cdot\\vec v$ ?", "answer": "6", "explanation": "u·v = ‖u‖ ‖v‖ cos(π/3) = 12 × 1/2 = 6."},
+            {"kind": "number", "question": "Pour quelle valeur de $m$ les vecteurs $\\vec u(m,2)$ et $\\vec v(3,-6)$ sont-ils orthogonaux ?", "answer": "4", "explanation": "u·v = 3m − 12 = 0 donne m = 4."},
+            {"kind": "number", "question": "Dans un triangle, $b=3$, $c=5$ et $\\widehat A=60°$. Que vaut $a^2$ ?", "answer": "19", "explanation": "Al-Kashi : a² = 9 + 25 − 2 × 3 × 5 × cos 60° = 34 − 15 = 19."},
+            {"kind": "number", "question": "$\\|\\vec u\\|=2$, $\\|\\vec v\\|=3$ et $\\vec u\\cdot\\vec v=1$. Que vaut $\\|\\vec u+\\vec v\\|^2$ ?", "answer": "15", "explanation": "‖u + v‖² = ‖u‖² + 2 u·v + ‖v‖² = 4 + 2 + 9 = 15."},
+            {"kind": "number", "question": "Quelle est la distance $AB$ pour $A(1,2)$ et $B(4,6)$ ?", "answer": "5", "explanation": "AB = √(3² + 4²) = √25 = 5."},
+            {"kind": "number", "question": "Un triangle a pour côtés $a=7$, $b=5$ et $c=3$. Que vaut $\\cos\\widehat A$ ?", "answer": "-1/2", "explanation": "cos A = (b² + c² − a²)/(2bc) = (25 + 9 − 49)/30 = −1/2 : l'angle A vaut 120°."},
+            q("On a $\\vec u\\cdot\\vec v=\\|\\vec u\\|\\,\\|\\vec v\\|$ (vecteurs non nuls) lorsque :", ["u et v sont colinéaires et de même sens", "u et v sont orthogonaux", "u et v sont colinéaires et de sens contraires", "u et v ont la même norme"], "u et v sont colinéaires et de même sens", "Il faut cos(u, v) = 1, c'est-à-dire un angle nul."),
         ],
     ),
 )
@@ -153,6 +162,15 @@ $z(1-i)=1+i$ donc $z=\frac{1+i}{1-i}=i$. Comme $|i|=1$ et $\arg i=\frac\pi2$, c'
             q("Que représente $z'=2z$ ?", ["une homothétie de centre O et de rapport 2", "une rotation d'angle 2", "une translation", "une symétrie axiale"], "une homothétie de centre O et de rapport 2", "Chaque distance à O est doublée."),
             q("La composée de deux rotations de même centre, d'angles $\\frac\\pi3$ et $\\frac\\pi6$, est :", ["une rotation d'angle π/2", "une translation", "une rotation d'angle π/18", "une homothétie"], "une rotation d'angle π/2", "Les angles s'additionnent."),
             q("Une rotation conserve :", ["les distances", "les abscisses", "les directions", "les aires uniquement"], "les distances", "C'est une isométrie."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "La rotation de centre O et d'angle $\\frac\\pi2$ envoie $z=3+i$ sur $z'$. Quelle est la partie réelle de $z'$ ?", "answer": "-1", "explanation": "z′ = i z = i(3 + i) = −1 + 3i."},
+            {"kind": "number", "question": "$z'=-2z+3$ est une homothétie. Quelle est l'affixe de son centre ?", "answer": "1", "explanation": "Le centre est le point fixe : ω = −2ω + 3, donc ω = 1."},
+            {"kind": "number", "question": "Quel est le rapport de l'homothétie $z'=-2z+3$ ?", "answer": "-2", "explanation": "Une écriture z′ = kz + b avec k réel non nul ≠ 1 est une homothétie de rapport k = −2."},
+            {"kind": "number", "question": "$z'=iz+2$ est une rotation. Quelle est la partie imaginaire de son centre ?", "answer": "1", "explanation": "ω = iω + 2 donne ω = 2/(1 − i) = 1 + i."},
+            {"kind": "number", "question": "La translation $z'=z+2-i$ envoie $1+3i$ sur $z'$. Quelle est la partie imaginaire de $z'$ ?", "answer": "2", "explanation": "z′ = 1 + 3i + 2 − i = 3 + 2i."},
+            q("$z'=e^{i\\pi/3}z$ représente :", ["la rotation de centre O et d'angle π/3", "l'homothétie de centre O et de rapport π/3", "la translation de vecteur π/3", "la symétrie d'axe (Ox)"], "la rotation de centre O et d'angle π/3", "Multiplier par e^{iθ} fait tourner d'un angle θ autour de O."),
+            {"kind": "number", "question": "Quel est le rapport de la similitude $z'=(1+i)z$ ?", "answer": "sqrt(2)", "explanation": "Le rapport est |1 + i| = √2 ≈ 1,414."},
+            {"kind": "number", "question": "Quel est l'angle, en degrés, de la similitude $z'=(1+i\\sqrt3)z+1$ ?", "answer": "60", "explanation": "1 + i√3 = 2e^{iπ/3} : rapport 2 et angle π/3, soit 60°."},
         ],
     ),
 )
@@ -227,6 +245,15 @@ $\cos\theta=\dfrac{1}{\sqrt3\times1}=\dfrac1{\sqrt3}$, soit $\theta\approx54{,}7
             q("Quel est un vecteur normal du plan $3x-y+2z=5$ ?", ["(3, -1, 2)", "(3, 1, 2)", "(5, 0, 0)", "(1, 1, 1)"], "(3, -1, 2)", "Les coefficients de x, y, z."),
             q("Quelle est la distance de $O$ au plan $x+y+z-3=0$ ?", ["√3", "3", "1", "3√3"], "√3", "|−3|/√3 = √3."),
             q("L'équation $(x-1)^2+(y-2)^2+(z-3)^2=4$ décrit :", ["la sphère de centre (1, 2, 3) et de rayon 2", "la sphère de centre (1, 2, 3) et de rayon 4", "un plan", "un cylindre"], "la sphère de centre (1, 2, 3) et de rayon 2", "R² = 4 donc R = 2."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quelle est la distance $AB$ pour $A(1,2,3)$ et $B(3,4,4)$ ?", "answer": "3", "explanation": "AB = √(2² + 2² + 1²) = √9 = 3."},
+            {"kind": "number", "question": "Que vaut $\\vec u\\cdot\\vec v$ pour $\\vec u(1,2,-1)$ et $\\vec v(3,0,1)$ ?", "answer": "2", "explanation": "1 × 3 + 2 × 0 + (−1) × 1 = 2."},
+            {"kind": "number", "question": "Pour quelle valeur de $m$ les plans $x+2y+mz=1$ et $2x-y+3z=0$ sont-ils perpendiculaires ?", "answer": "0", "explanation": "Les vecteurs normaux (1, 2, m) et (2, −1, 3) doivent être orthogonaux : 2 − 2 + 3m = 0, donc m = 0."},
+            {"kind": "number", "question": "Quelle est la distance du point $A(1,1,1)$ au plan $2x+y-2z+6=0$ ?", "answer": "7/3", "explanation": "d = |2 + 1 − 2 + 6|/√(4 + 1 + 4) = 7/3 ≈ 2,333."},
+            {"kind": "number", "question": "Le point $(1,-1,k)$ appartient au plan $2x+3y-z=4$. Que vaut $k$ ?", "answer": "-5", "explanation": "2 − 3 − k = 4, donc k = −5."},
+            {"kind": "number", "question": "Quel est le rayon de la sphère $x^2+y^2+z^2-2x+4y-4=0$ ?", "answer": "3", "explanation": "(x − 1)² + (y + 2)² + z² = 4 + 1 + 4 = 9 : rayon 3."},
+            {"kind": "number", "question": "Le plan passant par $A(1,0,2)$ de vecteur normal $(1,1,1)$ a pour équation $x+y+z+d=0$. Que vaut $d$ ?", "answer": "-3", "explanation": "A est dans le plan : 1 + 0 + 2 + d = 0, donc d = −3."},
+            q("Deux plans dont les vecteurs normaux sont colinéaires sont :", ["parallèles ou confondus", "perpendiculaires", "sécants selon une droite", "toujours confondus"], "parallèles ou confondus", "Même direction normale, donc même direction de plan ; ils sont confondus s'ils ont un point commun."),
         ],
     ),
 )
@@ -302,6 +329,14 @@ $G$, barycentre de $(A,1),(B,1),(C,1)$, est aussi le barycentre de $(A,1),(A',2)
             q("Si $a+b=0$, le barycentre de $(A,a),(B,b)$ :", ["n'existe pas", "est le milieu", "est A", "est B"], "n'existe pas", "Il faut une somme de poids non nulle."),
             q("Pour $I$ milieu de $[AB]$, $\\overrightarrow{MA}+\\overrightarrow{MB}=$ ?", ["2 MI", "MI", "0", "AB"], "2 MI", "Réduction avec a + b = 2."),
             q("L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est :", ["le cercle de diamètre [AB]", "la médiatrice de [AB]", "la droite (AB)", "le segment [AB]"], "le cercle de diamètre [AB]", "Angle droit en M."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Sur un axe, $A$ a pour abscisse 0 et $B$ pour abscisse 10. Quelle est l'abscisse du barycentre de $(A,1),(B,4)$ ?", "answer": "8", "explanation": "x_G = (1 × 0 + 4 × 10)/5 = 8."},
+            {"kind": "number", "question": "$A(1,2)$, $B(5,6)$ et $C(0,1)$. Quelle est l'abscisse du centre de gravité du triangle $ABC$ ?", "answer": "2", "explanation": "x_G = (1 + 5 + 0)/3 = 2."},
+            {"kind": "number", "question": "$G$ est le barycentre de $(A,3),(B,-1)$ et $\\overrightarrow{AG}=k\\,\\overrightarrow{AB}$. Que vaut $k$ ?", "answer": "-1/2", "explanation": "AG = b/(a + b) AB = −1/(3 − 1) AB = −(1/2) AB."},
+            {"kind": "number", "question": "$A(0,0)$, $B(4,0)$, $C(0,8)$. Quelle est l'ordonnée du barycentre de $(A,2),(B,1),(C,1)$ ?", "answer": "2", "explanation": "y_G = (2 × 0 + 1 × 0 + 1 × 8)/4 = 2."},
+            {"kind": "number", "question": "$G$ est le barycentre de $(A,3),(B,-2)$. Pour tout point $M$, $3\\overrightarrow{MA}-2\\overrightarrow{MB}=k\\,\\overrightarrow{MG}$. Que vaut $k$ ?", "answer": "1", "explanation": "Réduction vectorielle : aMA + bMB = (a + b) MG, et a + b = 3 − 2 = 1."},
+            q("Le centre de gravité d'un triangle $ABC$ est le barycentre de :", ["(A,1),(B,1),(C,1)", "(A,1),(B,2),(C,3)", "(A,1),(B,−1),(C,1)", "(A,0),(B,1),(C,1)"], "(A,1),(B,1),(C,1)", "C'est l'isobarycentre des trois sommets."),
+            {"kind": "number", "question": "$AB=4$ et $I$ est le milieu de $[AB]$. L'ensemble des points $M$ tels que $MA^2+MB^2=10$ est un cercle de centre $I$. Quel est son rayon ?", "answer": "1", "explanation": "Théorème de la médiane : MA² + MB² = 2MI² + AB²/2 = 2MI² + 8, donc MI² = 1."},
         ],
     ),
 )

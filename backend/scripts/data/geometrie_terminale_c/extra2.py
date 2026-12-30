@@ -81,6 +81,13 @@ $z''=i\,\overline{\bar z}=iz$ : rotation de centre $O$ et d'angle $\frac\pi2$, s
             q("Quelle est l'excentricité de $\\frac{x^2}{25}+\\frac{y^2}9=1$ ?", ["4/5", "5/4", "3/5", "1"], "4/5", "c = 4 et e = c/a = 4/5."),
             q("Quel est le centre du cercle $(x-2)^2+(y+3)^2=25$ ?", ["(2, −3)", "(−2, 3)", "(2, 3)", "(25, 0)"], "(2, −3)", "On lit les coordonnées avec le signe opposé dans les parenthèses."),
             q("Une similitude indirecte de rapport $\\ne1$ a combien de points fixes ?", ["Un seul", "Aucun", "Une infinité", "Deux"], "Un seul", "ω = (a b̄ + b)/(1 − |a|²) quand |a| ≠ 1."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quel est le rapport de la similitude $z'=2\\bar z+1$ ?", "answer": "2", "explanation": "|z′₁ − z′₂| = 2|z₁ − z₂| : le rapport est |2| = 2."},
+            {"kind": "number", "question": "Les points fixes de $z'=-\\bar z+4$ forment la droite d'équation $x=c$. Que vaut $c$ ?", "answer": "2", "explanation": "Avec z = x + iy : x + iy = −x + iy + 4, donc x = 2 (y quelconque). C'est une réflexion d'axe x = 2."},
+            {"kind": "number", "question": "La symétrie $z'=\\bar z$ envoie $3+2i$ sur $z'$. Quelle est la partie imaginaire de $z'$ ?", "answer": "-2", "explanation": "z′ = 3 − 2i : la symétrie d'axe (Ox) change le signe de la partie imaginaire."},
+            {"kind": "number", "question": "$z'=i\\bar z$ envoie $2+i$ sur $z'$. Quelle est la partie réelle de $z'$ ?", "answer": "1", "explanation": "z′ = i(2 − i) = 1 + 2i."},
+            q("Une similitude indirecte :", ["conserve les rapports de distances et change les angles orientés en leurs opposés", "conserve les angles orientés", "conserve toujours les distances", "est toujours une rotation"], "conserve les rapports de distances et change les angles orientés en leurs opposés", "Elle multiplie les distances par son rapport k et inverse l'orientation."),
+            {"kind": "number", "question": "On compose une similitude indirecte de rapport 3 avec une homothétie de rapport $\\frac12$. Quel est le rapport de la composée ?", "answer": "3/2", "explanation": "Les rapports se multiplient : 3 × 1/2 = 3/2."},
         ],
         time_limit=20,
         max_attempts=2,

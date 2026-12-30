@@ -71,6 +71,15 @@ Centre $(2,1)$ et $R^2=4+1=5$ : $(x-2)^2+(y-1)^2=5$. Vérification : $A$ donne $
             q("Quel est le centre du cercle $(x-2)^2+(y+3)^2=25$ ?", ["(2, −3)", "(−2, 3)", "(2, 3)", "(25, 0)"], "(2, −3)", "On lit les coordonnées en changeant le signe dans les parenthèses."),
             q("Une droite est tangente à un cercle si la distance du centre à la droite est :", ["égale au rayon", "nulle", "supérieure au rayon", "inférieure au rayon"], "égale au rayon", "Un seul point commun."),
             q("Un vecteur normal de $2x-y+3=0$ est :", ["(2, −1)", "(1, 2)", "(−2, −1)", "(3, 0)"], "(2, −1)", "Les coefficients de x et y."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quelle est la distance de l'origine à la droite $3x-4y+10=0$ ?", "answer": "2", "explanation": "d = |10|/√(9 + 16) = 10/5 = 2."},
+            {"kind": "number", "question": "Quel est le rayon du cercle $x^2+y^2-6x+2y+1=0$ ?", "answer": "3", "explanation": "(x − 3)² + (y + 1)² = 9 + 1 − 1 = 9 : rayon 3."},
+            {"kind": "number", "question": "Quelle est la pente de la droite passant par $(1,2)$ et $(3,8)$ ?", "answer": "3", "explanation": "(8 − 2)/(3 − 1) = 3."},
+            {"kind": "number", "question": "Pour quelle valeur de $m$ les droites $2x+my=1$ et $x-3y=0$ sont-elles perpendiculaires ?", "answer": "2/3", "explanation": "Vecteurs normaux (2, m) et (1, −3) orthogonaux : 2 − 3m = 0, donc m = 2/3."},
+            {"kind": "number", "question": "Un cercle de centre $(1,1)$ est tangent à la droite $x=4$. Quel est son rayon ?", "answer": "3", "explanation": "Le rayon est la distance du centre à la droite : |4 − 1| = 3."},
+            {"kind": "number", "question": "Combien de points d'intersection ont la droite $y=x$ et le cercle $x^2+y^2=2$ ?", "answer": "2", "explanation": "2x² = 2 donne x = 1 ou x = −1 : les points (1, 1) et (−1, −1)."},
+            {"kind": "number", "question": "La tangente au cercle $x^2+y^2=25$ au point $(3,4)$ a pour équation $3x+4y=c$. Que vaut $c$ ?", "answer": "25", "explanation": "Le rayon (3, 4) est normal à la tangente, qui passe par (3, 4) : c = 9 + 16 = 25."},
+            q("Un vecteur directeur de la droite $y=2x+1$ est :", ["(1, 2)", "(2, 1)", "(2, −1)", "(1, −2)"], "(1, 2)", "Quand x augmente de 1, y augmente de la pente 2."),
         ],
     ),
 )
@@ -146,6 +155,14 @@ $MF_1=MF_2=\sqrt{16+9}=5$ et la somme vaut $10=2a$ ✓.
             q("Quelles sont les asymptotes de $\\frac{x^2}9-\\frac{y^2}{16}=1$ ?", ["y = ±(4/3)x", "y = ±(3/4)x", "y = ±x", "y = ±(16/9)x"], "y = ±(4/3)x", "y = ±(b/a)x avec a = 3 et b = 4."),
             q("Une conique d'excentricité $e=1$ est :", ["une parabole", "une ellipse", "une hyperbole", "un cercle"], "une parabole", "e = 1 : parabole ; e < 1 : ellipse ; e > 1 : hyperbole."),
             q("Le barycentre de $(A,1),(B,1)$ est :", ["le milieu de [AB]", "A", "B", "il n'existe pas"], "le milieu de [AB]", "Poids égaux."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quelle est l'abscisse du foyer de la parabole $y^2=12x$ ?", "answer": "3", "explanation": "y² = 2px avec p = 6 : foyer (p/2 ; 0) = (3 ; 0)."},
+            {"kind": "number", "question": "Pour l'ellipse $\\frac{x^2}{25}+\\frac{y^2}{9}=1$, que vaut la demi-distance focale $c$ ?", "answer": "4", "explanation": "c² = a² − b² = 25 − 9 = 16, donc c = 4."},
+            {"kind": "number", "question": "Quelle est la longueur du grand axe de l'ellipse $\\frac{x^2}{16}+\\frac{y^2}{4}=1$ ?", "answer": "8", "explanation": "a = 4, donc le grand axe mesure 2a = 8."},
+            {"kind": "number", "question": "Quelle est l'excentricité de l'hyperbole $\\frac{x^2}{9}-\\frac{y^2}{16}=1$ ?", "answer": "5/3", "explanation": "c² = a² + b² = 25, donc c = 5 et e = c/a = 5/3 ≈ 1,667."},
+            {"kind": "number", "question": "Quelle est l'ordonnée du foyer de la parabole $x^2=8y$ ?", "answer": "2", "explanation": "x² = 4py avec p = 2 : foyer (0 ; 2)."},
+            q("Une conique d'excentricité $e<1$ est :", ["une ellipse", "une hyperbole", "une parabole", "une droite"], "une ellipse", "e < 1 : ellipse ; e = 1 : parabole ; e > 1 : hyperbole."),
+            {"kind": "number", "question": "Le point $(x,2)$ avec $x>0$ est sur l'ellipse $\\frac{x^2}{4}+\\frac{y^2}{8}=1$. Que vaut $x$ ?", "answer": "sqrt(2)", "explanation": "x²/4 = 1 − 4/8 = 1/2, donc x² = 2 et x = √2 ≈ 1,414."},
         ],
     ),
 )
