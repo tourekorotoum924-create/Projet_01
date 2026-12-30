@@ -76,6 +76,15 @@ $M^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$ avec la suite de Fibo
             q("Une matrice carrée est inversible si et seulement si :", ["son déterminant est non nul", "son déterminant vaut 1", "elle est symétrique", "tous ses termes sont positifs"], "son déterminant est non nul", "Condition d'inversibilité."),
             q("En général, pour deux matrices $A$ et $B$ :", ["AB ≠ BA", "AB = BA toujours", "AB = 0", "A + B = AB"], "AB ≠ BA", "Le produit matriciel n'est pas commutatif."),
             q("Le système $\\begin{cases}2x+y=5\\\\x+3y=5\\end{cases}$ a pour solution :", ["(2, 1)", "(1, 2)", "(5, 0)", "(0, 5)"], "(2, 1)", "Formules de Cramer, avec det = 5."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quel est le déterminant de $\\begin{pmatrix}3&-1\\\\2&5\\end{pmatrix}$ ?", "answer": "17", "explanation": "ad − bc = 15 − (−2) = 17."},
+            {"kind": "number", "question": "Pour quelle valeur de $m$ la matrice $\\begin{pmatrix}m&2\\\\3&6\\end{pmatrix}$ n'est-elle pas inversible ?", "answer": "1", "explanation": "det = 6m − 6 = 0 pour m = 1."},
+            {"kind": "number", "question": "$A=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$. Quel est le coefficient en haut à droite de $A^3$ ?", "answer": "6", "explanation": "Par récurrence, Aⁿ = (1 2n ; 0 1) : pour n = 3, le coefficient vaut 6."},
+            {"kind": "number", "question": "$A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. Quel est le coefficient en bas à droite de $A^{-1}$ ?", "answer": "2", "explanation": "det A = 1, donc A⁻¹ = (1 −1 ; −1 2) : le coefficient en bas à droite vaut 2."},
+            {"kind": "number", "question": "Résous $\\begin{cases}x+y=7\\\\x-y=1\\end{cases}$. Que vaut $x$ ?", "answer": "4", "explanation": "En additionnant : 2x = 8, donc x = 4 (et y = 3)."},
+            {"kind": "number", "question": "Si $\\det A=3$, que vaut $\\det(A^2)$ ?", "answer": "9", "explanation": "det(AB) = det A × det B, donc det(A²) = 3² = 9."},
+            q("Si $\\det A=0$, le système $AX=B$ :", ["n'a pas de solution unique", "a toujours une solution unique", "n'a jamais de solution", "a exactement deux solutions"], "n'a pas de solution unique", "A n'est pas inversible : selon B, il n'y a aucune solution ou une infinité."),
+            {"kind": "number", "question": "Pour $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$, quel est le coefficient en bas à droite de $A^2$ ?", "answer": "22", "explanation": "Ligne 2 de A par colonne 2 de A : 3 × 2 + 4 × 4 = 22."},
         ],
     ),
 )
@@ -144,6 +153,15 @@ $r=\dfrac{1{,}75}{\sqrt{1{,}25}\sqrt{2{,}5}}=\dfrac{1{,}75}{1{,}7678}\approx0{,}
             q("Si $y=2x+3$, comment s'exprime l'écart-type ?", ["σ_y = 2σ_x", "σ_y = 2σ_x + 3", "σ_y = σ_x", "σ_y = 4σ_x"], "σ_y = 2σ_x", "La constante ne change pas la dispersion ; le facteur multiplie."),
             q("La droite de régression passe par :", ["le point moyen", "l'origine", "le point (1, 1)", "le point le plus haut"], "le point moyen", "b = ȳ − a x̄ équivaut à ȳ = a x̄ + b."),
             q("Un coefficient de corrélation proche de $-1$ indique :", ["une forte relation affine décroissante", "aucune relation", "une relation croissante", "une erreur de calcul"], "une forte relation affine décroissante", "|r| proche de 1 : points presque alignés ; signe − : pente négative."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quelle est la médiane de la série $3,8,5,10,7$ ?", "answer": "7", "explanation": "Série rangée : 3, 5, 7, 8, 10. La valeur du milieu est 7."},
+            {"kind": "number", "question": "Quelle est la variance de la série $2,4,6$ ?", "answer": "8/3", "explanation": "Moyenne 4 ; V = (4 + 0 + 4)/3 = 8/3 ≈ 2,667."},
+            {"kind": "number", "question": "Quel est l'écart-type de la série $1,3,5,7$ ?", "answer": "sqrt(5)", "explanation": "Moyenne 4 ; V = (9 + 1 + 1 + 9)/4 = 5, donc σ = √5 ≈ 2,236."},
+            {"kind": "number", "question": "Une série a pour moyenne 12. On ajoute 5 à chaque valeur. Quelle est la nouvelle moyenne ?", "answer": "17", "explanation": "La moyenne de x + 5 vaut x̄ + 5 = 17."},
+            {"kind": "number", "question": "On a $\\text{cov}(x,y)=6$ et $V(x)=3$. Quelle est la pente $a$ de la droite de régression de $y$ en $x$ ?", "answer": "2", "explanation": "a = cov(x, y)/V(x) = 6/3 = 2."},
+            {"kind": "number", "question": "Le point moyen est $G(4\\,;\\,10)$ et la droite de régression de $y$ en $x$ a pour pente 2. Quelle est son ordonnée à l'origine ?", "answer": "2", "explanation": "La droite passe par G : b = ȳ − a x̄ = 10 − 2 × 4 = 2."},
+            {"kind": "number", "question": "On a $\\sigma_x=2$, $\\sigma_y=5$ et $\\text{cov}(x,y)=8$. Que vaut le coefficient de corrélation $r$ ?", "answer": "0,8", "explanation": "r = cov(x, y)/(σₓ σᵧ) = 8/10 = 0,8."},
+            q("Un ajustement affine est jugé pertinent lorsque :", ["|r| est proche de 1", "r est proche de 0", "la moyenne est grande", "la variance est nulle"], "|r| est proche de 1", "Plus |r| est proche de 1, plus le nuage est proche d'une droite."),
         ],
     ),
 )
@@ -216,6 +234,14 @@ $1-0{,}8^5=1-0{,}32768=0{,}67232$.
             q("$E(aX+b)=$ ?", ["aE(X) + b", "aE(X)", "a²E(X) + b", "E(X) + b"], "aE(X) + b", "L'espérance est linéaire."),
             q("Quelle est la moyenne de $12,15,18,15,20$ ?", ["16", "15", "17", "18"], "16", "80/5 = 16."),
             q("Une matrice carrée de déterminant nul est :", ["non inversible", "inversible", "égale à l'identité", "symétrique"], "non inversible", "Il faut un déterminant non nul."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "$X$ prend les valeurs 0, 1, 2 avec les probabilités 0,2 ; 0,5 ; 0,3. Que vaut $E(X)$ ?", "answer": "1,1", "explanation": "E(X) = 0 × 0,2 + 1 × 0,5 + 2 × 0,3 = 1,1."},
+            {"kind": "number", "question": "$X$ prend les valeurs 0, 1, 2 avec les probabilités 0,2 ; 0,5 ; 0,3. Que vaut $V(X)$ ?", "answer": "0,49", "explanation": "E(X²) = 0,5 + 4 × 0,3 = 1,7 et V(X) = 1,7 − 1,1² = 0,49."},
+            {"kind": "number", "question": "$X\\sim\\mathcal B(4;0{,}5)$. Que vaut $P(X=2)$ ?", "answer": "3/8", "explanation": "P(X = 2) = C(4, 2) × 0,5⁴ = 6/16 = 3/8 = 0,375."},
+            {"kind": "number", "question": "$X\\sim\\mathcal B(3;0{,}2)$. Que vaut $P(X=0)$ ?", "answer": "0,512", "explanation": "P(X = 0) = 0,8³ = 0,512."},
+            {"kind": "number", "question": "Si $E(X)=4$, que vaut $E(3X-2)$ ?", "answer": "10", "explanation": "E(aX + b) = aE(X) + b = 12 − 2 = 10."},
+            {"kind": "number", "question": "Si $V(X)=2$, que vaut $V(3X+1)$ ?", "answer": "18", "explanation": "V(aX + b) = a²V(X) = 9 × 2 = 18 : la constante ne change pas la dispersion."},
+            {"kind": "number", "question": "On lance 4 fois un dé équilibré. Quelle est la probabilité d'obtenir au moins un 6 ? (valeur exacte ou arrondi à 0,001)", "answer": "671/1296", "explanation": "Événement contraire : 1 − (5/6)⁴ = 1 − 625/1296 = 671/1296 ≈ 0,518."},
         ],
     ),
 )

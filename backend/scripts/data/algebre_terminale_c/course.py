@@ -122,6 +122,15 @@ $\Delta=m^2-4<0$ équivaut à $-2<m<2$.
                 "-2/3",
                 "P = c/a = −2/3.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Calcule le discriminant de $2x^2-3x-5$.", "answer": "49", "explanation": "Δ = b² − 4ac = 9 + 40 = 49."},
+            {"kind": "number", "question": "Quelle est la plus grande racine de $x^2-7x+10=0$ ?", "answer": "5", "explanation": "Δ = 49 − 40 = 9 : racines (7 − 3)/2 = 2 et (7 + 3)/2 = 5."},
+            {"kind": "number", "question": "Quelle est la valeur minimale de $x^2-6x+11$ pour $x$ réel ?", "answer": "2", "explanation": "x² − 6x + 11 = (x − 3)² + 2 : le minimum vaut 2, atteint en x = 3."},
+            {"kind": "number", "question": "Pour quelle valeur de $m$ l'équation $x^2+4x+m=0$ a-t-elle une racine double ?", "answer": "4", "explanation": "Racine double si Δ = 16 − 4m = 0, soit m = 4 (racine −2)."},
+            {"kind": "number", "question": "On sait que 1 est racine de $x^3-6x^2+11x-6$. Quelle est la somme des deux autres racines ?", "answer": "5", "explanation": "x³ − 6x² + 11x − 6 = (x − 1)(x² − 5x + 6) : les deux autres racines, 2 et 3, ont pour somme 5."},
+            {"kind": "number", "question": "Quel est le reste de la division de $x^3+2x-1$ par $x-2$ ?", "answer": "11", "explanation": "Le reste de la division par x − a vaut P(a) : P(2) = 8 + 4 − 1 = 11."},
+            q("Le trinôme $-x^2+2x-3$ est :", ["strictement négatif pour tout réel x", "strictement positif pour tout réel x", "nul pour x = 1", "de signe variable"], "strictement négatif pour tout réel x", "Δ = 4 − 12 = −8 < 0 : le trinôme garde le signe de a = −1."),
+            {"kind": "number", "question": "Combien de solutions réelles a l'équation $x^4-5x^2+4=0$ ?", "answer": "4", "explanation": "Avec X = x² : X² − 5X + 4 = 0 donne X = 1 ou X = 4, d'où x = ±1 et x = ±2."},
         ],
     ),
 )
@@ -232,6 +241,15 @@ $a^2=4$ et $b^2=1$, avec $ab>0$ : $z=2+i$ ou $z=-2-i$.
                 "-1 + 2i et -1 - 2i",
                 "Δ = −16 donc z = (−2 ± 4i)/2 = −1 ± 2i.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quelle est la partie réelle de $(1+2i)^2$ ?", "answer": "-3", "explanation": "(1 + 2i)² = 1 + 4i + 4i² = −3 + 4i."},
+            {"kind": "number", "question": "Quelle est la partie imaginaire de $\\frac{1}{i}$ ?", "answer": "-1", "explanation": "1/i = −i/(−i × i) = −i : partie imaginaire −1."},
+            {"kind": "number", "question": "Quel est le module de $5-12i$ ?", "answer": "13", "explanation": "|5 − 12i| = √(25 + 144) = √169 = 13."},
+            {"kind": "number", "question": "Quelle est la partie réelle de $\\frac{3+i}{1-i}$ ?", "answer": "1", "explanation": "On multiplie par le conjugué : (3 + i)(1 + i)/2 = (2 + 4i)/2 = 1 + 2i."},
+            {"kind": "number", "question": "Que vaut $z\\bar z$ pour $z=2-3i$ ?", "answer": "13", "explanation": "z z̄ = |z|² = 4 + 9 = 13."},
+            q("Un nombre complexe $z$ est imaginaire pur si et seulement si :", ["Re(z) = 0", "Im(z) = 0", "|z| = 1", "z = z̄"], "Re(z) = 0", "z = iy avec y réel : sa partie réelle est nulle. (z = z̄ caractérise au contraire les réels.)"),
+            {"kind": "number", "question": "Quelle est la partie réelle de $(1+i)^4$ ?", "answer": "-4", "explanation": "(1 + i)² = 2i, donc (1 + i)⁴ = (2i)² = −4."},
+            {"kind": "number", "question": "On cherche $z=x+iy$ avec $z^2=-9$ et $y>0$. Que vaut $y$ ?", "answer": "3", "explanation": "z² = −9 a pour solutions 3i et −3i ; avec y > 0, z = 3i."},
         ],
     ),
 )
@@ -336,6 +354,15 @@ $\cos3\theta=\cos^3\theta-3\cos\theta\sin^2\theta=\cos^3\theta-3\cos\theta(1-\co
                 "1",
                 "Moivre : cos 2π + i sin 2π = 1.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quel est le module de $-2e^{i\\pi/4}$ ?", "answer": "2", "explanation": "|−2| × |e^{iπ/4}| = 2 × 1 = 2 (le signe moins change l'argument, pas le module)."},
+            q("Quel est un argument de $-1-i$ ?", ["−3π/4", "π/4", "3π/4", "−π/4"], "−3π/4", "−1 − i = √2 e^{−3iπ/4} : le point est dans le quart du plan où x < 0 et y < 0."),
+            {"kind": "number", "question": "Quel est le module de $(1+i)^{10}$ ?", "answer": "32", "explanation": "|1 + i| = √2, donc |(1 + i)¹⁰| = (√2)¹⁰ = 2⁵ = 32."},
+            {"kind": "number", "question": "Que vaut $(1+i)^8$ ?", "answer": "16", "explanation": "1 + i = √2 e^{iπ/4}, donc (1 + i)⁸ = 16 e^{2iπ} = 16."},
+            q("Quelle est la forme exponentielle de $-3$ ?", ["3e^{iπ}", "3e^{−iπ/2}", "−3e^{iπ}", "3e^{i0}"], "3e^{iπ}", "Module 3 et argument π : 3e^{iπ} = 3 × (−1) = −3."),
+            {"kind": "number", "question": "Que vaut $e^{i\\pi}+1$ ?", "answer": "0", "explanation": "e^{iπ} = cos π + i sin π = −1, donc e^{iπ} + 1 = 0."},
+            {"kind": "number", "question": "Quelle est la partie réelle de $e^{i\\pi/3}$ ?", "answer": "1/2", "explanation": "e^{iπ/3} = cos(π/3) + i sin(π/3) = 1/2 + i√3/2."},
+            {"kind": "number", "question": "Quelle est la somme des racines cinquièmes de l'unité ?", "answer": "0", "explanation": "C'est une somme géométrique : (1 − ω⁵)/(1 − ω) = 0 avec ω = e^{2iπ/5}."},
         ],
     ),
 )
@@ -447,6 +474,14 @@ $v_{n+1}=\frac{v_n}3$ et $v_0=3$, donc $v_n=3\left(\frac13\right)^n$ et $u_n=1+3
                 "5",
                 "S = −b/a = 5 (racines 2 et 3).",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Suite géométrique avec $u_0=3$ et $q=2$ : que vaut $u_5$ ?", "answer": "96", "explanation": "u₅ = u₀ × q⁵ = 3 × 32 = 96."},
+            {"kind": "number", "question": "Suite arithmétique avec $u_1=4$ et $u_{10}=31$ : quelle est sa raison ?", "answer": "3", "explanation": "u₁₀ = u₁ + 9r, donc 9r = 27 et r = 3."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{n\\to+\\infty}\\dfrac{3n+1}{n+2}$ ?", "answer": "3", "explanation": "On factorise par n : (3 + 1/n)/(1 + 2/n) tend vers 3."},
+            {"kind": "number", "question": "On pose $u_0=1$ et $u_{n+1}=2u_n+1$. Que vaut $u_4$ ?", "answer": "31", "explanation": "u₁ = 3, u₂ = 7, u₃ = 15, u₄ = 31 (en fait uₙ = 2ⁿ⁺¹ − 1)."},
+            q("Une suite croissante et majorée :", ["converge", "diverge vers +∞", "est constante", "est géométrique"], "converge", "Théorème de la limite monotone : croissante et majorée implique convergente."),
+            {"kind": "number", "question": "Que vaut la somme $3+7+11+\\dots+39$ ?", "answer": "210", "explanation": "C'est une suite arithmétique de raison 4 : (39 − 3)/4 + 1 = 10 termes, somme 10 × (3 + 39)/2 = 210."},
+            {"kind": "number", "question": "La suite définie par $u_{n+1}=\\frac12u_n+3$ converge. Quelle est sa limite ?", "answer": "6", "explanation": "La limite ℓ vérifie ℓ = ℓ/2 + 3, donc ℓ = 6."},
         ],
     ),
 )
