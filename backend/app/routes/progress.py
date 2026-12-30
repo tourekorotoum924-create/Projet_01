@@ -16,6 +16,7 @@ from app.services.progress_service import (
     complete_course,
     update_progress,
 )
+from app.services.resume_service import resume_for_user
 
 router = APIRouter(prefix="/progress", tags=["Progress"])
 
@@ -34,6 +35,12 @@ async def complete_lesson(
 @router.get("/lessons/{lesson_id}/status")
 async def status_of_lesson(lesson_id: str, user_id: str = Depends(get_current_user_id)):
     return await lesson_status(user_id, lesson_id)
+
+
+# Pour chaque cours suivi : la prochaine leçon à valider et la progression par chapitre
+@router.get("/resume")
+async def resume(user_id: str = Depends(get_current_user_id)):
+    return await resume_for_user(user_id)
 
 
 @router.get("/me")

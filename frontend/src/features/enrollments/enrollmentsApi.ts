@@ -1,6 +1,6 @@
 import { apiSlice } from "../../app/api/apiSlice"
 import { invalidatesList, providesList } from "../../app/api/tags"
-import type { Enrollment } from "./types"
+import type { CourseResume, Enrollment } from "./types"
 
 export const enrollmentsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -11,6 +11,12 @@ export const enrollmentsApi = apiSlice.injectEndpoints({
     }),
 
     // Le corps ne contient que courseId : userId est pris dans le token par le backend
+    // Pour chaque cours suivi : prochaine leçon à valider, leçons et chapitres terminés
+    getResume: builder.query<CourseResume[], void>({
+      query: () => "/progress/resume",
+      providesTags: invalidatesList("Enrollment"),
+    }),
+
     enroll: builder.mutation<Enrollment, { courseId: string }>({
       query: (body) => ({ url: "/enrollments/", method: "POST", body }),
       invalidatesTags: invalidatesList("Enrollment"),
@@ -25,6 +31,7 @@ export const enrollmentsApi = apiSlice.injectEndpoints({
 
 export const {
   useGetMyEnrollmentsQuery,
+  useGetResumeQuery,
   useEnrollMutation,
   useCancelEnrollmentMutation,
 } = enrollmentsApi

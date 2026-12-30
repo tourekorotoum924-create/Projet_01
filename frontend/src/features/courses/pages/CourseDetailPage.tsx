@@ -1,22 +1,38 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { Link as RouterLink, useNavigate, useParams } from "react-router-dom"
-import { Badge, Button, Flex, Heading, HStack, Stack, Text } from "@chakra-ui/react"
+import { Badge, Box, Button, Flex, Heading, HStack, Icon, Progress, Stack, Text } from "@chakra-ui/react"
+import type { IconType } from "react-icons"
+import { LuBookOpen, LuClock, LuGraduationCap } from "react-icons/lu"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
 import { useCurrentUser } from "../../../hooks/useCurrentUser"
 import { formatPrice } from "../../../utils/format"
 import EnrollButton from "../../enrollments/components/EnrollButton"
+import ResumeButton from "../../enrollments/components/ResumeButton"
+import { useGetResumeQuery } from "../../enrollments/enrollmentsApi"
+import { useGetCourseOutlineQuery } from "../../lessons/lessonsApi"
 import LessonList from "../../lessons/components/LessonList"
 import ModuleList from "../../modules/components/ModuleList"
 import CheckoutButton from "../../payments/components/CheckoutButton"
 import { useGetSubscriptionQuery } from "../../payments/paymentsApi"
 import CourseForm from "../components/CourseForm"
+import { parseCourseDescription } from "../courseDescription"
 import {
   useDeleteCourseMutation,
   useGetCourseQuery,
   useSetCourseActiveMutation,
   useUpdateCourseMutation,
 } from "../coursesApi"
+
+/** Un repère du cours (niveau, durée, taille), lisible d'un coup d'œil. */
+const Fact = ({ icon, children }: { icon: IconType; children: ReactNode }) => (
+  <HStack gap="1.5" bg="bg.muted" borderRadius="full" px="3" py="1" fontSize="sm">
+    <Icon as={icon} color="fg.muted" aria-hidden />
+    <Text>{children}</Text>
+  </HStack>
+)
+
+const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase("fr") + text.slice(1)
 
 const CourseDetailPage = () => {
   const { courseId = "" } = useParams()
@@ -30,9 +46,18 @@ const CourseDetailPage = () => {
   const [deleteCourse, { isLoading: deleting }] = useDeleteCourseMutation()
   const [editing, setEditing] = useState(false)
   const { data: subscription } = useGetSubscriptionQuery(undefined, { skip: !isAuthenticated })
+  const { data: outline } = useGetCourseOutlineQuery(courseId, { skip: !isAuthenticated })
+  const { data: resumes } = useGetResumeQuery(undefined, { skip: !isAuthenticated })
+  const [showGoals, setShowGoals] = useState(false)
 
   if (isLoading) return <PageLoader />
   if (error || !course) return <ErrorAlert error={error} title="Cours introuvable" />
+
+  const info = parseCourseDescription(course.description)
+  const chapters = outline?.filter((m) => m.lessons.length).length ?? 0
+  const lessonCount = outline?.reduce((n, m) => n + m.lessons.length, 0) ?? 0
+  const resume = resumes?.find((r) => r.courseId === course.id)
+  const percent = resume?.lessonsTotal ? Math.round((100 * resume.lessonsDone) / resume.lessonsTotal) : 0
 
   // Le backend réserve ces actions aux formateurs et administrateurs
   const canManage = isAdmin || (isInstructor && user?.id === course.instructorId)
@@ -50,31 +75,101 @@ const CourseDetailPage = () => {
   return (
     // Colonne de lecture : la présentation du cours se lit comme une leçon
     <Stack gap="8" maxW="3xl" mx="auto" w="full">
-      <Stack gap="3">
-        <HStack gap="2">
-          <Badge>{course.category}</Badge>
-          {!course.active && <Badge colorPalette="orange">Inactif</Badge>}
-        </HStack>
-
+      {/* En haut : de quoi il s'agit, et quoi faire (s'inscrire, ou reprendre où on s'est arrêté) */}
+      <Stack gap="4">
+        {!course.active && (
+          <Badge colorPalette="orange" alignSelf="start">
+            Inactif
+          </Badge>
+        )}
         <Heading as="h2" size="3xl">
           {course.title}
         </Heading>
-        <Text maxW="3xl" color="fg.muted" whiteSpace="pre-wrap">
-          {course.description}
-        </Text>
-
-        <Flex align="center" gap="4" wrap="wrap">
-          <Text fontSize="xl" fontWeight="semibold">
-            {formatPrice(course.price)}
-          </Text>
-          {course.price > 0 && subscription?.active ? (
-            <EnrollButton courseId={course.id} label="S'inscrire (inclus dans ton abonnement)" />
-          ) : course.price > 0 ? (
-            <CheckoutButton courseId={course.id} price={course.price} />
-          ) : (
-            <EnrollButton courseId={course.id} />
+        <Flex gap="2" wrap="wrap">
+          {info.level && <Fact icon={LuGraduationCap}>Niveau {info.level}</Fact>}
+          {info.duration && <Fact icon={LuClock}>{capitalize(info.duration)}</Fact>}
+          {chapters > 0 && (
+            <Fact icon={LuBookOpen}>
+              {chapters} chapitre{chapters > 1 ? "s" : ""} · {lessonCount} leçon{lessonCount > 1 ? "s" : ""}
+            </Fact>
           )}
         </Flex>
+
+        {resume ? (
+          <Stack gap="3" borderWidth="1px" borderRadius="lg" p="4" bg="bg.panel">
+            <Progress.Root value={percent} size="sm" colorPalette="blue">
+              <Progress.Track bg="bg.emphasized">
+                <Progress.Range />
+              </Progress.Track>
+            </Progress.Root>
+            <Text fontSize="sm" color="fg.muted">
+              {percent} % · {resume.lessonsDone} leçon{resume.lessonsDone > 1 ? "s" : ""} validée
+              {resume.lessonsDone > 1 ? "s" : ""} sur {resume.lessonsTotal} · {resume.chaptersDone} chapitre
+              {resume.chaptersDone > 1 ? "s" : ""} terminé{resume.chaptersDone > 1 ? "s" : ""} sur {resume.chaptersTotal}
+            </Text>
+            {resume.nextLesson ? (
+              <Box>
+                <ResumeButton courseId={course.id} />
+                <Text fontSize="xs" color="fg.muted" mt="1">
+                  {resume.nextLesson.chapter}
+                </Text>
+              </Box>
+            ) : (
+              <Text color="fg.success" fontWeight="semibold">
+                ✓ Toutes les leçons sont validées
+              </Text>
+            )}
+          </Stack>
+        ) : (
+          <Flex align="center" gap="4" wrap="wrap">
+            <Text fontSize="xl" fontWeight="semibold">
+              {formatPrice(course.price)}
+            </Text>
+            {course.price > 0 && subscription?.active ? (
+              <EnrollButton courseId={course.id} label="S'inscrire (inclus dans ton abonnement)" />
+            ) : course.price > 0 ? (
+              <CheckoutButton courseId={course.id} price={course.price} />
+            ) : (
+              <EnrollButton courseId={course.id} />
+            )}
+          </Flex>
+        )}
+
+        {info.rest && (
+          <Text color="fg.muted" whiteSpace="pre-wrap">
+            {info.rest}
+          </Text>
+        )}
+        {(info.objectives.length > 0 || info.prerequisites) && (
+          <Stack gap="2">
+            <Button
+              variant="ghost"
+              size="sm"
+              alignSelf="start"
+              mx="-3"
+              aria-expanded={showGoals}
+              onClick={() => setShowGoals(!showGoals)}
+            >
+              {showGoals ? "Masquer les objectifs" : "Voir les objectifs et les prérequis"}
+            </Button>
+            {showGoals && (
+              <Stack gap="3">
+                {info.objectives.length > 0 && (
+                  <Stack as="ul" gap="1" ps="5" listStyleType="disc">
+                    {info.objectives.map((goal) => (
+                      <li key={goal}>{goal}</li>
+                    ))}
+                  </Stack>
+                )}
+                {info.prerequisites && (
+                  <Text fontSize="sm">
+                    <strong>Prérequis :</strong> {info.prerequisites}
+                  </Text>
+                )}
+              </Stack>
+            )}
+          </Stack>
+        )}
 
         {canManage && (
           <HStack gap="3" wrap="wrap">

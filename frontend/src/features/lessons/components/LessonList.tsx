@@ -1,5 +1,7 @@
 import { Link as RouterLink } from "react-router-dom"
-import { Badge, Flex, Spinner, Stack, Text } from "@chakra-ui/react"
+import { Badge, Flex, Spinner, Stack, Text, VisuallyHidden } from "@chakra-ui/react"
+import { useCurrentUser } from "../../../hooks/useCurrentUser"
+import { useGetResumeQuery } from "../../enrollments/enrollmentsApi"
 import { useGetCourseOutlineQuery } from "../lessonsApi"
 
 interface Props {
@@ -21,6 +23,11 @@ const ROW = {
 const LessonList = ({ courseId, moduleId }: Props) => {
   // Un seul appel pour tout le cours (mis en cache) : chaque chapitre y prend ses leçons
   const { data: outline, isLoading, isError } = useGetCourseOutlineQuery(courseId)
+  // Élève inscrit : leçons validées cochées, prochaine leçon signalée
+  const { isAuthenticated } = useCurrentUser()
+  const { data: resumes } = useGetResumeQuery(undefined, { skip: !isAuthenticated })
+  const resume = resumes?.find((r) => r.courseId === courseId)
+  const done = new Set(resume?.completedLessonIds ?? [])
 
   if (isLoading) return <Spinner size="sm" />
   if (isError) return <Text color="fg.error">Impossible de charger les leçons.</Text>
@@ -33,9 +40,25 @@ const LessonList = ({ courseId, moduleId }: Props) => {
         <li key={lesson.id}>
           <Flex asChild {...ROW}>
             <RouterLink to={`/courses/${courseId}/lessons/${lesson.id}`}>
-              <Text flex="1" textDecoration="underline" textUnderlineOffset="3px">
+              {resume && (
+                <Text as="span" w="4" flexShrink={0} color={done.has(lesson.id) ? "fg.success" : "fg.subtle"} aria-hidden>
+                  {done.has(lesson.id) ? "✓" : "○"}
+                </Text>
+              )}
+              <Text
+                flex="1"
+                textDecoration="underline"
+                textUnderlineOffset="3px"
+                color={done.has(lesson.id) ? "fg.muted" : undefined}
+              >
                 {lesson.title}
+                {done.has(lesson.id) && <VisuallyHidden> (validée)</VisuallyHidden>}
               </Text>
+              {resume?.nextLesson?.id === lesson.id && (
+                <Badge colorPalette="blue" flexShrink={0}>
+                  À faire
+                </Badge>
+              )}
               {lesson.duration > 0 && (
                 <Text as="span" color="fg.muted" fontSize="sm" flexShrink={0}>
                   {lesson.duration} min

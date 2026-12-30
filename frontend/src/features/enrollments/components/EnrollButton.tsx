@@ -1,9 +1,10 @@
-import { Link as RouterLink, useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { Button, Stack } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import { useCurrentUser } from "../../../hooks/useCurrentUser"
 import { useLazyGetCourseOutlineQuery } from "../../lessons/lessonsApi"
 import { useEnrollMutation, useGetMyEnrollmentsQuery } from "../enrollmentsApi"
+import ResumeButton from "./ResumeButton"
 
 const EnrollButton = ({ courseId, label = "S'inscrire gratuitement" }: { courseId: string; label?: string }) => {
   const navigate = useNavigate()
@@ -16,13 +17,8 @@ const EnrollButton = ({ courseId, label = "S'inscrire gratuitement" }: { courseI
 
   const isEnrolled = enrollments?.some((e) => e.courseId === courseId)
 
-  if (isEnrolled) {
-    return (
-      <Button asChild variant="outline">
-        <RouterLink to="/my-learning">Continuer le cours</RouterLink>
-      </Button>
-    )
-  }
+  // Déjà inscrit : on reprend à la prochaine leçon à valider
+  if (isEnrolled) return <ResumeButton courseId={courseId} />
 
   const handleClick = async () => {
     if (!isAuthenticated) {
