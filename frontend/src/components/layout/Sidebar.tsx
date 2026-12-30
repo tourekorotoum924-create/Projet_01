@@ -335,6 +335,9 @@ export const Sidebar = (props: BoxProps) => {
       flex="none"
       transition="width 0.2s ease"
       zIndex="docked"
+      borderInlineEndWidth="1px"
+      borderColor="transparent"
+      _dark={{ borderColor: "whiteAlpha.200" }}
       {...props}
     >
       <ContenuBandeau deplie={deplie} onBasculer={basculer} />
@@ -362,6 +365,10 @@ export const BarreMobile = (props: FlexProps) => {
       bg="brand.950"
       color="white"
       boxShadow="0 2px 12px rgba(0, 0, 0, 0.2)"
+      // Mode sombre : la page est presque de la même couleur, un liseré marque la limite
+      borderBottomWidth="1px"
+      borderColor="transparent"
+      _dark={{ borderColor: "whiteAlpha.200" }}
       {...props}
     >
       <IconButton

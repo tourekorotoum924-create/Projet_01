@@ -14,9 +14,12 @@ const TutorialCard = ({ t }: { t: TutorialInfo }) => (
               <Text fontWeight="semibold">{t.title}</Text>
             </RouterLink>
           </LinkOverlay>
-          <Badge size="sm" variant="subtle" colorPalette={t.chapter === GUIDED ? "teal" : "purple"} flexShrink={0}>
-            {t.chapter === GUIDED ? "exercices guidés" : "stepper"}
-          </Badge>
+          {/* Presque tous sont des exercices guidés : seule l'exception est signalée */}
+          {t.chapter !== GUIDED && (
+            <Badge size="sm" variant="subtle" colorPalette="purple" flexShrink={0}>
+              tutoriel interactif
+            </Badge>
+          )}
         </HStack>
         <Text fontSize="sm" color="fg.muted">
           {t.description}

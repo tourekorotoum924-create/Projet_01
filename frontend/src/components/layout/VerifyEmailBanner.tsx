@@ -1,9 +1,12 @@
 import { useState } from "react"
+import { useLocation } from "react-router-dom"
 import { Button, CloseButton, Flex, Text } from "@chakra-ui/react"
 import { useResendVerificationMutation } from "../../features/auth/authApi"
 import { useCurrentUser } from "../../hooks/useCurrentUser"
 
 const HIDDEN_KEY = "sira:verify-email-hidden"
+// Le rappel n'apparaît que là où l'élève fait le point sur son compte, pas sur chaque page
+const SHOWN_ON = ["/my-learning", "/security"]
 
 const readHidden = (): boolean => {
   try {
@@ -15,15 +18,17 @@ const readHidden = (): boolean => {
 
 /**
  * Rappel tant que l'adresse e-mail n'est pas confirmée : une seule ligne, que l'on peut fermer
- * (il revient à la prochaine ouverture du site), pour ne pas manger le quart d'un écran de téléphone.
+ * (il revient à la prochaine ouverture du site), affichée seulement sur « Mon apprentissage » et
+ * « Sécurité » : sur un téléphone, elle prenait sinon le haut de chaque leçon et de chaque quiz.
  */
 const VerifyEmailBanner = () => {
   const { user } = useCurrentUser()
   const [resend, { isLoading, isSuccess, isError }] = useResendVerificationMutation()
   const [hidden, setHidden] = useState(readHidden)
+  const { pathname } = useLocation()
 
   // Compte créé avec un numéro de téléphone : pas d'adresse à confirmer
-  if (!user || !user.email || user.isVerified || hidden) return null
+  if (!user || !user.email || user.isVerified || hidden || !SHOWN_ON.includes(pathname)) return null
 
   const hide = () => {
     setHidden(true)

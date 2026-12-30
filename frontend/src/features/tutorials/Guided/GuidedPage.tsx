@@ -320,7 +320,8 @@ function GuideView({ guide }: { guide: GuideContent }) {
         ))}
         {generators.map((g) => (
           <Button key={g.label} size="xs" variant={random && random.label === g.label ? 'solid' : 'outline'} onClick={() => generate(g.make)}>
-            🎲 {g.label}
+            {/* Le nom du générateur reprend celui du chapitre : on dit plutôt ce que fait le bouton */}
+            🎲 {generators.length > 1 ? `Au hasard : ${g.label}` : 'Exercice au hasard'}
           </Button>
         ))}
       </HStack>
