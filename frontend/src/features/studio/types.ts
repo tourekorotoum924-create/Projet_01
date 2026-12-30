@@ -93,6 +93,24 @@ export interface QuizStat {
   averagePercentage: number | null
 }
 
+// Réussite d'un quiz question par question (studio)
+export interface QuestionStatsRow {
+  questionId: string
+  answered: number
+  correct: number
+  unanswered: number
+  successRate: number | null
+  reliable: boolean
+  topWrongAnswer: string | null
+  topWrongCount: number
+}
+
+export interface QuizQuestionStats {
+  attempts: number
+  students: number
+  questions: QuestionStatsRow[]
+}
+
 export interface CourseAnalytics {
   courseId: string
   title: string

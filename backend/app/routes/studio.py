@@ -58,6 +58,12 @@ async def learners(course_id: str, viewer: dict = Depends(require_instructor)):
     return await studio_service.course_learners(course_id, viewer)
 
 
+@router.get("/quizzes/{quiz_id}/question-stats")
+async def quiz_question_stats(quiz_id: str, viewer: dict = Depends(require_instructor)):
+    await ensure_can_edit_course(await course_id_for_quiz(quiz_id), viewer)
+    return await studio_service.quiz_stats(quiz_id)
+
+
 @router.get("/bank")
 async def bank(
     q: str = Query("", max_length=100),

@@ -11,6 +11,7 @@ import type {
   Learner,
   QuestionDraft,
   QuestionFull,
+  QuizQuestionStats,
   UpdateQuizDto,
 } from "./types"
 
@@ -108,6 +109,17 @@ export const studioApi = apiSlice.injectEndpoints({
       invalidatesTags: invalidatesList("Question"),
     }),
 
+    // Réussite question par question, calculée sur les tentatives corrigées
+    getQuizQuestionStats: builder.query<QuizQuestionStats, string>({
+      query: (quizId) => `/studio/quizzes/${quizId}/question-stats`,
+    }),
+
+    // Une question désactivée n'est plus tirée dans les nouvelles tentatives
+    setQuestionActive: builder.mutation<void, { id: string; active: boolean }>({
+      query: ({ id, active }) => ({ url: `/questions/${id}`, method: "PUT", body: { active } }),
+      invalidatesTags: (_res, _err, { id }) => [...providesOne("Question", id), ...invalidatesList("Question")],
+    }),
+
     deleteQuestion: builder.mutation<void, string>({
       query: (id) => ({ url: `/questions/${id}`, method: "DELETE" }),
       invalidatesTags: (_res, _err, id) => [
@@ -136,4 +148,6 @@ export const {
   useGetQuestionsFullQuery,
   useCreateQuestionMutation,
   useDeleteQuestionMutation,
+  useGetQuizQuestionStatsQuery,
+  useSetQuestionActiveMutation,
 } = studioApi

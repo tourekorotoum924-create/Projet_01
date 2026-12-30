@@ -20,7 +20,12 @@ from app.services.access_service import can_manage_course, is_admin
 from app.services.ai_exercises import GenerationError, build_prompt, parse_generated
 from app.services.common import not_found, now, oid, to_list
 from app.services.question_service import _validate_answer
-from app.services.studio_stats import aggregate_course_stats, completion_rate, mean
+from app.services.studio_stats import (
+    aggregate_course_stats,
+    completion_rate,
+    mean,
+    quiz_question_stats,
+)
 
 
 def _oids(ids) -> list:
@@ -133,6 +138,19 @@ async def course_analytics(course_id: str, viewer: dict) -> dict:
         "hardest_questions": hardest,
         "quizzes": quiz_rows,
     }
+
+
+async def quiz_stats(quiz_id: str) -> dict:
+    """Réussite question par question d'un quiz (droits vérifiés par la route)."""
+    if not await quizzes_collection.find_one({"_id": oid(quiz_id, "quiz id")}):
+        raise not_found("Quiz")
+    questions = await to_list(questions_collection.find({"quiz_id": quiz_id}, {"kind": 1}))
+    attempts = await to_list(
+        quiz_attempts_collection.find(
+            {"quiz_id": quiz_id, "status": "graded"}, {"user_id": 1, "answers": 1}
+        )
+    )
+    return quiz_question_stats(attempts, questions)
 
 
 async def course_learners(course_id: str, viewer: dict) -> list[dict]:
