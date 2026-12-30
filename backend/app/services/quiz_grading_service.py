@@ -10,7 +10,7 @@ from app.core.database import (
     remediation_collection,
 )
 from app.services.access_service import course_id_for_quiz, get_course_doc
-from app.services.common import not_found, now, oid
+from app.services.common import not_found, now, oid, to_list
 from app.services.gamification_service import on_quiz_passed
 from app.services.grading import compute_grade, deadline_for, is_late
 from app.services.progress_service import evaluate_completion
@@ -62,27 +62,39 @@ async def _chapter_of_quiz(quiz: dict) -> str | None:
     return lesson.get("module_id") if lesson else None
 
 
-async def _unlock_after_practice(user_id: str, quiz: dict, enrollment: dict) -> bool:
+async def _practice_unlocks(user_id: str, quiz: dict, enrollment: dict) -> dict | None:
     """
-    Une tentative de plus quand l'élève a refait juste, dans « À retravailler », toutes les questions
-    ratées à sa dernière tentative. Une seule par tentative ratée : un nouvel échec retire ces questions
-    de l'entraînement (voir grade_quiz), il faut donc s'entraîner de nouveau.
+    La dernière tentative ratée si l'élève a refait juste, dans « À retravailler », toutes les questions
+    qu'il y avait ratées, et qu'elle n'a pas déjà rendu une tentative ; sinon None. Ne modifie rien.
     """
     quiz_id = str(quiz["_id"])
     last = await quiz_attempts_collection.find_one(
         {"user_id": user_id, "quiz_id": quiz_id, "status": "graded"}, sort=[("submitted_at", -1)]
     )
     if not last or last.get("passed"):
-        return False
+        return None
     if (enrollment.get("unlocked_by") or {}).get(quiz_id) == str(last["_id"]):
-        return False
+        return None
     wrong = {a["question_id"] for a in last.get("answers", []) if not a.get("is_correct")}
     chapter_id = await _chapter_of_quiz(quiz)
     if not wrong or not chapter_id:
-        return False
+        return None
     doc = await remediation_collection.find_one({"user_id": user_id, "chapter_id": chapter_id})
     if not doc or not wrong <= set(doc.get("practiced", [])):
+        return None
+    return last
+
+
+async def _unlock_after_practice(user_id: str, quiz: dict, enrollment: dict) -> bool:
+    """
+    Une tentative de plus quand l'entraînement sur les erreurs de la dernière tentative est terminé.
+    Une seule par tentative ratée : un nouvel échec retire ces questions de l'entraînement
+    (voir grade_quiz), il faut donc s'entraîner de nouveau.
+    """
+    last = await _practice_unlocks(user_id, quiz, enrollment)
+    if last is None:
         return False
+    quiz_id = str(quiz["_id"])
     await enrollments_collection.update_one(
         {"_id": enrollment["_id"]},
         {
@@ -94,6 +106,35 @@ async def _unlock_after_practice(user_id: str, quiz: dict, enrollment: dict) -> 
         enrollment.get("extra_attempts", {}).get(quiz_id, 0) + 1
     )
     return True
+
+
+async def quiz_status(*, user_id: str, quiz_id: str, enrollment_id: str) -> dict:
+    """
+    Où en est l'élève sur ce quiz, sans rien modifier : la page du quiz s'en sert dès l'ouverture
+    (dernier score, tentatives restantes, entraînement à faire avant de rejouer).
+    """
+    quiz, enrollment = await _context(user_id, quiz_id, enrollment_id)
+    used = await quiz_attempts_collection.count_documents({"user_id": user_id, "quiz_id": quiz_id})
+    allowed = allowed_attempts(quiz, enrollment)
+    graded = await to_list(
+        quiz_attempts_collection.find(
+            {"user_id": user_id, "quiz_id": quiz_id, "status": "graded"},
+            {"percentage": 1, "passed": 1, "submitted_at": 1},
+        ).sort("submitted_at", 1)
+    )
+    practice_ready = (
+        used >= allowed and await _practice_unlocks(user_id, quiz, enrollment) is not None
+    )
+    return {
+        "attempts_used": used,
+        "attempts_allowed": allowed,
+        "passed": any(a.get("passed") for a in graded),
+        "last_percentage": graded[-1].get("percentage") if graded else None,
+        "best_percentage": max((a.get("percentage", 0) for a in graded), default=None),
+        # Plus de tentative tant que l'entraînement n'est pas fait (il en rend une)
+        "exhausted": used >= allowed and not practice_ready,
+        "practice_ready": practice_ready,
+    }
 
 
 async def _ensure_attempt_left(user_id: str, quiz: dict, enrollment: dict) -> None:

@@ -125,3 +125,46 @@ async def test_teacher_gives_an_attempt_back():
     assert r.json()["extra_attempts"] == 1
 
     assert (await _answer(student, ids, "4", "9")).json()["passed"] is True
+
+
+async def _status(student, ids) -> dict:
+    r = await student.get(
+        f"/api/attempts/{ids['quiz']}/status", params={"enrollment_id": ids["enrollment"]}
+    )
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+async def test_status_tells_the_page_what_to_show():
+    _, student, ids = await _setup(max_attempts=1)
+    st = await _status(student, ids)
+    assert st["attempts_used"] == 0 and st["last_percentage"] is None and st["exhausted"] is False
+
+    await _answer(student, ids, "3", "6")
+    st = await _status(student, ids)
+    # Plus de tentative : la page doit envoyer vers l'entraînement au lieu de laisser répondre
+    assert st["exhausted"] is True and st["practice_ready"] is False
+    assert st["last_percentage"] == 0.0 and st["passed"] is False
+
+    chapter = (await student.get("/api/remediation/")).json()["chapters"][0]["chapter_id"]
+    for qid, good in ((ids["question"], "4"), (ids["question2"], "9")):
+        await student.post(
+            f"/api/remediation/{chapter}/practice", json={"question_id": qid, "answer": good}
+        )
+    st = await _status(student, ids)
+    assert st["exhausted"] is False and st["practice_ready"] is True
+    # Lire l'état ne consomme pas le déblocage : il a lieu à la tentative suivante
+    assert st["attempts_allowed"] == 1
+    assert (await _answer(student, ids, "4", "9")).json()["passed"] is True
+    st = await _status(student, ids)
+    assert st["passed"] is True and st["best_percentage"] == 100.0
+
+
+async def test_status_is_private():
+    _, _, ids = await _setup()
+    other = new_client()
+    await login_with_role(other, "autre", "student")
+    r = await other.get(
+        f"/api/attempts/{ids['quiz']}/status", params={"enrollment_id": ids["enrollment"]}
+    )
+    assert r.status_code == 403

@@ -65,6 +65,19 @@ export interface QuizResult {
   corrections: QuestionCorrection[]
 }
 
+/** Où en est l'élève sur un quiz, lu à l'ouverture de la page. */
+export interface QuizStatus {
+  attemptsUsed: number
+  attemptsAllowed: number
+  passed: boolean
+  lastPercentage: number | null
+  bestPercentage: number | null
+  /** Plus de tentative tant que l'entraînement sur les erreurs n'est pas terminé */
+  exhausted: boolean
+  /** Entraînement terminé : la prochaine tentative est débloquée */
+  practiceReady: boolean
+}
+
 /** Départ d'un quiz chronométré : l'heure limite est fixée par le serveur. */
 export interface AttemptStart {
   attemptId: string

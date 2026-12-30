@@ -1,9 +1,18 @@
 import { apiSlice } from "../../app/api/apiSlice"
 import { invalidatesList } from "../../app/api/tags"
-import type { AttemptStart, QuizResult, SubmitAttemptDto } from "./types"
+import type { AttemptStart, QuizResult, QuizStatus, SubmitAttemptDto } from "./types"
 
 export const attemptsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
+    // État de l'élève sur le quiz. Rattaché à la remédiation : un envoi ou un entraînement réussi le recalcule
+    getQuizStatus: builder.query<QuizStatus, { quizId: string; enrollmentId: string }>({
+      query: ({ quizId, enrollmentId }) => ({
+        url: `/attempts/${quizId}/status`,
+        params: { enrollment_id: enrollmentId },
+      }),
+      providesTags: [{ type: "Remediation" as const, id: "LIST" }],
+    }),
+
     // Quiz chronométré : à appeler avant de répondre. Appeler deux fois reprend la tentative en cours.
     startAttempt: builder.mutation<AttemptStart, { quizId: string; enrollmentId: string }>({
       query: ({ quizId, enrollmentId }) => ({
@@ -34,4 +43,4 @@ export const attemptsApi = apiSlice.injectEndpoints({
   }),
 })
 
-export const { useStartAttemptMutation, useSubmitAttemptMutation } = attemptsApi
+export const { useGetQuizStatusQuery, useStartAttemptMutation, useSubmitAttemptMutation } = attemptsApi

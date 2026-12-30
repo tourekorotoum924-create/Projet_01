@@ -41,6 +41,17 @@ class QuizAttemptResponse(BaseSchema):
     corrections: list[QuestionCorrection] = Field(default_factory=list)
 
 
+# État de l'élève sur un quiz, lu à l'ouverture de la page
+class QuizStatusResponse(BaseSchema):
+    attempts_used: int
+    attempts_allowed: int
+    passed: bool
+    last_percentage: float | None = None
+    best_percentage: float | None = None
+    exhausted: bool
+    practice_ready: bool
+
+
 # Départ d'un quiz chronométré
 class QuizAttemptStartResponse(BaseSchema):
     attempt_id: str

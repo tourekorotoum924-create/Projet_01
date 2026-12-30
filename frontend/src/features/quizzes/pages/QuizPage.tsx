@@ -4,14 +4,18 @@ import { Alert, Button, Heading, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
 import { useGetMyEnrollmentsQuery } from "../../enrollments/enrollmentsApi"
-import { useStartAttemptMutation, useSubmitAttemptMutation } from "../attemptsApi"
+import { useGetQuizStatusQuery, useStartAttemptMutation, useSubmitAttemptMutation } from "../attemptsApi"
 import QuizCorrection from "../components/QuizCorrection"
 import QuizPlayer from "../components/QuizPlayer"
+import RedoMistakesButton from "../components/RedoMistakesButton"
 import QuizTimer from "../components/QuizTimer"
 import { useGetQuestionsQuery, useGetQuizQuery } from "../quizzesApi"
 import { useGetRemediationQuery } from "../../remediation/remediationApi"
 import { planForQuiz } from "../../remediation/steps"
 import type { AttemptStart } from "../types"
+
+// 12,5 % et non 12.5 %
+const pct = (value: number | null | undefined) => `${(value ?? 0).toLocaleString("fr-FR")} %`
 
 interface RunningAttempt {
   data: AttemptStart
@@ -30,14 +34,21 @@ const QuizPage = () => {
   const [timeIsUp, setTimeIsUp] = useState(false)
 
   const onExpire = useCallback(() => setTimeIsUp(true), [])
-  // Après une tentative avec des erreurs : le parcours de remédiation du chapitre (recalculé par le serveur)
-  const remediation = useGetRemediationQuery(undefined, { skip: !submission.data })
-
-  if (quiz.isLoading || questions.isLoading || enrollments.isLoading) return <PageLoader />
-  if (!quiz.data) return <ErrorAlert error={quiz.error} title="Quiz introuvable" />
-
   // Le backend rattache chaque tentative à une inscription
   const enrollment = enrollments.data?.find((e) => e.courseId === courseId)
+  // Où en est l'élève, dès l'ouverture : dernier score, tentatives restantes, entraînement à faire
+  const status = useGetQuizStatusQuery(
+    { quizId, enrollmentId: enrollment?.id ?? "" },
+    { skip: !enrollment, refetchOnMountOrArgChange: true },
+  )
+  // Des erreurs déjà commises : le parcours de remédiation du chapitre (recalculé par le serveur)
+  const remediation = useGetRemediationQuery(undefined, {
+    skip: !submission.data && !status.data?.attemptsUsed,
+  })
+
+  if (quiz.isLoading || questions.isLoading || enrollments.isLoading || status.isLoading) return <PageLoader />
+  if (!quiz.data) return <ErrorAlert error={quiz.error} title="Quiz introuvable" />
+
   const result = submission.data
   const timed = Boolean(quiz.data.timeLimit)
 
@@ -66,8 +77,15 @@ const QuizPage = () => {
     }
   }
 
-  // Plus de tentative : le quiz ne se rejoue qu'après l'entraînement (ou une tentative rendue par l'enseignant)
-  const exhausted = Boolean(result && !result.passed && result.attemptsUsed >= result.attemptsAllowed)
+  // Plus de tentative : le quiz ne se rejoue qu'après l'entraînement (ou une tentative rendue par l'enseignant).
+  // Juste après un envoi, la correction fait foi ; sinon l'état lu à l'ouverture.
+  const exhausted = Boolean(
+    (result && !result.passed && result.attemptsUsed >= result.attemptsAllowed && !status.data?.practiceReady) ||
+      (!result && status.data?.exhausted),
+  )
+  const plan = planForQuiz(remediation.data?.chapters ?? [], quizId)
+  // L'élève revient sur un quiz déjà tenté : on lui rappelle où il en est
+  const back = !result && status.data && status.data.attemptsUsed > 0 ? status.data : null
   const showPlayer = Boolean(enrollment && questions.data && (!timed || running) && !exhausted)
 
   return (
@@ -99,6 +117,34 @@ const QuizPage = () => {
         </Alert.Root>
       )}
 
+      {back && (
+        <Alert.Root status={back.passed ? "success" : back.exhausted ? "warning" : back.practiceReady ? "success" : "info"}>
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>
+              {back.passed
+                ? `Quiz réussi : meilleur score ${pct(back.bestPercentage)}`
+                : back.practiceReady
+                  ? "Entraînement terminé : une nouvelle tentative est disponible"
+                  : `Dernière tentative : ${pct(back.lastPercentage)}`}
+            </Alert.Title>
+            <Alert.Description>
+              Tentatives utilisées : {back.attemptsUsed} sur {back.attemptsAllowed}.
+              {back.passed
+                ? back.exhausted
+                  ? ""
+                  : " Tu peux le refaire pour t'entraîner."
+                : back.exhausted
+                  ? " Tu as utilisé toutes tes tentatives. Refais juste tes erreurs, sans note : une nouvelle tentative s'ouvre dès qu'elles sont toutes réussies."
+                  : back.practiceReady
+                    ? ""
+                    : " Avant de réessayer, refais tes erreurs sans note : c'est le meilleur moyen de progresser."}
+            </Alert.Description>
+            {plan && !back.practiceReady && <RedoMistakesButton plan={plan} urgent={!back.passed} />}
+          </Alert.Content>
+        </Alert.Root>
+      )}
+
       <ErrorAlert error={questions.error} />
       <ErrorAlert error={start.error} title="Impossible de démarrer le quiz" />
       <ErrorAlert error={submission.error} title="Envoi impossible" />
@@ -109,34 +155,14 @@ const QuizPage = () => {
           <Alert.Content>
             <Alert.Title>{result.passed ? "Quiz réussi" : "Quiz non validé"}</Alert.Title>
             <Alert.Description>
-              Score : {result.score} / {result.maxScore} points ({result.percentage} %). Tentatives
+              Score : {result.score} / {result.maxScore} points ({pct(result.percentage)}). Tentatives
               utilisées : {result.attemptsUsed} sur {result.attemptsAllowed}.
               {!result.passed &&
                 (exhausted
-                  ? " Tu as utilisé toutes tes tentatives : termine l'entraînement « À retravailler » de ce chapitre pour en débloquer une."
+                  ? " Tu as utilisé toutes tes tentatives : refais juste tes erreurs, sans note, pour en débloquer une."
                   : " Regarde la correction ci-dessous, puis réessaie.")}
             </Alert.Description>
-            {(() => {
-              const plan = planForQuiz(remediation.data?.chapters ?? [], quizId)
-              return plan ? (
-                <Button
-                  asChild
-                  size="sm"
-                  mt="3"
-                  maxW="full"
-                  h="auto"
-                  minH="8"
-                  py="1.5"
-                  whiteSpace="normal"
-                  textAlign="start"
-                  colorPalette={result.passed ? "gray" : "orange"}
-                >
-                  <RouterLink to={`/retravailler/${plan.chapterId}`}>
-                    Retravailler « {plan.chapterTitle} » ({plan.missedCount} question{plan.missedCount > 1 ? "s" : ""} à reprendre)
-                  </RouterLink>
-                </Button>
-              ) : null
-            })()}
+            {plan && <RedoMistakesButton plan={plan} urgent={!result.passed} />}
           </Alert.Content>
         </Alert.Root>
       )}

@@ -1,5 +1,5 @@
-import type { ReactNode } from "react"
-import { Link as RouterLink, useParams } from "react-router-dom"
+import { type ReactNode, useEffect } from "react"
+import { Link as RouterLink, useLocation, useParams } from "react-router-dom"
 import { Badge, Box, Button, Circle, Flex, Heading, HStack, Link, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
@@ -17,13 +17,18 @@ const StepCard = ({
   step,
   current,
   children,
+  id,
 }: {
+  id?: string
   index: number
   step: RemediationStep
   current: boolean
   children: ReactNode
 }) => (
   <Box
+    id={id}
+    // Le lien « Refaire mes erreurs » arrive ici : le titre ne se cache pas sous l'en-tête fixe
+    scrollMarginTop="20"
     borderWidth={current ? "2px" : "1px"}
     borderColor={current ? "colorPalette.solid" : step.done ? "green.300" : undefined}
     colorPalette="blue"
@@ -53,6 +58,13 @@ const RemediationChapterPage = () => {
   const { chapterId = "" } = useParams()
   const { data, isLoading, error } = useGetRemediationChapterQuery(chapterId)
   const [markStep, marking] = useMarkRemediationStepMutation()
+  const { hash } = useLocation()
+  const loaded = Boolean(data)
+
+  // Depuis « Refaire mes erreurs » (#entrainement) : on va droit aux questions ratées
+  useEffect(() => {
+    if (loaded && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" })
+  }, [loaded, hash])
 
   if (isLoading) return <PageLoader />
   if (!data) {
@@ -89,7 +101,13 @@ const RemediationChapterPage = () => {
       {data.steps.map((step, i) => {
         const current = step.key === data.nextStep
         return (
-          <StepCard key={step.key} index={i} step={step} current={current}>
+          <StepCard
+            key={step.key}
+            id={step.key === "practice" ? "entrainement" : undefined}
+            index={i}
+            step={step}
+            current={current}
+          >
             {step.key === "lesson" && (
               <Stack gap="2">
                 <Text>Relisez la leçon liée aux questions ratées, en particulier la méthode et les exemples.</Text>
