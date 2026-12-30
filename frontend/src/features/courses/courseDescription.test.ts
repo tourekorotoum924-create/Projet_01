@@ -41,3 +41,16 @@ describe("description d'un cours", () => {
     )
   })
 })
+
+describe("repères du catalogue", () => {
+  it("raccourcit la durée et le niveau", async () => {
+    const { shortDuration, shortLevel, catalogueRank } = await import("./courseDescription")
+    expect(shortDuration("environ 13 heures, avec les exercices")).toBe("13 h")
+    expect(shortDuration(null)).toBeNull()
+    expect(shortLevel("avancé (classe de Terminale C)")).toBe("Terminale C")
+    expect(shortLevel("avancé, de la Terminale C à l'entrée en classes préparatoires")).toBe("Terminale C → prépa")
+    expect(shortLevel("débutant")).toBeNull()
+    expect(catalogueRank("Préparation aux concours des grandes écoles", null)).toBe(1)
+    expect(catalogueRank("Algèbre : Terminale C", "classe de Terminale C")).toBe(0)
+  })
+})

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { MathText } from "../../lessons/components/RichContent"
-import { Button, RadioGroup, Stack, Text } from "@chakra-ui/react"
+import { Box, Button, RadioGroup, Stack, Text } from "@chakra-ui/react"
 import QuestionDraft from "../../drafts/components/QuestionDraft"
 import NumberAnswer from "./NumberAnswer"
 import { useGetMyQuizDraftsQuery } from "../../drafts/draftsApi"
@@ -35,7 +35,28 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }: 
   }, [])
   const [flushing, setFlushing] = useState(false)
 
+  // Un seul bouton « Brouillon », en bas de l'écran : il ouvre celui de la question en cours de lecture
+  const [current, setCurrent] = useState<string | null>(null)
+  const [openDraft, setOpenDraft] = useState<string | null>(null)
+  const blocks = useRef(new Map<string, HTMLElement>())
+
   const sorted = questions.filter((q) => q.active).sort((a, b) => a.order - b.order)
+  const order = sorted.map((q) => q.id).join(",")
+
+  // Question en cours : celle qui occupe le milieu de l'écran
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting)
+        if (visible.length) setCurrent((visible[0].target as HTMLElement).dataset.question ?? null)
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    )
+    blocks.current.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [order])
+  const currentId = current ?? sorted[0]?.id ?? null
+  const currentIndex = sorted.findIndex((q) => q.id === currentId)
   // Une réponse numérique vide ne compte pas comme donnée
   const answered = (id: string) => (selected[id] ?? "").trim() !== ""
   const allAnswered = sorted.every((q) => answered(q.id))
@@ -68,7 +89,16 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }: 
   return (
     <Stack gap="8">
       {sorted.map((q, qi) => (
-        <Stack key={q.id} gap="3">
+        <Stack
+          key={q.id}
+          gap="3"
+          data-question={q.id}
+          scrollMarginTop="20"
+          ref={(el: HTMLDivElement | null) => {
+            if (el) blocks.current.set(q.id, el)
+            else blocks.current.delete(q.id)
+          }}
+        >
           <Text fontWeight="semibold">
             {qi + 1}. <MathText text={q.question} />{" "}
             <Text as="span" fontWeight="normal" color="fg.muted" fontSize="sm">
@@ -120,9 +150,27 @@ const QuizPlayer = ({ quizId, questions, isSubmitting, forceSubmit, onSubmit }: 
             enonce={q.question}
             serveur={drafts.isLoading ? undefined : (draftByQuestion.get(q.id) ?? null)}
             enregistrerVidage={enregistrerVidage}
+            open={openDraft === q.id}
+            onClose={() => setOpenDraft(null)}
           />
         </Stack>
       ))}
+
+      {currentId && (
+        <Box position="sticky" bottom="3" zIndex="docked" alignSelf="end">
+          <Button
+            size="sm"
+            minH="11"
+            shadow="md"
+            variant={openDraft === currentId ? "solid" : "surface"}
+            loading={drafts.isLoading}
+            aria-expanded={openDraft === currentId}
+            onClick={() => setOpenDraft(openDraft === currentId ? null : currentId)}
+          >
+            ✏️ {openDraft === currentId ? "Masquer le brouillon" : `Brouillon · question ${currentIndex + 1}`}
+          </Button>
+        </Box>
+      )}
 
       <Button alignSelf="start" disabled={!allAnswered} loading={isSubmitting || flushing} onClick={() => void send()}>
         Envoyer mes réponses

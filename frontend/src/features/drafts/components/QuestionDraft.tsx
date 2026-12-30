@@ -14,6 +14,12 @@ interface Props {
   /** Brouillon déjà enregistré sur le serveur (undefined pendant le chargement). */
   serveur: ServerDraft | null | undefined
   enregistrerVidage: (vider: () => Promise<void>) => () => void
+  /**
+   * Ouverture pilotée par la page (un seul bouton « Brouillon » pour tout le quiz) : le bouton propre à la
+   * question est alors remplacé par un lien « Masquer ». Absent : la question a son propre bouton.
+   */
+  open?: boolean
+  onClose?: () => void
 }
 
 const statutDe = (error: unknown): number | string | undefined =>
@@ -66,13 +72,17 @@ const BrouillonServeur = ({
   )
 }
 
-const QuestionDraft = ({ quizId, questionId, enonce, serveur, enregistrerVidage }: Props) => {
-  const [ouvert, setOuvert] = useState(false)
+const QuestionDraft = ({ quizId, questionId, enonce, serveur, enregistrerVidage, open, onClose }: Props) => {
+  const pilote = open !== undefined
+  const [ouvertLocal, setOuvert] = useState(false)
+  const ouvert = pilote ? open : ouvertLocal
   // Une fois ouvert, le brouillon reste monté (caché) : rien n'est perdu en le refermant
   const [monte, setMonte] = useState(false)
   const [tropGros, setTropGros] = useState(false)
   const onTropGros = useCallback(() => setTropGros(true), [])
   const charge = serveur !== undefined
+  // Ouvert depuis le bouton commun : on monte le brouillon (il reste monté, caché, une fois refermé)
+  if (pilote && open && !monte) setMonte(true)
 
   const basculer = () => {
     setMonte(true)
@@ -81,16 +91,30 @@ const QuestionDraft = ({ quizId, questionId, enonce, serveur, enregistrerVidage 
 
   return (
     <Stack gap="2">
-      <Button
-        size="sm"
-        variant="outline"
-        alignSelf="start"
-        onClick={basculer}
-        loading={!charge}
-        aria-expanded={ouvert}
-      >
-        ✏️ {ouvert ? "Masquer le brouillon" : serveur ? "Reprendre mon brouillon" : "Ouvrir un brouillon"}
-      </Button>
+      {pilote ? (
+        ouvert ? (
+          <Button size="xs" variant="ghost" alignSelf="start" onClick={onClose}>
+            ✏️ Masquer le brouillon
+          </Button>
+        ) : (
+          serveur && (
+            <Text fontSize="xs" color="fg.muted">
+              ✏️ Brouillon enregistré pour cette question
+            </Text>
+          )
+        )
+      ) : (
+        <Button
+          size="sm"
+          variant="outline"
+          alignSelf="start"
+          onClick={basculer}
+          loading={!charge}
+          aria-expanded={ouvert}
+        >
+          ✏️ {ouvert ? "Masquer le brouillon" : serveur ? "Reprendre mon brouillon" : "Ouvrir un brouillon"}
+        </Button>
+      )}
 
       {monte && charge && (
         <Box display={ouvert ? "block" : "none"}>

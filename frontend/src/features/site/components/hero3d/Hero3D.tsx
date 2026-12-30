@@ -61,35 +61,39 @@ const Hero3D = () => {
 
   return (
     <Box position="absolute" inset="0" aria-hidden="true">
-      <Box
-        position="absolute"
-        inset="0"
-        opacity={etat === "3d" ? 0 : 1}
-        transition="opacity 0.8s ease"
-        pointerEvents="none"
-      >
-        <IllustrationMaths />
+      {/* Sur téléphone, le texte passe devant le décor : on le met en retrait pour garder le titre lisible */}
+      <Box position="absolute" inset="0" opacity={{ base: 0.35, md: 1 }}>
+        <Box
+          position="absolute"
+          inset="0"
+          opacity={etat === "3d" ? 0 : 1}
+          transition="opacity 0.8s ease"
+          pointerEvents="none"
+        >
+          <IllustrationMaths />
+        </Box>
+        <Box
+          asChild
+          position="absolute"
+          inset="0"
+          w="full"
+          h="full"
+          opacity={etat === "3d" ? 1 : 0}
+          transition="opacity 0.8s ease"
+        >
+          <canvas ref={canvasRef} />
+        </Box>
       </Box>
-      <Box
-        asChild
-        position="absolute"
-        inset="0"
-        w="full"
-        h="full"
-        opacity={etat === "3d" ? 1 : 0}
-        transition="opacity 0.8s ease"
-      >
-        <canvas ref={canvasRef} />
-      </Box>
+      {/* Sur téléphone : discret, sous les boutons principaux, pour ne pas leur voler l'attention */}
       {!autorise && possible && (
         <Button
           position="absolute"
-          right={{ base: "3", md: "6" }}
-          top={{ base: "3", md: "auto" }}
-          bottom={{ base: "auto", md: "6" }}
+          left={{ base: "5", md: "auto" }}
+          right={{ base: "auto", md: "6" }}
+          bottom={{ base: "3", md: "6" }}
           zIndex="1"
           size="xs"
-          variant="surface"
+          variant={{ base: "ghost", md: "surface" }}
           colorPalette="xp"
           onClick={() => setAutorise(true)}
           aria-hidden="false"

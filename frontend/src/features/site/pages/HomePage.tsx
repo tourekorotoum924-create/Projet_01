@@ -133,7 +133,7 @@ const HomePage = () => {
           gradientVia={{ base: "rgba(11, 19, 48, 0.75)", md: "rgba(11, 19, 48, 0.6)" }}
           gradientTo="rgba(11, 19, 48, 0)"
         />
-        <Container position="relative" maxW="6xl" px={{ base: "5", md: "8" }} py={{ base: "10", md: "20" }}>
+        <Container position="relative" maxW="6xl" px={{ base: "5", md: "8" }} pt={{ base: "10", md: "20" }} pb={{ base: "16", md: "20" }}>
           <Stack gap="6" maxW="xl">
             <Badge
               alignSelf="start"

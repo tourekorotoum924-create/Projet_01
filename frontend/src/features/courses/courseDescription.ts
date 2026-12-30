@@ -48,3 +48,21 @@ export const firstSentence = (text: string): string => {
   const match = /^(.+?[.!?])(\s|$)/s.exec(text.trim())
   return (match ? match[1] : text).replace(/\s+/g, " ").trim()
 }
+
+/** « environ 13 heures, avec les exercices » -> « 13 h » (carte du catalogue). */
+export const shortDuration = (duration: string | null): string | null => {
+  const match = duration ? /(\d+(?:[,.]\d+)?)\s*h(?:eures?)?\b/i.exec(duration) : null
+  return match ? `${match[1]} h` : null
+}
+
+/** « avancé (classe de Terminale C) » -> « Terminale C » ; jusqu'aux classes préparatoires -> « Terminale C → prépa ». */
+export const shortLevel = (level: string | null): string | null => {
+  if (!level) return null
+  const grade = /Terminale\s+[A-Z]\b/.exec(level)?.[0]
+  if (grade && /préparatoire|prépa/i.test(level)) return `${grade} → prépa`
+  return grade ?? null
+}
+
+/** Ordre du catalogue : les cours de la classe d'abord (par titre), la préparation aux concours ensuite. */
+export const catalogueRank = (title: string, level: string | null): number =>
+  /concours|prépa/i.test(`${title} ${level ?? ""}`) ? 1 : 0

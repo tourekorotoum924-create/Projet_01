@@ -12,6 +12,7 @@ import QuizTimer from "../components/QuizTimer"
 import { useGetQuestionsQuery, useGetQuizQuery } from "../quizzesApi"
 import { useGetRemediationQuery } from "../../remediation/remediationApi"
 import { planForQuiz } from "../../remediation/steps"
+import { quizHeading } from "../quizHeading"
 import type { AttemptStart } from "../types"
 import BackLink from "../../../components/common/BackLink"
 
@@ -84,6 +85,7 @@ const QuizPage = () => {
     (result && !result.passed && result.attemptsUsed >= result.attemptsAllowed && !status.data?.practiceReady) ||
       (!result && status.data?.exhausted),
   )
+  const heading = quizHeading(quiz.data.title, quiz.data.description ?? "")
   const plan = planForQuiz(remediation.data?.chapters ?? [], quizId)
   // L'élève revient sur un quiz déjà tenté : on lui rappelle où il en est
   const back = !result && status.data && status.data.attemptsUsed > 0 ? status.data : null
@@ -93,10 +95,17 @@ const QuizPage = () => {
     <Stack gap="6" maxW="3xl" mx="auto">
       <BackLink to={`/courses/${courseId}`}>Retour au cours</BackLink>
 
-      <Heading as="h2" size="2xl">
-        {quiz.data.title}
-      </Heading>
-      {quiz.data.description && <Text color="fg.muted">{quiz.data.description}</Text>}
+      <Stack gap="1">
+        {heading.eyebrow && (
+          <Text fontSize="sm" color="fg.muted">
+            {heading.eyebrow}
+          </Text>
+        )}
+        <Heading as="h2" size="2xl">
+          {heading.title}
+        </Heading>
+      </Stack>
+      {heading.description && <Text color="fg.muted">{heading.description}</Text>}
       <Text fontSize="sm">
         Score minimum pour réussir : {quiz.data.passingScore} % · {quiz.data.maxAttempts}{" "}
         tentative{quiz.data.maxAttempts > 1 ? "s" : ""} maximum
