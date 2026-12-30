@@ -1,5 +1,5 @@
 import { Link as RouterLink } from "react-router-dom"
-import { Link, Stack, Text } from "@chakra-ui/react"
+import { HStack, Link, Stack, Text, VisuallyHidden } from "@chakra-ui/react"
 import { tutorialLabel, tutorialUrl } from "../tutorials"
 import type { LessonStatus } from "../types"
 
@@ -46,18 +46,21 @@ const LessonValidation = ({
           const url = tutorialUrl(`${e.path}?ex=${e.problemId}`)
           const name = `${e.label} · ${tutorialLabel(e.path)}`
           return (
-            <Text as="li" key={`${e.path}/${e.problemId}`} fontSize="sm">
-              {e.completed ? "✓ " : "○ "}
+            <HStack as="li" key={`${e.path}/${e.problemId}`} fontSize="sm" gap="2" align="start" minH="8" py="1">
+              <Text as="span" aria-hidden flexShrink={0}>
+                {e.completed ? "✓" : "○"}
+              </Text>
               {url && !e.completed ? (
-                <Link asChild colorPalette="teal" minH="8" display="inline-flex" alignItems="center">
+                <Link asChild colorPalette="teal">
                   <RouterLink to={url}>{name}</RouterLink>
                 </Link>
               ) : (
                 <Text as="span" color={e.completed ? "fg.muted" : undefined}>
                   {name}
+                  {e.completed && <VisuallyHidden> (terminé)</VisuallyHidden>}
                 </Text>
               )}
-            </Text>
+            </HStack>
           )
         })}
       </Stack>

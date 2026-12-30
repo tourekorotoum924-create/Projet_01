@@ -4,12 +4,35 @@
  *  - indices : lignes « Indice 1 : ... », « Indice 2 : ... » (dévoilés un par un) ;
  *  - solution : de la ligne « —— SOLUTION —— » jusqu'à l'exercice, l'exemple ou le défi suivant (masquée) ;
  *  - tutoriel : ligne « Tutoriel : <chemin> » (bouton vers le stepper interactif correspondant), placée de
- *    préférence avant la solution ; écrite dans la solution, elle en est retirée et affichée avant elle.
+ *    préférence avant la solution ; écrite dans la solution, elle en est retirée et affichée avant elle ;
+ *  - en-tête : ligne en capitales (« DÉFINITION », « THÉORÈME DE GAUSS », « EXERCICE 2 · Niveau moyen »,
+ *    « DÉFI OR », « EXEMPLE 1 : … ») ou ligne « Exemples ». Le rendu en fait un encadré (définition, théorème,
+ *    à retenir, attention, démonstration), une carte (exercice, exemple, défi) ou un sous-titre.
  * Aucun changement n'est nécessaire dans les leçons déjà enregistrées.
  */
 
+export type HeadingKind =
+  | "definition"
+  | "theorem"
+  | "retain"
+  | "warning"
+  | "proof"
+  | "exercise"
+  | "example"
+  | "challenge"
+  | "subtitle"
+
+export interface Heading {
+  kind: HeadingKind
+  /** l'en-tête lui-même : « DÉFINITION », « EXERCICE 2 » */
+  title: string
+  /** ce qui suit « · », « : » ou « ( » : « Niveau moyen », « résoudre 3x + 5y = 1 » */
+  detail: string
+}
+
 export type Block =
   | { type: "text"; text: string }
+  | { type: "heading"; heading: Heading }
   | { type: "hints"; hints: string[] }
   | { type: "solution"; text: string }
   | { type: "tutorial"; path: string }
@@ -21,7 +44,36 @@ export type MathSegment =
 
 const HINT = /^Indice\s+\d+\s*:\s*(.*)$/
 const SOLUTION = /^[—–-]{2,}\s*SOLUTION\b.*$/
-const HEADING = /^(EXERCICE|DÉFI|EXEMPLE)\b/
+// Le mot qui ouvre l'en-tête (numéro « 3. » retiré) décide de sa forme ; « THÉORÈME » compte partout
+const KINDS: [RegExp, HeadingKind][] = [
+  [/^DÉFI\b/, "challenge"],
+  [/^EXERCICE\b/, "exercise"],
+  [/^(EXEMPLES?|PROBLÈME)\b/, "example"],
+  [/^(DÉFINITIONS?|NOTATIONS?)\b/, "definition"],
+  [/\bTHÉORÈME\b|^(PROPRIÉTÉS?|LEMME|COROLLAIRES?|FORMULES?|RÈGLES?|CONSÉQUENCES?|PRINCIPE|CRITÈRE)\b/, "theorem"],
+  [/^(À RETENIR|MÉTHODES?|CONSEILS?|RÉSUMÉ|L['’]ESSENTIEL)\b/, "retain"],
+  [/^(ATTENTION|ERREURS?|PIÈGES?)\b/, "warning"],
+  [/^(DÉMONSTRATION|PREUVE|POURQUOI)\b/, "proof"],
+]
+const LOWER = /[a-zß-öø-ÿ]/
+const MATH_SIGN = /[=≡×÷<>≤≥|∈]/
+
+/** L'en-tête d'une ligne, ou null : capitales (au moins un mot de 3 lettres), sans minuscule ni calcul. */
+export const headingOf = (raw: string): Heading | null => {
+  const line = raw.trim()
+  if (!line || line.length > 90 || SOLUTION.test(line)) return null
+  if (/^Exemples?\s*:?$/.test(line)) return { kind: "subtitle", title: line.replace(/\s*:$/, ""), detail: "" }
+  const cut = line.search(/\s+·\s+|\s+:\s*|\s+\(/)
+  const title = (cut < 0 ? line : line.slice(0, cut)).trim()
+  const detail = cut < 0 ? "" : line.slice(cut).replace(/^\s*[·:]\s*/, "").trim()
+  if (!/^(\d+\.\s+)?[A-ZÀ-ÖØ-Þ]/.test(title) || LOWER.test(title) || MATH_SIGN.test(title)) return null
+  if (!/[A-ZÀ-ÖØ-Þ]{3,}/.test(title)) return null
+  const bare = title.replace(/^\d+\.\s+/, "")
+  const kind = KINDS.find(([re]) => re.test(bare))?.[1] ?? "subtitle"
+  return { kind, title, detail }
+}
+
+const isHeading = (line: string): boolean => headingOf(line) !== null
 const TUTORIAL = /^Tutoriel\s*:\s*(\S+)\s*$/
 
 export const parseLesson = (content: string): Block[] => {
@@ -63,13 +115,21 @@ export const parseLesson = (content: string): Block[] => {
       flushText()
       i++
       const solution: string[] = []
-      while (i < lines.length && !HEADING.test(lines[i].trim())) {
+      while (i < lines.length && !isHeading(lines[i])) {
         const inside = TUTORIAL.exec(lines[i].trim())
         if (inside) blocks.push({ type: "tutorial", path: inside[1] })
         else solution.push(lines[i])
         i++
       }
       blocks.push({ type: "solution", text: solution.join("\n").trim() })
+      continue
+    }
+
+    const heading = headingOf(lines[i])
+    if (heading) {
+      flushText()
+      blocks.push({ type: "heading", heading })
+      i++
       continue
     }
 
