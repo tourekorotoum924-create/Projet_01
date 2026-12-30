@@ -119,6 +119,15 @@ $f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$. Les changements de signe donnent une 
                 "f s'annule au moins une fois sur ]a, b[",
                 "C'est le TVI ; l'unicité demande en plus la stricte monotonie.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to+\\infty}\\dfrac{3x^2-x}{x^2+1}$ ?", "answer": "3", "explanation": "On factorise par x² : (3 − 1/x)/(1 + 1/x²) tend vers 3."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to0}\\dfrac{\\sin(3x)}{x}$ ?", "answer": "3", "explanation": "sin(3x)/x = 3 × sin(3x)/(3x), et sin u/u tend vers 1 quand u tend vers 0."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to0}\\dfrac{\\sqrt{1+x}-1}{x}$ ?", "answer": "1/2", "explanation": "On multiplie par la quantité conjuguée : 1/(√(1 + x) + 1) tend vers 1/2."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^2+x}-x\\right)$ ?", "answer": "1/2", "explanation": "Quantité conjuguée : x/(√(x² + x) + x) = 1/(√(1 + 1/x) + 1), qui tend vers 1/2."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to+\\infty}\\dfrac{5-2x}{x+4}$ ?", "answer": "-2", "explanation": "Quotient des termes de plus haut degré : −2x/x = −2."},
+            q("$f$ est continue et strictement croissante sur $[a,b]$, avec $f(a)<0<f(b)$. L'équation $f(x)=0$ :", ["a une unique solution dans ]a, b[", "n'a aucune solution dans ]a, b[", "a au moins deux solutions dans ]a, b[", "a pour solution x = 0"], "a une unique solution dans ]a, b[", "Théorème des valeurs intermédiaires pour l'existence, stricte monotonie pour l'unicité."),
+            {"kind": "number", "question": "On pose $f(x)=\\dfrac{x^2-9}{x-3}$ pour $x\\ne3$ et $f(3)=a$. Pour quelle valeur de $a$ la fonction $f$ est-elle continue en 3 ?", "answer": "6", "explanation": "Pour x ≠ 3, f(x) = x + 3, qui tend vers 6 : il faut a = 6."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to0}\\dfrac{1-\\cos x}{x^2}$ ?", "answer": "1/2", "explanation": "1 − cos x = 2 sin²(x/2), donc le quotient vaut (1/2) × (sin(x/2)/(x/2))², qui tend vers 1/2."},
         ],
     ),
 )
@@ -231,6 +240,15 @@ $V'$ s'annule en $x=2$ (et $x=6$, hors de l'intervalle ouvert). V passe de crois
                 "cos x",
                 "Formule usuelle.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "$f(x)=x^3-3x$. Que vaut $f'(2)$ ?", "answer": "9", "explanation": "f′(x) = 3x² − 3, donc f′(2) = 12 − 3 = 9."},
+            {"kind": "number", "question": "$f(x)=(2x+1)^4$. Que vaut $f'(0)$ ?", "answer": "8", "explanation": "f′(x) = 4 × 2 × (2x + 1)³, donc f′(0) = 8."},
+            {"kind": "number", "question": "$f(x)=\\dfrac{x}{x+1}$. Que vaut $f'(1)$ ?", "answer": "1/4", "explanation": "f′(x) = ((x + 1) − x)/(x + 1)² = 1/(x + 1)², donc f′(1) = 1/4."},
+            {"kind": "number", "question": "$f(x)=\\sqrt x$. Que vaut $f'(4)$ ?", "answer": "1/4", "explanation": "f′(x) = 1/(2√x), donc f′(4) = 1/4."},
+            {"kind": "number", "question": "En quelle valeur de $x$ la fonction $x^2-6x+1$ atteint-elle son minimum ?", "answer": "3", "explanation": "f′(x) = 2x − 6 s'annule en x = 3 en passant du négatif au positif."},
+            {"kind": "number", "question": "Quel est le coefficient directeur de la tangente à la courbe de $x^2$ au point d'abscisse 3 ?", "answer": "6", "explanation": "Le coefficient directeur est f′(3) = 2 × 3 = 6."},
+            {"kind": "number", "question": "La tangente à la courbe de $x^2$ au point d'abscisse 1 a pour équation $y=ax+b$. Que vaut $b$ ?", "answer": "-1", "explanation": "y = f′(1)(x − 1) + f(1) = 2(x − 1) + 1 = 2x − 1."},
+            q("Si $f'(x)>0$ pour tout $x$ d'un intervalle $I$, alors $f$ est :", ["strictement croissante sur I", "strictement décroissante sur I", "constante sur I", "positive sur I"], "strictement croissante sur I", "Le signe de la dérivée donne le sens de variation (et non le signe de f)."),
         ],
     ),
 )
@@ -337,6 +355,15 @@ $g'(x)=1-\frac1x$ s'annule en 1 en passant de − à + : $g$ a un minimum $g(1)=
                 "0",
                 "Croissances comparées : x l'emporte sur ln x.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Résous $\\ln x=2\\ln3$. Que vaut $x$ ?", "answer": "9", "explanation": "2 ln 3 = ln 9 et ln est strictement croissante (donc injective) : x = 9."},
+            {"kind": "number", "question": "Résous $e^{2x}=e^6$. Que vaut $x$ ?", "answer": "3", "explanation": "exp est injective : 2x = 6, donc x = 3."},
+            {"kind": "number", "question": "Que vaut $\\ln(e^3)+\\ln 1$ ?", "answer": "3", "explanation": "ln(e³) = 3 et ln 1 = 0."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to+\\infty}x\\,e^{-x}$ ?", "answer": "0", "explanation": "Croissances comparées : x/eˣ tend vers 0, l'exponentielle l'emporte."},
+            {"kind": "number", "question": "$f(x)=\\ln(x^2+1)$. Que vaut $f'(1)$ ?", "answer": "1", "explanation": "f′(x) = 2x/(x² + 1), donc f′(1) = 2/2 = 1."},
+            {"kind": "number", "question": "$f(x)=x\\,e^x$. Que vaut $f'(0)$ ?", "answer": "1", "explanation": "f′(x) = eˣ + x eˣ = (1 + x)eˣ, donc f′(0) = 1."},
+            {"kind": "number", "question": "Que vaut $\\lim\\limits_{x\\to0}\\dfrac{e^x-1}{x}$ ?", "answer": "1", "explanation": "C'est le nombre dérivé de exp en 0, soit e⁰ = 1."},
+            q("Pour $x>0$, on a $\\ln x<0$ si et seulement si :", ["0 < x < 1", "x > 1", "x > e", "x < e"], "0 < x < 1", "ln 1 = 0 et ln est strictement croissante."),
         ],
     ),
 )
@@ -440,6 +467,14 @@ $\int_0^2(2x-x^2)dx=4-\frac83=\frac43$.
                 "0",
                 "Intervalle de longueur nulle.",
             ),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Que vaut $\\int_1^e\\frac1x\\,dx$ ?", "answer": "1", "explanation": "[ln x] de 1 à e = ln e − ln 1 = 1."},
+            {"kind": "number", "question": "Que vaut $\\int_0^2(2x+1)\\,dx$ ?", "answer": "6", "explanation": "[x² + x] de 0 à 2 = 4 + 2 = 6."},
+            {"kind": "number", "question": "Que vaut $\\int_0^{\\pi/2}\\sin x\\,dx$ ?", "answer": "1", "explanation": "[−cos x] de 0 à π/2 = 0 − (−1) = 1."},
+            {"kind": "number", "question": "Que vaut $\\int_0^1e^x\\,dx$ ? (valeur exacte avec e, ou arrondi à 0,001)", "answer": "e-1", "explanation": "[eˣ] de 0 à 1 = e − 1 ≈ 1,718."},
+            {"kind": "number", "question": "Quelle est la valeur moyenne de $x^2$ sur $[0\\,;3]$ ?", "answer": "3", "explanation": "μ = (1/3) ∫₀³ x² dx = (1/3) × 9 = 3."},
+            {"kind": "number", "question": "Quelle est l'aire du domaine compris entre les courbes de $x$ et de $x^2$ pour $0\\le x\\le1$ ?", "answer": "1/6", "explanation": "Sur [0 ; 1], x ≥ x² : aire = ∫₀¹ (x − x²) dx = 1/2 − 1/3 = 1/6."},
+            {"kind": "number", "question": "À l'aide d'une intégration par parties, calcule $\\int_0^1x\\,e^x\\,dx$.", "answer": "1", "explanation": "∫ x eˣ dx = x eˣ − eˣ : de 0 à 1, cela donne (e − e) − (0 − 1) = 1."},
         ],
     ),
 )
