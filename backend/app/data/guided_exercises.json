@@ -3876,7 +3876,11 @@
        "value": "10"
       },
       "explain": "$15(a'+b')=150$ donc $a'+b'=10$.",
-      "hint": "Remplace $a$ et $b$ dans $a+b=150$, puis divise par 15."
+      "hint": "Que devient l'égalité $a+b=150$ quand tu remplaces $a$ par $15a'$ et $b$ par $15b'$ ?",
+      "moreHints": [
+       "Mets 15 en facteur dans $15a'+15b'$, puis divise les deux membres par 15.",
+       "Exemple voisin : si $a+b=60$ et $\\operatorname{PGCD}(a,b)=12$, alors $12(a'+b')=60$, d'où $a'+b'=5$."
+      ]
      },
      {
       "prompt": "Couples $(a',b')$ avec $a'\\le b'$, $a'+b'=10$ et $\\operatorname{PGCD}(a',b')=1$ :",
@@ -3890,7 +3894,11 @@
        "correct": 0
       },
       "explain": "$(2,8)$, $(4,6)$ et $(5,5)$ ont un PGCD égal à 2, 2 et 5.",
-      "hint": "Écris tous les couples de somme 10 et calcule le PGCD de chacun."
+      "hint": "Le couple $(a',b')$ doit vérifier deux conditions : lesquelles ? Les contrôles-tu toutes les deux ?",
+      "moreHints": [
+       "Écris tous les couples $a'\\le b'$ de somme 10, puis calcule le PGCD de chacun.",
+       "Il y a cinq couples, de $(1,9)$ à $(5,5)$. Barre ceux dont les deux nombres ont un diviseur commun autre que 1."
+      ]
      },
      {
       "prompt": "Donne le couple $(a,b)$ venant de $(1,9)$, puis celui venant de $(3,7)$.",
@@ -3910,7 +3918,10 @@
        ]
       },
       "explain": "$(15,135)$ et $(45,105)$",
-      "hint": "Multiplie chaque nombre du couple $(a',b')$ par 15."
+      "hint": "Multiplie chaque nombre du couple $(a',b')$ par 15.",
+      "moreHints": [
+       "Contrôle ensuite chaque couple : la somme doit valoir 150 et le PGCD 15."
+      ]
      }
     ],
     "conclusion": "$(a,b)=(15,135)$ ou $(45,105)$."
@@ -3939,7 +3950,10 @@
        "unordered": true
       },
       "explain": "$d\\in\\{1,3,7,21\\}$",
-      "hint": "Cherche tous les entiers qui divisent 21 = 3 × 7."
+      "hint": "Cherche tous les entiers qui divisent 21 = 3 × 7.",
+      "moreHints": [
+       "Teste les entiers de 1 à 21 : lesquels divisent 21 sans reste ?"
+      ]
      },
      {
       "prompt": "Pour chaque $d$, que vaut $a'b'=\\frac{21}d+1$ ?",
@@ -3959,7 +3973,11 @@
        ]
       },
       "explain": "$22$, $8$, $4$ et $2$.",
-      "hint": "Pour chaque diviseur $d$, calcule $21\\div d$ puis ajoute 1."
+      "hint": "De $d(a'b'-1)=21$, tire $a'b'-1$, puis $a'b'$.",
+      "moreHints": [
+       "Pour chaque diviseur $d$, calcule $21\\div d$, puis ajoute 1.",
+       "Exemple voisin : avec 15 au lieu de 21 et $d=5$, on aurait $a'b'-1=3$, donc $a'b'=4$."
+      ]
      },
      {
       "prompt": "On garde les couples $a'\\le b'$ premiers entre eux : combien de couples $(a,b)$ en tout ?",
@@ -3967,11 +3985,101 @@
        "kind": "number",
        "value": "5"
       },
-      "explain": "$d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples.",
-      "hint": "Pour chaque produit $a'b'$, liste les couples $a'\\le b'$ de ce produit et garde ceux de PGCD 1."
+      "explain": "Couples $(a',b')$ : $d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples $(a,b)$.",
+      "hint": "Pour chaque valeur de $a'b'$, écris toutes les façons de l'obtenir comme un produit $a'\\times b'$ avec $a'\\le b'$.",
+      "moreHints": [
+       "Élimine les couples dont les deux nombres ont un diviseur commun : par exemple $8=2\\times4$ ne convient pas.",
+       "Pour $a'b'=22$, les couples $(1,22)$ et $(2,11)$ conviennent tous les deux. Fais de même pour 8, 4 et 2, puis compte."
+      ]
      }
     ],
     "conclusion": "Les couples sont $(1,22)$, $(2,11)$, $(3,24)$, $(7,28)$ et $(21,42)$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Awa cherche les couples $(a,b)$ d'entiers naturels, $a\\le b$, tels que $a+b=96$ et $\\operatorname{PGCD}(a,b)=12$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① On pose $a=12a'$ et $b=12b'$ avec $\\operatorname{PGCD}(a',b')=1$.\n② $12(a'+b')=96$, donc $a'+b'=8$.\n③ Couples $(a',b')$ qui conviennent : $(1,7)$, $(2,6)$, $(3,5)$, $(4,4)$.\n④ Solutions : $(12,84)$, $(24,72)$, $(36,60)$, $(48,48)$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 2
+      },
+      "explain": "La ligne ③ : Awa a gardé tous les couples de somme 8.",
+      "hint": "Le résultat d'Awa respecte-t-il la condition $\\operatorname{PGCD}(a,b)=12$ ? Teste un de ses couples.",
+      "moreHints": [
+       "Teste chaque couple $(a,b)$ de la ligne ④ dans les deux conditions de l'énoncé, puis remonte à la ligne où il a été accepté."
+      ]
+     },
+     {
+      "prompt": "Vérifie sur un de ses couples : calcule $\\operatorname{PGCD}(24,72)$.",
+      "answer": {
+       "kind": "number",
+       "value": "24"
+      },
+      "explain": "$72=24\\times3$ : $\\operatorname{PGCD}(24,72)=24\\neq12$. Le couple $(24,72)$ ne convient pas.",
+      "hint": "72 est-il un multiple de 24 ?",
+      "moreHints": [
+       "Algorithme d'Euclide : divise 72 par 24 et regarde le reste."
+      ]
+     },
+     {
+      "prompt": "Pourquoi la ligne ③ est-elle fausse ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Awa n'a pas vérifié que $a'$ et $b'$ sont premiers entre eux",
+        "Awa aurait dû diviser 96 par 24",
+        "Awa aurait dû poser $a'+b'=96$"
+       ],
+       "correct": 0
+      },
+      "explain": "$(2,6)$ et $(4,4)$ ont un PGCD égal à 2 et 4 : ils donnent $\\operatorname{PGCD}(a,b)=24$ et $48$.",
+      "hint": "À la ligne ①, Awa impose deux choses à $a'$ et $b'$. Laquelle a-t-elle oubliée ensuite ?",
+      "moreHints": [
+       "Si $a'$ et $b'$ ont un diviseur commun $k>1$, le PGCD de $a=12a'$ et $b=12b'$ vaut $12k$, pas 12."
+      ]
+     },
+     {
+      "prompt": "Corrige : donne le couple $(a,b)$ venant de $(1,7)$, puis celui venant de $(3,5)$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$",
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "12",
+        "84",
+        "36",
+        "60"
+       ]
+      },
+      "explain": "$(12,84)$ et $(36,60)$ : sommes 96, PGCD 12 ✓",
+      "hint": "Rappelle-toi la ligne ① : $a=12a'$ et $b=12b'$.",
+      "moreHints": [
+       "Multiplie chaque nombre du couple par 12, puis vérifie la somme 96 et le PGCD 12."
+      ]
+     },
+     {
+      "prompt": "Écris en une phrase le contrôle qui aurait évité l'erreur à Awa.",
+      "answer": {
+       "kind": "reveal"
+      },
+      "explain": "Vérifier, pour chaque couple trouvé, que $\\operatorname{PGCD}(a',b')=1$, ou que $\\operatorname{PGCD}(a,b)$ vaut bien 12."
+     }
+    ],
+    "conclusion": "Les solutions sont $(12,84)$ et $(36,60)$. Avant de conclure, vérifie toujours tes couples dans les deux conditions de l'énoncé."
    },
    {
     "id": "bronze",
@@ -3985,7 +4093,11 @@
        "value": "6"
       },
       "explain": "$18=12\\times1+6$, $12=6\\times2$ : PGCD $=6$.",
-      "hint": "Algorithme d'Euclide : divise 18 par 12, puis 12 par le reste."
+      "hint": "Le PGCD est le plus grand entier qui divise à la fois 12 et 18.",
+      "moreHints": [
+       "Algorithme d'Euclide : divise 18 par 12, puis 12 par le reste.",
+       "Ou bien : liste les diviseurs de 12 (1, 2, 3, 4, 6, 12) et garde le plus grand qui divise aussi 18."
+      ]
      },
      {
       "prompt": "Déduis-en $\\operatorname{PPCM}(12,18)=\\frac{12\\times18}{6}$ (en secondes).",
@@ -3994,7 +4106,10 @@
        "value": "36"
       },
       "explain": "$\\dfrac{216}6=36$",
-      "hint": "$12\\times18=216$ ; divise par le PGCD trouvé."
+      "hint": "Pour deux entiers, $\\operatorname{PGCD}\\times\\operatorname{PPCM}=a\\times b$.",
+      "moreHints": [
+       "$12\\times18=216$ ; divise par le PGCD trouvé."
+      ]
      }
     ],
     "conclusion": "Ils se rallument ensemble 36 s plus tard, à 20 h 00 min 36 s."
@@ -4005,18 +4120,22 @@
     "statement": "Déterminer $\\operatorname{PGCD}(n,n+2)$ en fonction de la parité de $n$.",
     "steps": [
      {
-      "prompt": "Un diviseur commun $d$ de $n$ et $n+2$ divise…",
+      "prompt": "Un diviseur commun $d$ de $n$ et $n+2$ divise aussi le nombre fixe…",
       "answer": {
        "kind": "choice",
        "options": [
         "2",
-        "n",
+        "3",
         "n + 1"
        ],
        "correct": 0
       },
       "explain": "$d$ divise la différence $(n+2)-n=2$ : $d\\in\\{1,2\\}$.",
-      "hint": "Si $d$ divise deux nombres, il divise leur différence."
+      "hint": "Essaie sur un exemple : quels diviseurs ont en commun 4 et 6 ? Et 5 et 7 ?",
+      "moreHints": [
+       "Si $d$ divise deux nombres, il divise leur différence.",
+       "Calcule la différence $(n+2)-n$ : elle ne dépend pas de $n$."
+      ]
      },
      {
       "prompt": "Donne le PGCD si $n$ est pair, puis si $n$ est impair.",
@@ -4032,7 +4151,10 @@
        ]
       },
       "explain": "$n$ pair : 2 divise $n$ et $n+2$. $n$ impair : non.",
-      "hint": "Le PGCD vaut 1 ou 2 : regarde si 2 divise à la fois $n$ et $n+2$."
+      "hint": "Reprends l'étape précédente : le PGCD ne peut valoir qu'un diviseur de la différence.",
+      "moreHints": [
+       "Le PGCD vaut 1 ou 2 : regarde si 2 divise à la fois $n$ et $n+2$."
+      ]
      }
     ],
     "conclusion": "$\\operatorname{PGCD}(n,n+2)=2$ si $n$ est pair, $1$ si $n$ est impair."

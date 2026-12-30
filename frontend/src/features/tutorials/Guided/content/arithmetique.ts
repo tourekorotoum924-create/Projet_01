@@ -99,9 +99,26 @@ const pgcdPpcm: GuideContent = {
       steps: [
         nums(L`Avec $a=da'$, $b=db'$ : $d(a'b'-1)=21$, donc $d$ divise 21. Donne les diviseurs de 21.`, ['', '', '', ''], [1, 3, 7, 21], L`$d\in\{1,3,7,21\}$`, { unordered: true }),
         nums(L`Pour chaque $d$, que vaut $a'b'=\frac{21}d+1$ ?`, ['$d=1$ :', '$d=3$ :', '$d=7$ :', '$d=21$ :'], [22, 8, 4, 2], L`$22$, $8$, $4$ et $2$.`),
-        num(L`On garde les couples $a'\le b'$ premiers entre eux : combien de couples $(a,b)$ en tout ?`, 5, L`$d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples.`),
+        num(L`On garde les couples $a'\le b'$ premiers entre eux : combien de couples $(a,b)$ en tout ?`, 5, L`Couples $(a',b')$ : $d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples $(a,b)$.`),
       ],
       conclusion: L`Les couples sont $(1,22)$, $(2,11)$, $(3,24)$, $(7,28)$ et $(21,42)$.`,
+    },
+    {
+      id: 'erreur',
+      label: "Trouve l'erreur",
+      statement: L`Awa cherche les couples $(a,b)$ d'entiers naturels, $a\le b$, tels que $a+b=96$ et $\operatorname{PGCD}(a,b)=12$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.`,
+      work: L`① On pose $a=12a'$ et $b=12b'$ avec $\operatorname{PGCD}(a',b')=1$.
+② $12(a'+b')=96$, donc $a'+b'=8$.
+③ Couples $(a',b')$ qui conviennent : $(1,7)$, $(2,6)$, $(3,5)$, $(4,4)$.
+④ Solutions : $(12,84)$, $(24,72)$, $(36,60)$, $(48,48)$.`,
+      steps: [
+        qcm(L`Quelle ligne contient la première erreur ?`, ['La ligne ①', 'La ligne ②', 'La ligne ③', 'La ligne ④'], 2, L`La ligne ③ : Awa a gardé tous les couples de somme 8.`),
+        num(L`Vérifie sur un de ses couples : calcule $\operatorname{PGCD}(24,72)$.`, 24, L`$72=24\times3$ : $\operatorname{PGCD}(24,72)=24\neq12$. Le couple $(24,72)$ ne convient pas.`),
+        qcm(L`Pourquoi la ligne ③ est-elle fausse ?`, [L`Awa n'a pas vérifié que $a'$ et $b'$ sont premiers entre eux`, L`Awa aurait dû diviser 96 par 24`, L`Awa aurait dû poser $a'+b'=96$`], 0, L`$(2,6)$ et $(4,4)$ ont un PGCD égal à 2 et 4 : ils donnent $\operatorname{PGCD}(a,b)=24$ et $48$.`),
+        nums(L`Corrige : donne le couple $(a,b)$ venant de $(1,7)$, puis celui venant de $(3,5)$.`, ['$a=$', '$b=$', '$a=$', '$b=$'], [12, 84, 36, 60], L`$(12,84)$ et $(36,60)$ : sommes 96, PGCD 12 ✓`),
+        proof(L`Écris en une phrase le contrôle qui aurait évité l'erreur à Awa.`, L`Vérifier, pour chaque couple trouvé, que $\operatorname{PGCD}(a',b')=1$, ou que $\operatorname{PGCD}(a,b)$ vaut bien 12.`),
+      ],
+      conclusion: L`Les solutions sont $(12,84)$ et $(36,60)$. Avant de conclure, vérifie toujours tes couples dans les deux conditions de l'énoncé.`,
     },
     {
       id: 'bronze',
@@ -118,7 +135,7 @@ const pgcdPpcm: GuideContent = {
       label: 'Défi Argent',
       statement: L`Déterminer $\operatorname{PGCD}(n,n+2)$ en fonction de la parité de $n$.`,
       steps: [
-        qcm(L`Un diviseur commun $d$ de $n$ et $n+2$ divise…`, ['2', 'n', 'n + 1'], 0, L`$d$ divise la différence $(n+2)-n=2$ : $d\in\{1,2\}$.`),
+        qcm(L`Un diviseur commun $d$ de $n$ et $n+2$ divise aussi le nombre fixe…`, ['2', '3', 'n + 1'], 0, L`$d$ divise la différence $(n+2)-n=2$ : $d\in\{1,2\}$.`),
         nums(L`Donne le PGCD si $n$ est pair, puis si $n$ est impair.`, ['$n$ pair :', '$n$ impair :'], [2, 1], L`$n$ pair : 2 divise $n$ et $n+2$. $n$ impair : non.`),
       ],
       conclusion: L`$\operatorname{PGCD}(n,n+2)=2$ si $n$ est pair, $1$ si $n$ est impair.`,

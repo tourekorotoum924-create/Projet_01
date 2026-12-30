@@ -69,7 +69,10 @@ function StepInput({ step, exact = false, onDone }: { step: Step; exact?: boolea
   const [texts, setTexts] = useState<string[]>(Array(size).fill(''))
   const [error, setError] = useState<string | null>(null)
   const [fails, setFails] = useState(0)
-  const [hint, setHint] = useState(false)
+  // Échelle d'indices : paliers demandés, et nombre d'erreurs au moment du dernier palier ouvert
+  const rungs = step.hint ? [step.hint, ...(step.moreHints ?? [])] : []
+  const [asked, setAsked] = useState(0)
+  const [failsAtLast, setFailsAtLast] = useState<number | null>(null)
   // Calculatrice : champ de réponse actif (null = fermée) et clavier du téléphone ouvert à sa place
   const fields = useRef<(HTMLInputElement | null)[]>([])
   const [active, setActive] = useState<number | null>(null)
@@ -181,6 +184,31 @@ function StepInput({ step, exact = false, onDone }: { step: Step; exact?: boolea
     )
   }
 
+  // Le premier palier s'ouvre à la demande ou après deux erreurs ; le suivant n'est proposé qu'après un nouvel essai
+  const shown = a.kind === 'reveal' ? 0 : Math.max(asked, fails >= 2 && rungs.length ? 1 : 0)
+  const lastAt = failsAtLast ?? (asked === 0 ? 2 : 0)
+  const openNext = () => {
+    setAsked(shown + 1)
+    setFailsAtLast(fails)
+  }
+  let hintAction: ReactNode = null
+  if (a.kind !== 'reveal' && shown < rungs.length) {
+    hintAction =
+      shown === 0 ? (
+        <Button size="xs" variant="ghost" onClick={openNext}>
+          Besoin d'un indice ?
+        </Button>
+      ) : fails > lastAt ? (
+        <Button size="xs" variant="ghost" onClick={openNext}>
+          Indice suivant ({shown + 1}/{rungs.length})
+        </Button>
+      ) : (
+        <Text fontSize="xs" color="fg.muted">
+          Essaie avec cet indice ; s'il ne suffit pas, un autre t'attend.
+        </Text>
+      )
+  }
+
   return (
     <Field.Root invalid={error !== null}>
       <Box mb="1">
@@ -188,23 +216,20 @@ function StepInput({ step, exact = false, onDone }: { step: Step; exact?: boolea
       </Box>
       {input}
       {error && <Field.ErrorText>✗ {error}</Field.ErrorText>}
-      <HStack gap="2" mt="1">
-        {step.hint && a.kind !== 'reveal' && !hint && (
-          <Button size="xs" variant="ghost" onClick={() => setHint(true)}>
-            Besoin d'un indice ?
-          </Button>
-        )}
-        {fails >= 3 && a.kind !== 'reveal' && (
+      <HStack gap="2" mt="1" wrap="wrap">
+        {hintAction}
+        {fails >= 3 && a.kind !== 'reveal' && (shown >= rungs.length || fails >= 5) && (
           <Button size="xs" variant="ghost" onClick={() => onDone(true)}>
             Voir la réponse
           </Button>
         )}
       </HStack>
-      {step.hint && (hint || fails >= 2) && (
-        <Text fontSize="sm" color="fg.muted">
-          💡 <MathText text={step.hint} />
+      {rungs.slice(0, shown).map((text, i) => (
+        <Text key={i} fontSize="sm" color="fg.muted">
+          💡 {rungs.length > 1 && <Text as="span" fontWeight="semibold">Indice {i + 1} : </Text>}
+          <MathText text={text} />
         </Text>
-      )}
+      ))}
     </Field.Root>
   )
 }
@@ -347,6 +372,14 @@ function GuideView({ guide }: { guide: GuideContent }) {
               </Text>
               <MathText text={problem.statement} />
             </Box>
+            {problem.work && (
+              <Box borderWidth="1px" borderStyle="dashed" borderRadius="md" p="3" bg="bg.subtle" whiteSpace="pre-wrap" lineHeight="tall">
+                <Text fontSize="xs" color="fg.muted" mb="1">
+                  Copie à corriger
+                </Text>
+                <MathText text={problem.work} />
+              </Box>
+            )}
             {progressQuery.isLoading ? null : (
               <Steps
                 key={run + problem.id}

@@ -117,15 +117,26 @@ describe('indices des exercices guidés', () => {
     expect(Object.keys(INDICES).filter((k) => !keys.has(k))).toEqual([])
   })
 
-  it('un indice de indices/ ne recopie pas la réponse attendue', () => {
+  it('un indice de indices/ ne recopie pas la réponse attendue (aucun palier de l’échelle)', () => {
     const leaks = steps.filter(({ key, s }) => {
-      if (!INDICES[key] || s.hint !== INDICES[key]) return false
+      const found = INDICES[key]
+      const rungs = typeof found === 'string' ? [found] : (found ?? [])
+      if (!rungs.length || s.hint !== rungs[0]) return false
       const a = s.answer
       const values = a.kind === 'number' || a.kind === 'expr' ? [a.value] : a.kind === 'choice' ? [a.options[a.correct]] : []
-      const hint = s.hint.replace(/\s/g, '')
-      return values.some((v) => v.length >= 3 && hint.includes(v.replace(/\s/g, '')))
+      return rungs.some((r) => values.some((v) => v.length >= 3 && r.replace(/\s/g, '').includes(v.replace(/\s/g, ''))))
     })
     expect(leaks.map(({ key }) => key)).toEqual([])
+  })
+
+  it('une échelle d’indices donne le premier palier dans hint et les suivants dans moreHints', () => {
+    const ladders = Object.entries(INDICES).filter(([, v]) => Array.isArray(v)) as [string, string[]][]
+    expect(ladders.length).toBeGreaterThan(0)
+    for (const [key, rungs] of ladders) {
+      expect(rungs.length, key).toBeGreaterThanOrEqual(2)
+      const step = steps.find((x) => x.key === key)!.s
+      expect([step.hint, ...(step.moreHints ?? [])], key).toEqual(rungs)
+    }
   })
 })
 

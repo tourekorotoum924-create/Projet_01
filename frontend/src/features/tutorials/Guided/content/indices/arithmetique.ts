@@ -5,7 +5,7 @@
  */
 const L = String.raw
 
-export const INDICES_ARITHMETIQUE: Record<string, string> = {
+export const INDICES_ARITHMETIQUE: Record<string, string | string[]> = {
   /* Division euclidienne */
   'arithmetique/division-euclidienne/ex1/0': L`Essaie $56\times20=1\,120$, puis ajoute 56 tant que tu restes sous 1 234.`,
   'arithmetique/division-euclidienne/ex1/1': L`Calcule d'abord $56\times q$ avec le $q$ trouvé, puis retranche-le de 1 234.`,
@@ -20,17 +20,69 @@ export const INDICES_ARITHMETIQUE: Record<string, string> = {
   'arithmetique/division-euclidienne/argent/1': L`Les diviseurs de 9 sont 1, 3 et 9 ; écarte celui qui est $<2$, puis retranche 2.`,
   'arithmetique/division-euclidienne/or/0': L`Développe $(3k+1)^2$ et $(3k+2)^2$, puis mets 3 en facteur dans tout ce qui peut l'être.`,
 
-  /* PGCD et PPCM */
-  'arithmetique/pgcd-ppcm/ex2/0': L`Remplace $a$ et $b$ dans $a+b=150$, puis divise par 15.`,
-  'arithmetique/pgcd-ppcm/ex2/1': L`Écris tous les couples de somme 10 et calcule le PGCD de chacun.`,
-  'arithmetique/pgcd-ppcm/ex2/2': L`Multiplie chaque nombre du couple $(a',b')$ par 15.`,
-  'arithmetique/pgcd-ppcm/ex3/0': L`Cherche tous les entiers qui divisent 21 = 3 × 7.`,
-  'arithmetique/pgcd-ppcm/ex3/1': L`Pour chaque diviseur $d$, calcule $21\div d$ puis ajoute 1.`,
-  'arithmetique/pgcd-ppcm/ex3/2': L`Pour chaque produit $a'b'$, liste les couples $a'\le b'$ de ce produit et garde ceux de PGCD 1.`,
-  'arithmetique/pgcd-ppcm/bronze/0': L`Algorithme d'Euclide : divise 18 par 12, puis 12 par le reste.`,
-  'arithmetique/pgcd-ppcm/bronze/1': L`$12\times18=216$ ; divise par le PGCD trouvé.`,
-  'arithmetique/pgcd-ppcm/argent/0': L`Si $d$ divise deux nombres, il divise leur différence.`,
-  'arithmetique/pgcd-ppcm/argent/1': L`Le PGCD vaut 1 ou 2 : regarde si 2 divise à la fois $n$ et $n+2$.`,
+  /* PGCD et PPCM : échelles d'indices (du plus général au plus précis) */
+  'arithmetique/pgcd-ppcm/ex2/0': [
+    L`Que devient l'égalité $a+b=150$ quand tu remplaces $a$ par $15a'$ et $b$ par $15b'$ ?`,
+    L`Mets 15 en facteur dans $15a'+15b'$, puis divise les deux membres par 15.`,
+    L`Exemple voisin : si $a+b=60$ et $\operatorname{PGCD}(a,b)=12$, alors $12(a'+b')=60$, d'où $a'+b'=5$.`,
+  ],
+  'arithmetique/pgcd-ppcm/ex2/1': [
+    L`Le couple $(a',b')$ doit vérifier deux conditions : lesquelles ? Les contrôles-tu toutes les deux ?`,
+    L`Écris tous les couples $a'\le b'$ de somme 10, puis calcule le PGCD de chacun.`,
+    L`Il y a cinq couples, de $(1,9)$ à $(5,5)$. Barre ceux dont les deux nombres ont un diviseur commun autre que 1.`,
+  ],
+  'arithmetique/pgcd-ppcm/ex2/2': [
+    L`Multiplie chaque nombre du couple $(a',b')$ par 15.`,
+    L`Contrôle ensuite chaque couple : la somme doit valoir 150 et le PGCD 15.`,
+  ],
+  'arithmetique/pgcd-ppcm/ex3/0': [
+    L`Cherche tous les entiers qui divisent 21 = 3 × 7.`,
+    L`Teste les entiers de 1 à 21 : lesquels divisent 21 sans reste ?`,
+  ],
+  'arithmetique/pgcd-ppcm/ex3/1': [
+    L`De $d(a'b'-1)=21$, tire $a'b'-1$, puis $a'b'$.`,
+    L`Pour chaque diviseur $d$, calcule $21\div d$, puis ajoute 1.`,
+    L`Exemple voisin : avec 15 au lieu de 21 et $d=5$, on aurait $a'b'-1=3$, donc $a'b'=4$.`,
+  ],
+  'arithmetique/pgcd-ppcm/ex3/2': [
+    L`Pour chaque valeur de $a'b'$, écris toutes les façons de l'obtenir comme un produit $a'\times b'$ avec $a'\le b'$.`,
+    L`Élimine les couples dont les deux nombres ont un diviseur commun : par exemple $8=2\times4$ ne convient pas.`,
+    L`Pour $a'b'=22$, les couples $(1,22)$ et $(2,11)$ conviennent tous les deux. Fais de même pour 8, 4 et 2, puis compte.`,
+  ],
+  'arithmetique/pgcd-ppcm/bronze/0': [
+    L`Le PGCD est le plus grand entier qui divise à la fois 12 et 18.`,
+    L`Algorithme d'Euclide : divise 18 par 12, puis 12 par le reste.`,
+    L`Ou bien : liste les diviseurs de 12 (1, 2, 3, 4, 6, 12) et garde le plus grand qui divise aussi 18.`,
+  ],
+  'arithmetique/pgcd-ppcm/bronze/1': [
+    L`Pour deux entiers, $\operatorname{PGCD}\times\operatorname{PPCM}=a\times b$.`,
+    L`$12\times18=216$ ; divise par le PGCD trouvé.`,
+  ],
+  'arithmetique/pgcd-ppcm/argent/0': [
+    L`Essaie sur un exemple : quels diviseurs ont en commun 4 et 6 ? Et 5 et 7 ?`,
+    L`Si $d$ divise deux nombres, il divise leur différence.`,
+    L`Calcule la différence $(n+2)-n$ : elle ne dépend pas de $n$.`,
+  ],
+  'arithmetique/pgcd-ppcm/argent/1': [
+    L`Reprends l'étape précédente : le PGCD ne peut valoir qu'un diviseur de la différence.`,
+    L`Le PGCD vaut 1 ou 2 : regarde si 2 divise à la fois $n$ et $n+2$.`,
+  ],
+  'arithmetique/pgcd-ppcm/erreur/0': [
+    L`Le résultat d'Awa respecte-t-il la condition $\operatorname{PGCD}(a,b)=12$ ? Teste un de ses couples.`,
+    L`Teste chaque couple $(a,b)$ de la ligne ④ dans les deux conditions de l'énoncé, puis remonte à la ligne où il a été accepté.`,
+  ],
+  'arithmetique/pgcd-ppcm/erreur/1': [
+    L`72 est-il un multiple de 24 ?`,
+    L`Algorithme d'Euclide : divise 72 par 24 et regarde le reste.`,
+  ],
+  'arithmetique/pgcd-ppcm/erreur/2': [
+    L`À la ligne ①, Awa impose deux choses à $a'$ et $b'$. Laquelle a-t-elle oubliée ensuite ?`,
+    L`Si $a'$ et $b'$ ont un diviseur commun $k>1$, le PGCD de $a=12a'$ et $b=12b'$ vaut $12k$, pas 12.`,
+  ],
+  'arithmetique/pgcd-ppcm/erreur/3': [
+    L`Rappelle-toi la ligne ① : $a=12a'$ et $b=12b'$.`,
+    L`Multiplie chaque nombre du couple par 12, puis vérifie la somme 96 et le PGCD 12.`,
+  ],
 
   /* Théorème de Gauss */
   'arithmetique/gauss/ex2/0': L`Décompose 12 et 35 en facteurs premiers et cherche un facteur commun.`,

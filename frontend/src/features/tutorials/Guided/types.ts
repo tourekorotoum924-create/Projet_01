@@ -34,8 +34,10 @@ export interface Step {
   answer: Answer
   /** ligne affichée une fois l'étape réussie (le calcul rédigé) */
   explain: string
-  /** aide proposée après deux erreurs */
+  /** aide proposée à la demande ou après deux erreurs (premier palier) */
   hint?: string
+  /** paliers suivants, de plus en plus précis : chacun n'est proposé qu'après un nouvel essai */
+  moreHints?: string[]
   /** valeur exacte exigée pour cette étape (sinon : réglage de l'exercice, puis du chapitre) */
   exact?: boolean
 }
@@ -46,6 +48,8 @@ export interface Problem {
   label: string
   statement: string
   steps: Step[]
+  /** copie d'un élève à corriger (« trouve l'erreur ») : lignes numérotées, affichées sous l'énoncé */
+  work?: string
   /** phrase finale (la réponse à l'exercice) */
   conclusion: string
   /** valeur exacte exigée à toutes les étapes de l'exercice (sauf réglage contraire d'une étape) */

@@ -10,14 +10,20 @@ import { ARITHMETIQUE } from './arithmetique'
 import { GEOMETRIE } from './geometrie'
 import { INDICES } from './indices'
 
-/** Ajoute à chaque étape l'indice de indices/ quand elle n'en a pas déjà un. */
+/**
+ * Ajoute à chaque étape les indices de indices/ quand elle n'en a pas déjà un : une chaîne (un seul indice)
+ * ou une échelle (premier palier dans `hint`, les suivants dans `moreHints`).
+ */
 const withIndices = (g: GuideContent): GuideContent => ({
   ...g,
   problems: g.problems.map((p) => ({
     ...p,
     steps: p.steps.map((s, i) => {
-      const hint = s.hint ?? INDICES[`${g.path}/${p.id}/${i}`]
-      return hint ? { ...s, hint } : s
+      if (s.hint) return s
+      const found = INDICES[`${g.path}/${p.id}/${i}`]
+      if (!found) return s
+      const [hint, ...moreHints] = typeof found === 'string' ? [found] : found
+      return moreHints.length ? { ...s, hint, moreHints } : { ...s, hint }
     }),
   })),
 })
