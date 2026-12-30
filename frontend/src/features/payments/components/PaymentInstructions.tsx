@@ -48,7 +48,7 @@ const PaymentInstructions = ({ payment }: { payment: Payment }) => {
       <Stack gap="2" borderWidth="1px" borderRadius="md" p="3" bg="bg.subtle">
         <ErrorAlert error={online.error} title="Paiement en ligne impossible" />
         {payment.providerStatus === "WAITING_FOR_CUSTOMER" && (
-          <Text fontSize="sm">Paiement commencé : validez-le sur votre téléphone, puis revenez sur cette page.</Text>
+          <Text fontSize="sm">Paiement commencé : valide-le sur ton téléphone, puis reviens sur cette page.</Text>
         )}
         <HStack gap="3" wrap="wrap">
           <Button size="sm" loading={online.isLoading} onClick={goOnline}>
@@ -84,9 +84,9 @@ const PaymentInstructions = ({ payment }: { payment: Payment }) => {
           ) : (
             " au numéro communiqué par l'administration"
           )}{" "}
-          avec {info?.label ?? "votre mobile money"}.
+          avec {info?.label ?? "ton mobile money"}.
           <br />
-          2. Saisissez ci-dessous la référence reçue par SMS et votre numéro.
+          2. Saisis ci-dessous la référence reçue par SMS et ton numéro.
         </Text>
         <ErrorAlert error={error} title="Déclaration impossible" />
         <HStack gap="3" align="start" wrap="wrap">

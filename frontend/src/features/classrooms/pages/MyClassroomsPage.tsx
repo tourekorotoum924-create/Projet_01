@@ -35,13 +35,13 @@ const MyClassroomsPage = () => {
         <Heading as="h2" size="2xl">
           Mes classes
         </Heading>
-        <Text color="fg.muted">Votre enseignant vous donne un code : saisissez-le pour rejoindre sa classe.</Text>
+        <Text color="fg.muted">Ton enseignant te donne un code : saisis-le pour rejoindre sa classe.</Text>
       </div>
 
       <form onSubmit={handleJoin}>
         <Stack gap="3" borderWidth="1px" borderRadius="md" p="5" maxW="lg">
           <ErrorAlert error={join.error} title="Impossible de rejoindre la classe" />
-          {joinedName && <Text color="green.600">Vous avez rejoint « {joinedName} ».</Text>}
+          {joinedName && <Text color="green.600">Tu as rejoint « {joinedName} ».</Text>}
           <Field.Root required>
             <Field.Label>Code de la classe</Field.Label>
             <HStack gap="3" w="full">
@@ -64,7 +64,7 @@ const MyClassroomsPage = () => {
       </form>
 
       <ErrorAlert error={error ?? leave.error} />
-      {classrooms?.length === 0 && <Text color="fg.muted">Vous n'êtes inscrit dans aucune classe pour le moment.</Text>}
+      {classrooms?.length === 0 && <Text color="fg.muted">Tu n'es inscrit dans aucune classe pour le moment.</Text>}
 
       {(classrooms ?? []).map((classroom) => (
         <Card.Root key={classroom.id}>

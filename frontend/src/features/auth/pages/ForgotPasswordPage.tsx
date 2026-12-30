@@ -29,7 +29,7 @@ const ParEmail = () => {
       <Alert.Root status="success">
         <Alert.Indicator />
         <Alert.Content>
-          <Alert.Title>Vérifiez votre boîte mail</Alert.Title>
+          <Alert.Title>Vérifie ta boîte mail</Alert.Title>
           <Alert.Description>
             Si un compte existe pour cette adresse, un e-mail contenant un lien de réinitialisation vient d'être
             envoyé. Le lien est valable une heure.
@@ -43,7 +43,7 @@ const ParEmail = () => {
     <form onSubmit={handleSubmit}>
       <Stack gap="4">
         <Text color="fg.muted">
-          Saisissez l'adresse de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.
+          Saisis l'adresse de ton compte : nous t'enverrons un lien pour choisir un nouveau mot de passe.
         </Text>
         <ErrorAlert error={error} title="Demande impossible" />
         <Field.Root required>

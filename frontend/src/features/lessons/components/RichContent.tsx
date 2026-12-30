@@ -60,7 +60,7 @@ const Solution = ({ text }: { text: string }) => {
   if (!open) {
     return (
       <Button size="sm" variant="outline" alignSelf="start" onClick={() => setOpen(true)}>
-        Afficher la solution (essayez d'abord !)
+        Afficher la solution (essaie d'abord !)
       </Button>
     )
   }

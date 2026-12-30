@@ -52,11 +52,11 @@ const PaymentsPage = () => {
           <Alert.Content>
             <Alert.Description>
               {synced.isLoading && "Vérification du paiement…"}
-              {synced.data?.status === "paid" && "Paiement confirmé : votre accès est ouvert. Merci !"}
+              {synced.data?.status === "paid" && "Paiement confirmé : ton accès est ouvert. Merci !"}
               {synced.data?.status === "pending" &&
                 (synced.data.providerStatus === "REFUSED"
-                  ? "Le paiement a été refusé ou annulé. Vous pouvez réessayer."
-                  : "Paiement pas encore confirmé. Si vous avez validé sur votre téléphone, vérifiez dans un instant.")}
+                  ? "Le paiement a été refusé ou annulé. Tu peux réessayer."
+                  : "Paiement pas encore confirmé. Si tu as validé sur ton téléphone, vérifie dans un instant.")}
               {synced.error && "Vérification impossible pour le moment."}
             </Alert.Description>
             {synced.data?.status === "pending" && synced.data.providerStatus !== "REFUSED" && (

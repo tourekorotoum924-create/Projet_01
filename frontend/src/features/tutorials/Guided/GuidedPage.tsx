@@ -302,7 +302,8 @@ function GuideView({ guide }: { guide: GuideContent }) {
   const resumeAt = saved && !saved.completed ? saved.stepsDone : 0
 
   return (
-    <Stack gap="4">
+    // Colonne de lecture, comme la leçon et le quiz
+    <Stack gap="4" maxW="3xl" mx="auto" w="full">
       <BackLink />
       <Stack gap="1">
         <Text fontSize="sm" color="fg.muted">

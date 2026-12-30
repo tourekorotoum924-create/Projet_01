@@ -13,11 +13,11 @@ const CertificatesPage = () => {
   return (
     <Stack gap="6">
       <Heading as="h2" size="2xl">
-        Mes certificats
+        Mes attestations
       </Heading>
       <ErrorAlert error={error} />
       {certificates?.length === 0 && (
-        <EmptyState message="Terminez un cours et réussissez son quiz pour obtenir un certificat." />
+        <EmptyState message="Termine toutes les leçons d'un cours et réussis ses quiz pour obtenir son attestation." />
       )}
       <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="6">
         {certificates?.map((c) => (

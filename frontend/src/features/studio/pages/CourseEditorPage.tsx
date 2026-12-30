@@ -16,6 +16,7 @@ import { useGetModulesByCourseQuery } from "../../modules/modulesApi"
 import ModuleBlock from "../components/ModuleBlock"
 import ModuleForm from "../components/ModuleForm"
 import { nextOrder } from "../validation"
+import BackLink from "../../../components/common/BackLink"
 
 const CourseEditorPage = () => {
   const { courseId = "" } = useParams()
@@ -51,9 +52,7 @@ const CourseEditorPage = () => {
 
   return (
     <Stack gap="8">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to="/studio">← Mes cours</RouterLink>
-      </Button>
+      <BackLink to="/studio">Mes cours</BackLink>
 
       {/* Informations du cours */}
       <Stack gap="3">

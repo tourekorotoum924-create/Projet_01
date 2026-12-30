@@ -30,7 +30,7 @@ const VerifyEmailPage = () => {
           <Alert.Indicator />
           <Alert.Content>
             <Alert.Title>Adresse confirmée</Alert.Title>
-            <Alert.Description>Merci, votre adresse e-mail est vérifiée.</Alert.Description>
+            <Alert.Description>Merci, ton adresse e-mail est vérifiée.</Alert.Description>
           </Alert.Content>
         </Alert.Root>
       )}
@@ -41,7 +41,7 @@ const VerifyEmailPage = () => {
           <Alert.Content>
             <Alert.Title>Lien invalide ou expiré</Alert.Title>
             <Alert.Description>
-              Connectez-vous, puis demandez un nouvel e-mail de confirmation depuis le bandeau en haut de la page.
+              Connecte-toi, puis demande un nouvel e-mail de confirmation depuis le bandeau en haut de la page.
             </Alert.Description>
           </Alert.Content>
         </Alert.Root>

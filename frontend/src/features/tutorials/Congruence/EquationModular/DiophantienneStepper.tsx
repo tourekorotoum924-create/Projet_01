@@ -23,7 +23,7 @@ export default function DiophantienneStepper(props: EquationProps) {
     <Stack gap="4">
       <HStack>
         <Progress.Root value={(step / LAST) * 100} flex="1" colorPalette="teal" size="sm">
-          <Progress.Track>
+          <Progress.Track bg="bg.emphasized">
             <Progress.Range />
           </Progress.Track>
         </Progress.Root>

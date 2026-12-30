@@ -82,9 +82,9 @@ const PracticeQuestion = ({ chapterId, question, index }: { chapterId: string; q
       )}
       {result && (
         <Stack gap="1" mt="3" p="3" borderRadius="md" bg={result.correct ? "green.subtle" : "orange.subtle"}>
-          <Text fontWeight="medium">{result.correct ? "Juste !" : "Pas encore : réessayez."}</Text>
+          <Text fontWeight="medium">{result.correct ? "Juste !" : "Pas encore : réessaie."}</Text>
           {!result.correct && !result.explanation && (
-            <Text fontSize="sm">Relisez la méthode : l'explication s'affichera après un deuxième essai.</Text>
+            <Text fontSize="sm">Relis la méthode : l'explication s'affichera après un deuxième essai.</Text>
           )}
           {result.explanation && (
             <Text fontSize="sm">

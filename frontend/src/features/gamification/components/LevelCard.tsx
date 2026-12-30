@@ -36,7 +36,7 @@ const LevelCard = ({ profile }: { profile: GamificationProfile }) => {
 
       <Stack gap="1">
         <Progress.Root value={levelProgress(xp, level)} size="md">
-          <Progress.Track>
+          <Progress.Track bg="bg.emphasized">
             <Progress.Range />
           </Progress.Track>
         </Progress.Root>

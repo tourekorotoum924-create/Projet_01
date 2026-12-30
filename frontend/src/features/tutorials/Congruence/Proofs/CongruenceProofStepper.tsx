@@ -94,7 +94,7 @@ export default function CongruenceProofStepper() {
               {a} ≡ {b} (mod {n}) ?
             </Heading>
             <Progress.Root value={(step / 4) * 100} w={{ base: '100%', md: '35%' }} colorPalette="teal" size="sm">
-              <Progress.Track>
+              <Progress.Track bg="bg.emphasized">
                 <Progress.Range />
               </Progress.Track>
             </Progress.Root>

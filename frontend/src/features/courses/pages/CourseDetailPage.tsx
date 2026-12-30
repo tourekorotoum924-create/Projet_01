@@ -48,7 +48,8 @@ const CourseDetailPage = () => {
   }
 
   return (
-    <Stack gap="8">
+    // Colonne de lecture : la présentation du cours se lit comme une leçon
+    <Stack gap="8" maxW="3xl" mx="auto" w="full">
       <Stack gap="3">
         <HStack gap="2">
           <Badge>{course.category}</Badge>
@@ -67,7 +68,7 @@ const CourseDetailPage = () => {
             {formatPrice(course.price)}
           </Text>
           {course.price > 0 && subscription?.active ? (
-            <EnrollButton courseId={course.id} label="S'inscrire (inclus dans votre abonnement)" />
+            <EnrollButton courseId={course.id} label="S'inscrire (inclus dans ton abonnement)" />
           ) : course.price > 0 ? (
             <CheckoutButton courseId={course.id} price={course.price} />
           ) : (

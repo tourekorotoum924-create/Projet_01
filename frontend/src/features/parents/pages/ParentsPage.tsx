@@ -36,10 +36,10 @@ const ParentsPage = () => {
       setPhone("")
       setNotice(
         r.sent
-          ? { ok: true, text: "SMS envoyé : votre parent doit ouvrir le lien reçu pour accepter." }
+          ? { ok: true, text: "SMS envoyé : ton parent doit ouvrir le lien reçu pour accepter." }
           : {
               ok: false,
-              text: "Numéro enregistré, mais le SMS n'a pas pu partir. Réessayez plus tard avec « Renvoyer le SMS ».",
+              text: "Numéro enregistré, mais le SMS n'a pas pu partir. Réessaie plus tard avec « Renvoyer le SMS ».",
             }
       )
     } catch {
@@ -56,7 +56,7 @@ const ParentsPage = () => {
           Bilan aux parents
         </Heading>
         <Text color="fg.muted">
-          Chaque dimanche soir, un de vos parents peut recevoir par SMS un court bilan de votre semaine : leçons
+          Chaque dimanche soir, un de tes parents peut recevoir par SMS un court bilan de ta semaine : leçons
           faites, quiz réussis, progression et chapitres à retravailler. Il doit d'abord accepter, et peut arrêter
           à tout moment.
         </Text>
@@ -77,12 +77,12 @@ const ParentsPage = () => {
             {contact.status === "pending" &&
               (contact.invitedAt
                 ? "Le parent a reçu un SMS avec un lien pour accepter."
-                : "Le SMS d'invitation n'est pas encore parti : utilisez « Renvoyer le SMS ».")}
+                : "Le SMS d'invitation n'est pas encore parti : utilise « Renvoyer le SMS ».")}
             {contact.status === "active" &&
               (contact.lastReportAt
                 ? `Dernier bilan envoyé le ${formatDate(contact.lastReportAt)}.`
                 : "Le premier bilan partira dimanche soir.")}
-            {contact.status === "stopped" && "Le parent a arrêté les bilans. Vous pouvez l'inviter de nouveau."}
+            {contact.status === "stopped" && "Ton parent a arrêté les bilans. Tu peux l'inviter de nouveau."}
           </Text>
           <HStack gap="2" mt="4" wrap="wrap">
             {contact.status === "pending" && (
@@ -92,7 +92,7 @@ const ParentsPage = () => {
                     setNotice(
                       r.sent
                         ? { ok: true, text: "SMS renvoyé." }
-                        : { ok: false, text: "Le SMS n'a pas pu partir. Réessayez plus tard." }
+                        : { ok: false, text: "Le SMS n'a pas pu partir. Réessaie plus tard." }
                     )
                   } catch {
                     // Affiché via ErrorAlert

@@ -34,6 +34,7 @@ import {
   STATUS_HELP,
   STATUS_LABEL,
 } from "../status"
+import BackLink from "../../../components/common/BackLink"
 
 /** Tableau de bord d'une classe : code d'invitation, élèves à aider en premier, chapitres difficiles. */
 const ClassroomDashboardPage = () => {
@@ -71,9 +72,7 @@ const ClassroomDashboardPage = () => {
 
   return (
     <Stack gap="8">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to="/enseigner/classes">← Mes classes</RouterLink>
-      </Button>
+      <BackLink to="/enseigner/classes">Mes classes</BackLink>
 
       <Flex justify="space-between" align="start" gap="4" wrap="wrap">
         <Stack gap="1">

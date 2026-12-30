@@ -33,7 +33,7 @@ const ResetPasswordPage = () => {
           <Alert.Indicator />
           <Alert.Content>
             <Alert.Title>Lien incomplet</Alert.Title>
-            <Alert.Description>Ouvrez le lien tel qu'il figure dans l'e-mail, ou refaites une demande.</Alert.Description>
+            <Alert.Description>Ouvre le lien tel qu'il figure dans l'e-mail, ou refais une demande.</Alert.Description>
           </Alert.Content>
         </Alert.Root>
         <Button asChild alignSelf="start">
@@ -55,7 +55,7 @@ const ResetPasswordPage = () => {
             <Alert.Indicator />
             <Alert.Content>
               <Alert.Title>Mot de passe modifié</Alert.Title>
-              <Alert.Description>Vous avez été déconnecté partout. Connectez-vous avec le nouveau mot de passe.</Alert.Description>
+              <Alert.Description>Tu as été déconnecté partout. Connecte-toi avec le nouveau mot de passe.</Alert.Description>
             </Alert.Content>
           </Alert.Root>
           <Button asChild alignSelf="start">

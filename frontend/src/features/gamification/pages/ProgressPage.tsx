@@ -15,7 +15,7 @@ const ProgressPage = () => {
   if (isLoading) return <PageLoader />
 
   return (
-    <Stack gap="8" maxW="4xl" mx="auto">
+    <Stack gap="8">
       <HStack justify="space-between" wrap="wrap" gap="3">
         <Heading as="h2" size="2xl">
           Ma progression
@@ -25,7 +25,7 @@ const ProgressPage = () => {
             <RouterLink to="/my-learning">Mes cours</RouterLink>
           </Button>
           <Button asChild size="sm" variant="outline">
-            <RouterLink to="/certificates">Mes certificats</RouterLink>
+            <RouterLink to="/certificates">Mes attestations</RouterLink>
           </Button>
         </HStack>
       </HStack>

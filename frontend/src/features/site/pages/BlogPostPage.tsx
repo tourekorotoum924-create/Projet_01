@@ -1,10 +1,11 @@
-import { Link as RouterLink, useParams } from "react-router-dom"
-import { Button, Heading, Image, Stack, Text } from "@chakra-ui/react"
+import { useParams } from "react-router-dom"
+import { Heading, Image, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
 import RichContent from "../../lessons/components/RichContent"
 import { formatDate } from "../formatDate"
 import { useGetPostQuery } from "../siteApi"
+import BackLink from "../../../components/common/BackLink"
 
 const BlogPostPage = () => {
   const { slug = "" } = useParams()
@@ -14,9 +15,7 @@ const BlogPostPage = () => {
 
   return (
     <Stack gap="5" maxW="3xl" mx="auto">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to="/blog">← Blog</RouterLink>
-      </Button>
+      <BackLink to="/blog">Blog</BackLink>
       {data.coverUrl && <Image src={data.coverUrl} alt="" borderRadius="md" maxH="72" objectFit="cover" />}
       <Heading as="h2" size="3xl">
         {data.title}

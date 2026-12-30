@@ -12,6 +12,7 @@ import {
   useGetLessonQuery,
   useGetLessonStatusQuery,
 } from "../lessonsApi"
+import BackLink from "../../../components/common/BackLink"
 
 const LessonView = () => {
   const { courseId = "", lessonId = "" } = useParams()
@@ -59,9 +60,7 @@ const LessonView = () => {
 
   return (
     <Stack gap="6" maxW="3xl" mx="auto">
-      <Button asChild variant="ghost" alignSelf="start" size="sm">
-        <RouterLink to={`/courses/${courseId}`}>Retour au cours</RouterLink>
-      </Button>
+      <BackLink to={`/courses/${courseId}`}>Retour au cours</BackLink>
 
       <Heading as="h2" size="2xl">
         {lesson.title}

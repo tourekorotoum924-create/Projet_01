@@ -5,7 +5,7 @@ import CourseCard from "./CourseCard"
 
 const CourseList = ({ courses }: { courses: Course[] }) => {
   if (courses.length === 0) {
-    return <EmptyState message="Aucun cours ne correspond à votre recherche." />
+    return <EmptyState message="Aucun cours ne correspond à ta recherche." />
   }
 
   return (

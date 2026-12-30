@@ -17,7 +17,7 @@ const RemediationList = ({ limit, showResolved = true }: { limit?: number; showR
     <Stack gap="3">
       {plans.length === 0 && (
         <Text color="fg.muted">
-          Rien à retravailler : toutes vos dernières réponses aux quiz sont justes. Bravo !
+          Rien à retravailler : toutes tes dernières réponses aux quiz sont justes. Bravo !
         </Text>
       )}
       {plans.map((plan) => {

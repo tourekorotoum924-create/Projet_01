@@ -41,7 +41,7 @@ const SubscriptionCard = () => {
           <Alert.Content>
             <Alert.Description>
               {methods?.online
-                ? "Paiement créé : finalisez-le ci-dessous avec « Payer en ligne »."
+                ? "Paiement créé : finalise-le ci-dessous avec « Payer en ligne »."
                 : "Demande enregistrée : l'abonnement s'active dès que le paiement est confirmé par l'administration."}
             </Alert.Description>
           </Alert.Content>

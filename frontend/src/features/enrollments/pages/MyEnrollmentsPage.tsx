@@ -1,5 +1,5 @@
 import { Link as RouterLink } from "react-router-dom"
-import { Badge, Button, Flex, Heading, HStack, Progress, Stack, Text } from "@chakra-ui/react"
+import { Badge, Button, Flex, Heading, HStack, Progress, SimpleGrid, Stack, Text } from "@chakra-ui/react"
 import EmptyState from "../../../components/common/EmptyState"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
@@ -29,14 +29,15 @@ const MyEnrollmentsPage = () => {
         />
       )}
 
-      <Stack gap="4">
+      {/* Une carte par cours, en grille sur grand écran plutôt qu'une carte étirée sur toute la largeur */}
+      <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} gap="4">
         {enrollments?.map((enrollment) => (
           <Stack key={enrollment.id} borderWidth="1px" borderRadius="md" p="4" gap="3">
             <Flex justify="space-between" align="center" gap="4" wrap="wrap">
               <CourseTitle courseId={enrollment.courseId} fontWeight="semibold" />
               <HStack gap="2">
                 {enrollment.certificateIssued && (
-                  <Badge colorPalette="purple">Certificat obtenu</Badge>
+                  <Badge colorPalette="purple">Attestation obtenue</Badge>
                 )}
                 <Badge colorPalette={enrollment.completed ? "green" : "blue"}>
                   {enrollment.completed ? "Terminé" : "En cours"}
@@ -45,7 +46,7 @@ const MyEnrollmentsPage = () => {
             </Flex>
 
             <Progress.Root value={enrollment.progress} size="sm">
-              <Progress.Track>
+              <Progress.Track bg="bg.emphasized">
                 <Progress.Range />
               </Progress.Track>
             </Progress.Root>
@@ -63,7 +64,7 @@ const MyEnrollmentsPage = () => {
             </Flex>
           </Stack>
         ))}
-      </Stack>
+      </SimpleGrid>
     </Stack>
   )
 }

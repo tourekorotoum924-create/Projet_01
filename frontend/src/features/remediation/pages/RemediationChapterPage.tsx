@@ -8,6 +8,7 @@ import PracticeQuestion from "../components/PracticeQuestion"
 import { useGetRemediationChapterQuery, useMarkRemediationStepMutation } from "../remediationApi"
 import { STEP_LABEL, stepProgress } from "../steps"
 import type { RemediationStep, StepKey } from "../types"
+import BackLink from "../../../components/common/BackLink"
 
 /** Titres longs sur téléphone : le texte passe à la ligne au lieu d'élargir la page */
 const WRAP = { maxW: "full", h: "auto", minH: "8", py: "1.5", whiteSpace: "normal", textAlign: "start" } as const
@@ -71,7 +72,7 @@ const RemediationChapterPage = () => {
     return (
       <Stack gap="4">
         <ErrorAlert error={error} title="Rien à retravailler ici" />
-        <Text>Ce chapitre est peut-être déjà consolidé : vos dernières réponses à son quiz sont justes.</Text>
+        <Text>Ce chapitre est peut-être déjà consolidé : tes dernières réponses à son quiz sont justes.</Text>
         <Button asChild alignSelf="start" variant="outline">
           <RouterLink to="/retravailler">Voir mes chapitres à retravailler</RouterLink>
         </Button>
@@ -83,10 +84,8 @@ const RemediationChapterPage = () => {
   const mark = (step: "lesson" | "tutorial") => markStep({ chapterId, step })
 
   return (
-    <Stack gap="6">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to="/retravailler">← À retravailler</RouterLink>
-      </Button>
+    <Stack gap="6" maxW="3xl" mx="auto" w="full">
+      <BackLink to="/retravailler">À retravailler</BackLink>
       <Stack gap="1">
         <Heading as="h2" size="2xl">
           {data.chapterTitle}
@@ -110,7 +109,7 @@ const RemediationChapterPage = () => {
           >
             {step.key === "lesson" && (
               <Stack gap="2">
-                <Text>Relisez la leçon liée aux questions ratées, en particulier la méthode et les exemples.</Text>
+                <Text>Relis la leçon liée aux questions ratées, en particulier la méthode et les exemples.</Text>
                 <Flex gap="2" wrap="wrap">
                   {step.lessons.map((lesson) => (
                     <Button key={lesson.id} asChild size="sm" variant={current ? "solid" : "outline"} {...WRAP}>
@@ -133,7 +132,7 @@ const RemediationChapterPage = () => {
 
             {step.key === "tutorial" && (
               <Stack gap="2">
-                <Text>Refaites la méthode étape par étape : l'application vérifie chaque calcul et vous aide.</Text>
+                <Text>Refais la méthode étape par étape : l'application vérifie chaque calcul et t'aide.</Text>
                 <Flex gap="2" wrap="wrap">
                   {step.tutorials
                     .filter((path) => tutorialUrl(path))
@@ -156,7 +155,7 @@ const RemediationChapterPage = () => {
             {step.key === "practice" && (
               <Stack gap="3">
                 <Text>
-                  Entraînement sans note : vos réponses ne comptent pas dans les tentatives du quiz. ({step.solved} /{" "}
+                  Entraînement sans note : tes réponses ne comptent pas dans les tentatives du quiz. ({step.solved} /{" "}
                   {step.total} réussies)
                 </Text>
                 {data.practice.map((q, qi) => (
@@ -182,7 +181,7 @@ const RemediationChapterPage = () => {
                     <Text fontSize="sm" color={quiz.attemptsLeft > 0 ? "fg.muted" : "red.600"}>
                       {quiz.attemptsLeft > 0
                         ? `${quiz.attemptsLeft} tentative${quiz.attemptsLeft > 1 ? "s" : ""} restante${quiz.attemptsLeft > 1 ? "s" : ""}`
-                        : "Plus de tentative : demandez à votre enseignant."}
+                        : "Plus de tentative : demande à ton enseignant."}
                     </Text>
                   </HStack>
                 ))}

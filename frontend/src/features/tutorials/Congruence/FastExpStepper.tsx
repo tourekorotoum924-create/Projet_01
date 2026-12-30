@@ -60,7 +60,7 @@ export default function StepperFastExp() {
             <Heading size="md">Exponentiation rapide</Heading>
             <HStack w={{ base: '100%', md: '40%' }}>
               <Progress.Root value={progress} max={100} flex="1" colorPalette="teal" size="sm">
-                <Progress.Track>
+                <Progress.Track bg="bg.emphasized">
                   <Progress.Range />
                 </Progress.Track>
               </Progress.Root>

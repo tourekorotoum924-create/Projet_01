@@ -60,7 +60,7 @@ export default function StepperPeriodicite() {
           <HStack justify="space-between" w="100%" flexWrap="wrap" gap="3">
             <Heading size="md">Puissances modulo n : périodicité</Heading>
             <Progress.Root value={PROGRESS[step]} w={{ base: '100%', md: '35%' }} colorPalette="teal" size="sm">
-              <Progress.Track>
+              <Progress.Track bg="bg.emphasized">
                 <Progress.Range />
               </Progress.Track>
             </Progress.Root>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { Link as RouterLink, useParams } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import { Badge, Box, Button, Heading, HStack, Stack, Text, Wrap } from "@chakra-ui/react"
 import { Brouillon, normaliser } from "../../../components/brouillon"
 import EmptyState from "../../../components/common/EmptyState"
@@ -11,6 +11,7 @@ import { useGetQuestionsFullQuery } from "../../studio/studioApi"
 import type { QuestionFull } from "../../studio/types"
 import { useGetDraftStudentsQuery, useGetStudentDraftsQuery } from "../draftsApi"
 import type { ServerDraft } from "../types"
+import BackLink from "../../../components/common/BackLink"
 
 const LIVE = "en-cours"
 
@@ -124,9 +125,7 @@ const QuizDraftsPage = () => {
 
   return (
     <Stack gap="6" maxW="5xl">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to={`/studio/courses/${courseId}/quizzes/${quizId}`}>← Retour au quiz</RouterLink>
-      </Button>
+      <BackLink to={`/studio/courses/${courseId}/quizzes/${quizId}`}>Retour au quiz</BackLink>
 
       <Stack gap="1">
         <Heading as="h2" size="2xl">

@@ -41,7 +41,7 @@ export default function FermatCorollaireStepper() {
         <HStack justify="space-between" w="100%" flexWrap="wrap" gap="3">
           <Heading size="md">Corollaire : aᵖ ≡ a (mod p)</Heading>
           <Progress.Root value={PROGRESS[step]} w={{ base: '100%', md: '35%' }} colorPalette="teal" size="sm">
-            <Progress.Track>
+            <Progress.Track bg="bg.emphasized">
               <Progress.Range />
             </Progress.Track>
           </Progress.Root>

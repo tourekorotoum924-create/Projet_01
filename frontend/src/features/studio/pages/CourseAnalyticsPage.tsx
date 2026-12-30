@@ -4,6 +4,7 @@ import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
 import { MathText } from "../../lessons/components/RichContent"
 import { useGetCourseAnalyticsQuery, useGetCourseLearnersQuery } from "../studioApi"
+import BackLink from "../../../components/common/BackLink"
 
 const Tile = ({ label, value }: { label: string; value: string }) => (
   <Stack gap="0" borderWidth="1px" borderRadius="md" p="4">
@@ -45,9 +46,7 @@ const CourseAnalyticsPage = () => {
 
   return (
     <Stack gap="8">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to={`/studio/courses/${courseId}`}>← Retour au cours</RouterLink>
-      </Button>
+      <BackLink to={`/studio/courses/${courseId}`}>Retour au cours</BackLink>
       <Heading as="h2" size="2xl">
         Statistiques : {a.title}
       </Heading>

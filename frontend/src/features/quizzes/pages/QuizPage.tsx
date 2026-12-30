@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react"
-import { Link as RouterLink, useParams } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import { Alert, Button, Heading, Stack, Text } from "@chakra-ui/react"
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
@@ -13,6 +13,7 @@ import { useGetQuestionsQuery, useGetQuizQuery } from "../quizzesApi"
 import { useGetRemediationQuery } from "../../remediation/remediationApi"
 import { planForQuiz } from "../../remediation/steps"
 import type { AttemptStart } from "../types"
+import BackLink from "../../../components/common/BackLink"
 
 // 12,5 % et non 12.5 %
 const pct = (value: number | null | undefined) => `${(value ?? 0).toLocaleString("fr-FR")} %`
@@ -90,9 +91,7 @@ const QuizPage = () => {
 
   return (
     <Stack gap="6" maxW="3xl" mx="auto">
-      <Button asChild variant="ghost" alignSelf="start" size="sm">
-        <RouterLink to={`/courses/${courseId}`}>Retour au cours</RouterLink>
-      </Button>
+      <BackLink to={`/courses/${courseId}`}>Retour au cours</BackLink>
 
       <Heading as="h2" size="2xl">
         {quiz.data.title}
@@ -112,7 +111,7 @@ const QuizPage = () => {
           <Alert.Indicator />
           <Alert.Content>
             <Alert.Title>Inscription requise</Alert.Title>
-            <Alert.Description>Inscrivez-vous à ce cours pour passer le quiz.</Alert.Description>
+            <Alert.Description>Inscris-toi à ce cours pour passer le quiz.</Alert.Description>
           </Alert.Content>
         </Alert.Root>
       )}
@@ -173,8 +172,8 @@ const QuizPage = () => {
       {timed && !running && enrollment && !exhausted && (
         <Stack gap="3" borderWidth="1px" borderRadius="md" p="5">
           <Text>
-            Ce quiz est chronométré : vous disposez de <strong>{quiz.data.timeLimit} minutes</strong> à partir
-            du moment où vous cliquez. Le temps continue de s'écouler si vous quittez la page, et une réponse
+            Ce quiz est chronométré : tu disposes de <strong>{quiz.data.timeLimit} minutes</strong> à partir
+            du moment où tu cliques. Le temps continue de s'écouler si tu quittes la page, et une réponse
             envoyée après l'heure limite est refusée.
           </Text>
           <Button alignSelf="start" loading={start.isLoading} onClick={handleStart}>

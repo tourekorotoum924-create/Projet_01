@@ -19,6 +19,7 @@ import {
   useUpdateQuizMutation,
 } from "../studioApi"
 import { nextOrder } from "../validation"
+import BackLink from "../../../components/common/BackLink"
 
 const QuizEditorPage = () => {
   const { courseId = "", quizId = "" } = useParams()
@@ -55,9 +56,7 @@ const QuizEditorPage = () => {
 
   return (
     <Stack gap="8" maxW="4xl">
-      <Button asChild variant="ghost" size="sm" alignSelf="start">
-        <RouterLink to={`/studio/courses/${courseId}`}>← Retour au cours</RouterLink>
-      </Button>
+      <BackLink to={`/studio/courses/${courseId}`}>Retour au cours</BackLink>
 
       {/* Réglages du quiz */}
       <Stack gap="3">

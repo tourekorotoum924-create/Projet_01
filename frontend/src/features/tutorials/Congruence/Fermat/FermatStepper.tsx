@@ -52,7 +52,7 @@ export default function FermatStepper() {
         <HStack justify="space-between" w="100%" flexWrap="wrap" gap="3">
           <Heading size="md">Petit théorème de Fermat</Heading>
           <Progress.Root value={PROGRESS[step]} w={{ base: '100%', md: '35%' }} colorPalette="teal" size="sm">
-            <Progress.Track>
+            <Progress.Track bg="bg.emphasized">
               <Progress.Range />
             </Progress.Track>
           </Progress.Root>
