@@ -74,6 +74,15 @@ $(x+y)\left(\frac1x+\frac1y\right)=2+\frac xy+\frac yx\ge2+2=4$.
             q("Quel est le minimum de $x+\\frac9x$ pour $x>0$ ?", ["6", "3", "9", "18"], "6", "2√9 = 6, atteint en x = 3."),
             q("L'inégalité $|a+b|\\le|a|+|b|$ s'appelle :", ["l'inégalité triangulaire", "l'inégalité de Bernoulli", "l'inégalité de Jensen", "le théorème de Rolle"], "l'inégalité triangulaire", "Elle exprime qu'un côté est plus court que la somme des deux autres."),
             q("Si $a+b=10$ avec $a,b\\ge0$, quel est le maximum de $ab$ ?", ["25", "10", "50", "100"], "25", "ab ≤ (10/2)² = 25, pour a = b = 5."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Quel est le minimum de $x^2+\\dfrac{16}{x^2}$ pour $x\\ne0$ ?", "answer": "8", "explanation": "Inégalité arithmético-géométrique : x² + 16/x² ≥ 2√16 = 8, avec égalité pour x² = 4."},
+            {"kind": "number", "question": "$a,b>0$ et $ab=9$. Quel est le minimum de $a+b$ ?", "answer": "6", "explanation": "a + b ≥ 2√(ab) = 6, avec égalité pour a = b = 3."},
+            {"kind": "number", "question": "$x,y\\ge0$ et $x+y=1$. Quel est le minimum de $x^2+y^2$ ?", "answer": "1/2", "explanation": "x² + y² ≥ (x + y)²/2 = 1/2, avec égalité pour x = y = 1/2."},
+            {"kind": "number", "question": "Quel est le maximum de $\\sin x\\cos x$ pour $x$ réel ?", "answer": "1/2", "explanation": "sin x cos x = (1/2) sin 2x ≤ 1/2, atteint pour x = π/4."},
+            {"kind": "number", "question": "Quel est le minimum de $x+\\dfrac{1}{x-1}$ pour $x>1$ ?", "answer": "3", "explanation": "x + 1/(x − 1) = (x − 1) + 1/(x − 1) + 1 ≥ 2 + 1 = 3, avec égalité pour x = 2."},
+            {"kind": "number", "question": "$a,b,c>0$ et $a+b+c=3$. Quel est le maximum de $abc$ ?", "answer": "1", "explanation": "Arithmético-géométrique : abc ≤ ((a + b + c)/3)³ = 1, avec égalité pour a = b = c = 1."},
+            {"kind": "number", "question": "Quel est le minimum de $2^x+2^{-x}$ pour $x$ réel ?", "answer": "2", "explanation": "Avec t = 2ˣ > 0 : t + 1/t ≥ 2, avec égalité pour x = 0."},
+            q("L'inégalité de Cauchy-Schwarz affirme que :", ["(Σ aᵢbᵢ)² ≤ (Σ aᵢ²)(Σ bᵢ²)", "Σ aᵢbᵢ ≥ (Σ aᵢ)(Σ bᵢ)", "|a + b| ≥ |a| + |b|", "(Σ aᵢ)² ≤ Σ aᵢ²"], "(Σ aᵢbᵢ)² ≤ (Σ aᵢ²)(Σ bᵢ²)", "C'est |u·v| ≤ ‖u‖ ‖v‖ écrit en coordonnées."),
         ],
     ),
 )
@@ -149,6 +158,15 @@ La somme télescope en $(n+1)!-1!$. Pour $n=4$ : $1+4+18+96=119=120-1$ ✓.
             q("Quelle est l'équation caractéristique de $u_{n+2}=u_{n+1}+u_n$ ?", ["r² = r + 1", "r² = r − 1", "r² = 2r", "r = 1"], "r² = r + 1", "On remplace u_{n+k} par r^k."),
             q("Que vaut $\\sum_{k=1}^{9}\\left(\\frac1k-\\frac1{k+1}\\right)$ ?", ["9/10", "1", "1/10", "10/9"], "9/10", "Télescopage : 1 − 1/10."),
             q("Que vaut $\\sum_{k=1}^nk$ ?", ["n(n+1)/2", "n²", "n(n−1)/2", "(n+1)²/2"], "n(n+1)/2", "Somme classique."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Que vaut $\\sum_{k=1}^{10}k^3$ ?", "answer": "3025", "explanation": "Σ k³ = (n(n + 1)/2)² = 55² = 3 025."},
+            {"kind": "number", "question": "Que vaut $\\sum_{k=0}^{6}\\binom6k$ ?", "answer": "64", "explanation": "Binôme de Newton avec a = b = 1 : (1 + 1)⁶ = 64."},
+            {"kind": "number", "question": "Que vaut $\\sum_{k=1}^{20}(2k-1)$ ?", "answer": "400", "explanation": "La somme des n premiers nombres impairs vaut n² = 400."},
+            {"kind": "number", "question": "$u_0=0$, $u_1=1$ et $u_{n+2}=5u_{n+1}-6u_n$. Que vaut $u_5$ ?", "answer": "211", "explanation": "Équation caractéristique r² = 5r − 6, racines 2 et 3 : uₙ = 3ⁿ − 2ⁿ, donc u₅ = 243 − 32 = 211."},
+            {"kind": "number", "question": "Quelle est la limite de $\\sum_{k=1}^{n}\\dfrac{1}{k(k+1)}$ quand $n\\to+\\infty$ ?", "answer": "1", "explanation": "Télescopage : 1/(k(k + 1)) = 1/k − 1/(k + 1), donc la somme vaut 1 − 1/(n + 1)."},
+            {"kind": "number", "question": "Quelle est la limite de $\\sum_{k=1}^{n}\\dfrac{1}{k(k+2)}$ quand $n\\to+\\infty$ ?", "answer": "3/4", "explanation": "1/(k(k + 2)) = (1/2)(1/k − 1/(k + 2)) : il reste (1/2)(1 + 1/2) = 3/4 à la limite."},
+            {"kind": "number", "question": "Que vaut $\\sum_{k=0}^{10}2^k$ ?", "answer": "2047", "explanation": "Somme géométrique : (2¹¹ − 1)/(2 − 1) = 2 047."},
+            q("Le terme général de la suite définie par $u_{n+2}=4u_{n+1}-4u_n$ est de la forme :", ["(A + Bn)·2ⁿ", "A·2ⁿ + B·(−2)ⁿ", "A·4ⁿ", "A + Bn"], "(A + Bn)·2ⁿ", "r² − 4r + 4 = (r − 2)² : la racine double 2 donne (A + Bn)2ⁿ."),
         ],
     ),
 )
@@ -227,6 +245,15 @@ $P(+)=0{,}0099+0{,}0495=0{,}0594$ donc $P(M\mid+)=\frac{0{,}0099}{0{,}0594}=\fra
             q("Combien de permutations de 5 objets distincts ?", ["120", "25", "60", "5"], "120", "5! = 120."),
             q("Probabilité d'obtenir au moins une fois face en 3 lancers d'une pièce équilibrée :", ["7/8", "1/8", "3/8", "1/2"], "7/8", "1 − (1/2)³ = 7/8."),
             q("Pour $X\\sim\\mathcal B(3,\\frac12)$, que vaut $P(X=2)$ ?", ["3/8", "1/8", "1/4", "1/2"], "3/8", "C(3,2)·(1/2)³ = 3/8."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Combien d'anagrammes distinctes a le mot CONCOURS ?", "answer": "10080", "explanation": "8 lettres dont C et O répétées deux fois : 8!/(2! × 2!) = 10 080."},
+            {"kind": "number", "question": "Combien de parties a un ensemble à 10 éléments ?", "answer": "1024", "explanation": "Chaque élément est dedans ou non : 2¹⁰ = 1 024."},
+            {"kind": "number", "question": "On lance deux dés équilibrés. Quelle est la probabilité que la somme vaille 7 ?", "answer": "1/6", "explanation": "6 issues favorables, (1, 6) à (6, 1), sur 36 : 1/6."},
+            {"kind": "number", "question": "Combien de mains de 5 cartes peut-on former avec un jeu de 32 cartes ?", "answer": "201376", "explanation": "C(32, 5) = 201 376."},
+            {"kind": "number", "question": "$A$ et $B$ sont indépendants, $P(A)=0{,}3$ et $P(B)=0{,}5$. Que vaut $P(A\\cup B)$ ?", "answer": "0,65", "explanation": "P(A ∪ B) = 0,3 + 0,5 − 0,3 × 0,5 = 0,65."},
+            {"kind": "number", "question": "On choisit au hasard l'une de deux urnes. L'urne 1 contient 3 boules rouges sur 5, l'urne 2 une rouge sur 5. On tire une boule : quelle est la probabilité qu'elle soit rouge ?", "answer": "2/5", "explanation": "Probabilités totales : (1/2)(3/5) + (1/2)(1/5) = 2/5."},
+            {"kind": "number", "question": "Même expérience : la boule tirée est rouge. Quelle est la probabilité qu'elle vienne de l'urne 1 ?", "answer": "3/4", "explanation": "Formule de Bayes : (1/2 × 3/5)/(2/5) = (3/10)/(4/10) = 3/4."},
+            {"kind": "number", "question": "Combien de chemins vont de $(0,0)$ à $(4,3)$ par pas d'une unité vers la droite ou vers le haut ?", "answer": "35", "explanation": "On choisit la place des 3 pas vers le haut parmi 7 : C(7, 3) = 35."},
         ],
     ),
 )
@@ -307,6 +334,13 @@ $2A+B=x^2$ et $2B+A=(1-x)^2$. Alors $3A=2x^2-(1-x)^2=x^2+2x-1$, donc $f(x)=\dfra
             q("Combien de comités de 3 personnes parmi 8 ?", ["56", "24", "336", "512"], "56", "C(8,3) = 56."),
             q("Dans un échiquier 8×8 privé de deux coins opposés, pourquoi ne peut-on pas le paver en dominos ?", ["Il y a 30 cases d'une couleur et 32 de l'autre", "Le nombre de cases est impair", "Les dominos sont trop longs", "Il manque une ligne entière"], "Il y a 30 cases d'une couleur et 32 de l'autre", "Un domino couvre une case de chaque couleur : invariant de coloration."),
             q("Quelle est la solution de $f(x)+2f(1-x)=x$ ?", ["f(x) = 2/3 − x", "f(x) = x/3", "f(x) = 1 − x", "f(x) = x − 1/3"], "f(x) = 2/3 − x", "Résolution du système en f(x) et f(1 − x)."),
+            # Banque élargie : 8 questions tirées au hasard à chaque tentative
+            {"kind": "number", "question": "Combien 360 a-t-il de diviseurs positifs ?", "answer": "24", "explanation": "360 = 2³ × 3² × 5 : (3 + 1)(2 + 1)(1 + 1) = 24 diviseurs."},
+            {"kind": "number", "question": "$f$ vérifie $f(x+y)=f(x)+f(y)$ pour tous réels $x,y$, et $f(1)=3$. Que vaut $f(5)$ ?", "answer": "15", "explanation": "Par récurrence, f(n) = n f(1) pour tout entier naturel n : f(5) = 15."},
+            {"kind": "number", "question": "Pour quel entier $n$ a-t-on $1+2+\\dots+n=210$ ?", "answer": "20", "explanation": "n(n + 1)/2 = 210 donne n² + n − 420 = 0, soit n = 20."},
+            {"kind": "number", "question": "Quel est le dernier chiffre de $3^{2026}$ ?", "answer": "9", "explanation": "Les derniers chiffres des puissances de 3 sont 3, 9, 7, 1 (période 4). 2 026 = 4 × 506 + 2, donc le dernier chiffre est 9."},
+            {"kind": "number", "question": "Combien de personnes faut-il au minimum pour être sûr que deux d'entre elles sont nées le même mois ?", "answer": "13", "explanation": "Principe des tiroirs : avec 12 mois, 12 personnes peuvent avoir des mois tous différents, 13 non."},
+            q("Pour démontrer que $\\sqrt2$ est irrationnel, on raisonne classiquement :", ["par l'absurde", "par récurrence", "par contre-exemple", "par le calcul d'une limite"], "par l'absurde", "On suppose √2 = p/q irréductible ; p² = 2q² force p puis q à être pairs : contradiction."),
         ],
     ),
 )
