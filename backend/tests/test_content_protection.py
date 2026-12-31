@@ -106,7 +106,7 @@ async def test_guided_chapter_is_served_to_a_logged_in_user(client):
     assert r.status_code == 200
     body = r.json()
     assert body["path"] == "algebre/second-degre"
-    assert [p["id"] for p in body["problems"]] == ["ex1", "ex2", "ex3", "bronze", "argent"]
+    assert [p["id"] for p in body["problems"]] == ["ex1", "ex2", "ex3", "erreur", "bronze", "argent"]
     assert (await client.get("/api/tutorials/guided/inconnu/x")).status_code == 404
     assert (await client.get("/api/tutorials/guided/../../etc/passwd")).status_code == 404
 

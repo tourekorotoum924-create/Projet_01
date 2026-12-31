@@ -54,7 +54,10 @@
        "value": "5"
       },
       "explain": "$(1+2i)(1-2i)=1+4=5$",
-      "hint": "$(a+ib)(a-ib)=a^2+b^2$ : ici $a=1$, $b=2$."
+      "hint": "Développe le produit : que deviennent les termes en $i$ ?",
+      "moreHints": [
+       "$(a+ib)(a-ib)=a^2+b^2$ : ici $a=1$, $b=2$."
+      ]
      },
      {
       "prompt": "Donne la forme algébrique du quotient.",
@@ -116,6 +119,75 @@
      }
     ],
     "conclusion": "$z=1-i$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Kamissa écrit $\\dfrac{2+3i}{1-i}$ sous forme algébrique. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① On multiplie le numérateur et le dénominateur par $1+i$.\n② Numérateur : $(2+3i)(1+i)=2+2i+3i+3i^2=5+5i$.\n③ Dénominateur : $(1-i)(1+i)=1+1=2$.\n④ Donc $\\dfrac{2+3i}{1-i}=\\dfrac52+\\dfrac52i$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, $3i^2$ a été compté comme $+3$ au lieu de $-3$.",
+      "hint": "Refais chaque produit en remplaçant $i^2$ par sa valeur.",
+      "moreHints": [
+       "Le dénominateur est juste ; regarde le développement du numérateur."
+      ]
+     },
+     {
+      "prompt": "Que vaut $3i^2$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "-3"
+      },
+      "explain": "$i^2=-1$ donc $3i^2=-3$.",
+      "hint": "Que vaut $i^2$ ?",
+      "moreHints": [
+       "Multiplie cette valeur par 3."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$i^2$ a été remplacé par 1 au lieu de $-1$",
+        "Il fallait multiplier par $1-i$",
+        "Le dénominateur vaut 0"
+       ],
+       "correct": 0
+      },
+      "explain": "$2+5i+3i^2=2+5i-3=-1+5i$.",
+      "hint": "Compare la valeur de $3i^2$ à l'étape précédente avec ce qu'a écrit Kamissa.",
+      "moreHints": [
+       "Le choix du conjugué $1+i$ est-il le bon ?"
+      ]
+     },
+     {
+      "prompt": "Donne la forme algébrique correcte.",
+      "answer": {
+       "kind": "complex",
+       "re": "-1/2",
+       "im": "5/2"
+      },
+      "explain": "$\\dfrac{-1+5i}{2}=-\\dfrac12+\\dfrac52i$",
+      "hint": "Corrige le numérateur : $2+5i+3i^2$ avec $i^2=-1$.",
+      "moreHints": [
+       "Divise la partie réelle et la partie imaginaire par 2."
+      ]
+     }
+    ],
+    "conclusion": "$\\dfrac{2+3i}{1-i}=-\\dfrac12+\\dfrac52i$. Chaque fois que $i^2$ apparaît, remplace-le tout de suite par $-1$."
    },
    {
     "id": "bronze",
@@ -187,7 +259,10 @@
        ]
       },
       "explain": "$2a^2=8$ et $2b^2=2$ : $a^2=4$, $b^2=1$.",
-      "hint": "Additionne les deux équations pour trouver $a^2$, soustrais-les pour $b^2$."
+      "hint": "Tu as deux équations en $a^2$ et $b^2$ : comment éliminer l'une des deux inconnues ?",
+      "moreHints": [
+       "Additionne les deux équations pour trouver $a^2$, soustrais-les pour $b^2$."
+      ]
      },
      {
       "prompt": "$ab>0$ ($2ab=4$) : donne la racine de partie réelle positive.",
@@ -197,7 +272,10 @@
        "im": "1"
       },
       "explain": "$a=2$ et $b=1$ : $z=2+i$",
-      "hint": "$a^2$ et $b^2$ donnent $a$ et $b$ au signe près ; prends $a>0$, et $b$ du même signe que $a$."
+      "hint": "$2ab=4>0$ : $a$ et $b$ ont le même signe.",
+      "moreHints": [
+       "$a^2$ et $b^2$ donnent $a$ et $b$ au signe près ; prends $a>0$, et $b$ du même signe que $a$."
+      ]
      },
      {
       "prompt": "Donne l'autre racine.",
@@ -264,7 +342,10 @@
        ]
       },
       "explain": "$\\sqrt3+i=2e^{i\\pi/6}$",
-      "hint": "$r=\\sqrt{3+1}$ ; puis cherche $\\theta$ tel que $\\cos\\theta=\\frac{\\sqrt3}2$ et $\\sin\\theta=\\frac12$."
+      "hint": "Pour élever un complexe à une puissance, quelle forme est la plus commode ?",
+      "moreHints": [
+       "$r=\\sqrt{3+1}$ ; puis cherche $\\theta$ tel que $\\cos\\theta=\\frac{\\sqrt3}2$ et $\\sin\\theta=\\frac12$."
+      ]
      },
      {
       "prompt": "Avec Moivre, $(\\sqrt3+i)^6=r^6e^{6i\\theta}$ : donne $r^6$ et $6\\theta$.",
@@ -321,7 +402,10 @@
        "correct": 0
       },
       "explain": "$\\theta=\\frac{2k\\pi}3$ : $0$, $\\frac{2\\pi}3$ et $-\\frac{2\\pi}3$ (modulo $2\\pi$).",
-      "hint": "Divise $2k\\pi$ par 3 pour $k=0$, 1 et 2, puis ramène dans $]-\\pi,\\pi]$."
+      "hint": "Si $z=re^{i\\theta}$, que vaut $z^3$ ? Compare avec $8=8e^{i0}$, à $2k\\pi$ près.",
+      "moreHints": [
+       "Divise $2k\\pi$ par 3 pour $k=0$, 1 et 2, puis ramène dans $]-\\pi,\\pi]$."
+      ]
      },
      {
       "prompt": "Écris $2e^{2i\\pi/3}$ sous forme algébrique.",
@@ -345,6 +429,74 @@
      }
     ],
     "conclusion": "$\\mathcal S=\\{2\\,;\\,-1+i\\sqrt3\\,;\\,-1-i\\sqrt3\\}$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Fanta écrit $z=-1-i$ sous forme exponentielle. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $|z|=\\sqrt{(-1)^2+(-1)^2}=\\sqrt2$.\n② $\\cos\\theta=-\\dfrac1{\\sqrt2}$ et $\\sin\\theta=-\\dfrac1{\\sqrt2}$.\n③ $\\tan\\theta=1$, donc $\\theta=\\dfrac\\pi4$.\n④ $z=\\sqrt2\\,e^{i\\pi/4}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, $\\tan\\theta=1$ a deux solutions dans $]-\\pi,\\pi]$ : Fanta a pris celle qui ne respecte pas les signes de la ligne ②.",
+      "hint": "Calcule la partie réelle de $\\sqrt2\\,e^{i\\pi/4}$ : retrouves-tu $-1$ ?",
+      "moreHints": [
+       "Les lignes ① et ② sont justes ; l'angle choisi a-t-il un cosinus négatif ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $\\sqrt2\\cos\\dfrac\\pi4$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$\\sqrt2\\times\\dfrac{\\sqrt2}2=1\\neq-1$",
+      "hint": "Que vaut $\\cos\\frac\\pi4$ ?",
+      "moreHints": [
+       "$\\sqrt2\\times\\sqrt2=2$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\tan\\theta=1$ ne suffit pas : il faut aussi les signes de $\\cos\\theta$ et $\\sin\\theta$",
+        "Le module est faux",
+        "Il fallait $\\cos\\theta=\\dfrac1{\\sqrt2}$"
+       ],
+       "correct": 0
+      },
+      "explain": "Le point d'affixe $-1-i$ est dans le troisième quadrant.",
+      "hint": "Dans quel quadrant se trouve le point d'affixe $-1-i$ ?",
+      "moreHints": [
+       "Deux angles de $]-\\pi,\\pi]$ ont une tangente égale à 1 : lequel a un cosinus et un sinus négatifs ?"
+      ]
+     },
+     {
+      "prompt": "Donne l'argument $\\theta\\in\\,]-\\pi,\\pi]$ (tape par ex. -pi/3).",
+      "answer": {
+       "kind": "number",
+       "value": "-3pi/4"
+      },
+      "explain": "$\\cos\\left(-\\frac{3\\pi}4\\right)=-\\frac{\\sqrt2}2$ et $\\sin\\left(-\\frac{3\\pi}4\\right)=-\\frac{\\sqrt2}2$ ✓",
+      "hint": "L'angle cherché est dans le troisième quadrant, donc négatif dans $]-\\pi,\\pi]$.",
+      "moreHints": [
+       "Retranche $\\pi$ à l'angle $\\frac\\pi4$ trouvé par Fanta."
+      ]
+     }
+    ],
+    "conclusion": "$-1-i=\\sqrt2\\,e^{-3i\\pi/4}$. Pour un argument, utilise toujours le cosinus ET le sinus, jamais la tangente seule."
    },
    {
     "id": "bronze",
@@ -373,7 +525,10 @@
        "correct": 0
       },
       "explain": "$j^3-1=(j-1)(1+j+j^2)=0$",
-      "hint": "Identité $a^3-b^3=(a-b)(a^2+ab+b^2)$ avec $a=j$ et $b=1$."
+      "hint": "Quelle identité remarquable factorise $a^3-b^3$ ?",
+      "moreHints": [
+       "Identité $a^3-b^3=(a-b)(a^2+ab+b^2)$ avec $a=j$ et $b=1$."
+      ]
      },
      {
       "prompt": "Conclus : pourquoi le second facteur est-il nul ?",
@@ -467,7 +622,10 @@
        "value": "1-e^(-2)"
       },
       "explain": "$P(X\\le1)=1-e^{-2}\\approx0{,}8647$",
-      "hint": "Remplace $\\lambda$ par 2 et $t$ par 1 dans $1-e^{-\\lambda t}$ ; tu peux taper une expression avec e^(…)."
+      "hint": "Pour une loi exponentielle, quelle formule donne $P(X\\le t)$ ?",
+      "moreHints": [
+       "Remplace $\\lambda$ par 2 et $t$ par 1 dans $1-e^{-\\lambda t}$ ; tu peux taper une expression avec e^(…)."
+      ]
      },
      {
       "prompt": "$E(X)=\\dfrac1\\lambda$.",
@@ -525,6 +683,61 @@
     "conclusion": "$P_{X>s}(X>s+t)=P(X>t)$ : la loi exponentielle est sans mémoire."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Fanta calcule $P(X>2)$ pour $X$ de loi exponentielle de paramètre $\\lambda=0{,}5$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $X$ suit la loi exponentielle de paramètre $0{,}5$.\n② $P(X\\le t)=1-e^{-0{,}5t}$.\n③ Donc $P(X>2)=1-e^{-0{,}5\\times2}=1-e^{-1}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, Fanta a calculé $P(X\\le2)$ au lieu de $P(X>2)$.",
+      "hint": "La formule de la ligne ② donne la probabilité de quel événement ?",
+      "moreHints": [
+       "$\\{X>2\\}$ et $\\{X\\le2\\}$ sont des événements contraires."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$1-e^{-0{,}5\\times2}$ est $P(X\\le2)$ ; il fallait l'événement contraire",
+        "$\\lambda$ vaut 2",
+        "La formule de la ligne ② est fausse"
+       ],
+       "correct": 0
+      },
+      "explain": "$P(X>2)=1-P(X\\le2)=1-(1-e^{-1})$.",
+      "hint": "Que vaut $P(X\\le2)+P(X>2)$ ?",
+      "moreHints": [
+       "Compare l'événement demandé avec celui de la formule."
+      ]
+     },
+     {
+      "prompt": "Donne $P(X>2)$ (tu peux taper une expression avec e^(…)).",
+      "answer": {
+       "kind": "number",
+       "value": "e^(-1)"
+      },
+      "explain": "$P(X>2)=e^{-1}\\approx0{,}368$",
+      "hint": "$P(X>2)=1-P(X\\le2)$.",
+      "moreHints": [
+       "Simplifie $1-(1-e^{-1})$."
+      ]
+     }
+    ],
+    "conclusion": "$P(X>2)=e^{-1}\\approx0{,}368$. Pour une loi exponentielle, $P(X>t)=e^{-\\lambda t}$."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "Pour quelle valeur de $k$ la fonction $f(x)=kx$ est-elle une densité sur $[0,2]$ ? Calculer alors $P(X\\le1)$.",
@@ -541,7 +754,10 @@
        ]
       },
       "explain": "$\\left[\\frac{kx^2}2\\right]_0^2=2k$",
-      "hint": "Une primitive de $kx$ est $\\frac{kx^2}2$ : calcule-la en 2 puis en 0."
+      "hint": "Quelle est une primitive de $kx$ ?",
+      "moreHints": [
+       "Une primitive de $kx$ est $\\frac{kx^2}2$ : calcule-la en 2 puis en 0."
+      ]
      },
      {
       "prompt": "$2k=1$ : donne $k$.",
@@ -582,7 +798,10 @@
        "correct": 0
       },
       "explain": "$e^{-\\lambda m}=\\frac12$ donc $\\lambda m=\\ln2$ et $m=\\dfrac{\\ln2}\\lambda$ (inférieure à la moyenne $\\frac1\\lambda$).",
-      "hint": "Isole $e^{-\\lambda m}$, puis prends le logarithme : $\\ln\\frac12=-\\ln2$."
+      "hint": "La médiane partage la probabilité en deux : écris $1-e^{-\\lambda m}=\\frac12$.",
+      "moreHints": [
+       "Isole $e^{-\\lambda m}$, puis prends le logarithme : $\\ln\\frac12=-\\ln2$."
+      ]
      },
      {
       "prompt": "Calcule $E(X)=\\int_0^2x\\cdot\\frac x2\\,dx$.",
@@ -634,7 +853,10 @@
        ]
       },
       "explain": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$",
-      "hint": "Échange $a$ et $d$, change le signe de $b$ et $c$, puis divise par $\\det A$."
+      "hint": "Quelle formule donne l'inverse d'une matrice 2×2 ?",
+      "moreHints": [
+       "Échange $a$ et $d$, change le signe de $b$ et $c$, puis divise par $\\det A$."
+      ]
      }
     ],
     "conclusion": "$A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$ (on vérifie $AA^{-1}=I$)."
@@ -667,7 +889,10 @@
        ]
       },
       "explain": "$x=\\dfrac{4\\cdot1-2\\cdot7}{-5}=2$ et $y=\\dfrac{1\\cdot7-4\\cdot3}{-5}=1$",
-      "hint": "Pour $x$, remplace la 1ʳᵉ colonne par les seconds membres $(4,7)$ et divise par le déterminant ; pour $y$, la 2ᵉ colonne."
+      "hint": "Écris le système sous la forme $AX=B$ : $X=A^{-1}B$, ou utilise les formules de Cramer.",
+      "moreHints": [
+       "Pour $x$, remplace la 1ʳᵉ colonne par les seconds membres $(4,7)$ et divise par le déterminant ; pour $y$, la 2ᵉ colonne."
+      ]
      }
     ],
     "conclusion": "$(x,y)=(2\\,;1)$. Vérification : $2+2=4$ et $6+1=7$ ✓."
@@ -700,6 +925,84 @@
      }
     ],
     "conclusion": "La formule est vraie au rang 1 et héréditaire : elle est vraie pour tout $n\\ge1$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Binta calcule l'inverse de $A=\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $\\det A=3\\times2-1\\times5=1$.\n② $\\det A\\neq0$ : $A$ est inversible.\n③ $A^{-1}=\\dfrac11\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, Binta a échangé $a$ et $d$ mais n'a pas changé le signe de $b$ et $c$.",
+      "hint": "Vérifie : $A$ multipliée par la matrice trouvée doit donner la matrice identité.",
+      "moreHints": [
+       "Le déterminant est juste ; compare la ligne ③ avec la formule de l'inverse."
+      ]
+     },
+     {
+      "prompt": "Calcule le coefficient en haut à gauche de $A\\times\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$, c'est-à-dire $3\\times2+1\\times5$.",
+      "answer": {
+       "kind": "number",
+       "value": "11"
+      },
+      "explain": "$6+5=11\\neq1$ : ce n'est pas l'inverse.",
+      "hint": "Ligne 1 de $A$ fois colonne 1 de l'autre matrice.",
+      "moreHints": [
+       "Calcule $3\\times2$, puis ajoute $1\\times5$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "On échange $a$ et $d$ et on change le signe de $b$ et de $c$",
+        "Le déterminant vaut −1",
+        "Il fallait diviser par 5"
+       ],
+       "correct": 0
+      },
+      "explain": "$A^{-1}=\\dfrac1{\\det A}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$",
+      "hint": "Rappelle la formule de l'inverse d'une matrice 2×2.",
+      "moreHints": [
+       "Quels coefficients changent de signe dans cette formule ?"
+      ]
+     },
+     {
+      "prompt": "Donne les coefficients de $A^{-1}$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "en haut à gauche :",
+        "en haut à droite :",
+        "en bas à gauche :",
+        "en bas à droite :"
+       ],
+       "values": [
+        "2",
+        "-1",
+        "-5",
+        "3"
+       ]
+      },
+      "explain": "$A^{-1}=\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$ ; vérification : $3\\times2+1\\times(-5)=1$ ✓",
+      "hint": "Garde la diagonale échangée de Binta et corrige les deux autres coefficients.",
+      "moreHints": [
+       "Vérifie avec le produit $A\\times A^{-1}$."
+      ]
+     }
+    ],
+    "conclusion": "$A^{-1}=\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$. Le produit $A\\times A^{-1}=I$ est le meilleur contrôle."
    },
    {
     "id": "bronze",
@@ -754,7 +1057,10 @@
        ]
       },
       "explain": "$M^2=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$",
-      "hint": "Coefficient ligne $i$, colonne $j$ : ligne $i$ de $M$ multipliée par colonne $j$ de $M$."
+      "hint": "Comment calcule-t-on un coefficient d'un produit de deux matrices ?",
+      "moreHints": [
+       "Coefficient ligne $i$, colonne $j$ : ligne $i$ de $M$ multipliée par colonne $j$ de $M$."
+      ]
      },
      {
       "prompt": "Continue jusqu'à $M^5$.",
@@ -830,7 +1136,10 @@
        "value": "0"
       },
       "explain": "$\\det=225-225=0$",
-      "hint": "Règle de Sarrus : produits descendants moins produits montants."
+      "hint": "Pour une matrice 3×3, quelle règle donne le déterminant ?",
+      "moreHints": [
+       "Règle de Sarrus : produits descendants moins produits montants."
+      ]
      },
      {
       "prompt": "La matrice est-elle inversible ?",
@@ -860,7 +1169,10 @@
        "value": "6"
       },
       "explain": "$2(x+y+z)=12$ donc $x+y+z=6$.",
-      "hint": "Chaque inconnue apparaît deux fois dans la somme des trois équations."
+      "hint": "Que se passe-t-il si tu additionnes les trois équations ?",
+      "moreHints": [
+       "Chaque inconnue apparaît deux fois dans la somme des trois équations."
+      ]
      },
      {
       "prompt": "Déduis-en $x$, $y$ et $z$.",
@@ -918,7 +1230,10 @@
        "correct": 0
       },
       "explain": "$A^n=\\sum\\binom nkN^k=I+nN+\\binom n2N^2$",
-      "hint": "Binôme de Newton : les termes en $N^3$, $N^4$… sont nuls."
+      "hint": "Écris $A=I+N$ : $I$ et $N$ commutent, on peut donc développer $(I+N)^n$.",
+      "moreHints": [
+       "Binôme de Newton : les termes en $N^3$, $N^4$… sont nuls."
+      ]
      },
      {
       "prompt": "Le coefficient en haut à droite de $A^n$ en fonction de $n$ :",
@@ -938,6 +1253,73 @@
     "conclusion": "$A^n=\\begin{pmatrix}1&n&\\frac{n(n-1)}2\\\\0&1&n\\\\0&0&1\\end{pmatrix}$ ; pour $n=3$ : $\\begin{pmatrix}1&3&3\\\\0&1&3\\\\0&0&1\\end{pmatrix}$."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Kamissa connaît une matrice $A$ de taille 3×3 de déterminant 3, et calcule $\\det(2A)$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $A$ est une matrice 3×3 et $\\det A=3$.\n② $2A$ s'obtient en multipliant chaque coefficient de $A$ par 2.\n③ Donc $\\det(2A)=2\\times\\det A=6$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, Kamissa a multiplié le déterminant par 2 une seule fois.",
+      "hint": "Teste la règle de Kamissa sur la matrice identité $I_3$.",
+      "moreHints": [
+       "La ligne ② est juste : multiplier chaque coefficient revient à multiplier chacune des lignes par 2."
+      ]
+     },
+     {
+      "prompt": "Calcule $\\det(2I_3)$ : c'est le produit des trois coefficients diagonaux, tous égaux à 2.",
+      "answer": {
+       "kind": "number",
+       "value": "8"
+      },
+      "explain": "$2\\times2\\times2=8$, alors que la règle de Kamissa donnerait $2\\times\\det I_3=2$.",
+      "hint": "$2I_3$ est diagonale : son déterminant est le produit de sa diagonale.",
+      "moreHints": [
+       "Multiplie trois fois 2."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Chacune des 3 lignes est multipliée par 2 : $\\det(2A)=2^3\\det A$",
+        "La ligne ② est fausse",
+        "$\\det(2A)=2+\\det A$"
+       ],
+       "correct": 0
+      },
+      "explain": "Le déterminant est multiplié par 2 pour chaque ligne multipliée par 2.",
+      "hint": "Que devient un déterminant quand on multiplie UNE ligne par 2 ?",
+      "moreHints": [
+       "Combien de lignes sont multipliées par 2 dans $2A$ ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $\\det(2A)$.",
+      "answer": {
+       "kind": "number",
+       "value": "24"
+      },
+      "explain": "$2^3\\times3=24$",
+      "hint": "Calcule $2^3$.",
+      "moreHints": [
+       "Multiplie par $\\det A$."
+      ]
+     }
+    ],
+    "conclusion": "$\\det(2A)=24$. Pour une matrice $n\\times n$, $\\det(kA)=k^n\\det A$."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "$A$ est une matrice 3×3 de déterminant 1. Que vaut $\\det(2A)$ ?",
@@ -949,7 +1331,10 @@
        "value": "8"
       },
       "explain": "$\\det(2A)=8\\times1=8$",
-      "hint": "Calcule $2^3$, puis multiplie par $\\det A$."
+      "hint": "Multiplier une matrice par 2, c'est multiplier chacune de ses lignes par 2. Combien de lignes ?",
+      "moreHints": [
+       "Calcule $2^3$, puis multiplie par $\\det A$."
+      ]
      }
     ],
     "conclusion": "$\\det(2A)=8$."
@@ -1057,7 +1442,10 @@
        "value": "7"
       },
       "explain": "$x_1^2+x_2^2=S^2-2P=9-2=7$",
-      "hint": "Remplace $x_1+x_2$ par $S$ et $x_1x_2$ par $P$, trouvés à l'étape précédente."
+      "hint": "Écris $x_1^2+x_2^2$ à l'aide de $(x_1+x_2)^2$ : que faut-il retrancher ?",
+      "moreHints": [
+       "Remplace $x_1+x_2$ par $S$ et $x_1x_2$ par $P$, trouvés à l'étape précédente."
+      ]
      }
     ],
     "conclusion": "$x_1^2+x_2^2=7$."
@@ -1105,6 +1493,82 @@
     "conclusion": "$a=-6$ et $b=11$ : $P(x)=x^3-6x^2+11x-6=(x-1)(x-2)(x-3)$."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Namaké résout $2x^2-3x-2=0$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $a=2$, $b=-3$, $c=-2$.\n② $\\Delta=(-3)^2-4\\times2\\times(-2)=25$.\n③ $x=\\dfrac{3\\pm5}{2}$, donc $x_1=4$ et $x_2=-1$.\n④ $S=\\{-1\\,;\\,4\\}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, le dénominateur devrait être $2a=4$, pas 2.",
+      "hint": "Remplace $x$ par 4 dans $2x^2-3x-2$ : obtiens-tu 0 ?",
+      "moreHints": [
+       "$\\Delta$ est juste ; vérifie la formule des racines, terme par terme."
+      ]
+     },
+     {
+      "prompt": "Calcule $2\\times4^2-3\\times4-2$.",
+      "answer": {
+       "kind": "number",
+       "value": "18"
+      },
+      "explain": "$32-12-2=18\\neq0$ : 4 n'est pas racine.",
+      "hint": "Commence par $4^2$, puis multiplie par 2.",
+      "moreHints": [
+       "Retranche ensuite $3\\times4$ et 2."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Le dénominateur est $2a=4$, pas 2",
+        "$\\Delta$ devait valoir 7",
+        "Il fallait prendre $-b=-3$"
+       ],
+       "correct": 0
+      },
+      "explain": "$x=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ avec $a=2$.",
+      "hint": "Écris la formule des racines avec $a$, $b$ et $\\Delta$.",
+      "moreHints": [
+       "Remplace $a$ par 2 dans le dénominateur."
+      ]
+     },
+     {
+      "prompt": "Donne les deux racines.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "2",
+        "-1/2"
+       ],
+       "unordered": true
+      },
+      "explain": "$x=\\dfrac{3\\pm5}{4}$ : $x_1=2$ et $x_2=-\\dfrac12$.",
+      "hint": "Calcule $\\dfrac{3+5}{4}$ et $\\dfrac{3-5}{4}$.",
+      "moreHints": [
+       "Vérifie en remplaçant chaque racine dans l'équation."
+      ]
+     }
+    ],
+    "conclusion": "$S=\\left\\{-\\frac12\\,;\\,2\\right\\}$. Pense au $2a$ du dénominateur dès que $a\\neq1$."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "Résoudre $x^4-5x^2+4=0$.",
@@ -1124,7 +1588,10 @@
        "unordered": true
       },
       "explain": "$\\Delta=25-16=9$ : $X=\\dfrac{5\\pm3}2$, soit $1$ et $4$.",
-      "hint": "Calcule $\\Delta$ pour $X^2-5X+4$ : $a=1$, $b=-5$, $c=4$."
+      "hint": "Pose $X=x^2$ : quelle équation obtiens-tu en $X$ ?",
+      "moreHints": [
+       "Calcule $\\Delta$ pour $X^2-5X+4$ : $a=1$, $b=-5$, $c=4$."
+      ]
      },
      {
       "prompt": "Reviens à $x$ : $x^2=1$ ou $x^2=4$. Donne les quatre solutions.",
@@ -1199,7 +1666,10 @@
        ]
       },
       "explain": "$m^2<4\\iff -2<m<2$.",
-      "hint": "$m^2<4$ : $m$ est compris entre les deux racines carrées de 4."
+      "hint": "Résous d'abord $m^2=4$, puis demande-toi de quel côté $m^2$ est plus petit que 4.",
+      "moreHints": [
+       "$m^2<4$ : $m$ est compris entre les deux racines carrées de 4."
+      ]
      }
     ],
     "conclusion": "Le trinôme est strictement positif pour tout $x$ si et seulement si $-2<m<2$."
@@ -1231,7 +1701,10 @@
        "value": "38"
       },
       "explain": "$16+1+4+1+16=38$",
-      "hint": "Pour chaque valeur, calcule l'écart à la moyenne, élève-le au carré, puis additionne."
+      "hint": "La variance mesure la dispersion autour de la moyenne : de quoi as-tu besoin d'abord ?",
+      "moreHints": [
+       "Pour chaque valeur, calcule l'écart à la moyenne, élève-le au carré, puis additionne."
+      ]
      },
      {
       "prompt": "Donne la variance.",
@@ -1292,10 +1765,68 @@
        "value": "6"
       },
       "explain": "$\\sigma_y=2\\times3=6$ (ajouter 3 ne change pas la dispersion).",
-      "hint": "Ajouter une constante ne change pas l'écart-type ; multiplier par $a$ le multiplie par $|a|$."
+      "hint": "Si toutes les valeurs augmentent de 3, les écarts entre elles changent-ils ?",
+      "moreHints": [
+       "Ajouter une constante ne change pas l'écart-type ; multiplier par $a$ le multiplie par $|a|$."
+      ]
      }
     ],
     "conclusion": "$\\bar y=19$ et $\\sigma_y=6$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Abdoulaye étudie une série de moyenne $\\bar x=8$ et d'écart-type $\\sigma_x=3$, transformée par $y=-2x+5$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $y=-2x+5$ : $a=-2$ et $b=5$.\n② $\\bar y=-2\\times8+5=-11$.\n③ $\\sigma_y=-2\\times3+5=-1$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, un écart-type ne peut pas être négatif : la constante $b$ ne change pas la dispersion, et $a$ intervient par sa valeur absolue.",
+      "hint": "Relis chaque résultat : est-il plausible ?",
+      "moreHints": [
+       "Un écart-type peut-il être négatif ?"
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\sigma_y=|a|\\,\\sigma_x$ : ajouter $b$ ne change pas la dispersion",
+        "$\\bar y$ est faux",
+        "$\\sigma_y=2\\sigma_x+5$"
+       ],
+       "correct": 0
+      },
+      "explain": "Décaler toutes les valeurs de 5 ne change pas leurs écarts ; multiplier par $-2$ multiplie les écarts par 2.",
+      "hint": "Si toutes les valeurs augmentent de 5, les écarts entre elles changent-ils ?",
+      "moreHints": [
+       "Multiplier par $-2$ change le sens des écarts, mais leur taille ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $\\sigma_y$.",
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "explain": "$\\sigma_y=|-2|\\times3=6$",
+      "hint": "Prends la valeur absolue de $a$.",
+      "moreHints": [
+       "Multiplie-la par $\\sigma_x$."
+      ]
+     }
+    ],
+    "conclusion": "$\\bar y=-11$ et $\\sigma_y=6$. La moyenne suit la transformation $ax+b$ ; l'écart-type est seulement multiplié par $|a|$."
    },
    {
     "id": "bronze",
@@ -1348,7 +1879,10 @@
        "value": "1.75"
       },
       "explain": "$\\frac{3+0{,}5+0{,}5+3}{4}=1{,}75$",
-      "hint": "Les écarts $x_i-\\bar x$ valent $-1{,}5$ ; $-0{,}5$ ; $0{,}5$ ; $1{,}5$. Calcule les $y_i-\\bar y$, multiplie deux à deux, additionne, divise par 4."
+      "hint": "La covariance est la moyenne des produits des écarts : $\\frac1N\\sum(x_i-\\bar x)(y_i-\\bar y)$.",
+      "moreHints": [
+       "Les écarts $x_i-\\bar x$ valent $-1{,}5$ ; $-0{,}5$ ; $0{,}5$ ; $1{,}5$. Calcule les $y_i-\\bar y$, multiplie deux à deux, additionne, divise par 4."
+      ]
      },
      {
       "prompt": "Calcule $V(x)$ et $V(y)$.",
@@ -1429,7 +1963,10 @@
        "value": "253"
       },
       "explain": "$\\dfrac{11(3+43)}{2}=253$",
-      "hint": "Somme d'une suite arithmétique : nombre de termes × (premier + dernier) ÷ 2."
+      "hint": "Quelle formule donne la somme de termes consécutifs d'une suite arithmétique ?",
+      "moreHints": [
+       "Somme d'une suite arithmétique : nombre de termes × (premier + dernier) ÷ 2."
+      ]
      }
     ],
     "conclusion": "$u_{10}=43$ et la somme vaut $253$."
@@ -1482,18 +2019,21 @@
       "hint": "Remplace $n$ par 0 dans $3^n$ et dans $2n+1$."
      },
      {
-      "prompt": "Hérédité : on suppose $3^n\\ge2n+1$. Alors $3^{n+1}=3\\times3^n\\ge\\ldots$",
+      "prompt": "Hérédité : on suppose $3^n\\ge2n+1$. En multipliant cette hypothèse par 3, on obtient $3^{n+1}\\ge\\ldots$",
       "answer": {
        "kind": "choice",
        "options": [
         "$6n+3$",
-        "$2n+3$",
-        "$3^n+1$"
+        "$6n+4$",
+        "$9n+3$"
        ],
        "correct": 0
       },
       "explain": "$3^{n+1}\\ge3(2n+1)=6n+3$",
-      "hint": "Multiplie les deux membres de l'hypothèse $3^n\\ge2n+1$ par 3."
+      "hint": "Hérédité : on part de la propriété au rang $n$ pour atteindre le rang $n+1$.",
+      "moreHints": [
+       "Multiplie les deux membres de l'hypothèse $3^n\\ge2n+1$ par 3."
+      ]
      },
      {
       "prompt": "Termine : pourquoi $6n+3\\ge2(n+1)+1$ ?",
@@ -1504,6 +2044,73 @@
      }
     ],
     "conclusion": "Initialisée et héréditaire, la propriété $3^n\\ge2n+1$ est vraie pour tout $n$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Sira calcule $S=u_0+u_1+\\dots+u_9$ pour la suite géométrique $u_n=2^n$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $(u_n)$ est géométrique de premier terme $u_0=1$ et de raison 2.\n② De $u_0$ à $u_9$, il y a 9 termes.\n③ $S=1\\times\\dfrac{1-2^9}{1-2}=511$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "La ligne ② oublie le terme d'indice 0.",
+      "hint": "Teste la méthode sur une somme courte, $u_0+u_1+u_2$ : à la main, puis avec la formule.",
+      "moreHints": [
+       "La formule de la ligne ③ est-elle appliquée avec le bon nombre de termes ?"
+      ]
+     },
+     {
+      "prompt": "Combien y a-t-il d'entiers de 0 à 9 ?",
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "explain": "0, 1, …, 9 : dix entiers.",
+      "hint": "Compte sur tes doigts à partir de 0.",
+      "moreHints": [
+       "De 1 à 9 il y en a 9 ; ajoute 0."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "De $u_0$ à $u_9$, on compte 10 termes",
+        "La raison est $\\frac12$",
+        "La formule part de $u_1$"
+       ],
+       "correct": 0
+      },
+      "explain": "De $u_0$ à $u_n$ il y a $n+1$ termes.",
+      "hint": "Combien de termes y a-t-il de $u_0$ à $u_n$ ?",
+      "moreHints": [
+       "Compare avec le résultat de l'étape précédente."
+      ]
+     },
+     {
+      "prompt": "Calcule $S$.",
+      "answer": {
+       "kind": "number",
+       "value": "1023"
+      },
+      "explain": "$S=\\dfrac{1-2^{10}}{1-2}=1\\,023$",
+      "hint": "Utilise $N=10$ dans $u_0\\dfrac{1-q^N}{1-q}$.",
+      "moreHints": [
+       "$2^{10}=1\\,024$."
+      ]
+     }
+    ],
+    "conclusion": "$S=1\\,023$. De $u_0$ à $u_n$, il y a $n+1$ termes : vérifie toujours le compte avant d'appliquer la formule."
    },
    {
     "id": "bronze",
@@ -1566,7 +2173,10 @@
        ]
       },
       "explain": "$v_{n+1}=\\dfrac{u_n+2}3-1=\\dfrac{u_n-1}3=\\dfrac{v_n}3$ et $v_0=3$.",
-      "hint": "Calcule $v_{n+1}=u_{n+1}-1$ en remplaçant $u_{n+1}$ par $\\frac{u_n+2}3$ ; et $v_0=u_0-1$."
+      "hint": "Pour montrer qu'une suite est géométrique, exprime $v_{n+1}$ en fonction de $v_n$.",
+      "moreHints": [
+       "Calcule $v_{n+1}=u_{n+1}-1$ en remplaçant $u_{n+1}$ par $\\frac{u_n+2}3$ ; et $v_0=u_0-1$."
+      ]
      },
      {
       "prompt": "Exprime $u_n$ en fonction de $n$.",
@@ -1613,7 +2223,10 @@
        "value": "6"
       },
       "explain": "$\\binom42=6$",
-      "hint": "$\\binom nk=\\dfrac{n!}{k!\\,(n-k)!}$ : ici $\\dfrac{4\\times3}{2\\times1}$."
+      "hint": "De combien de façons peut-on placer 2 piles parmi 4 lancers ?",
+      "moreHints": [
+       "$\\binom nk=\\dfrac{n!}{k!\\,(n-k)!}$ : ici $\\dfrac{4\\times3}{2\\times1}$."
+      ]
      },
      {
       "prompt": "Calcule $\\binom42\\left(\\frac12\\right)^4$.",
@@ -1657,7 +2270,10 @@
        "value": "1.24"
       },
       "explain": "$V(X)=1{,}4-0{,}16=1{,}24$",
-      "hint": "Élève $E(X)$ au carré avant de le retrancher."
+      "hint": "$V(X)=E(X^2)-E(X)^2$ : tu as déjà calculé les deux morceaux.",
+      "moreHints": [
+       "Élève $E(X)$ au carré avant de le retrancher."
+      ]
      }
     ],
     "conclusion": "$E(X)=0{,}4$ et $V(X)=1{,}24$."
@@ -1687,6 +2303,73 @@
      }
     ],
     "conclusion": "$E=2{,}2$ et $V=11{,}16$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Namaké connaît $E(X)=1$ et $V(X)=2$, et calcule l'espérance et la variance de $3X+1$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $E(X)=1$ et $V(X)=2$.\n② $E(3X+1)=3\\times1+1=4$.\n③ $V(3X+1)=3\\times2+1=7$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, Namaké a appliqué à la variance la règle de l'espérance.",
+      "hint": "Teste la règle de Namaké sur une variable constante : sa variance doit rester nulle.",
+      "moreHints": [
+       "La ligne ② est juste : la même règle vaut-elle pour la variance ?"
+      ]
+     },
+     {
+      "prompt": "Test : une variable constante $Y=5$ a une variance nulle. Que vaut $V(Y+1)$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$Y+1=6$ est encore constante : variance nulle (la règle de Namaké donnerait 1).",
+      "hint": "$Y+1$ prend-elle plusieurs valeurs ?",
+      "moreHints": [
+       "Une variable qui ne varie pas a une variance…"
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$V(aX+b)=a^2V(X)$ : la constante ne compte pas et $a$ est élevé au carré",
+        "$E(3X+1)$ vaut 3",
+        "$V(3X+1)=3V(X)$"
+       ],
+       "correct": 0
+      },
+      "explain": "La variance est une moyenne de carrés d'écarts : multiplier par 3 multiplie les carrés par 9.",
+      "hint": "La variance se calcule avec des carrés d'écarts : que devient un écart multiplié par 3, une fois élevé au carré ?",
+      "moreHints": [
+       "Et une constante ajoutée change-t-elle les écarts à la moyenne ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $V(3X+1)$.",
+      "answer": {
+       "kind": "number",
+       "value": "18"
+      },
+      "explain": "$V(3X+1)=3^2\\times2=18$",
+      "hint": "Élève 3 au carré.",
+      "moreHints": [
+       "Multiplie par $V(X)$."
+      ]
+     }
+    ],
+    "conclusion": "$E(3X+1)=4$ et $V(3X+1)=18$. Retiens : $E(aX+b)=aE(X)+b$ mais $V(aX+b)=a^2V(X)$."
    },
    {
     "id": "bronze",
@@ -1726,7 +2409,10 @@
        "value": "0.67232"
       },
       "explain": "$1-0{,}32768=0{,}67232$",
-      "hint": "« Au moins un succès » est le contraire de « aucun succès » : $P=1-P(\\text{aucun})$."
+      "hint": "Est-il plus simple de compter « au moins un succès » ou son contraire ?",
+      "moreHints": [
+       "« Au moins un succès » est le contraire de « aucun succès » : $P=1-P(\\text{aucun})$."
+      ]
      }
     ],
     "conclusion": "$P(\\text{au moins un succès})=1-0{,}8^5=0{,}67232$."
@@ -1772,7 +2458,10 @@
        "label": "$u'v-uv'=$"
       },
       "explain": "$2(x-3)-(2x+1)=-7$",
-      "hint": "Remplace $u'$, $v$, $u$ et $v'$, développe, puis regroupe : les termes en $x$ s'annulent."
+      "hint": "Quelle formule donne la dérivée d'un quotient $\\frac uv$ ?",
+      "moreHints": [
+       "Remplace $u'$, $v$, $u$ et $v'$, développe, puis regroupe : les termes en $x$ s'annulent."
+      ]
      },
      {
       "prompt": "Donne $f'(x)$.",
@@ -1870,6 +2559,79 @@
     "conclusion": "La tangente est $y=-\\dfrac x4+1$."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Binta dérive $f(x)=\\dfrac{x+2}{x-1}$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $u(x)=x+2$, $u'(x)=1$ ; $v(x)=x-1$, $v'(x)=1$.\n② $f'=\\dfrac{u'v+uv'}{v^2}$.\n③ $f'(x)=\\dfrac{(x-1)+(x+2)}{(x-1)^2}=\\dfrac{2x+1}{(x-1)^2}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, Binta a écrit la formule du produit au lieu de celle du quotient.",
+      "hint": "Selon Binta, $f'(2)>0$ : $f$ croîtrait autour de 2. Compare $f(2)$ et $f(3)$.",
+      "moreHints": [
+       "Les dérivées de la ligne ① sont justes ; relis la formule utilisée à la ligne ②."
+      ]
+     },
+     {
+      "prompt": "$f(2)=4$. Calcule $f(3)$.",
+      "answer": {
+       "kind": "number",
+       "value": "5/2"
+      },
+      "explain": "$f(3)=\\frac52<4$ : $f$ décroît, sa dérivée ne peut pas être positive en 2.",
+      "hint": "Remplace $x$ par 3 en haut et en bas.",
+      "moreHints": [
+       "$\\dfrac{3+2}{3-1}$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Pour un quotient, le numérateur est $u'v-uv'$",
+        "$v'$ vaut 0",
+        "Il faut diviser par $v$ au lieu de $v^2$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\left(\\frac uv\\right)'=\\dfrac{u'v-uv'}{v^2}$",
+      "hint": "Rappelle la formule de la dérivée d'un quotient.",
+      "moreHints": [
+       "Quel signe sépare les deux produits dans cette formule ?"
+      ]
+     },
+     {
+      "prompt": "Donne $f'(x)$ simplifiée.",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-3/(x-1)^2",
+       "domain": [
+        2,
+        6
+       ],
+       "label": "$f'(x)=$"
+      },
+      "explain": "$f'(x)=\\dfrac{(x-1)-(x+2)}{(x-1)^2}=\\dfrac{-3}{(x-1)^2}$",
+      "hint": "Remplace $u'$, $v$, $u$, $v'$ dans $u'v-uv'$.",
+      "moreHints": [
+       "Développe $(x-1)-(x+2)$ : les $x$ s'en vont."
+      ]
+     }
+    ],
+    "conclusion": "$f'(x)=\\dfrac{-3}{(x-1)^2}<0$. Pour un quotient : $u'v$ MOINS $uv'$, et l'ordre compte."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "Étudier le signe de $f'(x)$ pour $f(x)=x^2-4x+3$ et en déduire le minimum de $f$.",
@@ -1928,7 +2690,10 @@
        "label": "$V(x)=$"
       },
       "explain": "La base est un carré de côté $12-2x$ et la hauteur vaut $x$ : $V(x)=x(12-2x)^2$.",
-      "hint": "Volume = aire de la base × hauteur. Une fois les coins pliés, que reste-t-il du côté de 12 cm ?"
+      "hint": "Fais un dessin : quelles sont les dimensions de la boîte une fois pliée ?",
+      "moreHints": [
+       "Volume = aire de la base × hauteur. Une fois les coins pliés, que reste-t-il du côté de 12 cm ?"
+      ]
      },
      {
       "prompt": "Développe et dérive : $V'(x)=\\;?$",
@@ -1960,7 +2725,10 @@
        "unordered": true
       },
       "explain": "$x=2$ et $x=6$ (hors de $]0,6[$).",
-      "hint": "Factorise par 12 : il reste un trinôme du second degré à résoudre."
+      "hint": "Le volume est maximal là où sa dérivée s'annule en changeant de signe.",
+      "moreHints": [
+       "Factorise par 12 : il reste un trinôme du second degré à résoudre."
+      ]
      },
      {
       "prompt": "Donne le $x$ optimal et le volume maximal (cm³).",
@@ -2060,7 +2828,10 @@
        "correct": 0
       },
       "explain": "$y=Ce^{-2x}+3$",
-      "hint": "Solutions de $y'=-2y$, plus la solution constante."
+      "hint": "Solution générale = solutions de l'équation sans second membre + une solution particulière.",
+      "moreHints": [
+       "Solutions de $y'=-2y$, plus la solution constante."
+      ]
      },
      {
       "prompt": "$y(0)=0$ : donne $C$.",
@@ -2122,7 +2893,10 @@
        ]
       },
       "explain": "$A=0$ et $3B=3$ donc $B=1$.",
-      "hint": "Écris $y(0)=A$ et $y'(0)=3B$, puis utilise les conditions données."
+      "hint": "Pour trouver $A$ et $B$, il faut deux équations : $y(0)$ et $y'(0)$.",
+      "moreHints": [
+       "Écris $y(0)=A$ et $y'(0)=3B$, puis utilise les conditions données."
+      ]
      },
      {
       "prompt": "Donne la solution.",
@@ -2141,6 +2915,79 @@
      }
     ],
     "conclusion": "$y=\\sin3x$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Kamissa résout $y'+3y=6$ avec $y(0)=1$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① On écrit $y'=-3y+6$.\n② Solutions : $y=Ce^{3x}+2$.\n③ $y(0)=1$ donne $C=-1$ : $y=-e^{3x}+2$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, Kamissa a oublié le signe du coefficient : $y'=ay+b$ avec $a=-3$ donne $Ce^{-3x}$.",
+      "hint": "Vérifie la fonction de la ligne ③ dans l'équation, en $x=0$ par exemple.",
+      "moreHints": [
+       "La ligne ① est juste : que vaut $a$ dans $y'=ay+b$ ?"
+      ]
+     },
+     {
+      "prompt": "Avec $y=-e^{3x}+2$, calcule $y'(0)+3y(0)$.",
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "explain": "$y'(0)=-3$ et $y(0)=1$ : $-3+3=0\\neq6$.",
+      "hint": "$y'(x)=-3e^{3x}$ : remplace $x$ par 0.",
+      "moreHints": [
+       "$e^0=1$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Pour $y'=ay+b$, les solutions sont $Ce^{ax}-\\frac ba$ : ici $a=-3$",
+        "La solution constante est $-2$",
+        "$y(0)=1$ donne $C=1$"
+       ],
+       "correct": 0
+      },
+      "explain": "$y'=-3y+6$ : $y=Ce^{-3x}+2$.",
+      "hint": "Identifie $a$ et $b$ dans $y'=-3y+6$.",
+      "moreHints": [
+       "L'exposant de l'exponentielle est $ax$ : avec quel signe ?"
+      ]
+     },
+     {
+      "prompt": "Donne la solution $y(x)$ (tape e^(…)).",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2-e^(-3x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "explain": "$y=Ce^{-3x}+2$ et $y(0)=C+2=1$ : $C=-1$, $y=2-e^{-3x}$.",
+      "hint": "Écris $y=Ce^{-3x}+2$ et utilise $y(0)=1$.",
+      "moreHints": [
+       "$e^0=1$ : $C+2=1$."
+      ]
+     }
+    ],
+    "conclusion": "$y(x)=2-e^{-3x}$. Le signe de $a$ passe dans l'exposant : une vérification en $x=0$ le contrôle vite."
    },
    {
     "id": "bronze",
@@ -2201,7 +3048,10 @@
        "value": "3/7"
       },
       "explain": "$70e^{-10k}=30$ donc $e^{-10k}=\\frac37$.",
-      "hint": "Écris $20+70e^{-10k}=50$, puis isole $e^{-10k}$."
+      "hint": "Tu connais $C$ : écris $T(t)$, puis utilise $T(10)=50$.",
+      "moreHints": [
+       "Écris $20+70e^{-10k}=50$, puis isole $e^{-10k}$."
+      ]
      },
      {
       "prompt": "Déduis-en $k$ (exact ou 4 décimales).",
@@ -2278,7 +3128,10 @@
        "label": "$f(x)-x=$"
       },
       "explain": "$f(x)=x+\\frac1x$ donc $f(x)-x=\\frac1x$",
-      "hint": "Coupe la fraction en deux : $\\frac{x^2}x+\\frac1x$."
+      "hint": "Asymptote oblique : cherche $a$ et $b$ tels que $f(x)-(ax+b)\\to0$.",
+      "moreHints": [
+       "Coupe la fraction en deux : $\\frac{x^2}x+\\frac1x$."
+      ]
      },
      {
       "prompt": "Limite de $\\frac1x$ en $\\pm\\infty$ ?",
@@ -2325,7 +3178,10 @@
        "label": "$y=$"
       },
       "explain": "$y=e^0(x-0)+e^0=1+x$",
-      "hint": "$y=f'(0)(x-0)+f(0)$ avec $f(0)=f'(0)=e^0$."
+      "hint": "Une fonction convexe est au-dessus de ses tangentes : laquelle utiliser ?",
+      "moreHints": [
+       "$y=f'(0)(x-0)+f(0)$ avec $f(0)=f'(0)=e^0$."
+      ]
      },
      {
       "prompt": "Conclus.",
@@ -2336,6 +3192,79 @@
      }
     ],
     "conclusion": "$e^x\\ge1+x$ pour tout réel $x$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Fanta cherche l'asymptote oblique en $+\\infty$ de $f(x)=\\dfrac{2x^2+x+1}{x}$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $f(x)=2x+1+\\dfrac1x$.\n② Quand $x\\to+\\infty$, $\\dfrac1x\\to0$.\n③ Donc la droite $y=2x$ est asymptote oblique.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, Fanta a oublié le terme constant : c'est $f(x)-(2x+1)$ qui tend vers 0.",
+      "hint": "Calcule $f(x)-2x$ pour une grande valeur de $x$.",
+      "moreHints": [
+       "Les lignes ① et ② sont justes ; quelle droite a-t-on vraiment isolée à la ligne ① ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $f(1\\,000)-2\\times1\\,000$.",
+      "answer": {
+       "kind": "number",
+       "value": "1.001"
+      },
+      "explain": "$f(x)-2x=1+\\frac1x$ : pour $x=1\\,000$, on obtient $1{,}001$, qui ne tend pas vers 0.",
+      "hint": "D'après la ligne ①, $f(x)-2x=1+\\frac1x$.",
+      "moreHints": [
+       "Remplace $x$ par 1 000."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$f(x)-(2x+1)=\\frac1x\\to0$ : l'asymptote contient le terme constant",
+        "$\\frac1x$ ne tend pas vers 0",
+        "Il n'y a pas d'asymptote oblique"
+       ],
+       "correct": 0
+      },
+      "explain": "L'asymptote est la droite $y=ax+b$ telle que $f(x)-(ax+b)\\to0$.",
+      "hint": "Définition : $y=ax+b$ est asymptote si $f(x)-(ax+b)\\to0$.",
+      "moreHints": [
+       "Avec la ligne ①, quelle droite rend cette différence égale à $\\frac1x$ ?"
+      ]
+     },
+     {
+      "prompt": "Donne l'équation de l'asymptote : $y=\\ldots$",
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2x+1",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "explain": "$y=2x+1$",
+      "hint": "Garde tout ce qui ne tend pas vers 0 dans l'écriture de la ligne ①.",
+      "moreHints": [
+       "Seul $\\frac1x$ disparaît."
+      ]
+     }
+    ],
+    "conclusion": "L'asymptote oblique est $y=2x+1$. Vérifie toujours que $f(x)-(ax+b)$ tend bien vers 0."
    },
    {
     "id": "bronze",
@@ -2355,7 +3284,10 @@
        "label": "$f'(x)=$"
       },
       "explain": "$f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}$",
-      "hint": "$(uv)'=u'v+uv'$ avec $u=x^2$ et $v=e^{-x}$, dont la dérivée est $-e^{-x}$."
+      "hint": "$x^2e^{-x}$ est un produit : quelle formule de dérivation ?",
+      "moreHints": [
+       "$(uv)'=u'v+uv'$ avec $u=x^2$ et $v=e^{-x}$, dont la dérivée est $-e^{-x}$."
+      ]
      },
      {
       "prompt": "Où $f'$ s'annule-t-elle ?",
@@ -2413,7 +3345,10 @@
        "correct": 0
       },
       "explain": "Concavité : $\\ln\\frac{a+b}2\\ge\\frac12\\ln a+\\frac12\\ln b$.",
-      "hint": "Pour une fonction concave, la courbe est au-dessus de ses cordes : compare $\\ln$ du milieu et la moyenne des $\\ln$."
+      "hint": "Que dit la concavité d'une fonction sur le milieu de deux points ?",
+      "moreHints": [
+       "Pour une fonction concave, la courbe est au-dessus de ses cordes : compare $\\ln$ du milieu et la moyenne des $\\ln$."
+      ]
      },
      {
       "prompt": "$\\dfrac{\\ln a+\\ln b}2=$",
@@ -2529,7 +3464,10 @@
        "correct": 0
       },
       "explain": "$u=\\ln x$, $u'=\\frac1x$, $v'=1$, $v=x$.",
-      "hint": "On dérive ce qui devient plus simple une fois dérivé : $(\\ln x)'=\\frac1x$."
+      "hint": "On ne connaît pas de primitive directe : quelle méthode utiliser ? Pense à écrire $\\ln x=1\\times\\ln x$.",
+      "moreHints": [
+       "On dérive ce qui devient plus simple une fois dérivé : $(\\ln x)'=\\frac1x$."
+      ]
      },
      {
       "prompt": "En déduire une primitive de $\\ln x$.",
@@ -2558,6 +3496,73 @@
      }
     ],
     "conclusion": "$\\int_1^e\\ln x\\,dx=1$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Namaké calcule $I=\\int_0^1xe^x\\,dx$ par parties. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $u(x)=x$, $v'(x)=e^x$ : $u'(x)=1$, $v(x)=e^x$.\n② $I=\\left[xe^x\\right]_0^1+\\int_0^1e^x\\,dx$.\n③ $I=e+(e-1)=2e-1$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, le signe devant l'intégrale restante est faux.",
+      "hint": "Sur $[0,1]$, $xe^x\\le e$ : l'intégrale peut-elle dépasser $e$ ?",
+      "moreHints": [
+       "Le choix de $u$ et $v$ est bon ; relis la formule d'intégration par parties."
+      ]
+     },
+     {
+      "prompt": "Sur $[0,1]$, $xe^x\\le1\\times e^1$. L'intégrale sur un intervalle de longueur 1 est donc au plus… ?",
+      "answer": {
+       "kind": "number",
+       "value": "e"
+      },
+      "explain": "$I\\le e\\approx2{,}72$, alors que $2e-1\\approx4{,}44$.",
+      "hint": "Majore $x$ par 1 et $e^x$ par $e^1$.",
+      "moreHints": [
+       "Intégrer une constante $c$ sur $[0,1]$ donne $c$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La formule est $[uv]-\\int u'v$ : il manque le signe moins",
+        "$v(x)$ devait être $xe^x$",
+        "$u'(x)$ vaut $x$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\int_a^buv'=[uv]_a^b-\\int_a^bu'v$",
+      "hint": "Écris la formule d'intégration par parties.",
+      "moreHints": [
+       "Compare le signe devant la seconde intégrale."
+      ]
+     },
+     {
+      "prompt": "Calcule $I$.",
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "explain": "$I=e-(e-1)=1$",
+      "hint": "$[xe^x]_0^1=e$ et $\\int_0^1e^x\\,dx=e-1$.",
+      "moreHints": [
+       "Retranche au lieu d'ajouter."
+      ]
+     }
+    ],
+    "conclusion": "$I=1$. Formule à retenir : $\\int uv'=[uv]-\\int u'v$ ; un ordre de grandeur permet de repérer une erreur de signe."
    },
    {
     "id": "bronze",
@@ -2605,7 +3610,10 @@
        "unordered": true
       },
       "explain": "$x(x-2)=0$ : $x=0$ ou $x=2$.",
-      "hint": "Passe tout du même côté et factorise par $x$."
+      "hint": "Les points d'intersection vérifient $2x=x^2$.",
+      "moreHints": [
+       "Passe tout du même côté et factorise par $x$."
+      ]
      },
      {
       "prompt": "Sur $[0,2]$, quelle courbe est au-dessus ?",
@@ -2627,7 +3635,10 @@
        "value": "4/3"
       },
       "explain": "$\\left[x^2-\\frac{x^3}3\\right]_0^2=4-\\frac83=\\frac43$",
-      "hint": "Une primitive de $2x-x^2$ est $x^2-\\frac{x^3}3$."
+      "hint": "Aire entre deux courbes : intègre la fonction du dessus moins celle du dessous.",
+      "moreHints": [
+       "Une primitive de $2x-x^2$ est $x^2-\\frac{x^3}3$."
+      ]
      }
     ],
     "conclusion": "L'aire vaut $\\frac43$ unité d'aire."
@@ -2655,7 +3666,10 @@
        "correct": 0
       },
       "explain": "$\\dfrac{(x+1)-x}{\\sqrt{x+1}+\\sqrt x}=\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$",
-      "hint": "Multiplie et divise par $\\sqrt{x+1}+\\sqrt x$ : au numérateur, $(a-b)(a+b)=a^2-b^2$."
+      "hint": "Forme « $\\infty-\\infty$ » : quelle technique fait disparaître une différence de deux racines ?",
+      "moreHints": [
+       "Multiplie et divise par $\\sqrt{x+1}+\\sqrt x$ : au numérateur, $(a-b)(a+b)=a^2-b^2$."
+      ]
      },
      {
       "prompt": "Le dénominateur tend vers $+\\infty$ : limite ?",
@@ -2718,7 +3732,10 @@
        "correct": 0
       },
       "explain": "On ajoute $2x$ puis on divise par $x>0$.",
-      "hint": "Ajoute $2x$ aux trois membres de $-1\\le\\sin x\\le1$, puis divise par $x$, qui est positif."
+      "hint": "$\\sin x$ n'a pas de limite, mais il est borné : entre quelles valeurs ?",
+      "moreHints": [
+       "Ajoute $2x$ aux trois membres de $-1\\le\\sin x\\le1$, puis divise par $x$, qui est positif."
+      ]
      },
      {
       "prompt": "Les deux bornes $2\\mp\\frac1x$ tendent vers… ?",
@@ -2731,6 +3748,73 @@
      }
     ],
     "conclusion": "Par le théorème des gendarmes, la limite vaut $2$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Sira calcule $\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+x}-x\\right)$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $\\sqrt{x^2+x}\\to+\\infty$ et $x\\to+\\infty$.\n② Donc $\\sqrt{x^2+x}-x\\to0$, car $+\\infty-\\infty=0$.\n③ La limite vaut 0.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, « $+\\infty-\\infty$ » est une forme indéterminée : on ne peut rien conclure sans transformer l'expression.",
+      "hint": "Calcule l'expression pour une grande valeur de $x$, par exemple $x=100$.",
+      "moreHints": [
+       "La ligne ① est juste ; « $+\\infty-\\infty$ » a-t-il une valeur connue ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $\\sqrt{100^2+100}-100$ à 0,001 près.",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(10100)-100"
+      },
+      "explain": "$\\sqrt{10\\,100}-100\\approx0{,}499$ : loin de 0.",
+      "hint": "$100^2+100=10\\,100$.",
+      "moreHints": [
+       "Prends la racine carrée à la calculatrice, puis retranche 100."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "« $+\\infty-\\infty$ » est une forme indéterminée",
+        "$\\sqrt{x^2+x}$ ne tend pas vers $+\\infty$",
+        "La limite est $+\\infty$"
+       ],
+       "correct": 0
+      },
+      "explain": "Deux quantités qui tendent vers $+\\infty$ peuvent avoir une différence qui tend vers n'importe quoi.",
+      "hint": "$x^2-x$ et $x+1-x$ sont toutes deux des formes « $\\infty-\\infty$ » : ont-elles la même limite ?",
+      "moreHints": [
+       "Quand la forme est indéterminée, il faut transformer l'expression."
+      ]
+     },
+     {
+      "prompt": "Multiplie par la quantité conjuguée et donne la limite.",
+      "answer": {
+       "kind": "number",
+       "value": "1/2"
+      },
+      "explain": "$\\sqrt{x^2+x}-x=\\dfrac{x}{\\sqrt{x^2+x}+x}=\\dfrac1{\\sqrt{1+\\frac1x}+1}\\to\\dfrac12$",
+      "hint": "Multiplie et divise par $\\sqrt{x^2+x}+x$ : au numérateur, $(a-b)(a+b)=a^2-b^2$.",
+      "moreHints": [
+       "Au numérateur il reste $x$ ; divise numérateur et dénominateur par $x$."
+      ]
+     }
+    ],
+    "conclusion": "La limite vaut $\\frac12$. Face à « $\\infty-\\infty$ », on transforme (quantité conjuguée, factorisation) avant de conclure."
    },
    {
     "id": "bronze",
@@ -2790,7 +3874,10 @@
        "value": "3"
       },
       "explain": "Sur $]-2,0[$, $]0,1[$ et $]1,2[$ : le TVI donne une solution dans chacun.",
-      "hint": "Parcours les valeurs dans l'ordre et compte les passages du négatif au positif ou l'inverse."
+      "hint": "Théorème des valeurs intermédiaires : que se passe-t-il quand une fonction continue change de signe ?",
+      "moreHints": [
+       "Parcours les valeurs dans l'ordre et compte les passages du négatif au positif ou l'inverse."
+      ]
      },
      {
       "prompt": "Pourquoi n'y en a-t-il pas d'autre ?",
@@ -2835,7 +3922,10 @@
        "correct": 0
       },
       "explain": "$e^x>5=e^{\\ln5}\\iff x>\\ln5$",
-      "hint": "$5=e^{\\ln5}$ : compare les exposants."
+      "hint": "La fonction $\\ln$ est croissante : l'appliquer aux deux membres garde-t-il le sens de l'inégalité ?",
+      "moreHints": [
+       "$5=e^{\\ln5}$ : compare les exposants."
+      ]
      }
     ],
     "conclusion": "$\\mathcal S=\\,]\\ln5,+\\infty[$."
@@ -2895,7 +3985,10 @@
        "correct": 0
       },
       "explain": "$xe^{-x}=\\dfrac x{e^x}=\\dfrac1{e^x/x}$",
-      "hint": "$e^{-x}=\\frac1{e^x}$, puis divise numérateur et dénominateur par $x$."
+      "hint": "Comment écrire $e^{-x}$ sans exposant négatif ?",
+      "moreHints": [
+       "$e^{-x}=\\frac1{e^x}$, puis divise numérateur et dénominateur par $x$."
+      ]
      },
      {
       "prompt": "Comme $\\dfrac{e^x}{x}\\to+\\infty$, la limite vaut…",
@@ -2908,6 +4001,74 @@
      }
     ],
     "conclusion": "$\\lim_{x\\to+\\infty}xe^{-x}=0$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Abdoulaye résout $\\ln x+\\ln(x-2)=\\ln3$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $\\ln x+\\ln(x-2)=\\ln\\bigl(x(x-2)\\bigr)$.\n② $\\ln\\bigl(x(x-2)\\bigr)=\\ln3$ donne $x^2-2x-3=0$.\n③ $\\Delta=16$ : $x=3$ ou $x=-1$.\n④ $S=\\{-1\\,;\\,3\\}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 3
+      },
+      "explain": "À la ligne ④, Abdoulaye garde $-1$ sans vérifier que l'équation a un sens pour cette valeur.",
+      "hint": "Remplace $x$ par $-1$ dans l'équation de départ : chaque terme existe-t-il ?",
+      "moreHints": [
+       "Les calculs des lignes ② et ③ sont justes ; que manque-t-il avant de conclure ?"
+      ]
+     },
+     {
+      "prompt": "$\\ln x$ et $\\ln(x-2)$ existent pour $x>a$. Que vaut $a$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "Il faut $x>0$ et $x-2>0$, donc $x>2$.",
+      "hint": "$\\ln y$ n'existe que pour $y>0$.",
+      "moreHints": [
+       "Écris les deux conditions $x>0$ et $x-2>0$, puis garde la plus forte."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "L'équation n'a de sens que pour $x>2$ : $-1$ n'est pas solution",
+        "$\\Delta$ vaut 4",
+        "$\\ln a+\\ln b=\\ln(a+b)$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\ln(-1)$ n'existe pas.",
+      "hint": "Quel est l'ensemble de définition de l'équation ?",
+      "moreHints": [
+       "Les deux valeurs trouvées sont-elles dans cet ensemble ?"
+      ]
+     },
+     {
+      "prompt": "Donne la solution de l'équation.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$3>2$ et $\\ln3+\\ln1=\\ln3$ ✓",
+      "hint": "Garde seulement les valeurs plus grandes que 2.",
+      "moreHints": [
+       "Vérifie dans l'équation de départ."
+      ]
+     }
+    ],
+    "conclusion": "$S=\\{3\\}$. Avec des logarithmes, on cherche d'abord l'ensemble de définition, et on y confronte les solutions trouvées."
    },
    {
     "id": "bronze",
@@ -2967,7 +4128,10 @@
        "label": "$g'(x)=$"
       },
       "explain": "$g'(x)=1-\\frac1x=\\frac{x-1}x$",
-      "hint": "Dérive terme à terme : $x$, la constante $-1$, puis $\\ln x$."
+      "hint": "Pour comparer $\\ln x$ et $x-1$, étudie la fonction $g(x)=x-1-\\ln x$.",
+      "moreHints": [
+       "Dérive terme à terme : $x$, la constante $-1$, puis $\\ln x$."
+      ]
      },
      {
       "prompt": "Où $g'$ s'annule-t-elle ?",
@@ -2997,6 +4161,82 @@
   "method": "Pour $ax+by=c$ en entiers naturels : on isole une inconnue, on impose la divisibilité et la positivité, puis on liste les cas.",
   "problems": [
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Binta cherche de combien de façons on peut payer 31 F avec des pièces de 3 F et de 5 F, c'est-à-dire les entiers naturels $x$, $y$ tels que $3x+5y=31$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① On isole $x$ : $3x=31-5y$.\n② Il faut $31-5y\\ge0$, donc $y\\le6$.\n③ Il faut aussi $31-5y$ pair, donc $y$ impair : $y\\in\\{1,3,5\\}$.\n④ $y=5$ donne $x=2$ ; $y=1$ et $y=3$ donnent $x$ non entier. Une seule façon : $(2,5)$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 2
+      },
+      "explain": "À la ligne ③, Binta impose une condition de parité qui n'a rien à voir avec l'équation : il faut diviser par 3, pas par 2.",
+      "hint": "Essaie $y=2$ : $31-10=21$. Combien de pièces de 3 F ?",
+      "moreHints": [
+       "Par quel nombre faut-il diviser $31-5y$ pour obtenir $x$ ?"
+      ]
+     },
+     {
+      "prompt": "Quelle condition fallait-il écrire à la ligne ③ ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$31-5y$ doit être un multiple de 3",
+        "$y$ doit être pair",
+        "$31-5y$ doit être un multiple de 5"
+       ],
+       "correct": 0
+      },
+      "explain": "$x=\\dfrac{31-5y}3$ est entier si et seulement si 3 divise $31-5y$.",
+      "hint": "Exprime $x$ en fonction de $y$ à partir de la ligne ①.",
+      "moreHints": [
+       "Pour que $\\frac{N}{3}$ soit entier, que doit vérifier $N$ ?"
+      ]
+     },
+     {
+      "prompt": "Pour $y$ de 0 à 6, quelles valeurs rendent $31-5y$ multiple de 3 ?",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "2",
+        "5"
+       ],
+       "unordered": true
+      },
+      "explain": "$31-5y$ vaut 31, 26, 21, 16, 11, 6, 1 : seuls 21 et 6 sont multiples de 3.",
+      "hint": "Calcule $31-5y$ pour $y=0,1,\\dots,6$.",
+      "moreHints": [
+       "Garde les résultats divisibles par 3 : la somme de leurs chiffres est un multiple de 3."
+      ]
+     },
+     {
+      "prompt": "Combien de pièces de 3 F pour $y=2$ ?",
+      "answer": {
+       "kind": "number",
+       "value": "7"
+      },
+      "explain": "$3x=21$ donc $x=7$.",
+      "hint": "Calcule $31-5\\times2$.",
+      "moreHints": [
+       "Divise le résultat par 3."
+      ]
+     }
+    ],
+    "conclusion": "Deux façons : $(7,2)$ et $(2,5)$. La condition vient du coefficient de l'inconnue isolée (ici 3), pas de la parité."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "On dispose de pièces de 5 F et de 2 F. De combien de façons peut-on payer exactement 23 F ?",
@@ -3013,7 +4253,10 @@
        "correct": 0
       },
       "explain": "$5x$ doit être impair : $x$ impair ; $5x\\le23$ : $x\\le4$.",
-      "hint": "$23-5x$ doit être pair : 23 est impair, donc $5x$ doit l'être aussi. Et $5x$ ne peut pas dépasser 23."
+      "hint": "Quelles conditions doivent vérifier $x$ et $y$ pour être des nombres de pièces ?",
+      "moreHints": [
+       "$23-5x$ doit être pair : 23 est impair, donc $5x$ doit l'être aussi. Et $5x$ ne peut pas dépasser 23."
+      ]
      },
      {
       "prompt": "Pour $x=1$ puis $x=3$, donne $y$.",
@@ -3069,7 +4312,10 @@
        ]
       },
       "explain": "$8=3+5$, $9=3\\times3$, $10=5\\times2$",
-      "hint": "Pour chaque montant, essaie 0, 1 puis 2 pièces de 5 F et complète avec des pièces de 3 F."
+      "hint": "Pour chaque montant, essaie 0, 1 puis 2 pièces de 5 F et complète avec des pièces de 3 F.",
+      "moreHints": [
+       "Exemple voisin : $11=5+3+3$, donc une pièce de 5 F."
+      ]
      },
      {
       "prompt": "Pourquoi tout montant $n\\ge8$ est-il payable ?",
@@ -3163,7 +4409,10 @@
        "value": "4"
       },
       "explain": "$(n^2+3)-(n^2-1)=4$",
-      "hint": "Retranche $n^2-1$ de $n^2+3$ : les $n^2$ s'en vont."
+      "hint": "Si $d$ divise deux nombres, que peux-tu dire de leur différence ?",
+      "moreHints": [
+       "Retranche $n^2-1$ de $n^2+3$ : les $n^2$ s'en vont."
+      ]
      },
      {
       "prompt": "$n-1$ est un diviseur de 4 : $\\pm1,\\pm2,\\pm4$. Donne les six valeurs de $n$.",
@@ -3194,6 +4443,69 @@
     "conclusion": "$n\\in\\{-3,-1,0,2,3,5\\}$. Vérification ($n=-3$) : $-4\\mid12$ ✓."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Namaké effectue la division euclidienne de $-23$ par 5. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① On cherche $q$ et $r$ entiers avec $-23=5q+r$ et $0\\le r<5$.\n② $23=5\\times4+3$.\n③ Donc $-23=5\\times(-4)+(-3)$ : $q=-4$ et $r=-3$.\n④ Vérification : $5\\times(-4)-3=-23$ ✓",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 2
+      },
+      "explain": "La ligne ③ donne un reste $r=-3$, qui ne vérifie pas $0\\le r<5$ (la ligne ④ ne contrôle que l'égalité).",
+      "hint": "Les nombres trouvés vérifient-ils TOUTES les conditions posées à la ligne ① ?",
+      "moreHints": [
+       "Compare la condition $0\\le r<5$ avec le reste annoncé."
+      ]
+     },
+     {
+      "prompt": "Pourquoi est-ce faux ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Le reste doit vérifier $0\\le r<5$",
+        "Le quotient doit être positif",
+        "Il fallait diviser 5 par $-23$"
+       ],
+       "correct": 0
+      },
+      "explain": "Le reste d'une division euclidienne est toujours positif ou nul, même si le dividende est négatif.",
+      "hint": "Relis la définition de la ligne ① : quelles conditions portent sur $r$ ?",
+      "moreHints": [
+       "Un quotient négatif est permis ; que dire d'un reste négatif ?"
+      ]
+     },
+     {
+      "prompt": "Donne le bon quotient et le bon reste.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$q=$",
+        "$r=$"
+       ],
+       "values": [
+        "-5",
+        "2"
+       ]
+      },
+      "explain": "$-23=5\\times(-5)+2$ avec $0\\le2<5$.",
+      "hint": "Il faut un multiple de 5 inférieur ou égal à $-23$.",
+      "moreHints": [
+       "Cherche le plus grand multiple de 5 qui ne dépasse pas $-23$, puis calcule $r=-23-5q$."
+      ]
+     }
+    ],
+    "conclusion": "$-23=5\\times(-5)+2$ : quotient $-5$, reste 2. Avec un dividende négatif, vérifie toujours que le reste est entre 0 et le diviseur."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "Trouver le plus petit entier naturel $n$ qui laisse pour reste 1 dans la division par 2, 2 dans la division par 3 et 3 dans la division par 4.",
@@ -3204,7 +4516,7 @@
        "kind": "choice",
        "options": [
         "un multiple de 2, de 3 et de 4",
-        "un diviseur de 24",
+        "un nombre impair",
         "premier"
        ],
        "correct": 0
@@ -3245,7 +4557,10 @@
        "value": "9"
       },
       "explain": "$(n+2)(n-2)=n^2-4$ donc $k=9$.",
-      "hint": "Développe $(n+2)(n-2)$ avec $(a+b)(a-b)=a^2-b^2$, puis compare à $n^2+5$."
+      "hint": "Si $n+2$ divise $n^2+5$ et $(n+2)(n-2)$, il divise aussi leur différence.",
+      "moreHints": [
+       "Développe $(n+2)(n-2)$ avec $(a+b)(a-b)=a^2-b^2$, puis compare à $n^2+5$."
+      ]
      },
      {
       "prompt": "$n+2$ divise 9 et $n+2\\ge2$ : donne les valeurs de $n$.",
@@ -3288,7 +4603,10 @@
        ]
       },
       "explain": "$9k^2$, $9k^2+6k+1$ et $9k^2+12k+4=3(3k^2+4k+1)+1$ : restes 0, 1, 1.",
-      "hint": "Développe $(3k+1)^2$ et $(3k+2)^2$, puis mets 3 en facteur dans tout ce qui peut l'être."
+      "hint": "Tout entier s'écrit $3k$, $3k+1$ ou $3k+2$ : traite chaque cas séparément.",
+      "moreHints": [
+       "Développe $(3k+1)^2$ et $(3k+2)^2$, puis mets 3 en facteur dans tout ce qui peut l'être."
+      ]
      },
      {
       "prompt": "Conclus pour $n^2+1$.",
@@ -3332,7 +4650,10 @@
        "correct": 0
       },
       "explain": "$12\\mid y$ : $y=12k$.",
-      "hint": "Gauss : si $a$ divise $bc$ et $\\operatorname{PGCD}(a,b)=1$, alors $a$ divise $c$."
+      "hint": "Que dit le théorème de Gauss, et quelle condition exige-t-il ?",
+      "moreHints": [
+       "Gauss : si $a$ divise $bc$ et $\\operatorname{PGCD}(a,b)=1$, alors $a$ divise $c$."
+      ]
      },
      {
       "prompt": "Avec $y=12k$, exprime $x$ en fonction de $k$.",
@@ -3369,7 +4690,10 @@
        "correct": 0
       },
       "explain": "$(a+b)+(a-b)=2a$ et $(a+b)-(a-b)=2b$",
-      "hint": "Calcule $(a+b)+(a-b)$ et $(a+b)-(a-b)$."
+      "hint": "Si $d$ divise deux nombres, il divise toute somme et toute différence de ces nombres.",
+      "moreHints": [
+       "Calcule $(a+b)+(a-b)$ et $(a+b)-(a-b)$."
+      ]
      },
      {
       "prompt": "$d$ divise donc $\\operatorname{PGCD}(2a,2b)=2\\operatorname{PGCD}(a,b)=\\;?$",
@@ -3382,6 +4706,80 @@
      }
     ],
     "conclusion": "$d$ est un diviseur positif de 2 : il vaut 1 ou 2."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Fanta résout dans $\\mathbb Z^2$ l'équation $4x=6y$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $4x=6y$, donc 4 divise $6y$.\n② D'après le théorème de Gauss, 4 divise $y$ : $y=4k$ avec $k\\in\\mathbb Z$.\n③ Alors $4x=24k$, donc $x=6k$.\n④ Solutions : les couples $(6k,4k)$, $k\\in\\mathbb Z$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 1
+      },
+      "explain": "La ligne ② applique Gauss sans que sa condition soit remplie. Le couple $(3,2)$, solution de $4x=6y$, est d'ailleurs absent de la conclusion.",
+      "hint": "Le couple $(3,2)$ vérifie-t-il $4x=6y$ ? Figure-t-il parmi les solutions de Fanta ?",
+      "moreHints": [
+       "Quelle condition le théorème de Gauss exige-t-il ? Est-elle vérifiée ici ?"
+      ]
+     },
+     {
+      "prompt": "Calcule $\\operatorname{PGCD}(4,6)$.",
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "explain": "$\\operatorname{PGCD}(4,6)=2\\neq1$.",
+      "hint": "Écris les diviseurs de 4, puis garde ceux qui divisent aussi 6.",
+      "moreHints": [
+       "Le plus grand diviseur commun de 4 et 6 n'est pas 1."
+      ]
+     },
+     {
+      "prompt": "Pourquoi la ligne ② est-elle fausse ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Gauss exige que 4 et 6 soient premiers entre eux",
+        "Gauss ne s'applique qu'aux nombres premiers",
+        "Il fallait écrire $x=4k$"
+       ],
+       "correct": 0
+      },
+      "explain": "4 et 6 ont 2 en commun : on ne peut pas appliquer Gauss directement.",
+      "hint": "Énonce le théorème de Gauss en entier : « si $a\\mid bc$ et … , alors $a\\mid c$ ».",
+      "moreHints": [
+       "Compare la condition du théorème avec l'étape précédente."
+      ]
+     },
+     {
+      "prompt": "On simplifie d'abord par 2 : $2x=3y$. Gauss donne alors $y=2k$. Exprime $x$ en fonction de $k$.",
+      "answer": {
+       "kind": "expr",
+       "variable": "k",
+       "value": "3k",
+       "domain": [
+        -5,
+        5
+       ],
+       "label": "$x=$"
+      },
+      "explain": "$2x=6k$ donc $x=3k$.",
+      "hint": "Remplace $y$ par $2k$ dans $2x=3y$.",
+      "moreHints": [
+       "Divise les deux membres par 2."
+      ]
+     }
+    ],
+    "conclusion": "Les solutions sont les couples $(3k,2k)$, $k\\in\\mathbb Z$. Avant d'appliquer Gauss, vérifie que les deux nombres sont premiers entre eux (sinon, simplifie d'abord par leur PGCD)."
    },
    {
     "id": "argent",
@@ -3446,7 +4844,10 @@
        "correct": 0
       },
       "explain": "On retranche $a$ : $\\operatorname{PGCD}(a+b,a)=\\operatorname{PGCD}(b,a)=1$ ; de même $\\operatorname{PGCD}(a+b,b)=1$.",
-      "hint": "On ne change pas un PGCD en retranchant un des nombres à l'autre : $\\operatorname{PGCD}(u,v)=\\operatorname{PGCD}(u-v,v)$."
+      "hint": "On ne change pas un PGCD en retranchant un des nombres à l'autre : $\\operatorname{PGCD}(u,v)=\\operatorname{PGCD}(u-v,v)$.",
+      "moreHints": [
+       "Applique-la à $u=a+b$ et $v=a$ : que reste-t-il après avoir retranché $a$ ?"
+      ]
      },
      {
       "prompt": "Conclus avec un corollaire de Gauss.",
@@ -3540,7 +4941,10 @@
        "value": "48"
       },
       "explain": "$(3+1)(3+1)(2+1)=48$",
-      "hint": "Avec $2^\\alpha3^\\beta5^\\gamma$, le nombre de diviseurs est $(\\alpha+1)(\\beta+1)(\\gamma+1)$."
+      "hint": "Un diviseur de $2^3\\times3^3\\times5^2$ s'écrit $2^i3^j5^k$ : combien de choix pour chaque exposant ?",
+      "moreHints": [
+       "Avec $2^\\alpha3^\\beta5^\\gamma$, le nombre de diviseurs est $(\\alpha+1)(\\beta+1)(\\gamma+1)$."
+      ]
      }
     ],
     "conclusion": "$5\\,400=2^3\\times3^3\\times5^2$ a 48 diviseurs positifs."
@@ -3575,6 +4979,73 @@
      }
     ],
     "conclusion": "La seule solution est $n=2$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Sira compte les diviseurs positifs de 360. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $360=36\\times10$.\n② $360=2^3\\times3^2\\times5$.\n③ Nombre de diviseurs : $3\\times2\\times1=6$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 2
+      },
+      "explain": "La ligne ③ multiplie les exposants au lieu de multiplier les exposants augmentés de 1.",
+      "hint": "Vérifie la décomposition de la ligne ② en recalculant le produit.",
+      "moreHints": [
+       "6 diviseurs, cela paraît-il beaucoup ou peu pour 360 ?"
+      ]
+     },
+     {
+      "prompt": "Vérifie : combien 360 a-t-il de diviseurs entre 1 et 10 (inclus) ?",
+      "answer": {
+       "kind": "number",
+       "value": "9"
+      },
+      "explain": "1, 2, 3, 4, 5, 6, 8, 9, 10 : déjà 9 diviseurs, plus que 6.",
+      "hint": "Teste chaque entier de 1 à 10 : divise-t-il 360 ?",
+      "moreHints": [
+       "Un seul entier de 1 à 10 ne divise pas 360."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "L'exposant $a$ d'un facteur premier peut être pris de 0 à $a$ : $a+1$ choix",
+        "La décomposition de 360 est fausse",
+        "Il faut additionner les exposants"
+       ],
+       "correct": 0
+      },
+      "explain": "Un diviseur s'écrit $2^i3^j5^k$ avec $0\\le i\\le3$, $0\\le j\\le2$, $0\\le k\\le1$.",
+      "hint": "Un diviseur de $2^3\\times3^2\\times5$ s'écrit $2^i\\times3^j\\times5^k$ : quelles valeurs $i$ peut-il prendre ?",
+      "moreHints": [
+       "N'oublie pas l'exposant 0 : $2^0=1$."
+      ]
+     },
+     {
+      "prompt": "Donne le nombre de diviseurs positifs de 360.",
+      "answer": {
+       "kind": "number",
+       "value": "24"
+      },
+      "explain": "$(3+1)(2+1)(1+1)=24$",
+      "hint": "Ajoute 1 à chaque exposant.",
+      "moreHints": [
+       "Multiplie les trois nombres obtenus."
+      ]
+     }
+    ],
+    "conclusion": "360 a 24 diviseurs positifs. La formule est $(a_1+1)(a_2+1)\\cdots$, pas le produit des exposants."
    },
    {
     "id": "bronze",
@@ -3628,7 +5099,10 @@
        "correct": 0
       },
       "explain": "Reste 0, 2 ou 4 : $p$ pair. Reste 3 : $3\\mid p$. Il reste 1 et 5.",
-      "hint": "Pour chaque reste de 0 à 5, demande-toi si $p$ serait divisible par 2 ou par 3."
+      "hint": "Pour chaque reste de 0 à 5, demande-toi si $p$ serait divisible par 2 ou par 3.",
+      "moreHints": [
+       "Reste 0, 2 ou 4 : $p$ est pair. Reste 3 : $p=6k+3=3(2k+1)$."
+      ]
      },
      {
       "prompt": "Conclus.",
@@ -3666,7 +5140,10 @@
        "value": "1"
       },
       "explain": "$n=0$ : 4 n'est pas premier ; $n=1$ : 5 est premier.",
-      "hint": "Il reste $n=0$ et $n=1$ : calcule $n^4+4$ pour chacun."
+      "hint": "Un nombre premier n'a que deux diviseurs : si $n^4+4=A\\times B$ avec $A\\le B$, il faut $A=1$.",
+      "moreHints": [
+       "Il reste $n=0$ et $n=1$ : calcule $n^4+4$ pour chacun."
+      ]
      }
     ],
     "conclusion": "La seule solution est $n=1$."
@@ -3719,7 +5196,10 @@
        ]
       },
       "explain": "$1\\,000=5\\times200+0$ ; $200=5\\times40+0$ ; $40=5\\times8+0$ ; $8=5\\times1+3$ ; $1=5\\times0+1$",
-      "hint": "Divise 1 000 par 5, puis le quotient par 5, et ainsi de suite jusqu'à un quotient nul."
+      "hint": "Pour écrire un nombre en base 5, par quoi divise-t-on à chaque étape ?",
+      "moreHints": [
+       "Divise 1 000 par 5, puis le quotient par 5, et ainsi de suite jusqu'à un quotient nul."
+      ]
      },
      {
       "prompt": "Lis les restes de bas en haut (tape les chiffres).",
@@ -3750,7 +5230,10 @@
        ]
       },
       "explain": "$(3b+5)+(2b+4)=5b+9$",
-      "hint": "$(35)_b=3b+5$ : écris de même $(24)_b$, puis additionne."
+      "hint": "Dans $(35)_b$, que vaut le chiffre 3 : combien d'unités représente-t-il ?",
+      "moreHints": [
+       "$(35)_b=3b+5$ : écris de même $(24)_b$, puis additionne."
+      ]
      },
      {
       "prompt": "$5b+9=6b+2$ : donne $b$.",
@@ -3763,6 +5246,74 @@
      }
     ],
     "conclusion": "$b=7$. Vérification : $(35)_7=26$, $(24)_7=18$, $26+18=44=(62)_7$ ✓."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Abdoulaye écrit 29 en base 2. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $29=2\\times14+1$\n② $14=2\\times7+0$\n③ $7=2\\times3+1$ ; $3=2\\times1+1$ ; $1=2\\times0+1$\n④ Donc $29=(10111)_2$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③",
+        "La ligne ④"
+       ],
+       "correct": 3
+      },
+      "explain": "Les divisions sont justes ; la ligne ④ lit les restes dans le mauvais sens.",
+      "hint": "Vérifie chaque division, puis reconvertis le résultat en base 10.",
+      "moreHints": [
+       "Les divisions des lignes ① à ③ sont-elles justes ? Alors l'erreur est dans la lecture des restes."
+      ]
+     },
+     {
+      "prompt": "Convertis $(10111)_2$ en base 10.",
+      "answer": {
+       "kind": "number",
+       "value": "23"
+      },
+      "explain": "$16+0+4+2+1=23\\neq29$",
+      "hint": "Les chiffres valent, de droite à gauche, 1, 2, 4, 8, 16.",
+      "moreHints": [
+       "Additionne les puissances de 2 sous les chiffres égaux à 1."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Les restes se lisent du dernier obtenu au premier",
+        "Il fallait diviser par 10",
+        "La division de la ligne ② est fausse"
+       ],
+       "correct": 0
+      },
+      "explain": "Le premier reste est le chiffre des unités : il s'écrit à droite.",
+      "hint": "Le premier reste obtenu, celui de $29=2\\times14+1$, est-il le chiffre de gauche ou celui des unités ?",
+      "moreHints": [
+       "Compare avec l'exercice 2 : comment avait-on lu les restes ?"
+      ]
+     },
+     {
+      "prompt": "Écris 29 en base 2 (tape les chiffres).",
+      "answer": {
+       "kind": "number",
+       "value": "11101"
+      },
+      "explain": "$29=(11101)_2=16+8+4+1$ ✓",
+      "hint": "Écris les restes du dernier au premier.",
+      "moreHints": [
+       "Vérifie : la valeur obtenue en base 10 doit être 29."
+      ]
+     }
+    ],
+    "conclusion": "$29=(11101)_2$. Les restes se lisent de bas en haut, et une reconversion en base 10 permet toujours de vérifier."
    },
    {
     "id": "bronze",
@@ -3853,7 +5404,11 @@
        "unordered": true
       },
       "explain": "$(a,b)=(2,3)$ ou $(4,6)$ : 23 et 46.",
-      "hint": "$3a=2b$ : $a$ est pair. Essaie $a=2$, puis $a=4$, et vérifie que $b\\le6$."
+      "hint": "$3a=2b$ : que dire de la parité de $a$ ?",
+      "moreHints": [
+       "Les chiffres en base 7 vont de 0 à 6 : $b\\le6$ et $a\\ge1$.",
+       "$3a=2b$ : $a$ est pair. Essaie $a=2$, puis $a=4$, et vérifie que $b\\le6$."
+      ]
      }
     ],
     "conclusion": "Les entiers sont $23=(32)_7$ et $46=(64)_7$."
@@ -3950,9 +5505,9 @@
        "unordered": true
       },
       "explain": "$d\\in\\{1,3,7,21\\}$",
-      "hint": "Cherche tous les entiers qui divisent 21 = 3 × 7.",
+      "hint": "Teste les entiers de 1 à 21 : lesquels divisent 21 sans reste ?",
       "moreHints": [
-       "Teste les entiers de 1 à 21 : lesquels divisent 21 sans reste ?"
+       "Cherche tous les entiers qui divisent 21 = 3 × 7."
       ]
      },
      {
@@ -3998,7 +5553,7 @@
    {
     "id": "erreur",
     "label": "Trouve l'erreur",
-    "statement": "Awa cherche les couples $(a,b)$ d'entiers naturels, $a\\le b$, tels que $a+b=96$ et $\\operatorname{PGCD}(a,b)=12$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "statement": "Kamissa cherche les couples $(a,b)$ d'entiers naturels, $a\\le b$, tels que $a+b=96$ et $\\operatorname{PGCD}(a,b)=12$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
     "work": "① On pose $a=12a'$ et $b=12b'$ avec $\\operatorname{PGCD}(a',b')=1$.\n② $12(a'+b')=96$, donc $a'+b'=8$.\n③ Couples $(a',b')$ qui conviennent : $(1,7)$, $(2,6)$, $(3,5)$, $(4,4)$.\n④ Solutions : $(12,84)$, $(24,72)$, $(36,60)$, $(48,48)$.",
     "steps": [
      {
@@ -4013,8 +5568,8 @@
        ],
        "correct": 2
       },
-      "explain": "La ligne ③ : Awa a gardé tous les couples de somme 8.",
-      "hint": "Le résultat d'Awa respecte-t-il la condition $\\operatorname{PGCD}(a,b)=12$ ? Teste un de ses couples.",
+      "explain": "La ligne ③ : Kamissa a gardé tous les couples de somme 8.",
+      "hint": "Le résultat de Kamissa respecte-t-il la condition $\\operatorname{PGCD}(a,b)=12$ ? Teste un de ses couples.",
       "moreHints": [
        "Teste chaque couple $(a,b)$ de la ligne ④ dans les deux conditions de l'énoncé, puis remonte à la ligne où il a été accepté."
       ]
@@ -4026,9 +5581,9 @@
        "value": "24"
       },
       "explain": "$72=24\\times3$ : $\\operatorname{PGCD}(24,72)=24\\neq12$. Le couple $(24,72)$ ne convient pas.",
-      "hint": "72 est-il un multiple de 24 ?",
+      "hint": "Cherche le plus grand diviseur de 24 qui divise aussi 72.",
       "moreHints": [
-       "Algorithme d'Euclide : divise 72 par 24 et regarde le reste."
+       "72 est-il un multiple de 24 ?"
       ]
      },
      {
@@ -4036,14 +5591,14 @@
       "answer": {
        "kind": "choice",
        "options": [
-        "Awa n'a pas vérifié que $a'$ et $b'$ sont premiers entre eux",
-        "Awa aurait dû diviser 96 par 24",
-        "Awa aurait dû poser $a'+b'=96$"
+        "Kamissa n'a pas vérifié que $a'$ et $b'$ sont premiers entre eux",
+        "Kamissa aurait dû diviser 96 par 24",
+        "Kamissa aurait dû poser $a'+b'=96$"
        ],
        "correct": 0
       },
       "explain": "$(2,6)$ et $(4,4)$ ont un PGCD égal à 2 et 4 : ils donnent $\\operatorname{PGCD}(a,b)=24$ et $48$.",
-      "hint": "À la ligne ①, Awa impose deux choses à $a'$ et $b'$. Laquelle a-t-elle oubliée ensuite ?",
+      "hint": "À la ligne ①, Kamissa impose deux choses à $a'$ et $b'$. Laquelle a-t-elle oubliée ensuite ?",
       "moreHints": [
        "Si $a'$ et $b'$ ont un diviseur commun $k>1$, le PGCD de $a=12a'$ et $b=12b'$ vaut $12k$, pas 12."
       ]
@@ -4072,7 +5627,7 @@
       ]
      },
      {
-      "prompt": "Écris en une phrase le contrôle qui aurait évité l'erreur à Awa.",
+      "prompt": "Écris en une phrase le contrôle qui aurait évité l'erreur.",
       "answer": {
        "kind": "reveal"
       },
@@ -4202,7 +5757,10 @@
        "value": "3"
       },
       "explain": "$k=1+2=3$",
-      "hint": "Réduction vectorielle : $a\\overrightarrow{MA}+b\\overrightarrow{MB}=(a+b)\\overrightarrow{MG}$."
+      "hint": "Comment réduire la somme $\\overrightarrow{MA}+2\\overrightarrow{MB}$ en un seul vecteur ?",
+      "moreHints": [
+       "Réduction vectorielle : $a\\overrightarrow{MA}+b\\overrightarrow{MB}=(a+b)\\overrightarrow{MG}$."
+      ]
      },
      {
       "prompt": "$3MG=3$ : que vaut $MG$ ?",
@@ -4248,7 +5806,10 @@
        "correct": 0
       },
       "explain": "Théorème de la médiane.",
-      "hint": "Théorème de la médiane : écris $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$, de même pour $B$, et développe."
+      "hint": "Introduis le milieu $I$ de $[AB]$ : quel théorème relie $MA^2+MB^2$ et $MI$ ?",
+      "moreHints": [
+       "Théorème de la médiane : écris $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$, de même pour $B$, et développe."
+      ]
      },
      {
       "prompt": "Ici $I=O$ et $AB^2=\\;?$",
@@ -4279,6 +5840,68 @@
      }
     ],
     "conclusion": "C'est le cercle de centre $O$ et de rayon $\\sqrt2$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Abdoulaye cherche le barycentre $G$ de $(A,1)$ et $(B,3)$, avec $A(0,0)$ et $B(8,4)$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $G$ est le barycentre de $(A,1)$ et $(B,3)$.\n② $\\overrightarrow{AG}=\\dfrac{1}{1+3}\\overrightarrow{AB}=\\dfrac14\\overrightarrow{AB}$.\n③ $\\overrightarrow{AB}(8,4)$, donc $G(2,1)$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, Abdoulaye a mis au numérateur le poids de $A$ au lieu de celui de $B$.",
+      "hint": "Le barycentre est plus proche du point de plus grand poids : $G(2,1)$ est-il plus proche de $A$ ou de $B$ ?",
+      "moreHints": [
+       "Compare la ligne ② avec la formule $\\overrightarrow{AG}=\\frac b{a+b}\\overrightarrow{AB}$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Le coefficient est $\\frac b{a+b}=\\frac34$ : $G$ est du côté du poids le plus grand",
+        "$a+b$ vaut 3",
+        "$\\overrightarrow{AG}=3\\overrightarrow{AB}$"
+       ],
+       "correct": 0
+      },
+      "explain": "Avec $1\\cdot\\overrightarrow{GA}+3\\cdot\\overrightarrow{GB}=\\vec0$, on trouve $\\overrightarrow{AG}=\\frac34\\overrightarrow{AB}$.",
+      "hint": "Pars de $\\overrightarrow{GA}+3\\overrightarrow{GB}=\\vec0$ et écris $\\overrightarrow{GB}=\\overrightarrow{GA}+\\overrightarrow{AB}$.",
+      "moreHints": [
+       "Quel poids se retrouve devant $\\overrightarrow{AB}$ ?"
+      ]
+     },
+     {
+      "prompt": "Donne les coordonnées de $G$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_G=$",
+        "$y_G=$"
+       ],
+       "values": [
+        "6",
+        "3"
+       ]
+      },
+      "explain": "$\\overrightarrow{AG}=\\frac34(8,4)=(6,3)$",
+      "hint": "Multiplie les coordonnées de $\\overrightarrow{AB}$ par le bon coefficient.",
+      "moreHints": [
+       "$A$ est l'origine : les coordonnées de $\\overrightarrow{AG}$ sont celles de $G$."
+      ]
+     }
+    ],
+    "conclusion": "$G(6,3)$, aux trois quarts de $[AB]$ en partant de $A$. Contrôle : le barycentre penche vers le poids le plus lourd."
    },
    {
     "id": "bronze",
@@ -4314,7 +5937,10 @@
        "correct": 0
       },
       "explain": "On regroupe $(B,1),(C,1)$ en $(A',2)$.",
-      "hint": "Associativité : on remplace $(B,1),(C,1)$ par leur barycentre $A'$ affecté de la somme des poids."
+      "hint": "Le centre de gravité est le barycentre de $(A,1)$, $(B,1)$, $(C,1)$.",
+      "moreHints": [
+       "Associativité : on remplace $(B,1),(C,1)$ par leur barycentre $A'$ affecté de la somme des poids."
+      ]
      },
      {
       "prompt": "Conclus pour les trois médianes.",
@@ -4345,7 +5971,10 @@
        "value": "6"
       },
       "explain": "$p=3-(-3)=6$",
-      "hint": "Le foyer est en $x=3$, la directrice en $x=-3$ : écart entre les deux."
+      "hint": "Le paramètre $p$ d'une parabole est la distance du foyer à la directrice.",
+      "moreHints": [
+       "Le foyer est en $x=3$, la directrice en $x=-3$ : écart entre les deux."
+      ]
      },
      {
       "prompt": "$y^2=2px$ : quel est le coefficient de $x$ ?",
@@ -4380,7 +6009,10 @@
        "value": "16"
       },
       "explain": "$b^2=25-9=16$",
-      "hint": "$a^2=25$ ; retranche $c^2$."
+      "hint": "Pour une ellipse, quelle relation relie $a$, $b$ et $c$ ?",
+      "moreHints": [
+       "$a^2=25$ ; retranche $c^2$."
+      ]
      }
     ],
     "conclusion": "$\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$."
@@ -4426,6 +6058,61 @@
     "conclusion": "Asymptotes $y=\\pm x$ ; $e=\\sqrt2$."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Kamissa cherche les foyers de l'ellipse $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $a^2=25$ et $b^2=16$.\n② $c^2=a^2+b^2=41$.\n③ Foyers : $(\\pm\\sqrt{41},0)$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, Kamissa a utilisé la relation de l'hyperbole.",
+      "hint": "Les foyers d'une ellipse sont à l'intérieur : $\\sqrt{41}$ est-il plus petit que $a=5$ ?",
+      "moreHints": [
+       "La ligne ① est juste ; quelle relation relie $a$, $b$, $c$ pour une ellipse ?"
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Pour une ellipse, $c^2=a^2-b^2$ ($a^2+b^2$ est pour l'hyperbole)",
+        "$a^2$ vaut 5",
+        "Les foyers sont sur l'axe des ordonnées"
+       ],
+       "correct": 0
+      },
+      "explain": "Ellipse : $c^2=a^2-b^2$ ; hyperbole : $c^2=a^2+b^2$.",
+      "hint": "Revois la méthode : une relation pour l'ellipse, une autre pour l'hyperbole.",
+      "moreHints": [
+       "Les foyers sont entre les sommets : $c<a$."
+      ]
+     },
+     {
+      "prompt": "Calcule $c$.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$c^2=25-16=9$, $c=3$",
+      "hint": "Retranche $b^2$ de $a^2$.",
+      "moreHints": [
+       "Prends la racine carrée."
+      ]
+     }
+    ],
+    "conclusion": "Les foyers sont $(\\pm3,0)$. Pour une ellipse, $c<a$ : un foyer hors de l'ellipse signale une erreur."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "Point de la parabole $y^2=8x$ d'abscisse 8 : distance au foyer.",
@@ -4463,7 +6150,10 @@
        "value": "10"
       },
       "explain": "$MF=8+2=10$",
-      "hint": "Sur une parabole, la distance au foyer égale la distance à la directrice $x=-\\frac p2$."
+      "hint": "Quelle propriété caractérise les points d'une parabole ?",
+      "moreHints": [
+       "Sur une parabole, la distance au foyer égale la distance à la directrice $x=-\\frac p2$."
+      ]
      }
     ],
     "conclusion": "$MF=10$."
@@ -4527,7 +6217,10 @@
        "correct": 0
       },
       "explain": "$\\overrightarrow{OA}$ est un vecteur normal.",
-      "hint": "Une droite de vecteur normal $\\vec n(a,b)$ a une équation $ax+by+c=0$."
+      "hint": "La tangente en $A$ est perpendiculaire au rayon $[OA]$ : quel vecteur normal choisir ?",
+      "moreHints": [
+       "Une droite de vecteur normal $\\vec n(a,b)$ a une équation $ax+by+c=0$."
+      ]
      },
      {
       "prompt": "$A$ est sur la tangente : calcule $c$.",
@@ -4558,7 +6251,10 @@
        "correct": 0
       },
       "explain": "$x^2+(7-x)^2=25\\iff2x^2-14x+24=0\\iff x^2-7x+12=0$",
-      "hint": "Développe $(7-x)^2$ avec $(a-b)^2=a^2-2ab+b^2$, puis passe 25 à gauche."
+      "hint": "Remplace $y$ par $7-x$ dans l'équation du cercle.",
+      "moreHints": [
+       "Développe $(7-x)^2$ avec $(a-b)^2=a^2-2ab+b^2$, puis passe 25 à gauche."
+      ]
      },
      {
       "prompt": "Résous : valeurs de $x$ ?",
@@ -4616,6 +6312,81 @@
     "conclusion": "La distance entre les deux droites vaut $2$."
    },
    {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Namaké cherche l'équation du cercle de centre $\\Omega(2,-1)$ passant par $A(5,3)$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $R=\\Omega A=\\sqrt{3^2+4^2}=5$.\n② Équation : $(x+2)^2+(y-1)^2=25$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, les signes des coordonnées du centre sont inversés.",
+      "hint": "Le point $A$ doit vérifier l'équation : remplace ses coordonnées.",
+      "moreHints": [
+       "Le rayon est juste ; relis la forme $(x-a)^2+(y-b)^2=R^2$."
+      ]
+     },
+     {
+      "prompt": "Calcule $(5+2)^2+(3-1)^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "53"
+      },
+      "explain": "$49+4=53\\neq25$ : $A$ n'est pas sur ce cercle.",
+      "hint": "$(5+2)^2=7^2$.",
+      "moreHints": [
+       "Ajoute $(3-1)^2$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Le centre $(a,b)$ donne $(x-a)^2+(y-b)^2$",
+        "$R$ vaut 25",
+        "Il faut $R$ au lieu de $R^2$"
+       ],
+       "correct": 0
+      },
+      "explain": "Avec $a=2$, $b=-1$ : $(x-2)^2+(y+1)^2=25$.",
+      "hint": "Pour le centre $(a,b)$, l'équation contient $x-a$ et $y-b$.",
+      "moreHints": [
+       "Remplace $a$ par 2 et $b$ par $-1$."
+      ]
+     },
+     {
+      "prompt": "Développe la bonne équation sous la forme $x^2+y^2+px+qy+r=0$.",
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$p=$",
+        "$q=$",
+        "$r=$"
+       ],
+       "values": [
+        "-4",
+        "2",
+        "-20"
+       ]
+      },
+      "explain": "$x^2-4x+4+y^2+2y+1-25=0$, soit $x^2+y^2-4x+2y-20=0$.",
+      "hint": "Développe $(x-2)^2$ et $(y+1)^2$.",
+      "moreHints": [
+       "Passe 25 à gauche et regroupe les constantes."
+      ]
+     }
+    ],
+    "conclusion": "Le cercle a pour équation $(x-2)^2+(y+1)^2=25$. Remplacer un point connu dans l'équation contrôle les signes."
+   },
+   {
     "id": "bronze",
     "label": "Défi Bronze",
     "statement": "Cercle de centre $(1,-1)$ tangent à la droite $x+y-4=0$.",
@@ -4627,7 +6398,10 @@
        "value": "4/sqrt(2)"
       },
       "explain": "$R=\\dfrac{|1-1-4|}{\\sqrt2}=\\dfrac4{\\sqrt2}=2\\sqrt2$",
-      "hint": "$d=\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$ avec le centre $(1,-1)$."
+      "hint": "Un cercle est tangent à une droite quand la distance du centre à la droite égale le rayon.",
+      "moreHints": [
+       "$d=\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$ avec le centre $(1,-1)$."
+      ]
      },
      {
       "prompt": "Calcule $R^2$.",
@@ -4721,7 +6495,10 @@
        "value": "-3"
       },
       "explain": "$2-2+3+d=0$ donne $d=-3$.",
-      "hint": "Remplace $x$, $y$, $z$ par les coordonnées de $A$, puis isole $d$."
+      "hint": "Le point $A$ est dans le plan : ses coordonnées vérifient l'équation.",
+      "moreHints": [
+       "Remplace $x$, $y$, $z$ par les coordonnées de $A$, puis isole $d$."
+      ]
      }
     ],
     "conclusion": "Le plan a pour équation $2x-y+z-3=0$."
@@ -4773,7 +6550,10 @@
        "value": "0"
       },
       "explain": "$3+t=3$ donne $t=0$.",
-      "hint": "Simplifie le membre de gauche : les $t$ et les $-t$ se compensent en partie."
+      "hint": "Un point de la droite est dans le plan si ses coordonnées vérifient l'équation du plan : remplace.",
+      "moreHints": [
+       "Simplifie le membre de gauche : les $t$ et les $-t$ se compensent en partie."
+      ]
      },
      {
       "prompt": "Coordonnées du point d'intersection ?",
@@ -4795,6 +6575,73 @@
      }
     ],
     "conclusion": "La droite coupe le plan au point $(1,2,0)$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Binta calcule la distance du point $A(1,2,3)$ au plan $\\mathcal P:\\ 2x-y+2z+1=0$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① On remplace : $2\\times1-2+2\\times3+1=7$.\n② $\\|\\vec n\\|=2^2+(-1)^2+2^2=9$.\n③ $d=\\dfrac{|7|}{9}=\\dfrac79$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, Binta a calculé $\\|\\vec n\\|^2$ et non $\\|\\vec n\\|$.",
+      "hint": "Recalcule chaque ligne avec la formule du cours : distance d'un point à un plan.",
+      "moreHints": [
+       "Une norme se calcule-t-elle avec ou sans racine carrée ?"
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\|\\vec n\\|=\\sqrt{a^2+b^2+c^2}$ : il manque la racine carrée",
+        "Le numérateur vaut 5",
+        "Il faut le carré du numérateur"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\|\\vec n\\|=\\sqrt9=3$.",
+      "hint": "Rappelle la formule de la norme d'un vecteur $(a,b,c)$.",
+      "moreHints": [
+       "Compare avec la ligne ②."
+      ]
+     },
+     {
+      "prompt": "Calcule $\\|\\vec n\\|$.",
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "explain": "$\\sqrt{4+1+4}=3$",
+      "hint": "Additionne les carrés des coordonnées de $\\vec n(2,-1,2)$.",
+      "moreHints": [
+       "Prends la racine carrée."
+      ]
+     },
+     {
+      "prompt": "Donne la distance $d$.",
+      "answer": {
+       "kind": "number",
+       "value": "7/3"
+      },
+      "explain": "$d=\\dfrac73$",
+      "hint": "$d=\\dfrac{|ax_A+by_A+cz_A+d|}{\\|\\vec n\\|}$.",
+      "moreHints": [
+       "Divise le résultat de la ligne ① par la norme trouvée."
+      ]
+     }
+    ],
+    "conclusion": "$d=\\dfrac73$. Au dénominateur : la norme du vecteur normal, avec sa racine carrée."
    },
    {
     "id": "bronze",
@@ -4847,7 +6694,10 @@
        ]
       },
       "explain": "$\\overrightarrow{AG}(1,1,1)$ et $\\overrightarrow{AB}(1,0,0)$",
-      "hint": "Pour aller de $A$ à $G$, on avance d'une arête selon chacune des trois directions."
+      "hint": "Place le cube dans un repère d'origine $A$ : quelles sont les coordonnées de $G$ ?",
+      "moreHints": [
+       "Pour aller de $A$ à $G$, on avance d'une arête selon chacune des trois directions."
+      ]
      },
      {
       "prompt": "Calcule $\\overrightarrow{AG}\\cdot\\overrightarrow{AB}$ et $AG$.",
@@ -4931,7 +6781,10 @@
        "value": "1/sqrt(2)"
       },
       "explain": "$\\cos\\theta=\\frac1{\\sqrt2}=\\frac{\\sqrt2}2$",
-      "hint": "$\\cos\\theta=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec u\\|\\,\\|\\vec v\\|}$."
+      "hint": "Le produit scalaire a deux écritures, avec les coordonnées et avec l'angle : égale-les.",
+      "moreHints": [
+       "$\\cos\\theta=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec u\\|\\,\\|\\vec v\\|}$."
+      ]
      },
      {
       "prompt": "Donne $\\theta$ en degrés.",
@@ -4957,7 +6810,10 @@
        "value": "37"
       },
       "explain": "$9+12+16=37$",
-      "hint": "Élève chaque norme au carré, puis ajoute deux fois le produit scalaire."
+      "hint": "$\\|\\vec u+\\vec v\\|^2=(\\vec u+\\vec v)\\cdot(\\vec u+\\vec v)$ : développe.",
+      "moreHints": [
+       "Élève chaque norme au carré, puis ajoute deux fois le produit scalaire."
+      ]
      },
      {
       "prompt": "Déduis-en $\\|\\vec u+\\vec v\\|$.",
@@ -4988,7 +6844,10 @@
        "correct": 0
       },
       "explain": "$c^2=a^2+b^2-2ab\\cos\\hat C$",
-      "hint": "Al-Kashi : $c^2=a^2+b^2-2ab\\cos\\hat C$. Isole $\\cos\\hat C$."
+      "hint": "Tu connais les trois côtés et tu cherches un angle : quel théorème ?",
+      "moreHints": [
+       "Al-Kashi : $c^2=a^2+b^2-2ab\\cos\\hat C$. Isole $\\cos\\hat C$."
+      ]
      },
      {
       "prompt": "Calcule $\\cos\\hat C$.",
@@ -5001,6 +6860,73 @@
      }
     ],
     "conclusion": "$\\cos\\hat C=\\frac14$."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Sira calcule $\\|\\vec u+\\vec v\\|$ sachant que $\\|\\vec u\\|=2$, $\\|\\vec v\\|=3$ et $\\vec u\\cdot\\vec v=-1$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $\\|\\vec u+\\vec v\\|^2=(\\vec u+\\vec v)\\cdot(\\vec u+\\vec v)$.\n② $=\\|\\vec u\\|^2+\\vec u\\cdot\\vec v+\\|\\vec v\\|^2$.\n③ $=4-1+9=12$, donc $\\|\\vec u+\\vec v\\|=\\sqrt{12}$.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, le développement oublie un des deux produits croisés.",
+      "hint": "Développe $(\\vec u+\\vec v)\\cdot(\\vec u+\\vec v)$ terme à terme : combien de produits obtiens-tu ?",
+      "moreHints": [
+       "La ligne ① est juste ; compare la ligne ② avec $(a+b)^2=a^2+2ab+b^2$."
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\vec u\\cdot\\vec v$ apparaît deux fois ($\\vec u\\cdot\\vec v+\\vec v\\cdot\\vec u$)",
+        "$\\|\\vec u\\|^2$ vaut 2",
+        "Il faut soustraire $\\vec u\\cdot\\vec v$"
+       ],
+       "correct": 0
+      },
+      "explain": "$\\|\\vec u+\\vec v\\|^2=\\|\\vec u\\|^2+2\\,\\vec u\\cdot\\vec v+\\|\\vec v\\|^2$",
+      "hint": "En développant, on obtient quatre produits : $\\vec u\\cdot\\vec u$, $\\vec u\\cdot\\vec v$, $\\vec v\\cdot\\vec u$, $\\vec v\\cdot\\vec v$.",
+      "moreHints": [
+       "Le produit scalaire est symétrique : $\\vec v\\cdot\\vec u=\\vec u\\cdot\\vec v$."
+      ]
+     },
+     {
+      "prompt": "Calcule $\\|\\vec u+\\vec v\\|^2$.",
+      "answer": {
+       "kind": "number",
+       "value": "11"
+      },
+      "explain": "$4+2\\times(-1)+9=11$",
+      "hint": "Élève chaque norme au carré.",
+      "moreHints": [
+       "Ajoute deux fois le produit scalaire, qui est négatif."
+      ]
+     },
+     {
+      "prompt": "Donne $\\|\\vec u+\\vec v\\|$ (tape sqrt(…) ou √).",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(11)"
+      },
+      "explain": "$\\|\\vec u+\\vec v\\|=\\sqrt{11}$",
+      "hint": "Une norme est positive.",
+      "moreHints": [
+       "Prends la racine carrée du résultat précédent."
+      ]
+     }
+    ],
+    "conclusion": "$\\|\\vec u+\\vec v\\|=\\sqrt{11}$. Comme pour $(a+b)^2$, le double produit ne s'oublie pas."
    },
    {
     "id": "bronze",
@@ -5042,7 +6968,10 @@
        "correct": 0
       },
       "explain": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BD}=\\overrightarrow{AD}-\\overrightarrow{AB}$.",
-      "hint": "Relation de Chasles, et dans un parallélogramme $\\overrightarrow{BC}=\\overrightarrow{AD}$."
+      "hint": "Écris $\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ en fonction de $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$.",
+      "moreHints": [
+       "Relation de Chasles, et dans un parallélogramme $\\overrightarrow{BC}=\\overrightarrow{AD}$."
+      ]
      },
      {
       "prompt": "Développe $AC^2$ et $BD^2$ puis additionne.",
@@ -5124,7 +7053,10 @@
        "correct": 0
       },
       "explain": "$\\omega=0$ convient et il est unique car $|a|\\ne1$.",
-      "hint": "Cherche $\\omega$ tel que $\\omega=(1-i)\\bar\\omega$ ; essaie d'abord $\\omega=0$."
+      "hint": "Un point fixe vérifie $z'=z$.",
+      "moreHints": [
+       "Cherche $\\omega$ tel que $\\omega=(1-i)\\bar\\omega$ ; essaie d'abord $\\omega=0$."
+      ]
      }
     ],
     "conclusion": "Similitude indirecte de centre $O$, de rapport $\\sqrt2$ : composée de l'homothétie $(O,\\sqrt2)$ et de la symétrie d'axe de direction $-\\frac\\pi8$."
@@ -5146,7 +7078,10 @@
        "correct": 0
       },
       "explain": "$x+iy=3x-3iy+2-4i$",
-      "hint": "$\\bar\\omega=x-iy$ : développe $3(x-iy)$, puis identifie parties réelles et imaginaires."
+      "hint": "Pose $\\omega=x+iy$ et écris l'égalité $\\omega=3\\bar\\omega+2-4i$.",
+      "moreHints": [
+       "$\\bar\\omega=x-iy$ : développe $3(x-iy)$, puis identifie parties réelles et imaginaires."
+      ]
      },
      {
       "prompt": "Donne $\\omega$.",
@@ -5160,6 +7095,61 @@
      }
     ],
     "conclusion": "$\\omega=-1-i$. Vérification : $3\\overline{(-1-i)}+2-4i=-3+3i+2-4i=-1-i$ ✓."
+   },
+   {
+    "id": "erreur",
+    "label": "Trouve l'erreur",
+    "statement": "Fanta étudie la similitude indirecte $z'=(1+i)\\bar z+2$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.",
+    "work": "① $z'=a\\bar z+b$ avec $a=1+i$.\n② Le rapport est $|a|=1+1=2$.\n③ $|a|\\neq1$ : similitude indirecte de rapport 2, avec un point fixe.",
+    "steps": [
+     {
+      "prompt": "Quelle ligne contient la première erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "La ligne ①",
+        "La ligne ②",
+        "La ligne ③"
+       ],
+       "correct": 1
+      },
+      "explain": "À la ligne ②, Fanta a additionné les parties réelle et imaginaire au lieu de calculer le module.",
+      "hint": "Calcule la distance entre les images de 0 et de 1 : elles valent 2 et $3+i$.",
+      "moreHints": [
+       "Comment calcule-t-on le module de $a+ib$ ?"
+      ]
+     },
+     {
+      "prompt": "Quelle est l'erreur ?",
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$|1+i|=\\sqrt{1^2+1^2}$, pas $1+1$",
+        "$a$ vaut $1-i$",
+        "Le rapport est $|b|$"
+       ],
+       "correct": 0
+      },
+      "explain": "Le module de $x+iy$ est $\\sqrt{x^2+y^2}$.",
+      "hint": "Rappelle la formule du module d'un complexe.",
+      "moreHints": [
+       "Place $1+i$ dans le plan : quelle est sa distance à l'origine ?"
+      ]
+     },
+     {
+      "prompt": "Donne le rapport (tape sqrt(…) ou √).",
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(2)"
+      },
+      "explain": "$|1+i|=\\sqrt2$",
+      "hint": "$1^2+1^2$.",
+      "moreHints": [
+       "Prends la racine carrée."
+      ]
+     }
+    ],
+    "conclusion": "La similitude a pour rapport $\\sqrt2$. Le module se calcule avec des carrés et une racine, jamais en additionnant les parties."
    },
    {
     "id": "bronze",
@@ -5196,7 +7186,10 @@
        "correct": 0
       },
       "explain": "$\\overline{\\bar z}=z$ donc $z''=iz$.",
-      "hint": "Le conjugué du conjugué de $z$ est $z$ lui-même."
+      "hint": "Calcule $s_2(s_1(z))$ : remplace $z$ par $\\bar z$ dans $i\\bar z$.",
+      "moreHints": [
+       "Le conjugué du conjugué de $z$ est $z$ lui-même."
+      ]
      },
      {
       "prompt": "$z''=iz$ est une rotation de centre $O$ : d'angle (tape pi/2…) ?",

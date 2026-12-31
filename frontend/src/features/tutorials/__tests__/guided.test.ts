@@ -3,6 +3,8 @@ import { GUIDED_PATHS } from '../catalog'
 import { GUIDE_CONTENT } from '../Guided/content'
 import { guidedJson } from '../Guided/content/export'
 import { INDICES } from '../Guided/content/indices'
+import { ERREURS } from '../Guided/content/erreurs'
+import { ELEVES } from '../Guided/content/erreurs/outils'
 import { compile, evalNumber, parse, toTex } from '../Guided/expr'
 import { GENERATORS } from '../Guided/generators'
 
@@ -137,6 +139,42 @@ describe('indices des exercices guidés', () => {
       const step = steps.find((x) => x.key === key)!.s
       expect([step.hint, ...(step.moreHints ?? [])], key).toEqual(rungs)
     }
+  })
+})
+
+describe('exercices « Trouve l’erreur »', () => {
+  it('chaque chapitre en a un, placé après ses exercices et avant ses défis', () => {
+    expect(Object.keys(ERREURS).sort()).toEqual(GUIDE_CONTENT.map((g) => g.path).sort())
+    for (const g of GUIDE_CONTENT) {
+      const ids = g.problems.map((p) => p.id)
+      const at = ids.indexOf('erreur')
+      expect(ids.filter((id) => id === 'erreur'), g.path).toHaveLength(1)
+      expect(ids.slice(0, at).every((id) => id.startsWith('ex')), g.path).toBe(true)
+      expect(ids.slice(at + 1).every((id) => ['bronze', 'argent', 'or'].includes(id)), g.path).toBe(true)
+    }
+  })
+
+  it('une copie d’élève nommé, une première question « quelle ligne », des indices sans la réponse', () => {
+    for (const [path, p] of Object.entries(ERREURS)) {
+      expect(ELEVES.some((e) => p.statement.startsWith(e)), path).toBe(true)
+      const lines = p.work!.split('\n')
+      const first = p.steps[0].answer
+      expect(first.kind === 'choice' && first.options.length === lines.length, path).toBe(true)
+      p.steps.forEach((s, i) => {
+        if (s.answer.kind === 'reveal') return
+        expect(s.hint, `${path}/${i}`).toBeTruthy()
+        const a = s.answer
+        const values = a.kind === 'number' || a.kind === 'expr' ? [a.value] : a.kind === 'choice' ? [a.options[a.correct]] : []
+        const rungs = [s.hint!, ...(s.moreHints ?? [])]
+        const leak = rungs.some((r) => values.some((v) => v.length >= 3 && r.replace(/\s/g, '').includes(v.replace(/\s/g, ''))))
+        expect(leak, `${path}/${i}`).toBe(false)
+      })
+    }
+  })
+
+  it('les élèves des copies changent d’un chapitre à l’autre (les six prénoms servent)', () => {
+    const qui = new Set(Object.values(ERREURS).map((p) => ELEVES.find((e) => p.statement.startsWith(e))))
+    expect(qui.size).toBe(ELEVES.length)
   })
 })
 

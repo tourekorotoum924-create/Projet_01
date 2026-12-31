@@ -228,7 +228,7 @@ const suites: GuideContent = {
       statement: L`Démontrer par récurrence que $3^n\ge2n+1$ pour tout $n\in\mathbb N$.`,
       steps: [
         nums(L`Initialisation ($n=0$) : calcule les deux membres.`, ['$3^0=$', '$2\\times0+1=$'], [1, 1], L`$3^0=1\ge1$ : la propriété est vraie au rang 0.`),
-        qcm(L`Hérédité : on suppose $3^n\ge2n+1$. Alors $3^{n+1}=3\times3^n\ge\ldots$`, [L`$6n+3$`, L`$2n+3$`, L`$3^n+1$`], 0, L`$3^{n+1}\ge3(2n+1)=6n+3$`),
+        qcm(L`Hérédité : on suppose $3^n\ge2n+1$. En multipliant cette hypothèse par 3, on obtient $3^{n+1}\ge\ldots$`, [L`$6n+3$`, L`$6n+4$`, L`$9n+3$`], 0, L`$3^{n+1}\ge3(2n+1)=6n+3$`),
         proof(L`Termine : pourquoi $6n+3\ge2(n+1)+1$ ?`, L`$6n+3-(2n+3)=4n\ge0$, donc $3^{n+1}\ge2(n+1)+1$ : la propriété est héréditaire.`),
       ],
       conclusion: L`Initialisée et héréditaire, la propriété $3^n\ge2n+1$ est vraie pour tout $n$.`,

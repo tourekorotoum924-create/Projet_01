@@ -48,7 +48,7 @@ const division: GuideContent = {
       label: 'Défi Bronze',
       statement: L`Trouver le plus petit entier naturel $n$ qui laisse pour reste 1 dans la division par 2, 2 dans la division par 3 et 3 dans la division par 4.`,
       steps: [
-        qcm(L`Dans chaque cas, le reste vaut « diviseur − 1 ». Donc $n+1$ est…`, ['un multiple de 2, de 3 et de 4', 'un diviseur de 24', 'premier'], 0, L`$n=2a+1\Rightarrow n+1=2(a+1)$, etc.`),
+        qcm(L`Dans chaque cas, le reste vaut « diviseur − 1 ». Donc $n+1$ est…`, ['un multiple de 2, de 3 et de 4', 'un nombre impair', 'premier'], 0, L`$n=2a+1\Rightarrow n+1=2(a+1)$, etc.`),
         num(L`Plus petit multiple commun de 2, 3 et 4 ?`, 12, L`$\operatorname{PPCM}(2,3,4)=12$`),
         num(L`Déduis-en $n$.`, 11, L`$n+1=12$ donc $n=11$.`),
       ],
@@ -102,23 +102,6 @@ const pgcdPpcm: GuideContent = {
         num(L`On garde les couples $a'\le b'$ premiers entre eux : combien de couples $(a,b)$ en tout ?`, 5, L`Couples $(a',b')$ : $d=1$ : $(1,22),(2,11)$ ; $d=3$ : $(1,8)$ ; $d=7$ : $(1,4)$ ; $d=21$ : $(1,2)$ — soit 5 couples $(a,b)$.`),
       ],
       conclusion: L`Les couples sont $(1,22)$, $(2,11)$, $(3,24)$, $(7,28)$ et $(21,42)$.`,
-    },
-    {
-      id: 'erreur',
-      label: "Trouve l'erreur",
-      statement: L`Awa cherche les couples $(a,b)$ d'entiers naturels, $a\le b$, tels que $a+b=96$ et $\operatorname{PGCD}(a,b)=12$. Sa copie contient une erreur de raisonnement : trouve-la, explique-la, corrige-la.`,
-      work: L`① On pose $a=12a'$ et $b=12b'$ avec $\operatorname{PGCD}(a',b')=1$.
-② $12(a'+b')=96$, donc $a'+b'=8$.
-③ Couples $(a',b')$ qui conviennent : $(1,7)$, $(2,6)$, $(3,5)$, $(4,4)$.
-④ Solutions : $(12,84)$, $(24,72)$, $(36,60)$, $(48,48)$.`,
-      steps: [
-        qcm(L`Quelle ligne contient la première erreur ?`, ['La ligne ①', 'La ligne ②', 'La ligne ③', 'La ligne ④'], 2, L`La ligne ③ : Awa a gardé tous les couples de somme 8.`),
-        num(L`Vérifie sur un de ses couples : calcule $\operatorname{PGCD}(24,72)$.`, 24, L`$72=24\times3$ : $\operatorname{PGCD}(24,72)=24\neq12$. Le couple $(24,72)$ ne convient pas.`),
-        qcm(L`Pourquoi la ligne ③ est-elle fausse ?`, [L`Awa n'a pas vérifié que $a'$ et $b'$ sont premiers entre eux`, L`Awa aurait dû diviser 96 par 24`, L`Awa aurait dû poser $a'+b'=96$`], 0, L`$(2,6)$ et $(4,4)$ ont un PGCD égal à 2 et 4 : ils donnent $\operatorname{PGCD}(a,b)=24$ et $48$.`),
-        nums(L`Corrige : donne le couple $(a,b)$ venant de $(1,7)$, puis celui venant de $(3,5)$.`, ['$a=$', '$b=$', '$a=$', '$b=$'], [12, 84, 36, 60], L`$(12,84)$ et $(36,60)$ : sommes 96, PGCD 12 ✓`),
-        proof(L`Écris en une phrase le contrôle qui aurait évité l'erreur à Awa.`, L`Vérifier, pour chaque couple trouvé, que $\operatorname{PGCD}(a',b')=1$, ou que $\operatorname{PGCD}(a,b)$ vaut bien 12.`),
-      ],
-      conclusion: L`Les solutions sont $(12,84)$ et $(36,60)$. Avant de conclure, vérifie toujours tes couples dans les deux conditions de l'énoncé.`,
     },
     {
       id: 'bronze',

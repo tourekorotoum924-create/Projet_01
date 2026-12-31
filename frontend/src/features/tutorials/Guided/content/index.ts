@@ -7,6 +7,7 @@ import type { GuideContent } from '../types'
 import { ALGEBRE } from './algebre'
 import { ANALYSE } from './analyse'
 import { ARITHMETIQUE } from './arithmetique'
+import { ERREURS } from './erreurs'
 import { GEOMETRIE } from './geometrie'
 import { INDICES } from './indices'
 
@@ -28,4 +29,16 @@ const withIndices = (g: GuideContent): GuideContent => ({
   })),
 })
 
-export const GUIDE_CONTENT: GuideContent[] = [...ALGEBRE, ...ANALYSE, ...GEOMETRIE, ...ARITHMETIQUE].map(withIndices)
+const DEFIS = ['bronze', 'argent', 'or']
+
+/** Insère l'exercice « Trouve l'erreur » du chapitre après ses exercices, avant ses défis. */
+const withErreur = (g: GuideContent): GuideContent => {
+  const erreur = ERREURS[g.path]
+  if (!erreur) return g
+  const at = g.problems.findIndex((p) => DEFIS.includes(p.id))
+  const problems = [...g.problems]
+  problems.splice(at < 0 ? problems.length : at, 0, erreur)
+  return { ...g, problems }
+}
+
+export const GUIDE_CONTENT: GuideContent[] = [...ALGEBRE, ...ANALYSE, ...GEOMETRIE, ...ARITHMETIQUE].map(withIndices).map(withErreur)
