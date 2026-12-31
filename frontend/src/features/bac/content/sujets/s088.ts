@@ -53,11 +53,11 @@ export const S088 = sujet(88, 'Bac blanc : centre de gravité d’une plaque tro
   ]),
 
   partie('Exercice 3', 3, L`Une urne contient $n$ boules ($n\ge2$), dont exactement 2 rouges. Sira tire simultanément deux boules.`, [
-    q('1', 0.75, ['alg.7'], L`Démontrer que la probabilité d'obtenir les deux boules rouges vaut $\dfrac2{n(n-1)}$.`, {
+    q('1', 0.5, ['alg.7'], L`Démontrer que la probabilité d'obtenir les deux boules rouges vaut $\dfrac2{n(n-1)}$.`, {
       hints: [L`Il y a $\binom n2$ tirages équiprobables.`],
       solution: L`Un seul tirage donne les deux rouges, parmi $\binom n2=\frac{n(n-1)}2$ : la probabilité vaut $\frac2{n(n-1)}$.`,
     }),
-    q('2', 0.75, ['alg.7', 'alg.1'], L`Déterminer $n$ pour que cette probabilité vaille $\frac1{15}$.`, {
+    q('2', 0.5, ['alg.7', 'alg.1'], L`Déterminer $n$ pour que cette probabilité vaille $\frac1{15}$.`, {
       answer: nb(6),
       hints: [L`Résous $n(n-1)=30$.`],
       solution: L`$n^2-n-30=0$, de racines 6 et $-5$ : $n=6$.`,
@@ -72,6 +72,11 @@ export const S088 = sujet(88, 'Bac blanc : centre de gravité d’une plaque tro
       hints: [L`Passe à l'événement contraire.`],
       solution: L`$1-\left(\frac{14}{15}\right)^{10}\approx0{,}498$.`,
     }),
+    q('5', 0.5, ['alg.7'], L`Avec $n=6$, calculer la variance de $X$.`, {
+      answer: nb('16/45'),
+      hints: [L`$V(X)=E\left(X^2\right)-E(X)^2$.`],
+      solution: L`$E(X^2)=1\times\frac8{15}+4\times\frac1{15}=\frac{12}{15}=\frac45$, donc $V(X)=\frac45-\frac49=\frac{16}{45}$.`,
+    }),
   ]),
 
   partie(
@@ -79,7 +84,7 @@ export const S088 = sujet(88, 'Bac blanc : centre de gravité d’une plaque tro
     10,
     L`On considère la fonction $f$ définie sur $\mathbb R$ par $f(x)=\sin x+\dfrac12\sin2x$, et $\mathcal C$ sa courbe dans un repère orthogonal.`,
     [
-      q('A.1', 0.75, ['ana.6'], L`Démontrer que $f$ est $2\pi$-périodique et impaire. Justifier qu'il suffit de l'étudier sur $[0\,;\pi]$ et préciser comment on complète la courbe.`, {
+      q('A.1', 0.5, ['ana.6'], L`Démontrer que $f$ est $2\pi$-périodique et impaire. Justifier qu'il suffit de l'étudier sur $[0\,;\pi]$ et préciser comment on complète la courbe.`, {
         hints: [L`Calcule $f(x+2\pi)$ et $f(-x)$.`],
         solution: L`$\sin$ et $x\mapsto\sin2x$ sont $2\pi$-périodiques et impaires. On étudie sur $[0\,;\pi]$, on complète sur $[-\pi\,;0]$ par symétrie de centre $O$, puis par translations de vecteur $2\pi\vec\imath$.`,
       }),
@@ -88,7 +93,7 @@ export const S088 = sujet(88, 'Bac blanc : centre de gravité d’une plaque tro
         hints: [L`$\cos2x=2\cos^2x-1$.`],
         solution: L`$f'(x)=\cos x+\cos2x=2\cos^2x+\cos x-1=(2\cos x-1)(\cos x+1)$. Sur $[0\,;\pi]$, $\cos x+1\ge0$ : $f$ croît sur $\left[0\,;\frac\pi3\right]$, décroît sur $\left[\frac\pi3\,;\pi\right]$. Maximum $f\left(\frac\pi3\right)=\frac{\sqrt3}2+\frac{\sqrt3}4=\frac{3\sqrt3}4\approx1{,}30$.`,
       }),
-      q('A.3', 0.75, ['ana.2'], L`Déterminer la tangente $T$ à $\mathcal C$ à l'origine, puis la tangente au point d'abscisse $\pi$.`, {
+      q('A.3', 0.5, ['ana.2'], L`Déterminer la tangente $T$ à $\mathcal C$ à l'origine, puis la tangente au point d'abscisse $\pi$.`, {
         answer: expr('2x', { label: '$T$ : $y=$' }),
         hints: [L`Calcule $f'(0)$ et $f'(\pi)$.`],
         solution: L`$f'(0)=1\times2=2$ : $T$ : $y=2x$. $f(\pi)=0$, $f'(\pi)=(-3)\times0=0$ : tangente horizontale (l'axe des abscisses).`,
@@ -110,7 +115,7 @@ export const S088 = sujet(88, 'Bac blanc : centre de gravité d’une plaque tro
         hints: [L`Une primitive de $\sin2x$ est $-\frac12\cos2x$.`],
         solution: L`$\left[-\cos x-\frac14\cos2x\right]_0^\pi=\left(1-\frac14\right)-\left(-1-\frac14\right)=2$.`,
       }),
-      q('B.2', 0.75, ['ana.4'], L`En déduire la valeur moyenne de $f$ sur $[0\,;\pi]$.`, {
+      q('B.2', 0.5, ['ana.4'], L`En déduire la valeur moyenne de $f$ sur $[0\,;\pi]$.`, {
         answer: nb('2/pi'),
         hints: [L`Divise l'intégrale par la longueur de l'intervalle.`],
         solution: L`$\frac1\pi\times2=\frac2\pi\approx0{,}64$.`,
@@ -144,7 +149,12 @@ export const S088 = sujet(88, 'Bac blanc : centre de gravité d’une plaque tro
         hints: [L`Traite séparément $\int_0^\pi x\sin x\,dx$ et $\int_0^\pi x\sin2x\,dx$.`],
         solution: L`$\int_0^\pi x\sin x\,dx=\left[-x\cos x\right]_0^\pi+\int_0^\pi\cos x\,dx=\pi$ ; $\int_0^\pi x\sin2x\,dx=\left[-\frac x2\cos2x\right]_0^\pi+\frac12\int_0^\pi\cos2x\,dx=-\frac\pi2$. Total : $\pi+\frac12\left(-\frac\pi2\right)=\frac{3\pi}4$.`,
       }),
+      q('C.4', 0.75, ['ana.4', 'alg.3'], L`À l'aide de la formule $\sin2x\cos x=2\sin x\cos^2x$, calculer $\displaystyle\int_0^\pi f(x)\cos x\,dx$.`, {
+        answer: nb('2/3'),
+        hints: [L`$\sin x\cos x=\frac12\sin2x$, et $\sin x\cos^2x$ est de la forme $-u'u^2$ avec $u=\cos x$.`],
+        solution: L`$\int_0^\pi\sin x\cos x\,dx=\left[\frac{\sin^2x}2\right]_0^\pi=0$. $\frac12\int_0^\pi\sin2x\cos x\,dx=\int_0^\pi\sin x\cos^2x\,dx=\left[-\frac{\cos^3x}3\right]_0^\pi=\frac23$. Total : $\frac23$.`,
+      }),
     ],
-    { 0: 'Partie A : étude de f', 6: 'Partie B : aire et équations', 11: 'Partie C : trois intégrales' },
+    { 0: 'Partie A : étude de f', 6: 'Partie B : aire et équations', 11: 'Partie C : quatre intégrales' },
   ),
 ])

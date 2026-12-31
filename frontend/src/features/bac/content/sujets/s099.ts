@@ -78,7 +78,7 @@ export const S099 = sujet(99, 'Bac blanc : nombres z + 1/z et une ellipse, entie
       hints: [L`Intersection des trois plans.`],
       solution: L`$\Omega$ est sur les trois plans : $\Omega(1\,;2\,;3)$, seul point commun.`,
     }),
-    q('3', 0.75, ['geo.3'], L`Déterminer une équation de la sphère $\mathcal S$ passant par $O$, $A$, $B$, $C$, et son rayon.`, {
+    q('3', 0.5, ['geo.3'], L`Déterminer une équation de la sphère $\mathcal S$ passant par $O$, $A$, $B$, $C$, et son rayon.`, {
       answer: nb('sqrt(14)'),
       hints: [L`Le rayon est $\Omega O$.`],
       solution: L`$R=\Omega O=\sqrt{1+4+9}=\sqrt{14}$ ; $(x-1)^2+(y-2)^2+(z-3)^2=14$, soit $x^2+y^2+z^2-2x-4y-6z=0$.`,
@@ -87,10 +87,15 @@ export const S099 = sujet(99, 'Bac blanc : nombres z + 1/z et une ellipse, entie
       hints: [L`Compare $\Omega$ au milieu de $[OD]$ ; un angle inscrit dans un demi-cercle…`],
       solution: L`Le milieu de $[OD]$ est $(1\,;2\,;3)=\Omega$ : $[OD]$ est un diamètre. $A\in\mathcal S$ : $\overrightarrow{AO}\cdot\overrightarrow{AD}=(-2)(0)+0\times4+0\times6=0$, le triangle $OAD$ est rectangle en $A$.`,
     }),
-    q('5', 0.75, ['geo.3', 'geo.5'], L`Vérifier que le plan $(ABC)$ a pour équation $6x+3y+2z=12$. Calculer la distance de $\Omega$ à ce plan, puis le rayon du cercle circonscrit au triangle $ABC$.`, {
+    q('5', 0.5, ['geo.3', 'geo.5'], L`Vérifier que le plan $(ABC)$ a pour équation $6x+3y+2z=12$. Calculer la distance de $\Omega$ à ce plan, puis le rayon du cercle circonscrit au triangle $ABC$.`, {
       answer: nb('5*sqrt(26)/7'),
       hints: [L`Le cercle circonscrit est l'intersection de $\mathcal S$ et du plan $(ABC)$.`],
       solution: L`$A$, $B$, $C$ vérifient l'équation. $d=\frac{|6+6+6-12|}{\sqrt{36+9+4}}=\frac67$. Rayon : $\sqrt{14-\frac{36}{49}}=\sqrt{\frac{650}{49}}=\frac{5\sqrt{26}}7\approx3{,}64$.`,
+    }),
+    q('6', 0.5, ['geo.3'], L`Calculer le volume du tétraèdre $OABC$.`, {
+      answer: nb(8),
+      hints: [L`Prends pour base le triangle $OAB$, rectangle en $O$.`],
+      solution: L`$V=\frac13\times\frac{2\times4}2\times6=8$.`,
     }),
   ]),
 
@@ -99,7 +104,7 @@ export const S099 = sujet(99, 'Bac blanc : nombres z + 1/z et une ellipse, entie
     10,
     L`On considère la fonction $f$ définie sur $\mathbb R$ par $f(x)=x-1+\dfrac4{e^x+1}$, et $\mathcal C$ sa courbe dans un repère orthonormé.`,
     [
-      q('A.1', 0.75, ['ana.3'], L`Démontrer que pour tout réel $x$, $f(-x)+f(x)=2$. Interpréter graphiquement.`, {
+      q('A.1', 0.5, ['ana.3'], L`Démontrer que pour tout réel $x$, $f(-x)+f(x)=2$. Interpréter graphiquement.`, {
         hints: [L`$\frac4{e^{-x}+1}=\frac{4e^x}{1+e^x}$.`],
         solution: L`$f(-x)+f(x)=-2+\frac{4e^x}{e^x+1}+\frac4{e^x+1}=-2+4=2$ : le point $I(0\,;1)$ est centre de symétrie de $\mathcal C$.`,
       }),
@@ -138,7 +143,7 @@ export const S099 = sujet(99, 'Bac blanc : nombres z + 1/z et une ellipse, entie
         hints: [L`La symétrie de centre $I$ envoie $\Delta$ sur $\Delta'$ et conserve les aires.`],
         solution: L`Le symétrique de $\Delta$ ($y=x-1$) par rapport à $I(0\,;1)$ est $y=x+3$, soit $\Delta'$ ; l'axe $x=0$ est conservé. La symétrie conserve les aires : $4\ln2$.`,
       }),
-      q('B.4', 0.75, ['ana.3', 'ana.4'], L`Calculer la valeur exacte de $\mathcal A(\ln3)$, sous la forme $4\ln q$ avec $q$ rationnel.`, {
+      q('B.4', 0.5, ['ana.3', 'ana.4'], L`Calculer la valeur exacte de $\mathcal A(\ln3)$, sous la forme $4\ln q$ avec $q$ rationnel.`, {
         answer: nb('4*ln(3/2)'),
         hints: [L`$1+e^{-\ln3}=\frac43$.`],
         solution: L`$\mathcal A(\ln3)=4\ln2-4\ln\frac43=4\ln\frac32\approx1{,}62$.`,
@@ -148,7 +153,7 @@ export const S099 = sujet(99, 'Bac blanc : nombres z + 1/z et une ellipse, entie
         hints: [L`On obtient $1+e^{-\lambda}=\frac2{\sqrt e}$.`],
         solution: L`$4\ln2-4\ln\left(1+e^{-\lambda}\right)=2\iff\ln\left(1+e^{-\lambda}\right)=\ln2-\frac12\iff e^{-\lambda}=\frac2{\sqrt e}-1$, d'où $\lambda=-\ln\left(\frac2{\sqrt e}-1\right)=\frac12-\ln\left(2-\sqrt e\right)\approx1{,}55$.`,
       }),
-      q('C.1', 1, ['ana.2', 'ana.3'], L`Démontrer que $\mathcal C$ admet exactement deux tangentes de coefficient directeur $\frac12$, aux points d'abscisses $\pm x_0$ avec $x_0=2\ln\left(1+\sqrt2\right)$. Donner $x_0$ arrondi à $10^{-2}$.`, {
+      q('C.1', 0.75, ['ana.2', 'ana.3'], L`Démontrer que $\mathcal C$ admet exactement deux tangentes de coefficient directeur $\frac12$, aux points d'abscisses $\pm x_0$ avec $x_0=2\ln\left(1+\sqrt2\right)$. Donner $x_0$ arrondi à $10^{-2}$.`, {
         answer: nb('1.76'),
         hints: [L`$f'(x)=\frac12\iff\frac{e^x-1}{e^x+1}=\pm\frac1{\sqrt2}$ ; résous en $e^x$.`],
         solution: L`$\frac{e^x-1}{e^x+1}=\frac1{\sqrt2}\iff e^x(\sqrt2-1)=\sqrt2+1\iff e^x=\frac{\sqrt2+1}{\sqrt2-1}=\left(1+\sqrt2\right)^2$, soit $x=x_0$ ; l'autre signe donne $e^x=\left(\sqrt2-1\right)^2$, soit $x=-x_0$. $x_0\approx1{,}76$.`,
@@ -166,6 +171,11 @@ export const S099 = sujet(99, 'Bac blanc : nombres z + 1/z et une ellipse, entie
         answer: nbs(['minorant', 'majorant'], [2, 4]),
         hints: [L`Pour $x\ge0$, $e^x\le e^x+1\le2e^x$.`],
         solution: L`$e^x\le e^x+1\le2e^x$ donne $\frac2{e^x}\le\frac4{e^x+1}\le\frac4{e^x}$. En intégrant : $2\left(1-e^{-\lambda}\right)\le\mathcal A(\lambda)\le4\left(1-e^{-\lambda}\right)$, et à la limite $2\le4\ln2\le4$.`,
+      }),
+      q('C.5', 0.75, ['ana.1', 'ana.2'], L`Soit $h(x)=f(x)-\dfrac x2$. À l'aide de C.1 et C.2, étudier les variations de $h$ et démontrer que l'équation $f(x)=\dfrac x2$ admet une unique solution $\delta$, que l'on donnera arrondie à $10^{-2}$.`, {
+        answer: nb('-5.98'),
+        hints: [L`$h'(x)=f'(x)-\frac12$ s'annule en $\pm x_0$ ; calcule $h(x_0)$ et la limite de $h$ en $-\infty$.`],
+        solution: L`$f'$ décroît puis croît : $f'(x)<\frac12$ sur $]-x_0\,;x_0[$ et $>\frac12$ ailleurs. $h$ croît sur $]-\infty\,;-x_0]$, décroît sur $[-x_0\,;x_0]$, croît ensuite. $h(x_0)=\frac{x_0}2+1-\sqrt2\approx0{,}47>0$ : $h>0$ sur $[-x_0\,;+\infty[$. En $-\infty$, $h(x)=\frac x2-1+\frac4{e^x+1}\to-\infty$ : une unique solution $\delta$ dans $]-\infty\,;-x_0[$. $h(-5{,}98)<0<h(-5{,}975)$ : $\delta\approx-5{,}98$.`,
       }),
     ],
     { 0: 'Partie A : étude de f', 6: 'Partie B : aires', 11: 'Partie C : tangentes de pente 1/2 et encadrement' },

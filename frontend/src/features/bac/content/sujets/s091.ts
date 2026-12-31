@@ -17,15 +17,20 @@ export const S091 = sujet(91, 'Bac blanc : sphère tangente à deux plans parall
       hints: [L`$\Omega$ est équidistant des deux plans.`],
       solution: L`$\Omega\in\mathcal M\cap D$ : $t+2t=4$, $\Omega\left(\frac43\,;\frac43\,;0\right)$. Rayon : $d(\Omega,\mathcal Q)=\frac{|4-7|}3=1$.`,
     }),
-    q('4', 1, ['geo.3'], L`Déterminer le point de contact $T$ de $\mathcal S$ et de $\mathcal Q$, puis celui $T'$ de $\mathcal S$ et de $\mathcal P$. Vérifier que $\Omega$ est le milieu de $[TT']$.`, {
+    q('4', 0.75, ['geo.3'], L`Déterminer le point de contact $T$ de $\mathcal S$ et de $\mathcal Q$, puis celui $T'$ de $\mathcal S$ et de $\mathcal P$. Vérifier que $\Omega$ est le milieu de $[TT']$.`, {
       answer: nbs(['$x_T$', '$y_T$', '$z_T$'], ['5/3', 2, '-2/3']),
       hints: [L`$T$ est le projeté orthogonal de $\Omega$ sur $\mathcal Q$ : $T=\Omega+k\vec n$.`],
       solution: L`$\Omega+k\vec n\in\mathcal Q$ : $4+9k=7$, $k=\frac13$, $T\left(\frac53\,;2\,;-\frac23\right)$. Pour $\mathcal P$ : $4+9k=1$, $k=-\frac13$, $T'\left(1\,;\frac23\,;\frac23\right)$. Milieu : $\left(\frac43\,;\frac43\,;0\right)=\Omega$.`,
     }),
-    q('5', 0.75, ['geo.3'], L`Le point $O$ est-il intérieur à $\mathcal S$ ? Calculer $O\Omega$.`, {
+    q('5', 0.5, ['geo.3'], L`Le point $O$ est-il intérieur à $\mathcal S$ ? Calculer $O\Omega$.`, {
       answer: nb('4*sqrt(2)/3'),
       hints: [L`Compare $O\Omega$ au rayon.`],
       solution: L`$O\Omega=\sqrt{\frac{16}9+\frac{16}9}=\frac{4\sqrt2}3\approx1{,}89>1$ : $O$ est extérieur à $\mathcal S$.`,
+    }),
+    q('6', 0.5, ['geo.3'], L`Déterminer les points d'intersection de $\mathcal S$ et de la droite $D$ ; donner l'abscisse la plus grande.`, {
+      answer: nb('4/3+sqrt(2)/2'),
+      hints: [L`Un point de $D$ s'écrit $(t\,;t\,;0)$ ; écris $\Omega M^2=1$.`],
+      solution: L`$2\left(t-\frac43\right)^2=1\iff t=\frac43\pm\frac{\sqrt2}2$ : deux points, dont celui d'abscisse $\frac43+\frac{\sqrt2}2\approx2{,}04$.`,
     }),
   ]),
 
@@ -81,12 +86,12 @@ export const S091 = sujet(91, 'Bac blanc : sphère tangente à deux plans parall
     10,
     L`Pour tout entier $n\ge1$, on considère la fonction $f_n$ définie sur $[0\,;1]$ par $f_n(x)=x^n(1-x)$, et $\mathcal C_n$ sa courbe dans un repère orthonormé.`,
     [
-      q('A.1', 0.75, ['ana.2'], L`Démontrer que $f_n'(x)=x^{n-1}\left(n-(n+1)x\right)$, et que $f_n$ atteint son maximum $M_n$ en $a_n=\dfrac n{n+1}$. Donner $M_2$.`, {
+      q('A.1', 0.5, ['ana.2'], L`Démontrer que $f_n'(x)=x^{n-1}\left(n-(n+1)x\right)$, et que $f_n$ atteint son maximum $M_n$ en $a_n=\dfrac n{n+1}$. Donner $M_2$.`, {
         answer: nb('4/27'),
         hints: [L`$M_n=f_n(a_n)$.`],
         solution: L`$f_n'(x)=nx^{n-1}(1-x)-x^n=x^{n-1}(n-(n+1)x)$, positive avant $a_n$ et négative après. $M_n=\left(\frac n{n+1}\right)^n\frac1{n+1}$ ; $M_2=\frac49\times\frac13=\frac4{27}$.`,
       }),
-      q('A.2', 0.75, ['ana.6'], L`Démontrer que $f_{n+1}(x)\le f_n(x)$ pour tout $x\in[0\,;1]$. Interpréter.`, {
+      q('A.2', 0.5, ['ana.6'], L`Démontrer que $f_{n+1}(x)\le f_n(x)$ pour tout $x\in[0\,;1]$. Interpréter.`, {
         hints: [L`$x^{n+1}\le x^n$ pour $0\le x\le1$.`],
         solution: L`$f_n(x)-f_{n+1}(x)=x^n(1-x)(1-x)=x^n(1-x)^2\ge0$ : $\mathcal C_{n+1}$ est au-dessous de $\mathcal C_n$ (contact en 0 et en 1).`,
       }),
@@ -112,7 +117,7 @@ export const S091 = sujet(91, 'Bac blanc : sphère tangente à deux plans parall
         hints: [L`$f_n(x)=x^n-x^{n+1}$.`],
         solution: L`$I_n=\frac1{n+1}-\frac1{n+2}=\frac1{(n+1)(n+2)}$ ; $I_2=\frac1{12}$.`,
       }),
-      q('B.2', 0.75, ['alg.4', 'ana.4'], L`On pose $S_N=I_1+I_2+\cdots+I_N$. Démontrer que $S_N=\dfrac12-\dfrac1{N+2}$ et en déduire la limite de $(S_N)$.`, {
+      q('B.2', 0.5, ['alg.4', 'ana.4'], L`On pose $S_N=I_1+I_2+\cdots+I_N$. Démontrer que $S_N=\dfrac12-\dfrac1{N+2}$ et en déduire la limite de $(S_N)$.`, {
         answer: nb('0.5'),
         hints: [L`Somme télescopique.`],
         solution: L`$S_N=\sum_{n=1}^N\left(\frac1{n+1}-\frac1{n+2}\right)=\frac12-\frac1{N+2}\to\frac12$.`,
@@ -145,6 +150,11 @@ export const S091 = sujet(91, 'Bac blanc : sphère tangente à deux plans parall
         answer: nb('0.87'),
         hints: [L`Compare $0{,}1$ à $M_2=\frac4{27}$ ; sur $\left[\frac23\,;1\right]$, $f_2$ décroît. Procède par balayage.`],
         solution: L`$f_2$ croît de 0 à $\frac4{27}\approx0{,}148$ sur $\left[0\,;\frac23\right]$ puis décroît jusqu'à 0 : deux solutions. $f_2$ est continue et strictement monotone sur chacun de ces intervalles. $f_2(0{,}865)\approx0{,}1010>0{,}1>0{,}0984\approx f_2(0{,}87)$ : environ 0,87.`,
+      }),
+      q('C.4', 0.75, ['ana.1', 'ana.6'], L`Démontrer que l'équation $f_3(x)=0{,}1$ a exactement deux solutions dans $[0\,;1]$, et donner la plus grande, arrondie à $10^{-2}$.`, {
+        answer: nb('0.82'),
+        hints: [L`Le maximum de $f_3$ est $M_3=\frac{27}{256}$ (A.1) ; applique A.6, puis procède par balayage sur $\left[\frac34\,;1\right]$.`],
+        solution: L`$M_3=\frac{27}{256}\approx0{,}105>0{,}1$ : d'après A.6, deux solutions, une de chaque côté de $\frac34$. Sur $\left[\frac34\,;1\right]$, $f_3$ est continue et strictement décroissante ; $f_3(0{,}815)\approx0{,}1001>0{,}1>0{,}0992\approx f_3(0{,}82)$ : environ 0,82.`,
       }),
     ],
     { 0: 'Partie A : la famille fₙ', 6: 'Partie B : intégrales', 11: 'Partie C : une loi de probabilité et une équation' },

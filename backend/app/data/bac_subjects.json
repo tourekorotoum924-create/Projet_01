@@ -42082,7 +42082,7 @@
      {
       "n": "1",
       "text": "Démontrer que pour tous vecteurs $\\vec u$ et $\\vec v$, $|\\vec u\\cdot\\vec v|\\le\\|\\vec u\\|\\,\\|\\vec v\\|$ (inégalité de Cauchy-Schwarz), avec égalité si et seulement si $\\vec u$ et $\\vec v$ sont colinéaires.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "geo.1"
       ],
@@ -42117,7 +42117,7 @@
      {
       "n": "3",
       "text": "En déduire la valeur maximale de $2\\cos t+\\sin t$ lorsque $t$ décrit $\\mathbb R$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "geo.1",
        "alg.3"
@@ -42143,6 +42143,18 @@
        "Prends $\\vec u\\left(\\sqrt a\\,;\\sqrt b\\right)$ et un vecteur $\\vec v$ tel que $\\vec u\\cdot\\vec v=2$."
       ],
       "solution": "Avec $\\vec u\\left(\\sqrt a\\,;\\sqrt b\\right)$ et $\\vec v\\left(\\frac1{\\sqrt a}\\,;\\frac1{\\sqrt b}\\right)$ : $\\vec u\\cdot\\vec v=2$, donc $4\\le\\|\\vec u\\|^2\\|\\vec v\\|^2=(a+b)\\left(\\frac1a+\\frac1b\\right)$. Égalité si les vecteurs sont colinéaires : $\\frac{\\sqrt a}{1/\\sqrt a}=\\frac{\\sqrt b}{1/\\sqrt b}$, soit $a=b$."
+     },
+     {
+      "n": "5",
+      "text": "On admet que l'inégalité de la question 1 reste vraie pour les vecteurs de l'espace. Démontrer que pour tous réels $x$, $y$, $z$ : $(x+y+z)^2\\le3\\left(x^2+y^2+z^2\\right)$. Quand y a-t-il égalité ?",
+      "points": 0.5,
+      "notions": [
+       "geo.1"
+      ],
+      "hints": [
+       "Prends $\\vec u(1\\,;1\\,;1)$ et $\\vec v(x\\,;y\\,;z)$."
+      ],
+      "solution": "$(\\vec u\\cdot\\vec v)^2\\le\\|\\vec u\\|^2\\|\\vec v\\|^2$ donne $(x+y+z)^2\\le3(x^2+y^2+z^2)$, avec égalité si $\\vec v$ est colinéaire à $\\vec u$, c'est-à-dire $x=y=z$."
      }
     ]
    },
@@ -42373,7 +42385,7 @@
      {
       "n": "B.5",
       "text": "Démontrer que $(1-x)e^x\\le1$ pour tout réel $x$. En écrivant $f(x)-(x+1)=(1+x)\\left[(1-x)e^x-1\\right]$, étudier la position de $\\mathcal C$ par rapport à $T$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "ana.6",
        "ana.2"
@@ -42451,7 +42463,7 @@
      {
       "n": "C.4",
       "text": "Discuter suivant les valeurs du réel $m$ le nombre de solutions de l'équation $f(x)=m$. Donner ce nombre pour $m=-0{,}2$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "ana.1",
        "ana.6"
@@ -42484,7 +42496,7 @@
      {
       "n": "C.6",
       "text": "Démontrer par récurrence que pour tout entier $n\\ge1$, la dérivée $n$-ième de $f$ est $f^{(n)}(x)=\\left(1-n(n-1)-2nx-x^2\\right)e^x$. Calculer $f^{(10)}(0)$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.2",
        "alg.4"
@@ -42497,6 +42509,22 @@
        "value": "-89"
       },
       "solution": "Pour $n=1$, on retrouve $f'(x)=(1-2x-x^2)e^x$. Si $f^{(n)}(x)=P_n(x)e^x$ avec $P_n=1-n(n-1)-2nx-x^2$, alors $f^{(n+1)}=(P_n+P_n')e^x$ et $P_n+P_n'=1-n(n-1)-2n-2(n+1)x-x^2=1-(n+1)n-2(n+1)x-x^2=P_{n+1}$. $f^{(10)}(0)=1-90=-89$."
+     },
+     {
+      "n": "C.7",
+      "text": "À l'aide de deux intégrations par parties, calculer $\\displaystyle\\int_{-1}^1x\\,f(x)\\,dx$ (valeur exacte, puis arrondi à $10^{-2}$).",
+      "points": 0.75,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Écris $xf(x)=(x-x^3)e^x$ ; ou utilise la primitive $F$ de C.1 avec $u=x$, $v'=f$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2*e-14/e"
+      },
+      "solution": "Avec $u=x$, $v=F$ (C.1) : $\\int_{-1}^1xf=\\left[xF(x)\\right]_{-1}^1-\\int_{-1}^1F(x)\\,dx$. Or $F(x)=-(x-1)^2e^x$, et une nouvelle intégration par parties (deux fois) donne $\\int_{-1}^1(x-1)^2e^xdx=\\left[\\left((x-1)^2-2(x-1)+2\\right)e^x\\right]_{-1}^1=2e-\\frac{10}e$. Comme $\\left[xF(x)\\right]_{-1}^1=0-(-1)\\times\\left(-\\frac4e\\right)=-\\frac4e$ : $\\int_{-1}^1xf=-\\frac4e+2e-\\frac{10}e=2e-\\frac{14}e\\approx0{,}29$."
      }
     ],
     "sections": {
@@ -43199,7 +43227,7 @@
      {
       "n": "1",
       "text": "Démontrer que la probabilité d'obtenir les deux boules rouges vaut $\\dfrac2{n(n-1)}$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "alg.7"
       ],
@@ -43211,7 +43239,7 @@
      {
       "n": "2",
       "text": "Déterminer $n$ pour que cette probabilité vaille $\\frac1{15}$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "alg.7",
        "alg.1"
@@ -43256,6 +43284,22 @@
        "value": "0.498"
       },
       "solution": "$1-\\left(\\frac{14}{15}\\right)^{10}\\approx0{,}498$."
+     },
+     {
+      "n": "5",
+      "text": "Avec $n=6$, calculer la variance de $X$.",
+      "points": 0.5,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "$V(X)=E\\left(X^2\\right)-E(X)^2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "16/45"
+      },
+      "solution": "$E(X^2)=1\\times\\frac8{15}+4\\times\\frac1{15}=\\frac{12}{15}=\\frac45$, donc $V(X)=\\frac45-\\frac49=\\frac{16}{45}$."
      }
     ]
    },
@@ -43267,7 +43311,7 @@
      {
       "n": "A.1",
       "text": "Démontrer que $f$ est $2\\pi$-périodique et impaire. Justifier qu'il suffit de l'étudier sur $[0\\,;\\pi]$ et préciser comment on complète la courbe.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.6"
       ],
@@ -43296,7 +43340,7 @@
      {
       "n": "A.3",
       "text": "Déterminer la tangente $T$ à $\\mathcal C$ à l'origine, puis la tangente au point d'abscisse $\\pi$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.2"
       ],
@@ -43372,7 +43416,7 @@
      {
       "n": "B.2",
       "text": "En déduire la valeur moyenne de $f$ sur $[0\\,;\\pi]$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.4"
       ],
@@ -43479,12 +43523,29 @@
        "value": "3*pi/4"
       },
       "solution": "$\\int_0^\\pi x\\sin x\\,dx=\\left[-x\\cos x\\right]_0^\\pi+\\int_0^\\pi\\cos x\\,dx=\\pi$ ; $\\int_0^\\pi x\\sin2x\\,dx=\\left[-\\frac x2\\cos2x\\right]_0^\\pi+\\frac12\\int_0^\\pi\\cos2x\\,dx=-\\frac\\pi2$. Total : $\\pi+\\frac12\\left(-\\frac\\pi2\\right)=\\frac{3\\pi}4$."
+     },
+     {
+      "n": "C.4",
+      "text": "À l'aide de la formule $\\sin2x\\cos x=2\\sin x\\cos^2x$, calculer $\\displaystyle\\int_0^\\pi f(x)\\cos x\\,dx$.",
+      "points": 0.75,
+      "notions": [
+       "ana.4",
+       "alg.3"
+      ],
+      "hints": [
+       "$\\sin x\\cos x=\\frac12\\sin2x$, et $\\sin x\\cos^2x$ est de la forme $-u'u^2$ avec $u=\\cos x$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2/3"
+      },
+      "solution": "$\\int_0^\\pi\\sin x\\cos x\\,dx=\\left[\\frac{\\sin^2x}2\\right]_0^\\pi=0$. $\\frac12\\int_0^\\pi\\sin2x\\cos x\\,dx=\\int_0^\\pi\\sin x\\cos^2x\\,dx=\\left[-\\frac{\\cos^3x}3\\right]_0^\\pi=\\frac23$. Total : $\\frac23$."
      }
     ],
     "sections": {
      "0": "Partie A : étude de f",
      "6": "Partie B : aire et équations",
-     "11": "Partie C : trois intégrales"
+     "11": "Partie C : quatre intégrales"
     }
    }
   ]
@@ -43678,7 +43739,7 @@
      {
       "n": "1",
       "text": "Vérifier que $f$ est bien une densité de probabilité sur $[0\\,;2]$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "alg.9"
       ],
@@ -43707,7 +43768,7 @@
      {
       "n": "3",
       "text": "Calculer l'espérance $E(X)=\\displaystyle\\int_0^2xf(x)\\,dx$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "alg.9",
        "ana.4"
@@ -43737,6 +43798,30 @@
        "value": "1.8"
       },
       "solution": "$\\frac{(2-a)^2}2=0{,}02$, $(2-a)^2=0{,}04$, $2-a=0{,}2$ : $a=1{,}8$."
+     },
+     {
+      "n": "5",
+      "text": "Calculer $E\\left(X^2\\right)$, puis la variance de $X$.",
+      "points": 0.5,
+      "notions": [
+       "alg.9",
+       "ana.4"
+      ],
+      "hints": [
+       "Découpe l'intégrale de $x^2f(x)$ en $[0\\,;1]$ et $[1\\,;2]$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$E(X^2)$",
+        "$V(X)$"
+       ],
+       "values": [
+        "7/6",
+        "1/6"
+       ]
+      },
+      "solution": "$E(X^2)=\\int_0^1x^3dx+\\int_1^2x^2(2-x)dx=\\frac14+\\left(\\frac{14}3-\\frac{15}4\\right)=\\frac76$, d'où $V(X)=\\frac76-1=\\frac16$."
      }
     ]
    },
@@ -43770,7 +43855,7 @@
      {
       "n": "A.3",
       "text": "Démontrer que $f'(x)=\\dfrac{4-2x^2}{\\sqrt{4-x^2}}$ sur $]-2\\,;2[$, et dresser le tableau de variations de $f$. Donner son maximum.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.2"
       ],
@@ -43841,7 +43926,7 @@
      {
       "n": "B.1",
       "text": "Démontrer que $F(x)=-\\dfrac13\\left(4-x^2\\right)^{3/2}$ est une primitive de $f$ sur $]-2\\,;2[$, et que $\\displaystyle\\int_0^2f(x)\\,dx=F(2)-F(0)$ en posant $F(2)=0$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.4"
       ],
@@ -43952,7 +44037,7 @@
      {
       "n": "C.2",
       "text": "Retrouver, sans dérivée, que $f(x)\\le2$ pour $x\\in[0\\,;2]$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.6"
       ],
@@ -43976,6 +44061,23 @@
        "value": "64/15"
       },
       "solution": "$\\int_0^2x^3\\sqrt{4-x^2}\\,dx=\\left[x^2F(x)\\right]_0^2-\\int_0^22xF(x)\\,dx=0+\\frac23\\int_0^2x\\left(4-x^2\\right)^{3/2}dx=\\frac23\\left[-\\frac15\\left(4-x^2\\right)^{5/2}\\right]_0^2=\\frac23\\times\\frac{32}5=\\frac{64}{15}$."
+     },
+     {
+      "n": "C.4",
+      "text": "On s'intéresse maintenant au périmètre $P(x)=4x+4\\sqrt{4-x^2}$ du rectangle de C.1, pour $x\\in[0\\,;2]$. Étudier les variations de $P$ et déterminer son maximum.",
+      "points": 0.75,
+      "notions": [
+       "ana.2",
+       "geo.5"
+      ],
+      "hints": [
+       "$P'(x)=4-\\frac{4x}{\\sqrt{4-x^2}}$ ; résous $\\sqrt{4-x^2}=x$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "8*sqrt(2)"
+      },
+      "solution": "Sur $[0\\,;2[$, $P'(x)=\\frac{4\\left(\\sqrt{4-x^2}-x\\right)}{\\sqrt{4-x^2}}$, du signe de $\\sqrt{4-x^2}-x$, positif tant que $4-x^2>x^2$, soit $x<\\sqrt2$. $P$ croît sur $[0\\,;\\sqrt2]$ puis décroît : maximum $P(\\sqrt2)=8\\sqrt2$, atteint pour le carré."
      }
     ],
     "sections": {
@@ -44548,7 +44650,7 @@
      {
       "n": "4",
       "text": "Déterminer le point de contact $T$ de $\\mathcal S$ et de $\\mathcal Q$, puis celui $T'$ de $\\mathcal S$ et de $\\mathcal P$. Vérifier que $\\Omega$ est le milieu de $[TT']$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "geo.3"
       ],
@@ -44573,7 +44675,7 @@
      {
       "n": "5",
       "text": "Le point $O$ est-il intérieur à $\\mathcal S$ ? Calculer $O\\Omega$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "geo.3"
       ],
@@ -44585,6 +44687,22 @@
        "value": "4*sqrt(2)/3"
       },
       "solution": "$O\\Omega=\\sqrt{\\frac{16}9+\\frac{16}9}=\\frac{4\\sqrt2}3\\approx1{,}89>1$ : $O$ est extérieur à $\\mathcal S$."
+     },
+     {
+      "n": "6",
+      "text": "Déterminer les points d'intersection de $\\mathcal S$ et de la droite $D$ ; donner l'abscisse la plus grande.",
+      "points": 0.5,
+      "notions": [
+       "geo.3"
+      ],
+      "hints": [
+       "Un point de $D$ s'écrit $(t\\,;t\\,;0)$ ; écris $\\Omega M^2=1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "4/3+sqrt(2)/2"
+      },
+      "solution": "$2\\left(t-\\frac43\\right)^2=1\\iff t=\\frac43\\pm\\frac{\\sqrt2}2$ : deux points, dont celui d'abscisse $\\frac43+\\frac{\\sqrt2}2\\approx2{,}04$."
      }
     ]
    },
@@ -44755,7 +44873,7 @@
      {
       "n": "A.1",
       "text": "Démontrer que $f_n'(x)=x^{n-1}\\left(n-(n+1)x\\right)$, et que $f_n$ atteint son maximum $M_n$ en $a_n=\\dfrac n{n+1}$. Donner $M_2$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.2"
       ],
@@ -44771,7 +44889,7 @@
      {
       "n": "A.2",
       "text": "Démontrer que $f_{n+1}(x)\\le f_n(x)$ pour tout $x\\in[0\\,;1]$. Interpréter.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.6"
       ],
@@ -44854,7 +44972,7 @@
      {
       "n": "B.2",
       "text": "On pose $S_N=I_1+I_2+\\cdots+I_N$. Démontrer que $S_N=\\dfrac12-\\dfrac1{N+2}$ et en déduire la limite de $(S_N)$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "alg.4",
        "ana.4"
@@ -44962,6 +45080,23 @@
        "value": "0.87"
       },
       "solution": "$f_2$ croît de 0 à $\\frac4{27}\\approx0{,}148$ sur $\\left[0\\,;\\frac23\\right]$ puis décroît jusqu'à 0 : deux solutions. $f_2$ est continue et strictement monotone sur chacun de ces intervalles. $f_2(0{,}865)\\approx0{,}1010>0{,}1>0{,}0984\\approx f_2(0{,}87)$ : environ 0,87."
+     },
+     {
+      "n": "C.4",
+      "text": "Démontrer que l'équation $f_3(x)=0{,}1$ a exactement deux solutions dans $[0\\,;1]$, et donner la plus grande, arrondie à $10^{-2}$.",
+      "points": 0.75,
+      "notions": [
+       "ana.1",
+       "ana.6"
+      ],
+      "hints": [
+       "Le maximum de $f_3$ est $M_3=\\frac{27}{256}$ (A.1) ; applique A.6, puis procède par balayage sur $\\left[\\frac34\\,;1\\right]$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0.82"
+      },
+      "solution": "$M_3=\\frac{27}{256}\\approx0{,}105>0{,}1$ : d'après A.6, deux solutions, une de chaque côté de $\\frac34$. Sur $\\left[\\frac34\\,;1\\right]$, $f_3$ est continue et strictement décroissante ; $f_3(0{,}815)\\approx0{,}1001>0{,}1>0{,}0992\\approx f_3(0{,}82)$ : environ 0,82."
      }
     ],
     "sections": {
@@ -47098,7 +47233,7 @@
      {
       "n": "1",
       "text": "Soient deux cercles sécants de centres $\\Omega_1$, $\\Omega_2$ et de rayons $r_1$, $r_2$, et $M$ un point commun. Démontrer qu'ils sont orthogonaux si et seulement si $\\Omega_1\\Omega_2^2=r_1^2+r_2^2$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "geo.5",
        "geo.1"
@@ -47111,7 +47246,7 @@
      {
       "n": "2",
       "text": "Déterminer le rayon $r$ du cercle $\\mathcal C_2$ de centre $\\Omega(5\\,;0)$ orthogonal à $\\mathcal C_1$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "geo.5"
       ],
@@ -47175,6 +47310,22 @@
        "value": "3/2"
       },
       "solution": "$\\rho^2=a^2-4$ ; $(x-a)^2+y^2=a^2-4\\iff x^2+y^2-2ax+4=0$. Ils sont sécants car $(\\rho-2)^2<a^2=\\rho^2+4<(\\rho+2)^2$. Pour $a=\\frac52$ : $\\rho=\\sqrt{\\frac{25}4-4}=\\frac32$."
+     },
+     {
+      "n": "6",
+      "text": "Déterminer le rayon du cercle de centre $(0\\,;4)$ orthogonal à $\\mathcal C_1$.",
+      "points": 0.5,
+      "notions": [
+       "geo.5"
+      ],
+      "hints": [
+       "Applique la question 1."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2*sqrt(3)"
+      },
+      "solution": "$\\rho^2=4^2-2^2=12$ : $\\rho=2\\sqrt3$."
      }
     ]
    },
@@ -47417,7 +47568,7 @@
      {
       "n": "B.3",
       "text": "Démontrer que $f'(x)=2e^x\\left(e^x-1-x\\right)$, puis étudier le sens de variation de $f$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "ana.2",
        "ana.6"
@@ -47430,7 +47581,7 @@
      {
       "n": "B.4",
       "text": "Démontrer que $f''(x)=2e^x\\left(2e^x-2-x\\right)$. Démontrer que $g(x)=2e^x-2-x$ s'annule en 0 et en un unique autre réel $\\gamma<0$ ; donner $\\gamma$ arrondi à $10^{-2}$. Conclure sur les points d'inflexion de la courbe $\\mathcal C$ de $f$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "ana.6"
       ],
@@ -47471,7 +47622,7 @@
      {
       "n": "C.1",
       "text": "Pour $\\lambda<0$, calculer $\\mathcal A(\\lambda)=\\displaystyle\\int_\\lambda^0f(x)\\,dx$ (on pourra intégrer $xe^x$ par parties), puis donner la valeur exacte de $\\mathcal A(-1)$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "ana.4"
       ],
@@ -47551,6 +47702,22 @@
        "value": "(e^2-4*e+5)/2"
       },
       "solution": "Pour $x\\in[0\\,;1]$, $1\\le f(x)\\le f(1)$. Le rectangle $[0\\,;1]\\times[0\\,;f(1)]$, d'aire $f(1)$, est formé du domaine sous $\\mathcal C$, d'aire $\\int_0^1f(x)\\,dx$, et du domaine $\\mathcal D$ compris entre $\\mathcal C$, l'axe $(Oy)$ et la droite $y=f(1)$. Le symétrique de $\\mathcal D$ par rapport à $y=x$ est le domaine $\\{1\\le x\\le f(1),\\ 0\\le y\\le f^{-1}(x)\\}$, d'aire $\\int_1^{f(1)}f^{-1}(x)\\,dx$ car $f^{-1}\\ge0$ sur $[1\\,;f(1)]$ ; la symétrie conserve les aires. D'où l'égalité, et la valeur $e^2-2e-\\frac{e^2-5}2=\\frac{e^2-4e+5}2\\approx0{,}76$."
+     },
+     {
+      "n": "C.6",
+      "text": "À l'aide d'intégrations par parties, calculer $\\displaystyle\\int_0^1x\\,f(x)\\,dx$ (valeur exacte, puis arrondi à $10^{-2}$).",
+      "points": 0.75,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Traite séparément $\\int_0^1xe^{2x}dx$ (une IPP) et $\\int_0^12x^2e^xdx$ (deux IPP)."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e^2/4-2*e+17/4"
+      },
+      "solution": "$\\int_0^1xe^{2x}dx=\\left[\\left(\\frac x2-\\frac14\\right)e^{2x}\\right]_0^1=\\frac{e^2}4+\\frac14$. $\\int_0^12x^2e^xdx=2\\left[\\left(x^2-2x+2\\right)e^x\\right]_0^1=2(e-2)$. Total : $\\frac{e^2}4+\\frac14-2e+4=\\frac{e^2}4-2e+\\frac{17}4\\approx0{,}66$."
      }
     ],
     "sections": {
@@ -48943,7 +49110,7 @@
      {
       "n": "3",
       "text": "Déterminer une équation de la sphère $\\mathcal S$ passant par $O$, $A$, $B$, $C$, et son rayon.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "geo.3"
       ],
@@ -48971,7 +49138,7 @@
      {
       "n": "5",
       "text": "Vérifier que le plan $(ABC)$ a pour équation $6x+3y+2z=12$. Calculer la distance de $\\Omega$ à ce plan, puis le rayon du cercle circonscrit au triangle $ABC$.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "geo.3",
        "geo.5"
@@ -48984,6 +49151,22 @@
        "value": "5*sqrt(26)/7"
       },
       "solution": "$A$, $B$, $C$ vérifient l'équation. $d=\\frac{|6+6+6-12|}{\\sqrt{36+9+4}}=\\frac67$. Rayon : $\\sqrt{14-\\frac{36}{49}}=\\sqrt{\\frac{650}{49}}=\\frac{5\\sqrt{26}}7\\approx3{,}64$."
+     },
+     {
+      "n": "6",
+      "text": "Calculer le volume du tétraèdre $OABC$.",
+      "points": 0.5,
+      "notions": [
+       "geo.3"
+      ],
+      "hints": [
+       "Prends pour base le triangle $OAB$, rectangle en $O$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "8"
+      },
+      "solution": "$V=\\frac13\\times\\frac{2\\times4}2\\times6=8$."
      }
     ]
    },
@@ -48995,7 +49178,7 @@
      {
       "n": "A.1",
       "text": "Démontrer que pour tout réel $x$, $f(-x)+f(x)=2$. Interpréter graphiquement.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.3"
       ],
@@ -49126,7 +49309,7 @@
      {
       "n": "B.4",
       "text": "Calculer la valeur exacte de $\\mathcal A(\\ln3)$, sous la forme $4\\ln q$ avec $q$ rationnel.",
-      "points": 0.75,
+      "points": 0.5,
       "notions": [
        "ana.3",
        "ana.4"
@@ -49160,7 +49343,7 @@
      {
       "n": "C.1",
       "text": "Démontrer que $\\mathcal C$ admet exactement deux tangentes de coefficient directeur $\\frac12$, aux points d'abscisses $\\pm x_0$ avec $x_0=2\\ln\\left(1+\\sqrt2\\right)$. Donner $x_0$ arrondi à $10^{-2}$.",
-      "points": 1,
+      "points": 0.75,
       "notions": [
        "ana.2",
        "ana.3"
@@ -49232,6 +49415,23 @@
        ]
       },
       "solution": "$e^x\\le e^x+1\\le2e^x$ donne $\\frac2{e^x}\\le\\frac4{e^x+1}\\le\\frac4{e^x}$. En intégrant : $2\\left(1-e^{-\\lambda}\\right)\\le\\mathcal A(\\lambda)\\le4\\left(1-e^{-\\lambda}\\right)$, et à la limite $2\\le4\\ln2\\le4$."
+     },
+     {
+      "n": "C.5",
+      "text": "Soit $h(x)=f(x)-\\dfrac x2$. À l'aide de C.1 et C.2, étudier les variations de $h$ et démontrer que l'équation $f(x)=\\dfrac x2$ admet une unique solution $\\delta$, que l'on donnera arrondie à $10^{-2}$.",
+      "points": 0.75,
+      "notions": [
+       "ana.1",
+       "ana.2"
+      ],
+      "hints": [
+       "$h'(x)=f'(x)-\\frac12$ s'annule en $\\pm x_0$ ; calcule $h(x_0)$ et la limite de $h$ en $-\\infty$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "-5.98"
+      },
+      "solution": "$f'$ décroît puis croît : $f'(x)<\\frac12$ sur $]-x_0\\,;x_0[$ et $>\\frac12$ ailleurs. $h$ croît sur $]-\\infty\\,;-x_0]$, décroît sur $[-x_0\\,;x_0]$, croît ensuite. $h(x_0)=\\frac{x_0}2+1-\\sqrt2\\approx0{,}47>0$ : $h>0$ sur $[-x_0\\,;+\\infty[$. En $-\\infty$, $h(x)=\\frac x2-1+\\frac4{e^x+1}\\to-\\infty$ : une unique solution $\\delta$ dans $]-\\infty\\,;-x_0[$. $h(-5{,}98)<0<h(-5{,}975)$ : $\\delta\\approx-5{,}98$."
      }
     ],
     "sections": {

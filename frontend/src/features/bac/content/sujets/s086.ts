@@ -38,7 +38,7 @@ export const S086 = sujet(86, 'Bac blanc : zéros terminaux de 100! en bases dix
   ]),
 
   partie('Exercice 2', 3, L`Dans le plan muni d'un repère orthonormé, on note $\vec u\cdot\vec v$ le produit scalaire de deux vecteurs.`, [
-    q('1', 0.75, ['geo.1'], L`Démontrer que pour tous vecteurs $\vec u$ et $\vec v$, $|\vec u\cdot\vec v|\le\|\vec u\|\,\|\vec v\|$ (inégalité de Cauchy-Schwarz), avec égalité si et seulement si $\vec u$ et $\vec v$ sont colinéaires.`, {
+    q('1', 0.5, ['geo.1'], L`Démontrer que pour tous vecteurs $\vec u$ et $\vec v$, $|\vec u\cdot\vec v|\le\|\vec u\|\,\|\vec v\|$ (inégalité de Cauchy-Schwarz), avec égalité si et seulement si $\vec u$ et $\vec v$ sont colinéaires.`, {
       hints: [L`Pour des vecteurs non nuls, $\vec u\cdot\vec v=\|\vec u\|\,\|\vec v\|\cos\theta$.`],
       solution: L`Si l'un est nul, c'est clair. Sinon $|\vec u\cdot\vec v|=\|\vec u\|\,\|\vec v\|\,|\cos\theta|\le\|\vec u\|\,\|\vec v\|$, avec égalité si et seulement si $|\cos\theta|=1$, c'est-à-dire $\theta\equiv0\ [\pi]$ : vecteurs colinéaires.`,
     }),
@@ -47,7 +47,7 @@ export const S086 = sujet(86, 'Bac blanc : zéros terminaux de 100! en bases dix
       hints: [L`Le cas d'égalité impose $\vec v=k\vec u$ avec $k>0$.`],
       solution: L`$3x+4y=\vec u\cdot\vec v\le\|\vec u\|\,\|\vec v\|=5\times1=5$. Égalité si $\vec v=k\vec u$ avec $k>0$ et $\|\vec v\|=1$ : $k=\frac15$, $(x\,;y)=\left(\frac35\,;\frac45\right)$.`,
     }),
-    q('3', 0.75, ['geo.1', 'alg.3'], L`En déduire la valeur maximale de $2\cos t+\sin t$ lorsque $t$ décrit $\mathbb R$.`, {
+    q('3', 0.5, ['geo.1', 'alg.3'], L`En déduire la valeur maximale de $2\cos t+\sin t$ lorsque $t$ décrit $\mathbb R$.`, {
       answer: nb('sqrt(5)'),
       hints: [L`Prends $\vec u(2\,;1)$ et $\vec v(\cos t\,;\sin t)$.`],
       solution: L`$2\cos t+\sin t\le\sqrt5\times1$, avec égalité lorsque $(\cos t\,;\sin t)=\frac1{\sqrt5}(2\,;1)$, ce qui est possible : le maximum vaut $\sqrt5$.`,
@@ -55,6 +55,10 @@ export const S086 = sujet(86, 'Bac blanc : zéros terminaux de 100! en bases dix
     q('4', 0.75, ['geo.1', 'ana.3'], L`Soient $a$ et $b$ deux réels strictement positifs. En choisissant deux vecteurs convenables, démontrer que $(a+b)\left(\dfrac1a+\dfrac1b\right)\ge4$. Dans quel cas a-t-on l'égalité ?`, {
       hints: [L`Prends $\vec u\left(\sqrt a\,;\sqrt b\right)$ et un vecteur $\vec v$ tel que $\vec u\cdot\vec v=2$.`],
       solution: L`Avec $\vec u\left(\sqrt a\,;\sqrt b\right)$ et $\vec v\left(\frac1{\sqrt a}\,;\frac1{\sqrt b}\right)$ : $\vec u\cdot\vec v=2$, donc $4\le\|\vec u\|^2\|\vec v\|^2=(a+b)\left(\frac1a+\frac1b\right)$. Égalité si les vecteurs sont colinéaires : $\frac{\sqrt a}{1/\sqrt a}=\frac{\sqrt b}{1/\sqrt b}$, soit $a=b$.`,
+    }),
+    q('5', 0.5, ['geo.1'], L`On admet que l'inégalité de la question 1 reste vraie pour les vecteurs de l'espace. Démontrer que pour tous réels $x$, $y$, $z$ : $(x+y+z)^2\le3\left(x^2+y^2+z^2\right)$. Quand y a-t-il égalité ?`, {
+      hints: [L`Prends $\vec u(1\,;1\,;1)$ et $\vec v(x\,;y\,;z)$.`],
+      solution: L`$(\vec u\cdot\vec v)^2\le\|\vec u\|^2\|\vec v\|^2$ donne $(x+y+z)^2\le3(x^2+y^2+z^2)$, avec égalité si $\vec v$ est colinéaire à $\vec u$, c'est-à-dire $x=y=z$.`,
     }),
   ]),
 
@@ -122,7 +126,7 @@ On compare deux ajustements affines : la méthode de Mayer et la méthode des mo
         hints: [L`Utilise $y=f'(0)x+f(0)$.`],
         solution: L`$f(0)=1$, $f'(0)=1$ : $y=x+1$.`,
       }),
-      q('B.5', 1, ['ana.6', 'ana.2'], L`Démontrer que $(1-x)e^x\le1$ pour tout réel $x$. En écrivant $f(x)-(x+1)=(1+x)\left[(1-x)e^x-1\right]$, étudier la position de $\mathcal C$ par rapport à $T$.`, {
+      q('B.5', 0.75, ['ana.6', 'ana.2'], L`Démontrer que $(1-x)e^x\le1$ pour tout réel $x$. En écrivant $f(x)-(x+1)=(1+x)\left[(1-x)e^x-1\right]$, étudier la position de $\mathcal C$ par rapport à $T$.`, {
         hints: [L`La dérivée de $x\mapsto(1-x)e^x$ est $-xe^x$.`],
         solution: L`$x\mapsto(1-x)e^x$ croît sur $]-\infty\,;0]$, décroît ensuite : son maximum est 1. La factorisation se vérifie en développant. Le crochet est négatif ou nul : $f(x)-(x+1)$ a le signe opposé à $1+x$. $\mathcal C$ est au-dessus de $T$ pour $x<-1$ et au-dessous pour $x>-1$ (contact en $-1$ et en 0).`,
       }),
@@ -144,7 +148,7 @@ On compare deux ajustements affines : la méthode de Mayer et la méthode des mo
         hints: [L`$f\le0$ sur $]-\infty\,;-1]$ ; $(\lambda-1)^2e^\lambda\to0$.`],
         solution: L`L'aire vaut $-\left(F(-1)-F(\lambda)\right)=\frac4e-(\lambda-1)^2e^\lambda\to\frac4e$ : la même aire que sur $[-1\,;1]$.`,
       }),
-      q('C.4', 1, ['ana.1', 'ana.6'], L`Discuter suivant les valeurs du réel $m$ le nombre de solutions de l'équation $f(x)=m$. Donner ce nombre pour $m=-0{,}2$.`, {
+      q('C.4', 0.75, ['ana.1', 'ana.6'], L`Discuter suivant les valeurs du réel $m$ le nombre de solutions de l'équation $f(x)=m$. Donner ce nombre pour $m=-0{,}2$.`, {
         answer: nb(3),
         hints: [L`Utilise les trois intervalles de monotonie, la limite 0 en $-\infty$, et les extremums environ $-0{,}43$ et $1{,}25$.`],
         solution: L`Notons $m_1\approx-0{,}43$ le minimum local et $M\approx1{,}25$ le maximum local. $m<m_1$ : une solution (dans $]1\,;+\infty[$) ; $m=m_1$ : deux ; $m_1<m<0$ : trois (deux dans $]-\infty\,;-1[$, une dans $]1\,;+\infty[$) ; $m=0$ : deux ($\pm1$) ; $0<m<M$ : deux ; $m=M$ : une ; $m>M$ : aucune. Pour $m=-0{,}2$ : trois.`,
@@ -154,10 +158,15 @@ On compare deux ajustements affines : la méthode de Mayer et la méthode des mo
         hints: [L`Elle est dans $]1\,;+\infty[$ où $f$ décroît ; procède par balayage.`],
         solution: L`$f(1{,}03)\approx-0{,}171>-0{,}2>-0{,}2005\approx f(1{,}035)$ : environ 1,03.`,
       }),
-      q('C.6', 0.75, ['ana.2', 'alg.4'], L`Démontrer par récurrence que pour tout entier $n\ge1$, la dérivée $n$-ième de $f$ est $f^{(n)}(x)=\left(1-n(n-1)-2nx-x^2\right)e^x$. Calculer $f^{(10)}(0)$.`, {
+      q('C.6', 0.5, ['ana.2', 'alg.4'], L`Démontrer par récurrence que pour tout entier $n\ge1$, la dérivée $n$-ième de $f$ est $f^{(n)}(x)=\left(1-n(n-1)-2nx-x^2\right)e^x$. Calculer $f^{(10)}(0)$.`, {
         answer: nb(-89),
         hints: [L`Pour l'hérédité, dérive le produit d'un polynôme par $e^x$.`],
         solution: L`Pour $n=1$, on retrouve $f'(x)=(1-2x-x^2)e^x$. Si $f^{(n)}(x)=P_n(x)e^x$ avec $P_n=1-n(n-1)-2nx-x^2$, alors $f^{(n+1)}=(P_n+P_n')e^x$ et $P_n+P_n'=1-n(n-1)-2n-2(n+1)x-x^2=1-(n+1)n-2(n+1)x-x^2=P_{n+1}$. $f^{(10)}(0)=1-90=-89$.`,
+      }),
+      q('C.7', 0.75, ['ana.4'], L`À l'aide de deux intégrations par parties, calculer $\displaystyle\int_{-1}^1x\,f(x)\,dx$ (valeur exacte, puis arrondi à $10^{-2}$).`, {
+        answer: nb('2*e-14/e'),
+        hints: [L`Écris $xf(x)=(x-x^3)e^x$ ; ou utilise la primitive $F$ de C.1 avec $u=x$, $v'=f$.`],
+        solution: L`Avec $u=x$, $v=F$ (C.1) : $\int_{-1}^1xf=\left[xF(x)\right]_{-1}^1-\int_{-1}^1F(x)\,dx$. Or $F(x)=-(x-1)^2e^x$, et une nouvelle intégration par parties (deux fois) donne $\int_{-1}^1(x-1)^2e^xdx=\left[\left((x-1)^2-2(x-1)+2\right)e^x\right]_{-1}^1=2e-\frac{10}e$. Comme $\left[xF(x)\right]_{-1}^1=0-(-1)\times\left(-\frac4e\right)=-\frac4e$ : $\int_{-1}^1xf=-\frac4e+2e-\frac{10}e=2e-\frac{14}e\approx0{,}29$.`,
       }),
     ],
     { 0: 'Partie A : l’équation différentielle', 3: 'Partie B : étude de f', 9: 'Partie C : primitive, aires, équation et dérivées successives' },

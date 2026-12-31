@@ -2,11 +2,11 @@ import { L, expr, nb, nbs, partie, q, sujet } from '../outils'
 
 export const S096 = sujet(96, 'Bac blanc : cercles orthogonaux, fractions (2n + 3)/(5n + 7), matrice de permutation P telle que P³ = I et équation y′ − 2y = 2(x − 1)eˣ', 2, [
   partie('Exercice 1', 4, L`Dans un repère orthonormé d'origine $O$, on note $\mathcal C_1$ le cercle de centre $O$ et de rayon 2. On dit que deux cercles sécants sont orthogonaux si, en un point commun, leurs tangentes sont perpendiculaires.`, [
-    q('1', 1, ['geo.5', 'geo.1'], L`Soient deux cercles sécants de centres $\Omega_1$, $\Omega_2$ et de rayons $r_1$, $r_2$, et $M$ un point commun. Démontrer qu'ils sont orthogonaux si et seulement si $\Omega_1\Omega_2^2=r_1^2+r_2^2$.`, {
+    q('1', 0.75, ['geo.5', 'geo.1'], L`Soient deux cercles sécants de centres $\Omega_1$, $\Omega_2$ et de rayons $r_1$, $r_2$, et $M$ un point commun. Démontrer qu'ils sont orthogonaux si et seulement si $\Omega_1\Omega_2^2=r_1^2+r_2^2$.`, {
       hints: [L`La tangente en $M$ à un cercle est perpendiculaire au rayon ; les tangentes sont perpendiculaires si et seulement si les rayons $[\Omega_1M]$ et $[\Omega_2M]$ le sont.`],
       solution: L`Les tangentes en $M$ sont perpendiculaires à $(\Omega_1M)$ et à $(\Omega_2M)$ : elles sont perpendiculaires entre elles si et seulement si $(\Omega_1M)\perp(\Omega_2M)$, c'est-à-dire, par le théorème de Pythagore et sa réciproque, $\Omega_1\Omega_2^2=\Omega_1M^2+\Omega_2M^2=r_1^2+r_2^2$.`,
     }),
-    q('2', 0.75, ['geo.5'], L`Déterminer le rayon $r$ du cercle $\mathcal C_2$ de centre $\Omega(5\,;0)$ orthogonal à $\mathcal C_1$.`, {
+    q('2', 0.5, ['geo.5'], L`Déterminer le rayon $r$ du cercle $\mathcal C_2$ de centre $\Omega(5\,;0)$ orthogonal à $\mathcal C_1$.`, {
       answer: nb('sqrt(21)'),
       hints: [L`Applique la question 1.`],
       solution: L`$25=4+r^2$ : $r=\sqrt{21}$ (et $|2-\sqrt{21}|<5<2+\sqrt{21}$, donc les cercles sont bien sécants).`,
@@ -24,6 +24,11 @@ export const S096 = sujet(96, 'Bac blanc : cercles orthogonaux, fractions (2n + 
       answer: nb('3/2'),
       hints: [L`Son rayon vérifie $\rho^2=a^2-4$.`],
       solution: L`$\rho^2=a^2-4$ ; $(x-a)^2+y^2=a^2-4\iff x^2+y^2-2ax+4=0$. Ils sont sécants car $(\rho-2)^2<a^2=\rho^2+4<(\rho+2)^2$. Pour $a=\frac52$ : $\rho=\sqrt{\frac{25}4-4}=\frac32$.`,
+    }),
+    q('6', 0.5, ['geo.5'], L`Déterminer le rayon du cercle de centre $(0\,;4)$ orthogonal à $\mathcal C_1$.`, {
+      answer: nb('2*sqrt(3)'),
+      hints: [L`Applique la question 1.`],
+      solution: L`$\rho^2=4^2-2^2=12$ : $\rho=2\sqrt3$.`,
     }),
   ]),
 
@@ -98,11 +103,11 @@ export const S096 = sujet(96, 'Bac blanc : cercles orthogonaux, fractions (2n + 
         hints: [L`Étudie $x\mapsto e^x-2x$ : minimum en $\ln2$.`],
         solution: L`$k(x)=e^x-2x$ a pour dérivée $e^x-2$ : minimum $k(\ln2)=2-2\ln2>0$. Donc $f(x)=e^x\left(e^x-2x\right)>0$.`,
       }),
-      q('B.3', 1, ['ana.2', 'ana.6'], L`Démontrer que $f'(x)=2e^x\left(e^x-1-x\right)$, puis étudier le sens de variation de $f$.`, {
+      q('B.3', 0.75, ['ana.2', 'ana.6'], L`Démontrer que $f'(x)=2e^x\left(e^x-1-x\right)$, puis étudier le sens de variation de $f$.`, {
         hints: [L`Utilise l'inégalité $e^x\ge1+x$, avec égalité seulement en 0 (à justifier).`],
         solution: L`$f'(x)=2e^{2x}-2e^x-2xe^x=2e^x(e^x-1-x)$. $\varphi(x)=e^x-1-x$ a pour minimum $\varphi(0)=0$ : $f'\ge0$, nulle seulement en 0. $f$ est strictement croissante sur $\mathbb R$, avec une tangente horizontale en $(0\,;1)$.`,
       }),
-      q('B.4', 1, ['ana.6'], L`Démontrer que $f''(x)=2e^x\left(2e^x-2-x\right)$. Démontrer que $g(x)=2e^x-2-x$ s'annule en 0 et en un unique autre réel $\gamma<0$ ; donner $\gamma$ arrondi à $10^{-2}$. Conclure sur les points d'inflexion de la courbe $\mathcal C$ de $f$.`, {
+      q('B.4', 0.75, ['ana.6'], L`Démontrer que $f''(x)=2e^x\left(2e^x-2-x\right)$. Démontrer que $g(x)=2e^x-2-x$ s'annule en 0 et en un unique autre réel $\gamma<0$ ; donner $\gamma$ arrondi à $10^{-2}$. Conclure sur les points d'inflexion de la courbe $\mathcal C$ de $f$.`, {
         answer: nb('-1.59'),
         hints: [L`$g'(x)=2e^x-1$ s'annule en $-\ln2$ ; calcule $g(-\ln2)$.`],
         solution: L`$f''(x)=4e^{2x}-4e^x-2xe^x$. $g$ décroît sur $]-\infty\,;-\ln2]$ de $+\infty$ à $\ln2-1<0$, puis croît : une racine $\gamma<-\ln2$ et la racine 0. $g(-1{,}595)>0>g(-1{,}59)$ : $\gamma\approx-1{,}59$. $f''$ change de signe en $\gamma$ et en 0 : deux points d'inflexion, dont $(0\,;1)$ à tangente horizontale.`,
@@ -115,7 +120,7 @@ export const S096 = sujet(96, 'Bac blanc : cercles orthogonaux, fractions (2n + 
         hints: [L`$f$ est une bijection de $\mathbb R$ sur $]0\,;+\infty[$ ; procède par balayage à partir de $f(1)$.`],
         solution: L`$f$ continue, strictement croissante de 0 à $+\infty$ : une unique solution. $f(1{,}01)<2<f(1{,}015)$ : environ $1{,}01$.`,
       }),
-      q('C.1', 1, ['ana.4'], L`Pour $\lambda<0$, calculer $\mathcal A(\lambda)=\displaystyle\int_\lambda^0f(x)\,dx$ (on pourra intégrer $xe^x$ par parties), puis donner la valeur exacte de $\mathcal A(-1)$.`, {
+      q('C.1', 0.75, ['ana.4'], L`Pour $\lambda<0$, calculer $\mathcal A(\lambda)=\displaystyle\int_\lambda^0f(x)\,dx$ (on pourra intégrer $xe^x$ par parties), puis donner la valeur exacte de $\mathcal A(-1)$.`, {
         answer: nbs(['$\\mathcal A(-1)=$'], ['5/2-e^(-2)/2-4/e']),
         hints: [L`Une primitive de $xe^x$ est $(x-1)e^x$.`],
         solution: L`$\int_\lambda^0e^{2x}dx=\frac12-\frac{e^{2\lambda}}2$ et $\int_\lambda^0-2xe^xdx=-2\left[(x-1)e^x\right]_\lambda^0=2+2(\lambda-1)e^\lambda$. Donc $\mathcal A(\lambda)=\frac52-\frac{e^{2\lambda}}2+2(\lambda-1)e^\lambda$, et $\mathcal A(-1)=\frac52-\frac{e^{-2}}2-\frac4e\approx0{,}96$.`,
@@ -138,6 +143,11 @@ export const S096 = sujet(96, 'Bac blanc : cercles orthogonaux, fractions (2n + 
         answer: nb('(e^2-4*e+5)/2'),
         hints: [L`Dans le rectangle $[0\,;1]\times[0\,;f(1)]$, considère le domaine situé au-dessus de $\mathcal C$ et son symétrique par rapport à $y=x$.`],
         solution: L`Pour $x\in[0\,;1]$, $1\le f(x)\le f(1)$. Le rectangle $[0\,;1]\times[0\,;f(1)]$, d'aire $f(1)$, est formé du domaine sous $\mathcal C$, d'aire $\int_0^1f(x)\,dx$, et du domaine $\mathcal D$ compris entre $\mathcal C$, l'axe $(Oy)$ et la droite $y=f(1)$. Le symétrique de $\mathcal D$ par rapport à $y=x$ est le domaine $\{1\le x\le f(1),\ 0\le y\le f^{-1}(x)\}$, d'aire $\int_1^{f(1)}f^{-1}(x)\,dx$ car $f^{-1}\ge0$ sur $[1\,;f(1)]$ ; la symétrie conserve les aires. D'où l'égalité, et la valeur $e^2-2e-\frac{e^2-5}2=\frac{e^2-4e+5}2\approx0{,}76$.`,
+      }),
+      q('C.6', 0.75, ['ana.4'], L`À l'aide d'intégrations par parties, calculer $\displaystyle\int_0^1x\,f(x)\,dx$ (valeur exacte, puis arrondi à $10^{-2}$).`, {
+        answer: nb('e^2/4-2*e+17/4'),
+        hints: [L`Traite séparément $\int_0^1xe^{2x}dx$ (une IPP) et $\int_0^12x^2e^xdx$ (deux IPP).`],
+        solution: L`$\int_0^1xe^{2x}dx=\left[\left(\frac x2-\frac14\right)e^{2x}\right]_0^1=\frac{e^2}4+\frac14$. $\int_0^12x^2e^xdx=2\left[\left(x^2-2x+2\right)e^x\right]_0^1=2(e-2)$. Total : $\frac{e^2}4+\frac14-2e+4=\frac{e^2}4-2e+\frac{17}4\approx0{,}66$.`,
       }),
     ],
     { 0: 'Partie A : équation différentielle', 2: 'Partie B : étude de f', 8: 'Partie C : aires et réciproque' },

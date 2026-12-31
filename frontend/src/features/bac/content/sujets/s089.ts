@@ -57,7 +57,7 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
   ]),
 
   partie('Exercice 3', 3, L`Une variable aléatoire $X$ suit la loi de densité $f$ définie sur $[0\,;2]$ par $f(x)=x$ si $0\le x\le1$ et $f(x)=2-x$ si $1\le x\le2$ (loi « triangulaire »).`, [
-    q('1', 0.75, ['alg.9'], L`Vérifier que $f$ est bien une densité de probabilité sur $[0\,;2]$.`, {
+    q('1', 0.5, ['alg.9'], L`Vérifier que $f$ est bien une densité de probabilité sur $[0\,;2]$.`, {
       hints: [L`L'intégrale de $f$ est l'aire d'un triangle.`],
       solution: L`$f$ est continue et positive, et $\int_0^2f=\frac12\times2\times1=1$ (aire du triangle de sommets $(0\,;0)$, $(1\,;1)$, $(2\,;0)$).`,
     }),
@@ -66,7 +66,7 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
       hints: [L`Par symétrie, $P\left(X\ge\frac32\right)=P\left(X\le\frac12\right)$.`],
       solution: L`$\int_0^{1/2}x\,dx=\frac18$ ; par symétrie de $f$ par rapport à $x=1$, $P\left(\frac12\le X\le\frac32\right)=1-2\times\frac18=\frac34$.`,
     }),
-    q('3', 0.75, ['alg.9', 'ana.4'], L`Calculer l'espérance $E(X)=\displaystyle\int_0^2xf(x)\,dx$.`, {
+    q('3', 0.5, ['alg.9', 'ana.4'], L`Calculer l'espérance $E(X)=\displaystyle\int_0^2xf(x)\,dx$.`, {
       answer: nb(1),
       hints: [L`Sépare l'intégrale en deux, sur $[0\,;1]$ et sur $[1\,;2]$.`],
       solution: L`$\int_0^1x^2dx+\int_1^2(2x-x^2)dx=\frac13+\left(3-\frac73\right)=\frac13+\frac23=1$ (cohérent avec la symétrie).`,
@@ -75,6 +75,11 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
       answer: nb('1.8'),
       hints: [L`$P(X>a)=\frac{(2-a)^2}2$ (aire d'un petit triangle).`],
       solution: L`$\frac{(2-a)^2}2=0{,}02$, $(2-a)^2=0{,}04$, $2-a=0{,}2$ : $a=1{,}8$.`,
+    }),
+    q('5', 0.5, ['alg.9', 'ana.4'], L`Calculer $E\left(X^2\right)$, puis la variance de $X$.`, {
+      answer: nbs(['$E(X^2)$', '$V(X)$'], ['7/6', '1/6']),
+      hints: [L`Découpe l'intégrale de $x^2f(x)$ en $[0\,;1]$ et $[1\,;2]$.`],
+      solution: L`$E(X^2)=\int_0^1x^3dx+\int_1^2x^2(2-x)dx=\frac14+\left(\frac{14}3-\frac{15}4\right)=\frac76$, d'où $V(X)=\frac76-1=\frac16$.`,
     }),
   ]),
 
@@ -90,7 +95,7 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
         hints: [L`$4-x^2=(2-x)(2+x)$ ; écris $\frac{\sqrt{2-x}}{x-2}=-\frac1{\sqrt{2-x}}$.`],
         solution: L`$\frac{x\sqrt{(2-x)(2+x)}}{x-2}=-\frac{x\sqrt{2+x}}{\sqrt{2-x}}\to-\infty$. $f$ n'est pas dérivable en 2 : demi-tangente verticale en $(2\,;0)$ (de même en $-2$ par imparité).`,
       }),
-      q('A.3', 0.75, ['ana.2'], L`Démontrer que $f'(x)=\dfrac{4-2x^2}{\sqrt{4-x^2}}$ sur $]-2\,;2[$, et dresser le tableau de variations de $f$. Donner son maximum.`, {
+      q('A.3', 0.5, ['ana.2'], L`Démontrer que $f'(x)=\dfrac{4-2x^2}{\sqrt{4-x^2}}$ sur $]-2\,;2[$, et dresser le tableau de variations de $f$. Donner son maximum.`, {
         answer: nb(2),
         hints: [L`Dérivée de $\sqrt u$ : $\frac{u'}{2\sqrt u}$.`],
         solution: L`$f'(x)=\sqrt{4-x^2}+x\times\frac{-2x}{2\sqrt{4-x^2}}=\frac{4-x^2-x^2}{\sqrt{4-x^2}}$. Positive sur $]-\sqrt2\,;\sqrt2[$, négative ailleurs : $f$ décroît sur $[-2\,;-\sqrt2]$, croît sur $[-\sqrt2\,;\sqrt2]$, décroît sur $[\sqrt2\,;2]$. Maximum $f(\sqrt2)=\sqrt2\times\sqrt2=2$, minimum $-2$.`,
@@ -111,7 +116,7 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
       q('A.7', 0.5, ['ana.6'], L`Tracer $T$ et $\mathcal C$.`, {
         solution: L`Courbe symétrique par rapport à $O$ : elle part verticalement de $(-2\,;0)$, descend jusqu'à $(-\sqrt2\,;-2)$, traverse $T$ à l'origine, monte jusqu'à $(\sqrt2\,;2)$ et redescend verticalement en $(2\,;0)$.`,
       }),
-      q('B.1', 0.75, ['ana.4'], L`Démontrer que $F(x)=-\dfrac13\left(4-x^2\right)^{3/2}$ est une primitive de $f$ sur $]-2\,;2[$, et que $\displaystyle\int_0^2f(x)\,dx=F(2)-F(0)$ en posant $F(2)=0$.`, {
+      q('B.1', 0.5, ['ana.4'], L`Démontrer que $F(x)=-\dfrac13\left(4-x^2\right)^{3/2}$ est une primitive de $f$ sur $]-2\,;2[$, et que $\displaystyle\int_0^2f(x)\,dx=F(2)-F(0)$ en posant $F(2)=0$.`, {
         answer: expr('-(4-x^2)^(3/2)/3', { domain: [-1.5, 1.5], label: '$F(x)=$', upToConstant: true }),
         hints: [L`$\left(u^{3/2}\right)'=\frac32u'u^{1/2}$.`],
         solution: L`$F'(x)=-\frac13\times\frac32\times(-2x)\left(4-x^2\right)^{1/2}=x\sqrt{4-x^2}$. Pour $t<2$, $\int_0^tf=F(t)-F(0)$ ; quand $t\to2$, $f$ étant continue sur $[0\,;2]$ et $F(t)\to0$, on obtient $\int_0^2f=F(2)-F(0)$.`,
@@ -140,7 +145,7 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
         hints: [L`Les côtés mesurent $2x$ et $2\sqrt{4-x^2}$.`],
         solution: L`Aire $=4x\sqrt{4-x^2}=4f(x)$, maximale pour $x=\sqrt2$ : c'est le carré de côté $2\sqrt2$, d'aire 8.`,
       }),
-      q('C.2', 0.75, ['ana.6'], L`Retrouver, sans dérivée, que $f(x)\le2$ pour $x\in[0\,;2]$.`, {
+      q('C.2', 0.5, ['ana.6'], L`Retrouver, sans dérivée, que $f(x)\le2$ pour $x\in[0\,;2]$.`, {
         hints: [L`Pour $a,b\ge0$, $\sqrt{ab}\le\frac{a+b}2$, avec $a=x^2$ et $b=4-x^2$.`],
         solution: L`$f(x)=\sqrt{x^2(4-x^2)}\le\frac{x^2+4-x^2}2=2$, avec égalité si $x^2=4-x^2$, soit $x=\sqrt2$. (L'inégalité vient de $\left(\sqrt a-\sqrt b\right)^2\ge0$.)`,
       }),
@@ -148,6 +153,11 @@ export const S089 = sujet(89, 'Bac blanc : entiers de la forme 3a + 5b, composé
         answer: nb('64/15'),
         hints: [L`Une primitive de $x\sqrt{4-x^2}$ est $F$ (B.1) ; une primitive de $x\left(4-x^2\right)^{3/2}$ est $-\frac15\left(4-x^2\right)^{5/2}$.`],
         solution: L`$\int_0^2x^3\sqrt{4-x^2}\,dx=\left[x^2F(x)\right]_0^2-\int_0^22xF(x)\,dx=0+\frac23\int_0^2x\left(4-x^2\right)^{3/2}dx=\frac23\left[-\frac15\left(4-x^2\right)^{5/2}\right]_0^2=\frac23\times\frac{32}5=\frac{64}{15}$.`,
+      }),
+      q('C.4', 0.75, ['ana.2', 'geo.5'], L`On s'intéresse maintenant au périmètre $P(x)=4x+4\sqrt{4-x^2}$ du rectangle de C.1, pour $x\in[0\,;2]$. Étudier les variations de $P$ et déterminer son maximum.`, {
+        answer: nb('8*sqrt(2)'),
+        hints: [L`$P'(x)=4-\frac{4x}{\sqrt{4-x^2}}$ ; résous $\sqrt{4-x^2}=x$.`],
+        solution: L`Sur $[0\,;2[$, $P'(x)=\frac{4\left(\sqrt{4-x^2}-x\right)}{\sqrt{4-x^2}}$, du signe de $\sqrt{4-x^2}-x$, positif tant que $4-x^2>x^2$, soit $x<\sqrt2$. $P$ croît sur $[0\,;\sqrt2]$ puis décroît : maximum $P(\sqrt2)=8\sqrt2$, atteint pour le carré.`,
       }),
     ],
     { 0: 'Partie A : étude de f', 7: 'Partie B : aire et équations', 12: 'Partie C : un rectangle inscrit' },
