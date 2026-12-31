@@ -4,6 +4,7 @@ import {
   LuBadgeCheck,
   LuBookOpen,
   LuBuilding2,
+  LuFileText,
   LuGraduationCap,
   LuHouse,
   LuInfo,
@@ -58,6 +59,7 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin, i
           ? [
               { to: "/my-learning", label: "Mon apprentissage", icon: LuGraduationCap },
               { to: "/tutoriels", label: "Tutoriels pas à pas", icon: LuLightbulb },
+              { to: "/sujets-bac", label: "Sujets de bac", icon: LuFileText },
               { to: "/retravailler", label: "À retravailler", icon: LuRotateCcw },
               { to: "/progress", label: "Ma progression", icon: LuTrophy },
               { to: "/certificates", label: "Mes attestations", icon: LuAward },

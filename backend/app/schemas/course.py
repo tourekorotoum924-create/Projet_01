@@ -28,4 +28,6 @@ class CourseResponse(BaseSchema):
     active: bool
     archived: bool = False
     price: float
+    # Produit particulier vendu comme un cours (ex. « bac_bank » : la banque de sujets de bac)
+    product: str | None = None
     created_at: datetime

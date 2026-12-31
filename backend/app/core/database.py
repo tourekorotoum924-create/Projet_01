@@ -45,6 +45,7 @@ parent_contacts_collection = db["parent_contacts"]
 remediation_collection = db["remediation_progress"]
 # Exercices guidés : une ligne par (élève, chapitre, exercice), étapes faites et réponses montrées
 guided_progress_collection = db["guided_progress"]
+bac_exams_collection = db["bac_exams"]
 # Tirage au hasard des questions d'une tentative de quiz : un par (élève, quiz)
 quiz_draws_collection = db["quiz_draws"]
 organizations_collection = db["organizations"]  # écoles sous licence
@@ -130,6 +131,9 @@ async def ensure_indexes() -> None:
     await guided_progress_collection.create_index(
         [("user_id", ASCENDING), ("path", ASCENDING), ("problem_id", ASCENDING)], unique=True
     )
+    # Sujets de bac : copies d'examen d'un élève, par sujet
+    await bac_exams_collection.create_index([("user_id", ASCENDING), ("subject_id", ASCENDING)])
+    await courses_collection.create_index("product", sparse=True)
 
     # Parents : un contact par élève ; le jeton des liens SMS est unique
     await parent_contacts_collection.create_index("user_id", unique=True)

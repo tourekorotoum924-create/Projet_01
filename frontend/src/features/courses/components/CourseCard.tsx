@@ -1,13 +1,14 @@
 import { Link as RouterLink } from "react-router-dom"
 import { Badge, Box, Button, Card, Circle, HStack, Icon, Text } from "@chakra-ui/react"
 import type { IconType } from "react-icons"
-import { LuBookOpen, LuChartSpline, LuHash, LuSigma, LuTriangle, LuTrophy } from "react-icons/lu"
+import { LuBookOpen, LuChartSpline, LuFileText, LuHash, LuSigma, LuTriangle, LuTrophy } from "react-icons/lu"
 import { formatPrice } from "../../../utils/format"
 import { parseCourseDescription, shortDuration, shortLevel } from "../courseDescription"
 import type { Course } from "../types"
 
 // Une couleur et un symbole par matière : les cartes se distinguent d'un coup d'œil
 const SUBJECTS: [RegExp, IconType, string][] = [
+  [/sujets de bac/i, LuFileText, "red"],
   [/concours/i, LuTrophy, "yellow"],
   [/arithm/i, LuHash, "orange"],
   [/géom/i, LuTriangle, "teal"],

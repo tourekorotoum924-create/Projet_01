@@ -10,6 +10,7 @@ from app.core.middleware import add_middlewares
 from app.routes import (
     attempts,
     auth,
+    bac,
     certificates,
     classrooms,
     courses,
@@ -58,6 +59,7 @@ ROUTERS = [
     organizations,
     site,
     tutorials,
+    bac,
     health,
 ]
 

@@ -35,6 +35,9 @@ const CourseEditorPage = lazy(() => import("./features/studio/pages/CourseEditor
 const QuizEditorPage = lazy(() => import("./features/studio/pages/QuizEditorPage"))
 const QuizDraftsPage = lazy(() => import("./features/drafts/pages/QuizDraftsPage"))
 const TutorialsPage = lazy(() => import("./features/tutorials/pages/TutorialsPage"))
+const BacListPage = lazy(() => import("./features/bac/pages/BacListPage"))
+const BacSubjectPage = lazy(() => import("./features/bac/pages/BacSubjectPage"))
+const BacPrintPage = lazy(() => import("./features/bac/pages/BacPrintPage"))
 const SecurityPage = lazy(() => import("./features/auth/pages/SecurityPage"))
 const MyClassroomsPage = lazy(() => import("./features/classrooms/pages/MyClassroomsPage"))
 const ClassroomsPage = lazy(() => import("./features/classrooms/pages/ClassroomsPage"))
@@ -51,6 +54,10 @@ const App = () => (
   <ErrorBoundary>
     <Suspense fallback={<PageLoader />}>
       <Routes>
+        {/* Version imprimable d'un sujet de bac : sans menu ni en-tête */}
+        <Route element={<RequireAuth />}>
+          <Route path="sujets-bac/:subjectId/imprimer" element={<BacPrintPage />} />
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
@@ -87,6 +94,9 @@ const App = () => (
             <Route path="paiement-test/:transactionId" element={<SimulatedCheckoutPage />} />
             {/* Tutoriels interactifs pas à pas (steppers d'arithmétique) */}
             <Route path="tutoriels" element={<TutorialsPage />} />
+            {/* Banque de sujets de bac (payante) */}
+            <Route path="sujets-bac" element={<BacListPage />} />
+            <Route path="sujets-bac/:subjectId" element={<BacSubjectPage />} />
             {Object.entries(TUTORIAL_PAGES).map(([path, Page]) => (
               <Route key={path} path={`tutoriels/${path}`} element={<Page />} />
             ))}

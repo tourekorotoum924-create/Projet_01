@@ -15,6 +15,7 @@ export const TAG_TYPES = [
   "Draft",
   "Classroom",
   "Remediation",
+  "Bac",
 ] as const
 
 export type TagType = (typeof TAG_TYPES)[number]

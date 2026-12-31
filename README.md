@@ -503,6 +503,22 @@ barre d'outils insère la ligne.
   remplacée que si elle est restée identique au texte d'origine : ce qu'un enseignant a modifié dans l'Espace
   formateur est conservé (et signalé), comme les lignes « Tutoriel : ». Sans risque à relancer.
 
+## Banque de sujets de bac (payante)
+
+- Page `/sujets-bac` : sujets complets notés sur 20 (exercices + problème), originaux, couvrant les 29 notions du
+  programme de Terminale C (`frontend/src/features/bac/programme.ts`). Pour chaque sujet : travail question par
+  question (indices par paliers, réponses vérifiées, corrigé), mode examen chronométré (le début est enregistré au
+  serveur, puis l'élève note sa copie avec le barème), version imprimable avec ou sans corrigé (PDF par le
+  navigateur).
+- Les sujets s'écrivent dans `frontend/src/features/bac/content/sujets/` (outils : `content/outils.ts`), puis
+  `npm run export:bac` les écrit dans `backend/app/data/bac_subjects.json`, servi par l'API aux seuls ayants droit.
+  Le test `bac.test.ts` vérifie barème, notions, réponses, indices, formules et fichier à jour.
+- Accès : la banque est vendue comme un cours (champ `product: "bac_bank"`). Achat, abonnement ou licence d'école
+  ouvrent l'accès ; formateurs et administrateurs y ont accès. Mise en vente :
+  `docker compose exec api python -m scripts.seed_bac_bank prof@exemple.com 5000 --publish` (prix en F CFA,
+  modifiable ensuite dans l'Espace formateur).
+- Relecture : agents Claude Code `verificateur-maths`, `controleur-bareme` et `auditeur-programme` (`.claude/agents/`).
+
 ## Protection du contenu contre l'aspiration et l'entraînement d'IA
 
 | Mesure | Où | Effet |

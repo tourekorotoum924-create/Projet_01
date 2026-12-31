@@ -1,0 +1,3957 @@
+{
+ "bac-001": {
+  "id": "bac-001",
+  "number": 1,
+  "title": "Congruences, loi binomiale et logarithme",
+  "durationMin": 120,
+  "level": 1,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "On considère l'équation $(E)$ : $17x-6y=1$, où $x$ et $y$ sont des entiers relatifs.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Vérifier que le couple $(5,14)$ est solution de $(E)$ : calculer $17\\times5-6\\times14$.",
+      "points": 0.5,
+      "notions": [
+       "arith.6"
+      ],
+      "hints": [
+       "Calcule séparément $17\\times5$ et $6\\times14$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "solution": "$17\\times5-6\\times14=85-84=1$ : le couple $(5,14)$ est solution de $(E)$."
+     },
+     {
+      "n": "2",
+      "text": "Résoudre $(E)$ dans $\\mathbb Z^2$. On écrira les solutions avec $x=5+6k$, $k\\in\\mathbb Z$ : exprimer alors $y$ en fonction de $k$.",
+      "points": 1.5,
+      "notions": [
+       "arith.3",
+       "arith.6"
+      ],
+      "hints": [
+       "Soustrais membre à membre $17x-6y=1$ et $17\\times5-6\\times14=1$.",
+       "Tu obtiens $17(x-5)=6(y-14)$ : utilise le théorème de Gauss avec $\\operatorname{PGCD}(17,6)=1$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "k",
+       "value": "14+17k",
+       "domain": [
+        -5,
+        5
+       ],
+       "label": "$y=$"
+      },
+      "solution": "Si $(x,y)$ est solution, $17(x-5)=6(y-14)$. 6 divise $17(x-5)$ et $\\operatorname{PGCD}(6,17)=1$, donc, d'après Gauss, 6 divise $x-5$ : $x=5+6k$ avec $k\\in\\mathbb Z$. Alors $17\\times6k=6(y-14)$, d'où $y=14+17k$.\nRéciproquement, $17(5+6k)-6(14+17k)=85-84=1$.\nLes solutions sont les couples $(5+6k,\\ 14+17k)$, $k\\in\\mathbb Z$."
+     },
+     {
+      "n": "3",
+      "text": "En déduire un entier $a$ de $\\{0,1,\\dots,5\\}$ tel que $17a\\equiv1\\ [6]$.",
+      "points": 1,
+      "notions": [
+       "arith.5"
+      ],
+      "hints": [
+       "Une solution $(x,y)$ de $(E)$ donne $17x=1+6y$ : que vaut $17x$ modulo 6 ?"
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "solution": "$17\\times5=1+6\\times14$, donc $17\\times5\\equiv1\\ [6]$ : $a=5$ convient."
+     },
+     {
+      "n": "4",
+      "text": "Résoudre dans $\\mathbb Z$ la congruence $17x\\equiv3\\ [6]$. Donner le plus petit entier naturel solution.",
+      "points": 1,
+      "notions": [
+       "arith.5"
+      ],
+      "hints": [
+       "Multiplie les deux membres par l'inverse $a$ de 17 modulo 6 trouvé à la question 3."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "solution": "En multipliant par 5 : $5\\times17x\\equiv15\\ [6]$, soit $x\\equiv15\\equiv3\\ [6]$ (car $85\\equiv1\\ [6]$). Réciproquement, si $x\\equiv3\\ [6]$, $17x\\equiv51\\equiv3\\ [6]$.\nLes solutions sont les entiers $x=3+6k$, $k\\in\\mathbb Z$ ; la plus petite solution naturelle est 3."
+     },
+     {
+      "n": "5",
+      "text": "Quel est le reste de la division euclidienne de $17^{2025}$ par 6 ?",
+      "points": 1,
+      "notions": [
+       "arith.5"
+      ],
+      "hints": [
+       "Cherche un entier très simple congru à 17 modulo 6.",
+       "$17\\equiv-1\\ [6]$ : que vaut $(-1)^{2025}$ ?"
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "5"
+      },
+      "solution": "$17\\equiv-1\\ [6]$, donc $17^{2025}\\equiv(-1)^{2025}=-1\\equiv5\\ [6]$. Le reste est 5."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "Une urne contient 3 boules rouges et 7 boules blanches, indiscernables au toucher. On tire au hasard une boule, on note sa couleur et on la remet dans l'urne ; on répète 5 fois cette épreuve. On note $X$ le nombre de boules rouges obtenues. Les résultats seront donnés sous forme décimale exacte.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Justifier que $X$ suit une loi binomiale et donner ses paramètres $n$ et $p$.",
+      "points": 1,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "Les 5 tirages sont-ils indépendants ? Quelle est la probabilité de tirer une boule rouge à chaque tirage ?"
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$n=$",
+        "$p=$"
+       ],
+       "values": [
+        "5",
+        "0.3"
+       ]
+      },
+      "solution": "On répète 5 fois, de façon indépendante (tirages avec remise), une épreuve à deux issues dont le succès « tirer une boule rouge » a pour probabilité $\\frac3{10}=0{,}3$. $X$ compte les succès : $X$ suit la loi binomiale $\\mathcal B(5\\,;\\,0{,}3)$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $P(X=2)$.",
+      "points": 1,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "$P(X=k)=\\binom nk p^k(1-p)^{n-k}$ avec $\\binom52=10$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0.3087"
+      },
+      "solution": "$P(X=2)=\\binom52\\times0{,}3^2\\times0{,}7^3=10\\times0{,}09\\times0{,}343=0{,}3087$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer la probabilité d'obtenir au moins une boule rouge.",
+      "points": 1,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "Passe par l'événement contraire « aucune boule rouge »."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0.83193"
+      },
+      "solution": "$P(X\\ge1)=1-P(X=0)=1-0{,}7^5=1-0{,}16807=0{,}83193$."
+     },
+     {
+      "n": "4",
+      "text": "Calculer l'espérance $E(X)$ et la variance $V(X)$.",
+      "points": 0.75,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "Pour $\\mathcal B(n\\,;\\,p)$ : $E(X)=np$ et $V(X)=np(1-p)$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$E(X)=$",
+        "$V(X)=$"
+       ],
+       "values": [
+        "1.5",
+        "1.05"
+       ]
+      },
+      "solution": "$E(X)=5\\times0{,}3=1{,}5$ et $V(X)=5\\times0{,}3\\times0{,}7=1{,}05$."
+     },
+     {
+      "n": "5",
+      "text": "On effectue maintenant $n$ tirages avec remise. Quel est le plus petit entier $n$ pour lequel la probabilité d'obtenir au moins une boule rouge soit au moins égale à $0{,}99$ ?",
+      "points": 1.25,
+      "notions": [
+       "alg.7",
+       "ana.3"
+      ],
+      "hints": [
+       "Écris l'inégalité $1-0{,}7^n\\ge0{,}99$, puis isole $0{,}7^n$.",
+       "Applique $\\ln$ ; attention, $\\ln0{,}7<0$ change le sens de l'inégalité."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "13"
+      },
+      "solution": "$1-0{,}7^n\\ge0{,}99\\iff0{,}7^n\\le0{,}01\\iff n\\ln0{,}7\\le\\ln0{,}01\\iff n\\ge\\dfrac{\\ln0{,}01}{\\ln0{,}7}\\approx12{,}9$ (on divise par $\\ln0{,}7<0$).\nLe plus petit entier convenable est $n=13$."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "On considère la fonction $g$ définie sur $]0\\,;+\\infty[$ par $g(x)=x^2-1+\\ln x$, et la fonction $f$ définie sur $]0\\,;+\\infty[$ par $f(x)=x-1-\\dfrac{\\ln x}{x}$. On note $\\mathcal C$ la courbe de $f$ dans un repère orthonormé.",
+    "questions": [
+     {
+      "n": "A.1",
+      "text": "Calculer $g'(x)$ et en déduire le sens de variation de $g$.",
+      "points": 0.75,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "$(\\ln x)'=\\frac1x$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2x+1/x",
+       "domain": [
+        0.5,
+        4
+       ],
+       "label": "$g'(x)=$"
+      },
+      "solution": "$g'(x)=2x+\\dfrac1x>0$ sur $]0\\,;+\\infty[$ : $g$ est strictement croissante."
+     },
+     {
+      "n": "A.2",
+      "text": "Calculer $g(1)$.",
+      "points": 0.25,
+      "notions": [
+       "ana.3"
+      ],
+      "hints": [
+       "$\\ln1=0$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$g(1)=1-1+\\ln1=0$."
+     },
+     {
+      "n": "A.3",
+      "text": "En déduire le signe de $g(x)$.",
+      "points": 0.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$g$ est strictement croissante et s'annule en 1."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$g<0$ sur $]0\\,;1[$ et $g>0$ sur $]1\\,;+\\infty[$",
+        "$g>0$ sur $]0\\,;1[$ et $g<0$ sur $]1\\,;+\\infty[$",
+        "$g>0$ sur $]0\\,;+\\infty[$"
+       ],
+       "correct": 0
+      },
+      "solution": "$g$ est strictement croissante et $g(1)=0$ : $g(x)<0$ pour $0<x<1$ et $g(x)>0$ pour $x>1$."
+     },
+     {
+      "n": "B.1",
+      "text": "Déterminer les limites de $f$ en $0$ et en $+\\infty$.",
+      "points": 1,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "En 0 : $\\ln x\\to-\\infty$ et $\\frac1x\\to+\\infty$ ; quel est le signe de $-\\frac{\\ln x}x$ ?",
+       "En $+\\infty$ : croissances comparées, $\\frac{\\ln x}x\\to0$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$+\\infty$ en 0 et $+\\infty$ en $+\\infty$",
+        "$-\\infty$ en 0 et $+\\infty$ en $+\\infty$",
+        "$+\\infty$ en 0 et $0$ en $+\\infty$"
+       ],
+       "correct": 0
+      },
+      "solution": "En 0 : $\\ln x\\to-\\infty$ et $\\frac1x\\to+\\infty$, donc $-\\frac{\\ln x}{x}=-\\ln x\\times\\frac1x\\to+\\infty$, et $x-1\\to-1$ : $\\lim_{x\\to0}f(x)=+\\infty$.\nEn $+\\infty$ : $\\frac{\\ln x}{x}\\to0$ (croissances comparées) et $x-1\\to+\\infty$ : $\\lim_{x\\to+\\infty}f(x)=+\\infty$."
+     },
+     {
+      "n": "B.2",
+      "text": "Montrer que, pour tout $x>0$, $f'(x)=\\dfrac{g(x)}{x^2}$.",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "Dérive $\\frac{\\ln x}{x}$ comme un quotient $\\frac uv$."
+      ],
+      "solution": "$\\left(\\dfrac{\\ln x}{x}\\right)'=\\dfrac{\\frac1x\\times x-\\ln x}{x^2}=\\dfrac{1-\\ln x}{x^2}$, donc $f'(x)=1-\\dfrac{1-\\ln x}{x^2}=\\dfrac{x^2-1+\\ln x}{x^2}=\\dfrac{g(x)}{x^2}$."
+     },
+     {
+      "n": "B.3",
+      "text": "Dresser le tableau de variations de $f$. Quelle est la valeur du minimum de $f$ ?",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$f'(x)$ a le signe de $g(x)$ (question A.3)."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$f'$ a le signe de $g$ : $f$ est strictement décroissante sur $]0\\,;1]$ et strictement croissante sur $[1\\,;+\\infty[$. Son minimum est $f(1)=1-1-0=0$."
+     },
+     {
+      "n": "B.4",
+      "text": "Montrer que la droite $\\Delta$ d'équation $y=x-1$ est asymptote à $\\mathcal C$ en $+\\infty$.",
+      "points": 1,
+      "notions": [
+       "ana.6",
+       "ana.1"
+      ],
+      "hints": [
+       "Calcule $f(x)-(x-1)$ et sa limite en $+\\infty$."
+      ],
+      "solution": "$f(x)-(x-1)=-\\dfrac{\\ln x}{x}\\to0$ en $+\\infty$ : la droite $\\Delta:\\ y=x-1$ est asymptote oblique à $\\mathcal C$."
+     },
+     {
+      "n": "B.5",
+      "text": "Étudier la position de $\\mathcal C$ par rapport à $\\Delta$ pour $x>1$.",
+      "points": 0.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Quel est le signe de $-\\frac{\\ln x}{x}$ pour $x>1$ ?"
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\mathcal C$ est en dessous de $\\Delta$",
+        "$\\mathcal C$ est au-dessus de $\\Delta$",
+        "$\\mathcal C$ coupe $\\Delta$ en un seul point"
+       ],
+       "correct": 0
+      },
+      "solution": "Pour $x>1$, $\\ln x>0$, donc $f(x)-(x-1)=-\\frac{\\ln x}x<0$ : $\\mathcal C$ est en dessous de $\\Delta$ (au-dessus pour $0<x<1$ ; elles se coupent au point d'abscisse 1)."
+     },
+     {
+      "n": "B.6",
+      "text": "Déterminer une équation de la tangente $T$ à $\\mathcal C$ au point d'abscisse $e$. Donner $y=\\ldots$",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "Calcule $f(e)$, puis $f'(e)=\\frac{g(e)}{e^2}$ avec $\\ln e=1$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x-1-1/e",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$f(e)=e-1-\\frac1e$ et $f'(e)=\\dfrac{e^2-1+1}{e^2}=1$. Donc $T:\\ y=1\\times(x-e)+e-1-\\frac1e$, soit $y=x-1-\\frac1e$. $T$ est parallèle à $\\Delta$."
+     },
+     {
+      "n": "C.1",
+      "text": "Calculer l'aire $\\mathcal A$, en unités d'aire, du domaine limité par $\\mathcal C$, la droite $\\Delta$ et les droites d'équations $x=1$ et $x=e$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Sur $[1\\,;e]$, $\\Delta$ est au-dessus de $\\mathcal C$ : $\\mathcal A=\\int_1^e\\left((x-1)-f(x)\\right)dx=\\int_1^e\\frac{\\ln x}{x}\\,dx$.",
+       "$\\frac{\\ln x}{x}=u'u$ avec $u=\\ln x$ : une primitive est $\\frac{(\\ln x)^2}2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1/2"
+      },
+      "solution": "Sur $[1\\,;e]$, $(x-1)-f(x)=\\dfrac{\\ln x}{x}\\ge0$, donc $\\mathcal A=\\displaystyle\\int_1^e\\frac{\\ln x}x\\,dx=\\left[\\frac{(\\ln x)^2}{2}\\right]_1^e=\\frac12-0=\\frac12$ unité d'aire."
+     },
+     {
+      "n": "C.2",
+      "text": "Pour tout entier $n\\ge1$, on pose $I_n=\\displaystyle\\int_1^e\\frac{(\\ln x)^n}{x}\\,dx$. Exprimer $I_n$ en fonction de $n$.",
+      "points": 1.25,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Reconnais une forme $u'u^n$ : quelle fonction $u$ choisir ?",
+       "$u=\\ln x$ ; une primitive de $u'u^n$ est $\\frac{u^{n+1}}{n+1}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "n",
+       "value": "1/(n+1)",
+       "domain": [
+        1,
+        6
+       ],
+       "label": "$I_n=$"
+      },
+      "solution": "Une primitive de $\\dfrac{(\\ln x)^n}{x}$ est $\\dfrac{(\\ln x)^{n+1}}{n+1}$, donc $I_n=\\dfrac{1}{n+1}$."
+     },
+     {
+      "n": "C.3",
+      "text": "Quelle est la limite de la suite $(I_n)$ ?",
+      "points": 0.25,
+      "notions": [
+       "ana.1"
+      ],
+      "hints": [
+       "Que devient $\\frac1{n+1}$ quand $n$ devient très grand ?"
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$\\lim_{n\\to+\\infty}I_n=\\lim\\dfrac1{n+1}=0$."
+     }
+    ],
+    "sections": {
+     "0": "Partie A : étude d’une fonction auxiliaire",
+     "3": "Partie B : étude de f",
+     "9": "Partie C : aire et suite d’intégrales"
+    }
+   }
+  ]
+ },
+ "bac-002": {
+  "id": "bac-002",
+  "number": 2,
+  "title": "Complexes, géométrie dans l’espace et exponentielle",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Le plan complexe est rapporté à un repère orthonormé direct $(O\\,;\\vec u,\\vec v)$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Résoudre dans $\\mathbb C$ l'équation $z^2-2z+4=0$. Donner la solution $z_1$ de partie imaginaire positive.",
+      "points": 1.5,
+      "notions": [
+       "alg.2"
+      ],
+      "hints": [
+       "Calcule le discriminant $\\Delta$ : il est négatif.",
+       "Si $\\Delta=-d$ avec $d>0$, les solutions sont $\\dfrac{-b\\pm i\\sqrt d}{2a}$."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "1",
+       "im": "sqrt(3)"
+      },
+      "solution": "$\\Delta=4-16=-12=(2i\\sqrt3)^2$. Les solutions sont $z_1=\\dfrac{2+2i\\sqrt3}{2}=1+i\\sqrt3$ et $z_2=\\overline{z_1}=1-i\\sqrt3$."
+     },
+     {
+      "n": "2",
+      "text": "Donner le module et l'argument principal (dans $]-\\pi\\,;\\pi]$) de $z_1$.",
+      "points": 1,
+      "notions": [
+       "alg.3"
+      ],
+      "hints": [
+       "$|a+ib|=\\sqrt{a^2+b^2}$ ; puis cherche $\\theta$ avec $\\cos\\theta=\\frac a{|z|}$ et $\\sin\\theta=\\frac b{|z|}$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$|z_1|=$",
+        "$\\arg z_1=$"
+       ],
+       "values": [
+        "2",
+        "pi/3"
+       ]
+      },
+      "solution": "$|z_1|=\\sqrt{1+3}=2$, $\\cos\\theta=\\frac12$ et $\\sin\\theta=\\frac{\\sqrt3}2$ : $\\theta=\\frac\\pi3$. Donc $z_1=2e^{i\\pi/3}$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer $z_1^6$.",
+      "points": 1,
+      "notions": [
+       "alg.3"
+      ],
+      "hints": [
+       "Utilise la forme exponentielle : $(re^{i\\theta})^6=r^6e^{6i\\theta}$."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "64",
+       "im": "0"
+      },
+      "solution": "$z_1^6=2^6e^{6i\\pi/3}=64e^{2i\\pi}=64$."
+     },
+     {
+      "n": "4",
+      "text": "On note $A$, $B$ et $C$ les points d'affixes $z_1$, $z_2$ et $-2$. Quelle est la nature du triangle $ABC$ ?",
+      "points": 1.5,
+      "notions": [
+       "geo.2",
+       "alg.2"
+      ],
+      "hints": [
+       "Calcule les longueurs $AB=|z_2-z_1|$, $AC=|-2-z_1|$ et $BC=|-2-z_2|$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "équilatéral",
+        "rectangle isocèle",
+        "isocèle, non équilatéral"
+       ],
+       "correct": 0
+      },
+      "solution": "$AB=|z_2-z_1|=|-2i\\sqrt3|=2\\sqrt3$ ; $AC=|-3-i\\sqrt3|=\\sqrt{9+3}=2\\sqrt3$ ; $BC=|-3+i\\sqrt3|=2\\sqrt3$. Les trois côtés sont égaux : $ABC$ est équilatéral (inscrit dans le cercle de centre $O$ et de rayon 2)."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "L'espace est rapporté à un repère orthonormé $(O\\,;\\vec i,\\vec j,\\vec k)$. On considère les points $A(1\\,;0\\,;2)$, $B(2\\,;1\\,;0)$, $C(0\\,;1\\,;1)$, $D(2\\,;3\\,;4)$ et le vecteur $\\vec n(1\\,;3\\,;2)$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer $\\vec n\\cdot\\overrightarrow{AB}$ et $\\vec n\\cdot\\overrightarrow{AC}$. Que peut-on en déduire ?",
+      "points": 1,
+      "notions": [
+       "geo.3",
+       "geo.1"
+      ],
+      "hints": [
+       "$\\overrightarrow{AB}(1\\,;1\\,;-2)$ et $\\overrightarrow{AC}(-1\\,;1\\,;-1)$ ; produit scalaire : $xx'+yy'+zz'$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\vec n\\cdot\\overrightarrow{AB}=$",
+        "$\\vec n\\cdot\\overrightarrow{AC}=$"
+       ],
+       "values": [
+        "0",
+        "0"
+       ]
+      },
+      "solution": "$\\vec n\\cdot\\overrightarrow{AB}=1+3-4=0$ et $\\vec n\\cdot\\overrightarrow{AC}=-1+3-2=0$. $\\vec n$ est orthogonal à deux vecteurs non colinéaires du plan $(ABC)$ ($\\overrightarrow{AB}(1\\,;1\\,;-2)$ et $\\overrightarrow{AC}(-1\\,;1\\,;-1)$ ne sont pas proportionnels) : c'est un vecteur normal à ce plan."
+     },
+     {
+      "n": "2",
+      "text": "Une équation du plan $(ABC)$ s'écrit $x+3y+2z+d=0$. Déterminer $d$.",
+      "points": 1,
+      "notions": [
+       "geo.3"
+      ],
+      "hints": [
+       "Le point $A$ appartient au plan : ses coordonnées vérifient l'équation."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "-5"
+      },
+      "solution": "$A\\in(ABC)$ : $1+0+4+d=0$, donc $d=-5$. $(ABC)$ : $x+3y+2z-5=0$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer la distance du point $D$ au plan $(ABC)$.",
+      "points": 1,
+      "notions": [
+       "geo.3"
+      ],
+      "hints": [
+       "$d(D,\\mathcal P)=\\dfrac{|ax_D+by_D+cz_D+d|}{\\sqrt{a^2+b^2+c^2}}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "sqrt(14)"
+      },
+      "solution": "$d=\\dfrac{|2+9+8-5|}{\\sqrt{1+9+4}}=\\dfrac{14}{\\sqrt{14}}=\\sqrt{14}$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer les coordonnées du projeté orthogonal $H$ de $D$ sur le plan $(ABC)$.",
+      "points": 1.5,
+      "notions": [
+       "geo.3"
+      ],
+      "hints": [
+       "La droite passant par $D$ et dirigée par $\\vec n$ : $(2+t\\,;3+3t\\,;4+2t)$. Cherche $t$ pour que le point soit dans le plan."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_H=$",
+        "$y_H=$",
+        "$z_H=$"
+       ],
+       "values": [
+        "1",
+        "0",
+        "2"
+       ]
+      },
+      "solution": "Un point de la droite $(D,\\vec n)$ s'écrit $(2+t\\,;3+3t\\,;4+2t)$. Il est dans le plan si $2+t+9+9t+8+4t-5=0$, soit $14+14t=0$, $t=-1$ : $H(1\\,;0\\,;2)$. On remarque que $H=A$."
+     },
+     {
+      "n": "5",
+      "text": "L'aire du triangle $ABC$ vaut $\\dfrac{\\sqrt{14}}2$. En déduire le volume du tétraèdre $ABCD$.",
+      "points": 0.5,
+      "notions": [
+       "geo.3",
+       "geo.1"
+      ],
+      "hints": [
+       "Volume d'un tétraèdre : $\\frac13\\times$ aire de la base $\\times$ hauteur ; la hauteur est la distance de $D$ au plan."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "7/3"
+      },
+      "solution": "$V=\\dfrac13\\times\\dfrac{\\sqrt{14}}2\\times\\sqrt{14}=\\dfrac{14}{6}=\\dfrac73$ unités de volume."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Soit $f$ la fonction définie sur $\\mathbb R$ par $f(x)=(x+1)e^{-x}$, et $\\mathcal C$ sa courbe dans un repère orthonormé.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Déterminer les limites de $f$ en $-\\infty$ et en $+\\infty$.",
+      "points": 1,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "En $-\\infty$ : $x+1\\to-\\infty$ et $e^{-x}\\to+\\infty$.",
+       "En $+\\infty$ : $f(x)=\\frac{x}{e^x}+\\frac1{e^x}$ ; croissances comparées."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$-\\infty$ en $-\\infty$ et $0$ en $+\\infty$",
+        "$+\\infty$ en $-\\infty$ et $0$ en $+\\infty$",
+        "$0$ en $-\\infty$ et $+\\infty$ en $+\\infty$"
+       ],
+       "correct": 0
+      },
+      "solution": "En $-\\infty$ : $x+1\\to-\\infty$ et $e^{-x}\\to+\\infty$, donc $f(x)\\to-\\infty$.\nEn $+\\infty$ : $f(x)=\\dfrac{x}{e^{x}}+e^{-x}\\to0$ (croissances comparées). L'axe des abscisses est asymptote en $+\\infty$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $f'(x)$.",
+      "points": 1,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "Dérivée d'un produit $uv$, avec $(e^{-x})'=-e^{-x}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-x*e^(-x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=1\\times e^{-x}+(x+1)(-e^{-x})=-xe^{-x}$."
+     },
+     {
+      "n": "3",
+      "text": "Étudier les variations de $f$ et donner son maximum.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$e^{-x}>0$ : $f'(x)$ a le signe de $-x$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "solution": "$f'(x)$ a le signe de $-x$ : $f$ est croissante sur $]-\\infty\\,;0]$ et décroissante sur $[0\\,;+\\infty[$. Son maximum est $f(0)=1$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer une équation de la tangente à $\\mathcal C$ au point d'abscisse $-1$. Donner $y=\\ldots$",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "Tangente en $a$ : $y=f'(a)(x-a)+f(a)$.",
+       "Calcule $f(-1)$ et $f'(-1)$ avec $f'(x)=-xe^{-x}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "e*(x+1)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$f(-1)=0$ et $f'(-1)=e$ : la tangente a pour équation $y=e(x+1)$."
+     },
+     {
+      "n": "5",
+      "text": "Combien de solutions l'équation $f(x)=\\frac12$ admet-elle dans $\\mathbb R$ ?",
+      "points": 1.5,
+      "notions": [
+       "ana.1",
+       "ana.6"
+      ],
+      "hints": [
+       "Utilise le tableau de variations et le théorème des valeurs intermédiaires sur chaque intervalle de monotonie."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "Sur $]-\\infty\\,;0]$, $f$ est continue, strictement croissante, de $-\\infty$ à 1 : une solution. Sur $[0\\,;+\\infty[$, $f$ est continue, strictement décroissante, de 1 vers 0 : une solution. L'équation a 2 solutions."
+     },
+     {
+      "n": "6",
+      "text": "Déterminer les réels $a$ et $b$ tels que $F(x)=(ax+b)e^{-x}$ soit une primitive de $f$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Calcule $F'(x)=(a-ax-b)e^{-x}$ et identifie avec $(x+1)e^{-x}$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "-1",
+        "-2"
+       ]
+      },
+      "solution": "$F'(x)=ae^{-x}-(ax+b)e^{-x}=(-ax+a-b)e^{-x}$. On veut $-a=1$ et $a-b=1$ : $a=-1$, $b=-2$. Donc $F(x)=(-x-2)e^{-x}$."
+     },
+     {
+      "n": "7",
+      "text": "Calculer l'aire, en unités d'aire, du domaine limité par $\\mathcal C$, l'axe des abscisses et les droites $x=-1$ et $x=0$.",
+      "points": 1,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Sur $[-1\\,;0]$, $f\\ge0$ : l'aire vaut $F(0)-F(-1)$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e-2"
+      },
+      "solution": "Sur $[-1\\,;0]$, $f(x)\\ge0$. $\\mathcal A=F(0)-F(-1)=-2-(-e)=e-2\\approx0{,}72$ unité d'aire."
+     },
+     {
+      "n": "8",
+      "text": "Pour $n\\in\\mathbb N$, on pose $I_n=\\displaystyle\\int_0^nf(x)\\,dx$. Calculer $I_n$, puis la limite de $I_n$ quand $n$ tend vers $+\\infty$.",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "ana.1"
+      ],
+      "hints": [
+       "$I_n=F(n)-F(0)$ avec la primitive de la question 6.",
+       "Croissances comparées : $\\frac{n}{e^n}\\to0$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\lim I_n=$"
+       ],
+       "values": [
+        "2"
+       ]
+      },
+      "solution": "$I_n=F(n)-F(0)=2-(n+2)e^{-n}$. Or $(n+2)e^{-n}=\\frac{n}{e^n}+\\frac{2}{e^n}\\to0$ : $\\lim I_n=2$."
+     },
+     {
+      "n": "9",
+      "text": "Calculer $f''(x)$ et en déduire l'abscisse du point d'inflexion de $\\mathcal C$.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Dérive $f'(x)=-xe^{-x}$ ; cherche où $f''$ s'annule en changeant de signe."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "solution": "$f''(x)=-e^{-x}+xe^{-x}=(x-1)e^{-x}$, qui s'annule en changeant de signe en $x=1$ : $\\mathcal C$ a un point d'inflexion d'abscisse 1 ($f$ est concave sur $]-\\infty\\,;1]$, convexe sur $[1\\,;+\\infty[$)."
+     }
+    ]
+   }
+  ]
+ },
+ "bac-003": {
+  "id": "bac-003",
+  "number": 3,
+  "title": "Suites, ajustement affine et équation différentielle",
+  "durationMin": 120,
+  "level": 1,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "On considère la suite $(u_n)$ définie par $u_0=2$ et, pour tout entier naturel $n$, $u_{n+1}=\\frac12u_n+3$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer $u_1$ et $u_2$.",
+      "points": 0.5,
+      "notions": [
+       "alg.4"
+      ],
+      "hints": [
+       "Remplace $n$ par 0, puis par 1, dans la relation de récurrence."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$u_1=$",
+        "$u_2=$"
+       ],
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      "solution": "$u_1=\\frac12\\times2+3=4$ et $u_2=\\frac12\\times4+3=5$."
+     },
+     {
+      "n": "2",
+      "text": "On pose $v_n=u_n-6$. Montrer que $(v_n)$ est géométrique ; donner sa raison et son premier terme.",
+      "points": 1,
+      "notions": [
+       "alg.4"
+      ],
+      "hints": [
+       "Exprime $v_{n+1}=u_{n+1}-6$ en fonction de $u_n$, puis de $v_n$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "raison $q=$",
+        "$v_0=$"
+       ],
+       "values": [
+        "1/2",
+        "-4"
+       ]
+      },
+      "solution": "$v_{n+1}=\\frac12u_n+3-6=\\frac12(u_n-6)=\\frac12v_n$ : $(v_n)$ est géométrique de raison $\\frac12$ et de premier terme $v_0=2-6=-4$."
+     },
+     {
+      "n": "3",
+      "text": "Exprimer $u_n$ en fonction de $n$.",
+      "points": 0.5,
+      "notions": [
+       "alg.4"
+      ],
+      "hints": [
+       "$v_n=v_0\\,q^n$, puis $u_n=v_n+6$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "n",
+       "value": "6-4*(1/2)^n",
+       "domain": [
+        0,
+        8
+       ],
+       "label": "$u_n=$"
+      },
+      "solution": "$v_n=-4\\left(\\frac12\\right)^n$, donc $u_n=6-4\\left(\\frac12\\right)^n$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer la limite de $(u_n)$.",
+      "points": 0.5,
+      "notions": [
+       "alg.4",
+       "ana.1"
+      ],
+      "hints": [
+       "$q^n\\to0$ quand $-1<q<1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "6"
+      },
+      "solution": "$\\left(\\frac12\\right)^n\\to0$, donc $\\lim u_n=6$."
+     },
+     {
+      "n": "5",
+      "text": "Calculer la somme $S=u_0+u_1+\\dots+u_9$.",
+      "points": 1,
+      "notions": [
+       "alg.4"
+      ],
+      "hints": [
+       "$S=6\\times10+(v_0+\\dots+v_9)$ : il y a 10 termes.",
+       "Somme géométrique : $v_0\\dfrac{1-q^{10}}{1-q}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "52+1/128"
+      },
+      "solution": "$S=\\sum_{k=0}^{9}(6+v_k)=60+(-4)\\dfrac{1-\\left(\\frac12\\right)^{10}}{1-\\frac12}=60-8\\left(1-\\dfrac1{1024}\\right)=52+\\dfrac1{128}\\approx52{,}008$."
+     },
+     {
+      "n": "6",
+      "text": "Démontrer par récurrence que, pour tout $n$, $u_n<6$, puis que la suite $(u_n)$ est croissante.",
+      "points": 1.5,
+      "notions": [
+       "alg.4"
+      ],
+      "solution": "Initialisation : $u_0=2<6$. Hérédité : si $u_n<6$, alors $\\frac12u_n+3<3+3=6$, soit $u_{n+1}<6$.\nPuis $u_{n+1}-u_n=3-\\frac12u_n=\\frac12(6-u_n)>0$ : la suite est croissante (on le voit aussi sur $u_n=6-4\\left(\\frac12\\right)^n$)."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "Le tableau donne l'évolution du nombre $y$ d'abonnés (en milliers) d'une radio locale selon le rang $x$ de l'année.\n\n$x$ : 1, 2, 3, 4, 5\n$y$ : 4, 5, 7, 8, 11",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer les coordonnées du point moyen $G$ du nuage.",
+      "points": 0.5,
+      "notions": [
+       "alg.6"
+      ],
+      "hints": [
+       "Moyenne des $x_i$, puis moyenne des $y_i$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\bar x=$",
+        "$\\bar y=$"
+       ],
+       "values": [
+        "3",
+        "7"
+       ]
+      },
+      "solution": "$\\bar x=\\frac{15}5=3$ et $\\bar y=\\frac{35}5=7$ : $G(3\\,;7)$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer la variance $V(x)$.",
+      "points": 0.5,
+      "notions": [
+       "alg.6"
+      ],
+      "hints": [
+       "Moyenne des carrés des écarts $x_i-\\bar x$ : $-2,-1,0,1,2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$V(x)=\\frac{4+1+0+1+4}{5}=2$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer la covariance $\\operatorname{cov}(x,y)$.",
+      "points": 1,
+      "notions": [
+       "alg.6"
+      ],
+      "hints": [
+       "Les écarts $y_i-\\bar y$ sont $-3,-2,0,1,4$ : multiplie-les deux à deux avec ceux de $x$, additionne, divise par 5."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "3.4"
+      },
+      "solution": "$\\operatorname{cov}(x,y)=\\frac{(-2)(-3)+(-1)(-2)+0+1\\times1+2\\times4}{5}=\\frac{17}{5}=3{,}4$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer une équation $y=ax+b$ de la droite de régression de $y$ en $x$.",
+      "points": 1,
+      "notions": [
+       "alg.6"
+      ],
+      "hints": [
+       "$a=\\dfrac{\\operatorname{cov}(x,y)}{V(x)}$ et la droite passe par $G$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "1.7",
+        "1.9"
+       ]
+      },
+      "solution": "$a=\\dfrac{3{,}4}{2}=1{,}7$ et $b=\\bar y-a\\bar x=7-5{,}1=1{,}9$ : $y=1{,}7x+1{,}9$."
+     },
+     {
+      "n": "5",
+      "text": "Sachant que $V(y)=6$, calculer le coefficient de corrélation linéaire $r$ (à $10^{-3}$ près). L'ajustement affine est-il justifié ?",
+      "points": 1.5,
+      "notions": [
+       "alg.6"
+      ],
+      "hints": [
+       "$r=\\dfrac{\\operatorname{cov}(x,y)}{\\sqrt{V(x)\\,V(y)}}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "3.4/sqrt(12)"
+      },
+      "solution": "$r=\\dfrac{3{,}4}{\\sqrt{2\\times6}}=\\dfrac{3{,}4}{\\sqrt{12}}\\approx0{,}981$. $r$ est proche de 1 : l'ajustement affine est justifié."
+     },
+     {
+      "n": "6",
+      "text": "Estimer le nombre d'abonnés l'année de rang 7.",
+      "points": 0.5,
+      "notions": [
+       "alg.6"
+      ],
+      "hints": [
+       "Remplace $x$ par 7 dans l'équation de la droite."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "13.8"
+      },
+      "solution": "$y=1{,}7\\times7+1{,}9=13{,}8$ : environ 13 800 abonnés."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "On considère l'équation différentielle $(E)$ : $y'+2y=4$, où $y$ est une fonction dérivable sur $\\mathbb R$.",
+    "questions": [
+     {
+      "n": "A.1",
+      "text": "Déterminer la solution constante de $(E)$.",
+      "points": 0.5,
+      "notions": [
+       "ana.5"
+      ],
+      "hints": [
+       "Si $y=k$ est constante, $y'=0$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$y=k$ constante est solution si $0+2k=4$, soit $k=2$."
+     },
+     {
+      "n": "A.2",
+      "text": "Résoudre $(E)$, puis déterminer la solution $g$ vérifiant $g(0)=0$.",
+      "points": 1.5,
+      "notions": [
+       "ana.5",
+       "ana.3"
+      ],
+      "hints": [
+       "Solutions de $y'=-2y$ : $Ce^{-2x}$ ; on ajoute la solution constante.",
+       "Utilise $g(0)=0$ pour trouver $C$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2-2e^(-2x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$g(x)=$"
+      },
+      "solution": "Les solutions de $(E)$ sont $y=Ce^{-2x}+2$, $C\\in\\mathbb R$. $g(0)=C+2=0$ donne $C=-2$ : $g(x)=2-2e^{-2x}$."
+     },
+     {
+      "n": "A.3",
+      "text": "Déterminer la limite de $g$ en $+\\infty$.",
+      "points": 0.5,
+      "notions": [
+       "ana.1"
+      ],
+      "hints": [
+       "$e^{-2x}\\to0$ en $+\\infty$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$e^{-2x}\\to0$, donc $\\lim_{x\\to+\\infty}g(x)=2$."
+     },
+     {
+      "n": "B.1",
+      "text": "On pose $f(x)=2-2e^{-2x}-x$ pour $x\\ge0$. Calculer $f'(x)$.",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "$(e^{-2x})'=-2e^{-2x}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "4e^(-2x)-1",
+       "domain": [
+        0,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=-2\\times(-2)e^{-2x}-1=4e^{-2x}-1$."
+     },
+     {
+      "n": "B.2",
+      "text": "Résoudre $f'(x)=0$.",
+      "points": 1,
+      "notions": [
+       "ana.3"
+      ],
+      "hints": [
+       "$4e^{-2x}=1\\iff e^{-2x}=\\frac14$ ; applique $\\ln$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "ln(2)"
+      },
+      "solution": "$4e^{-2x}=1\\iff-2x=\\ln\\frac14=-2\\ln2\\iff x=\\ln2$."
+     },
+     {
+      "n": "B.3",
+      "text": "Dresser le tableau de variations de $f$ sur $[0\\,;+\\infty[$ et calculer son maximum.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$f'(x)>0$ pour $x<\\ln2$ ; calcule $f(\\ln2)$ avec $e^{-2\\ln2}=\\frac14$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1.5-ln(2)"
+      },
+      "solution": "$f'(x)>0$ sur $[0\\,;\\ln2[$ et $f'(x)<0$ sur $]\\ln2\\,;+\\infty[$. Le maximum est $f(\\ln2)=2-\\frac12-\\ln2=\\frac32-\\ln2\\approx0{,}807$."
+     },
+     {
+      "n": "B.4",
+      "text": "Déterminer la limite de $f$ en $+\\infty$.",
+      "points": 0.5,
+      "notions": [
+       "ana.1"
+      ],
+      "hints": [
+       "$2-2e^{-2x}\\to2$ et $-x\\to-\\infty$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$-\\infty$",
+        "0",
+        "2"
+       ],
+       "correct": 0
+      },
+      "solution": "$2-2e^{-2x}\\to2$ et $-x\\to-\\infty$ : $\\lim_{x\\to+\\infty}f(x)=-\\infty$."
+     },
+     {
+      "n": "B.5",
+      "text": "Montrer que l'équation $f(x)=0$ admet une unique solution $\\alpha$ dans $[\\ln2\\,;+\\infty[$, et donner une valeur approchée de $\\alpha$ à $10^{-2}$ près.",
+      "points": 2,
+      "notions": [
+       "ana.1",
+       "ana.6"
+      ],
+      "hints": [
+       "Sur $[\\ln2\\,;+\\infty[$, $f$ est continue et strictement décroissante ; compare $f(\\ln2)$ et la limite en $+\\infty$.",
+       "Calcule $f(1{,}9)$ et $f(2)$, puis affine par balayage."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1.9603"
+      },
+      "solution": "Sur $[\\ln2\\,;+\\infty[$, $f$ est continue, strictement décroissante, de $\\frac32-\\ln2>0$ vers $-\\infty$ : d'après le théorème des valeurs intermédiaires (bijection), l'équation $f(x)=0$ a une unique solution $\\alpha$. $f(1{,}96)\\approx0{,}0003>0$ et $f(1{,}97)\\approx-0{,}009<0$, donc $1{,}96<\\alpha<1{,}97$ : $\\alpha\\approx1{,}96$."
+     },
+     {
+      "n": "C.1",
+      "text": "Calculer $\\displaystyle\\int_0^1g(x)\\,dx$.",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "ana.3"
+      ],
+      "hints": [
+       "Une primitive de $e^{-2x}$ est $-\\frac12e^{-2x}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1+e^(-2)"
+      },
+      "solution": "Une primitive de $g$ est $G(x)=2x+e^{-2x}$. $\\displaystyle\\int_0^1g=G(1)-G(0)=2+e^{-2}-1=1+e^{-2}\\approx1{,}135$."
+     },
+     {
+      "n": "C.2",
+      "text": "Pour $n\\in\\mathbb N^*$, on pose $J_n=\\displaystyle\\int_0^ne^{-2x}\\,dx$. Calculer $J_n$ puis sa limite.",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "ana.1"
+      ],
+      "hints": [
+       "$J_n=\\left[-\\frac12e^{-2x}\\right]_0^n$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$\\lim J_n=$"
+       ],
+       "values": [
+        "1/2"
+       ]
+      },
+      "solution": "$J_n=\\left[-\\frac12e^{-2x}\\right]_0^n=\\frac12\\left(1-e^{-2n}\\right)$, donc $\\lim J_n=\\frac12$."
+     }
+    ],
+    "sections": {
+     "0": "Partie A : résolution d’une équation différentielle",
+     "3": "Partie B : étude d’une fonction",
+     "8": "Partie C : calculs d’intégrales"
+    }
+   }
+  ]
+ },
+ "bac-004": {
+  "id": "bac-004",
+  "number": 4,
+  "title": "Numération, ellipse et fonction logarithme",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Les questions 1 et 2, puis 3 et 4, sont liées ; la question 5 est indépendante.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Écrire en base 10 l'entier $n=(2101)_3$.",
+      "points": 1,
+      "notions": [
+       "arith.7"
+      ],
+      "hints": [
+       "$(a_3a_2a_1a_0)_3=a_3\\times27+a_2\\times9+a_1\\times3+a_0$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "64"
+      },
+      "solution": "$n=2\\times27+1\\times9+0\\times3+1=64$."
+     },
+     {
+      "n": "2",
+      "text": "Donner l'écriture de 64 en base 5.",
+      "points": 1,
+      "notions": [
+       "arith.7"
+      ],
+      "hints": [
+       "Divisions successives par 5 ; les restes se lisent du dernier au premier."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "224"
+      },
+      "solution": "$64=5\\times12+4$, $12=5\\times2+2$, $2=5\\times0+2$ : $64=(224)_5$. Vérification : $2\\times25+2\\times5+4=64$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer $\\operatorname{PGCD}(64,360)$.",
+      "points": 1,
+      "notions": [
+       "arith.2",
+       "arith.4"
+      ],
+      "hints": [
+       "Décompose : $64=2^6$ et $360=2^3\\times3^2\\times5$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "8"
+      },
+      "solution": "$64=2^6$ et $360=2^3\\times3^2\\times5$ : le seul facteur commun est 2, avec le plus petit exposant 3. $\\operatorname{PGCD}(64,360)=2^3=8$."
+     },
+     {
+      "n": "4",
+      "text": "En déduire $\\operatorname{PPCM}(64,360)$.",
+      "points": 0.5,
+      "notions": [
+       "arith.2"
+      ],
+      "hints": [
+       "$\\operatorname{PGCD}\\times\\operatorname{PPCM}=64\\times360$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2880"
+      },
+      "solution": "$\\operatorname{PPCM}(64,360)=\\dfrac{64\\times360}{8}=2\\,880$."
+     },
+     {
+      "n": "5",
+      "text": "Déterminer la base $b$ ($b\\ge3$) dans laquelle $(121)_b=64$.",
+      "points": 1.5,
+      "notions": [
+       "arith.7",
+       "alg.1"
+      ],
+      "hints": [
+       "$(121)_b=b^2+2b+1$ : reconnais une identité remarquable."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "7"
+      },
+      "solution": "$(121)_b=b^2+2b+1=(b+1)^2=64$, donc $b+1=8$ ($b>0$) et $b=7$. Les chiffres 1 et 2 sont bien inférieurs à 7."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "Dans un repère orthonormé, on considère la courbe $\\mathcal E$ d'équation $9x^2+25y^2=225$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Montrer que $\\mathcal E$ est une ellipse et donner les longueurs $a$ et $b$ de ses demi-axes.",
+      "points": 1.5,
+      "notions": [
+       "geo.6"
+      ],
+      "hints": [
+       "Divise les deux membres par 225 pour obtenir la forme $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "5",
+        "3"
+       ]
+      },
+      "solution": "En divisant par 225 : $\\dfrac{x^2}{25}+\\dfrac{y^2}{9}=1$. C'est une ellipse de centre $O$, de demi-grand axe $a=5$ (sur $(Ox)$) et de demi-petit axe $b=3$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $c$ et donner les foyers $F$ et $F'$ de $\\mathcal E$. Donner $c$.",
+      "points": 1.5,
+      "notions": [
+       "geo.6"
+      ],
+      "hints": [
+       "Pour une ellipse : $c^2=a^2-b^2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "4"
+      },
+      "solution": "$c^2=25-9=16$, $c=4$ : les foyers sont $F(4\\,;0)$ et $F'(-4\\,;0)$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer l'excentricité $e$ de $\\mathcal E$.",
+      "points": 0.5,
+      "notions": [
+       "geo.6"
+      ],
+      "hints": [
+       "$e=\\dfrac ca$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0.8"
+      },
+      "solution": "$e=\\dfrac ca=\\dfrac45=0{,}8$."
+     },
+     {
+      "n": "4",
+      "text": "Les directrices de $\\mathcal E$ ont pour équations $x=\\pm d$. Calculer $d$.",
+      "points": 1,
+      "notions": [
+       "geo.6"
+      ],
+      "hints": [
+       "Pour une ellipse, les directrices sont $x=\\pm\\dfrac{a^2}{c}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "25/4"
+      },
+      "solution": "$d=\\dfrac{a^2}{c}=\\dfrac{25}4$ : directrices $x=\\dfrac{25}4$ et $x=-\\dfrac{25}4$."
+     },
+     {
+      "n": "5",
+      "text": "Soit $M$ un point quelconque de $\\mathcal E$. Que vaut $MF+MF'$ ?",
+      "points": 0.5,
+      "notions": [
+       "geo.6"
+      ],
+      "hints": [
+       "Propriété bifocale de l'ellipse."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "10"
+      },
+      "solution": "Pour tout point $M$ de l'ellipse, $MF+MF'=2a=10$."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Soit $f$ la fonction définie sur $]0\\,;+\\infty[$ par $f(x)=x\\ln x-x$, et $\\mathcal C$ sa courbe dans un repère orthonormé.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer $\\lim_{x\\to0}f(x)$. On admet que $\\lim_{x\\to0}x\\ln x=0$.",
+      "points": 1,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "$f(x)=x\\ln x-x$ : chacun des deux termes a une limite connue."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$x\\ln x\\to0$ et $x\\to0$, donc $\\lim_{x\\to0}f(x)=0$ : on peut prolonger $f$ par continuité en posant $f(0)=0$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $f'(x)$.",
+      "points": 1,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "Dérive $x\\ln x$ comme un produit."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "ln(x)",
+       "domain": [
+        0.5,
+        4
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=1\\times\\ln x+x\\times\\frac1x-1=\\ln x$."
+     },
+     {
+      "n": "3",
+      "text": "Dresser le tableau de variations de $f$ et donner son minimum.",
+      "points": 1.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$\\ln x<0$ pour $0<x<1$ et $\\ln x>0$ pour $x>1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "-1"
+      },
+      "solution": "$f$ est décroissante sur $]0\\,;1]$, croissante sur $[1\\,;+\\infty[$ ; son minimum est $f(1)=0-1=-1$. En $+\\infty$, $f(x)=x(\\ln x-1)\\to+\\infty$."
+     },
+     {
+      "n": "4",
+      "text": "Résoudre l'équation $f(x)=0$ sur $]0\\,;+\\infty[$.",
+      "points": 0.5,
+      "notions": [
+       "ana.3"
+      ],
+      "hints": [
+       "Mets $x$ en facteur dans $f(x)$.",
+       "$x>0$ : le produit est nul quand l'autre facteur l'est."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e"
+      },
+      "solution": "$f(x)=x(\\ln x-1)=0$ avec $x>0$ équivaut à $\\ln x=1$, soit $x=e$."
+     },
+     {
+      "n": "5",
+      "text": "Déterminer une équation de la tangente $T$ à $\\mathcal C$ au point d'abscisse $e$. Donner $y=\\ldots$",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "$f(e)=0$ et $f'(e)=\\ln e$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x-e",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$f(e)=0$ et $f'(e)=1$ : $T$ : $y=x-e$."
+     },
+     {
+      "n": "6",
+      "text": "Étudier la limite de $\\dfrac{f(x)}x$ en $+\\infty$ et interpréter graphiquement.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$\\dfrac{f(x)}{x}=\\ln x-1$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "branche parabolique de direction $(Oy)$",
+        "asymptote oblique $y=x$",
+        "asymptote horizontale"
+       ],
+       "correct": 0
+      },
+      "solution": "$\\dfrac{f(x)}x=\\ln x-1\\to+\\infty$ : $\\mathcal C$ admet une branche parabolique de direction $(Oy)$ en $+\\infty$."
+     },
+     {
+      "n": "7",
+      "text": "À l'aide d'une intégration par parties, calculer $I=\\displaystyle\\int_1^ex\\ln x\\,dx$.",
+      "points": 2,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Pose $u=\\ln x$ et $v'=x$, donc $u'=\\frac1x$ et $v=\\frac{x^2}2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "(e^2+1)/4"
+      },
+      "solution": "$I=\\left[\\dfrac{x^2}{2}\\ln x\\right]_1^e-\\displaystyle\\int_1^e\\frac{x^2}2\\times\\frac1x\\,dx=\\frac{e^2}2-\\left[\\frac{x^2}4\\right]_1^e=\\frac{e^2}2-\\frac{e^2}4+\\frac14=\\frac{e^2+1}4$."
+     },
+     {
+      "n": "8",
+      "text": "En déduire l'aire $\\mathcal A$, en unités d'aire, du domaine limité par $\\mathcal C$, l'axe des abscisses et les droites $x=1$ et $x=e$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Sur $[1\\,;e]$, $f(x)\\le0$ : $\\mathcal A=-\\displaystyle\\int_1^ef(x)\\,dx$.",
+       "$\\displaystyle\\int_1^ex\\,dx=\\frac{e^2-1}2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "(e^2-3)/4"
+      },
+      "solution": "Sur $[1\\,;e]$, $f(x)=x(\\ln x-1)\\le0$ car $\\ln x\\le1$. $\\displaystyle\\int_1^ef=I-\\int_1^ex\\,dx=\\frac{e^2+1}4-\\frac{e^2-1}2=\\frac{3-e^2}4$, donc $\\mathcal A=\\dfrac{e^2-3}4\\approx1{,}10$ unité d'aire."
+     },
+     {
+      "n": "9",
+      "text": "Étudier la convexité de $f$.",
+      "points": 0.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Calcule $f''(x)$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$f$ est convexe sur $]0\\,;+\\infty[$",
+        "$f$ est concave sur $]0\\,;+\\infty[$",
+        "$f$ change de convexité en $x=1$"
+       ],
+       "correct": 0
+      },
+      "solution": "$f''(x)=\\dfrac1x>0$ : $f$ est convexe sur $]0\\,;+\\infty[$ ; $\\mathcal C$ est au-dessus de ses tangentes."
+     }
+    ]
+   }
+  ]
+ },
+ "bac-005": {
+  "id": "bac-005",
+  "number": 5,
+  "title": "Similitude indirecte, système 3×3 et suite récurrente",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Le plan complexe est rapporté à un repère orthonormé direct. On considère la transformation $s$ qui, au point $M$ d'affixe $z$, associe le point $M'$ d'affixe $z'=-i\\bar z+2+2i$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer l'affixe de l'image du point $O$.",
+      "points": 0.5,
+      "notions": [
+       "geo.7",
+       "alg.2"
+      ],
+      "hints": [
+       "Remplace $z$ par 0."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "2",
+       "im": "2"
+      },
+      "solution": "$z'=-i\\times0+2+2i=2+2i$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer l'affixe de l'image du point $A$ d'affixe $1+i$.",
+      "points": 0.5,
+      "notions": [
+       "geo.7",
+       "alg.2"
+      ],
+      "hints": [
+       "$\\overline{1+i}=1-i$ ; développe $-i(1-i)$ en remplaçant $i^2$ par $-1$."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "1",
+       "im": "1"
+      },
+      "solution": "$z'=-i(1-i)+2+2i=-i-1+2+2i=1+i$ : le point $A$ est invariant."
+     },
+     {
+      "n": "3",
+      "text": "Déterminer l'ensemble $\\Delta$ des points invariants par $s$.",
+      "points": 1.5,
+      "notions": [
+       "geo.7",
+       "alg.2"
+      ],
+      "hints": [
+       "Pose $z=x+iy$ et écris $z=-i\\bar z+2+2i$ ; identifie parties réelles et imaginaires."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "la droite d'équation $x+y=2$",
+        "le seul point $A$",
+        "la droite d'équation $y=x$"
+       ],
+       "correct": 0
+      },
+      "solution": "Avec $z=x+iy$ : $-i(x-iy)+2+2i=(2-y)+i(2-x)$. $z$ est invariant si $x=2-y$ et $y=2-x$ : les deux équations reviennent à $x+y=2$. $\\Delta$ est la droite d'équation $x+y=2$."
+     },
+     {
+      "n": "4",
+      "text": "En déduire la nature de $s$.",
+      "points": 1,
+      "notions": [
+       "geo.7"
+      ],
+      "hints": [
+       "$s$ est de la forme $z'=a\\bar z+b$ avec $|a|=1$, et elle a une droite de points invariants."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "la réflexion d'axe $\\Delta$",
+        "une rotation de centre $A$",
+        "une similitude indirecte de rapport 2"
+       ],
+       "correct": 0
+      },
+      "solution": "$s$ s'écrit $z'=a\\bar z+b$ avec $|a|=|-i|=1$ : c'est une isométrie indirecte. Elle laisse fixe chaque point de la droite $\\Delta$ : c'est la réflexion (symétrie orthogonale) d'axe $\\Delta$."
+     },
+     {
+      "n": "5",
+      "text": "Soit $g$ la transformation d'écriture complexe $z'=2(-i\\bar z+2+2i)$. Déterminer l'affixe $\\omega$ de son unique point invariant.",
+      "points": 1.5,
+      "notions": [
+       "geo.7"
+      ],
+      "hints": [
+       "Pose $\\omega=x+iy$ dans $\\omega=-2i\\bar\\omega+4+4i$ et identifie."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "4/3",
+       "im": "4/3"
+      },
+      "solution": "$g$ est une similitude indirecte de rapport 2. Avec $\\omega=x+iy$ : $x+iy=(4-2y)+i(4-2x)$, soit $x=4-2y$ et $y=4-2x$. Alors $x=4-2(4-2x)=4x-4$, d'où $x=\\frac43$ et $y=\\frac43$ : $\\omega=\\frac43+\\frac43i$."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "On considère le système $(S)$ : $\\begin{cases}x+y+z=6\\\\2x-y+z=3\\\\x+2y-z=2\\end{cases}$ et la matrice $A=\\begin{pmatrix}1&1&1\\\\2&-1&1\\\\1&2&-1\\end{pmatrix}$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer le déterminant de $A$.",
+      "points": 1.5,
+      "notions": [
+       "alg.8"
+      ],
+      "hints": [
+       "Développe selon la première ligne, ou applique la règle de Sarrus."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "7"
+      },
+      "solution": "$\\det A=1\\times((-1)(-1)-1\\times2)-1\\times(2\\times(-1)-1\\times1)+1\\times(2\\times2-(-1)\\times1)=-1+3+5=7$."
+     },
+     {
+      "n": "2",
+      "text": "Le système $(S)$ admet-il une solution unique ?",
+      "points": 0.5,
+      "notions": [
+       "alg.8"
+      ],
+      "hints": [
+       "Que dit le déterminant de la matrice du système ?"
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Oui",
+        "Non, aucune solution",
+        "Non, une infinité de solutions"
+       ],
+       "correct": 0
+      },
+      "solution": "$\\det A=7\\neq0$ : $A$ est inversible et $(S)$ admet une unique solution."
+     },
+     {
+      "n": "3",
+      "text": "Résoudre $(S)$.",
+      "points": 2,
+      "notions": [
+       "alg.8",
+       "alg.5"
+      ],
+      "hints": [
+       "Additionne la deuxième et la troisième équation pour éliminer $z$ ; fais de même avec la première et la troisième."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x=$",
+        "$y=$",
+        "$z=$"
+       ],
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      "solution": "$L_2+L_3$ : $3x+y=5$. $L_1+L_3$ : $2x+3y=8$. De $y=5-3x$ : $2x+15-9x=8$, $x=1$, puis $y=2$ et $z=6-x-y=3$. Vérification : $2-2+3=3$ et $1+4-3=2$. Solution : $(1\\,;2\\,;3)$."
+     },
+     {
+      "n": "4",
+      "text": "Calculer le déterminant de la matrice $2A$.",
+      "points": 1,
+      "notions": [
+       "alg.8"
+      ],
+      "hints": [
+       "Multiplier une matrice 3×3 par 2, c'est multiplier chacune de ses 3 lignes par 2."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "56"
+      },
+      "solution": "$\\det(2A)=2^3\\det A=8\\times7=56$."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Soit $f$ la fonction définie sur $]-1\\,;+\\infty[$ par $f(x)=x-\\ln(1+x)$.",
+    "questions": [
+     {
+      "n": "A.1",
+      "text": "Calculer $f'(x)$ et l'écrire sous forme d'un quotient.",
+      "points": 1,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "$(\\ln u)'=\\frac{u'}u$, puis réduis au même dénominateur."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x/(1+x)",
+       "domain": [
+        0,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=1-\\dfrac1{1+x}=\\dfrac{x}{1+x}$."
+     },
+     {
+      "n": "A.2",
+      "text": "Étudier les variations de $f$ ; en déduire le minimum de $f$ et le signe de $f(x)$.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Sur $]-1\\,;+\\infty[$, $1+x>0$ : $f'(x)$ a le signe de $x$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$f$ est décroissante sur $]-1\\,;0]$ et croissante sur $[0\\,;+\\infty[$. Son minimum est $f(0)=0$ : pour tout $x>-1$, $f(x)\\ge0$, c'est-à-dire $\\ln(1+x)\\le x$."
+     },
+     {
+      "n": "A.3",
+      "text": "Déterminer la limite de $f$ en $-1$.",
+      "points": 0.5,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "Quand $x\\to-1$, $1+x\\to0^+$ : que devient $\\ln(1+x)$ ?"
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$+\\infty$",
+        "$-\\infty$",
+        "$-1$"
+       ],
+       "correct": 0
+      },
+      "solution": "$\\ln(1+x)\\to-\\infty$ quand $x\\to-1^+$, donc $f(x)\\to+\\infty$ : la droite $x=-1$ est asymptote verticale."
+     },
+     {
+      "n": "A.4",
+      "text": "Déterminer la limite de $f$ en $+\\infty$.",
+      "points": 1,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "Écris $f(x)=x\\left(1-\\dfrac{\\ln(1+x)}{x}\\right)$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$+\\infty$",
+        "0",
+        "1"
+       ],
+       "correct": 0
+      },
+      "solution": "$f(x)=x\\left(1-\\dfrac{\\ln(1+x)}x\\right)$. Or $\\dfrac{\\ln(1+x)}x=\\dfrac{\\ln(1+x)}{1+x}\\times\\dfrac{1+x}{x}$, produit d'un terme qui tend vers 0 (croissances comparées, avec $X=1+x\\to+\\infty$) et d'un terme qui tend vers 1 : il tend vers 0. Donc $\\lim_{x\\to+\\infty}f(x)=+\\infty$."
+     },
+     {
+      "n": "B.1",
+      "text": "On définit la suite $(u_n)$ par $u_0=1$ et $u_{n+1}=f(u_n)$. Calculer $u_1$.",
+      "points": 0.5,
+      "notions": [
+       "alg.4",
+       "ana.3"
+      ],
+      "hints": [
+       "$u_1=f(1)$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1-ln(2)"
+      },
+      "solution": "$u_1=f(1)=1-\\ln2\\approx0{,}307$."
+     },
+     {
+      "n": "B.2",
+      "text": "Démontrer par récurrence que, pour tout $n$, $0\\le u_n\\le1$.",
+      "points": 2,
+      "notions": [
+       "alg.4",
+       "ana.6"
+      ],
+      "solution": "Initialisation : $u_0=1\\in[0\\,;1]$. Hérédité : si $0\\le u_n\\le1$, comme $f$ est croissante sur $[0\\,;1]$, $f(0)\\le f(u_n)\\le f(1)$, soit $0\\le u_{n+1}\\le1-\\ln2\\le1$. La propriété est vraie pour tout $n$."
+     },
+     {
+      "n": "B.3",
+      "text": "Montrer que la suite $(u_n)$ est décroissante.",
+      "points": 1,
+      "notions": [
+       "alg.4"
+      ],
+      "solution": "$u_{n+1}-u_n=-\\ln(1+u_n)\\le0$ car $1+u_n\\ge1$. La suite est décroissante."
+     },
+     {
+      "n": "B.4",
+      "text": "En déduire que $(u_n)$ converge, et déterminer sa limite $\\ell$.",
+      "points": 1,
+      "notions": [
+       "alg.4",
+       "ana.1"
+      ],
+      "hints": [
+       "Une suite décroissante et minorée converge ; $\\ell$ vérifie $f(\\ell)=\\ell$ ($f$ est continue)."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$(u_n)$ est décroissante et minorée par 0 : elle converge vers $\\ell\\in[0\\,;1]$. Comme $f$ est continue, $f(\\ell)=\\ell$, soit $\\ln(1+\\ell)=0$, donc $\\ell=0$."
+     },
+     {
+      "n": "C.1",
+      "text": "Calculer $\\displaystyle\\int_0^1\\ln(1+x)\\,dx$ (on pourra vérifier que $x\\mapsto(1+x)\\ln(1+x)-x$ est une primitive de $x\\mapsto\\ln(1+x)$).",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "ana.3"
+      ],
+      "hints": [
+       "Dérive $(1+x)\\ln(1+x)-x$ pour vérifier, puis calcule $F(1)-F(0)$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2ln(2)-1"
+      },
+      "solution": "$\\left((1+x)\\ln(1+x)-x\\right)'=\\ln(1+x)+1-1=\\ln(1+x)$. Donc $\\displaystyle\\int_0^1\\ln(1+x)\\,dx=2\\ln2-1-0=2\\ln2-1$."
+     },
+     {
+      "n": "C.2",
+      "text": "En déduire $\\displaystyle\\int_0^1f(x)\\,dx$.",
+      "points": 1,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "$\\displaystyle\\int_0^1x\\,dx=\\frac12$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "3/2-2ln(2)"
+      },
+      "solution": "$\\displaystyle\\int_0^1f(x)\\,dx=\\frac12-(2\\ln2-1)=\\frac32-2\\ln2\\approx0{,}114$."
+     }
+    ],
+    "sections": {
+     "0": "Partie A : étude de f",
+     "4": "Partie B : une suite récurrente",
+     "8": "Partie C : calcul intégral"
+    }
+   }
+  ]
+ },
+ "bac-006": {
+  "id": "bac-006",
+  "number": 6,
+  "title": "Barycentres, loi exponentielle et fonction exponentielle",
+  "durationMin": 120,
+  "level": 1,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Dans un repère orthonormé, on considère les points $A(0\\,;0)$, $B(4\\,;0)$ et $C(0\\,;2)$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Déterminer les coordonnées du barycentre $G$ de $(A,1)$ et $(B,3)$.",
+      "points": 1,
+      "notions": [
+       "geo.4"
+      ],
+      "hints": [
+       "$\\overrightarrow{AG}=\\dfrac{3}{1+3}\\overrightarrow{AB}$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_G=$",
+        "$y_G=$"
+       ],
+       "values": [
+        "3",
+        "0"
+       ]
+      },
+      "solution": "$\\overrightarrow{AG}=\\frac34\\overrightarrow{AB}=\\frac34(4\\,;0)=(3\\,;0)$ : $G(3\\,;0)$."
+     },
+     {
+      "n": "2",
+      "text": "On admet que, pour tout point $M$, $MA^2+3MB^2=4MG^2+12$. Déterminer l'ensemble $\\Gamma$ des points $M$ tels que $MA^2+3MB^2=28$. Donner son rayon.",
+      "points": 1,
+      "notions": [
+       "geo.4",
+       "geo.1"
+      ],
+      "hints": [
+       "Remplace $MA^2+3MB^2$ par $4MG^2+12$ et isole $MG^2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$4MG^2+12=28\\iff MG^2=4\\iff MG=2$ : $\\Gamma$ est le cercle de centre $G(3\\,;0)$ et de rayon 2.\n(Vérification de l'égalité admise : $GA^2+3GB^2=9+3\\times1=12$.)"
+     },
+     {
+      "n": "3",
+      "text": "Calculer $\\cos\\widehat{ABC}$.",
+      "points": 1.5,
+      "notions": [
+       "geo.1"
+      ],
+      "hints": [
+       "$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=BA\\times BC\\times\\cos\\widehat{ABC}$, avec $\\overrightarrow{BA}(-4\\,;0)$ et $\\overrightarrow{BC}(-4\\,;2)$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2/sqrt(5)"
+      },
+      "solution": "$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=16$, $BA=4$, $BC=\\sqrt{20}=2\\sqrt5$. Donc $\\cos\\widehat{ABC}=\\dfrac{16}{4\\times2\\sqrt5}=\\dfrac{2}{\\sqrt5}\\approx0{,}894$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer une équation de l'ensemble des points $M(x\\,;y)$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$, sous la forme $x^2+y^2+px+qy+r=0$.",
+      "points": 1.5,
+      "notions": [
+       "geo.1",
+       "geo.5"
+      ],
+      "hints": [
+       "$\\overrightarrow{MA}(-x\\,;-y)$ et $\\overrightarrow{MB}(4-x\\,;-y)$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$p=$",
+        "$q=$",
+        "$r=$"
+       ],
+       "values": [
+        "-4",
+        "0",
+        "0"
+       ]
+      },
+      "solution": "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-x(4-x)+y^2=x^2-4x+y^2=0$ : $p=-4$, $q=0$, $r=0$. C'est le cercle de diamètre $[AB]$ (centre $(2\\,;0)$, rayon 2)."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "La durée de vie, en mois, d'un composant électronique est une variable aléatoire $X$ qui suit la loi exponentielle de paramètre $\\lambda=0{,}02$. On rappelle que $P(X\\le t)=1-e^{-\\lambda t}$ pour $t\\ge0$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer la probabilité qu'un composant tombe en panne avant 50 mois.",
+      "points": 1,
+      "notions": [
+       "alg.9"
+      ],
+      "hints": [
+       "Calcule $\\lambda t$ pour $t=50$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1-e^(-1)"
+      },
+      "solution": "$P(X\\le50)=1-e^{-0{,}02\\times50}=1-e^{-1}\\approx0{,}632$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer la probabilité qu'un composant fonctionne plus de 100 mois.",
+      "points": 1,
+      "notions": [
+       "alg.9"
+      ],
+      "hints": [
+       "Passe à l'événement contraire de $X\\le100$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e^(-2)"
+      },
+      "solution": "$P(X>100)=1-P(X\\le100)=e^{-2}\\approx0{,}135$."
+     },
+     {
+      "n": "3",
+      "text": "Quelle est la durée de vie moyenne d'un composant ?",
+      "points": 0.5,
+      "notions": [
+       "alg.9"
+      ],
+      "hints": [
+       "Pour une loi exponentielle, $E(X)=\\frac1\\lambda$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "50"
+      },
+      "solution": "$E(X)=\\dfrac1{0{,}02}=50$ mois."
+     },
+     {
+      "n": "4",
+      "text": "Un composant fonctionne encore après 50 mois. Quelle est la probabilité qu'il fonctionne encore après 150 mois ?",
+      "points": 1.5,
+      "notions": [
+       "alg.9"
+      ],
+      "hints": [
+       "Écris la probabilité conditionnelle : $P_{X>50}(X>150)=\\dfrac{P(X>150)}{P(X>50)}$.",
+       "La loi exponentielle est « sans mémoire »."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e^(-2)"
+      },
+      "solution": "$P_{X>50}(X>150)=\\dfrac{P(X>150)}{P(X>50)}=\\dfrac{e^{-3}}{e^{-1}}=e^{-2}\\approx0{,}135$ (absence de mémoire)."
+     },
+     {
+      "n": "5",
+      "text": "Déterminer la durée $m$ telle que $P(X\\le m)=\\frac12$.",
+      "points": 1,
+      "notions": [
+       "alg.9",
+       "ana.3"
+      ],
+      "hints": [
+       "Résous $e^{-0{,}02m}=\\frac12$ en appliquant $\\ln$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "50ln(2)"
+      },
+      "solution": "$1-e^{-0{,}02m}=\\frac12\\iff e^{-0{,}02m}=\\frac12\\iff-0{,}02m=-\\ln2\\iff m=50\\ln2\\approx34{,}7$ mois."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Soit $f$ la fonction définie sur $\\mathbb R$ par $f(x)=(2-x)e^{x}$, et $\\mathcal C$ sa courbe dans un repère orthonormé.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Déterminer les limites de $f$ en $-\\infty$ et en $+\\infty$.",
+      "points": 1.5,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "En $-\\infty$ : $f(x)=2e^x-xe^x$ et $xe^x\\to0$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$0$ en $-\\infty$ et $-\\infty$ en $+\\infty$",
+        "$-\\infty$ en $-\\infty$ et $+\\infty$ en $+\\infty$",
+        "$0$ en $-\\infty$ et $+\\infty$ en $+\\infty$"
+       ],
+       "correct": 0
+      },
+      "solution": "En $-\\infty$ : $e^x\\to0$ et $xe^x\\to0$ (croissances comparées), donc $f(x)\\to0$ : l'axe des abscisses est asymptote. En $+\\infty$ : $2-x\\to-\\infty$ et $e^x\\to+\\infty$, donc $f(x)\\to-\\infty$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $f'(x)$.",
+      "points": 1,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "Dérivée d'un produit, avec $(e^x)'=e^x$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "(1-x)e^x",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=-e^x+(2-x)e^x=(1-x)e^x$."
+     },
+     {
+      "n": "3",
+      "text": "Dresser le tableau de variations de $f$ et donner son maximum.",
+      "points": 1.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "$e^x>0$ : $f'(x)$ a le signe de $1-x$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e"
+      },
+      "solution": "$f$ est croissante sur $]-\\infty\\,;1]$, décroissante sur $[1\\,;+\\infty[$ ; son maximum est $f(1)=e$."
+     },
+     {
+      "n": "4",
+      "text": "Résoudre $f(x)=0$.",
+      "points": 0.5,
+      "notions": [
+       "ana.3"
+      ],
+      "hints": [
+       "Une exponentielle ne s'annule jamais."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$e^x>0$, donc $f(x)=0\\iff2-x=0\\iff x=2$."
+     },
+     {
+      "n": "5",
+      "text": "Déterminer une équation de la tangente $T$ à $\\mathcal C$ au point d'abscisse 0. Donner $y=\\ldots$",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "Calcule $f(0)$ et $f'(0)$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x+2",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$f(0)=2$ et $f'(0)=1$ : $T$ : $y=x+2$."
+     },
+     {
+      "n": "6",
+      "text": "Calculer $f''(x)$ et donner l'abscisse du point d'inflexion de $\\mathcal C$.",
+      "points": 1.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Dérive $f'(x)=(1-x)e^x$ ; étudie le signe de $f''$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$f''(x)=-e^x+(1-x)e^x=-xe^x$, qui s'annule en changeant de signe en 0 : le point d'abscisse 0 est un point d'inflexion ; $\\mathcal C$ y traverse sa tangente $T$."
+     },
+     {
+      "n": "7",
+      "text": "Déterminer les réels $a$ et $b$ tels que $F(x)=(ax+b)e^x$ soit une primitive de $f$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "$F'(x)=(ax+a+b)e^x$ ; identifie avec $(-x+2)e^x$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "-1",
+        "3"
+       ]
+      },
+      "solution": "$F'(x)=ae^x+(ax+b)e^x=(ax+a+b)e^x$. On veut $a=-1$ et $a+b=2$ : $b=3$. $F(x)=(3-x)e^x$."
+     },
+     {
+      "n": "8",
+      "text": "Calculer l'aire, en unités d'aire, du domaine limité par $\\mathcal C$, l'axe des abscisses et les droites $x=0$ et $x=2$.",
+      "points": 1,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Sur $[0\\,;2]$, $f\\ge0$ : l'aire vaut $F(2)-F(0)$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e^2-3"
+      },
+      "solution": "Sur $[0\\,;2]$, $f(x)\\ge0$. $\\mathcal A=F(2)-F(0)=e^2-3\\approx4{,}39$ unités d'aire."
+     },
+     {
+      "n": "9",
+      "text": "Calculer la valeur moyenne de $f$ sur $[0\\,;2]$.",
+      "points": 0.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Valeur moyenne : $\\dfrac1{b-a}\\displaystyle\\int_a^bf(x)\\,dx$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "(e^2-3)/2"
+      },
+      "solution": "$\\mu=\\dfrac1{2-0}\\displaystyle\\int_0^2f(x)\\,dx=\\dfrac{e^2-3}2\\approx2{,}19$."
+     }
+    ]
+   }
+  ]
+ },
+ "bac-007": {
+  "id": "bac-007",
+  "number": 7,
+  "title": "Petit théorème de Fermat, cercles et fonction rationnelle",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Les questions 3 et 4 sont indépendantes des autres.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "11 est premier. D'après le petit théorème de Fermat, quel est le reste de la division de $2^{10}$ par 11 ?",
+      "points": 0.5,
+      "notions": [
+       "arith.5",
+       "arith.4"
+      ],
+      "hints": [
+       "Fermat : si $p$ est premier et ne divise pas $a$, $a^{p-1}\\equiv1\\ [p]$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "solution": "11 est premier et ne divise pas 2, donc $2^{10}\\equiv1\\ [11]$ (en effet $1\\,024=93\\times11+1$). Le reste est 1."
+     },
+     {
+      "n": "2",
+      "text": "En déduire le reste de la division de $2^{2026}$ par 11.",
+      "points": 1,
+      "notions": [
+       "arith.5"
+      ],
+      "hints": [
+       "Écris $2\\,026=10\\times202+6$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "9"
+      },
+      "solution": "$2^{2026}=(2^{10})^{202}\\times2^6\\equiv1\\times64\\ [11]$, et $64=5\\times11+9$. Le reste est 9."
+     },
+     {
+      "n": "3",
+      "text": "Décomposer 1 001 en produit de facteurs premiers (donner les trois facteurs).",
+      "points": 1,
+      "notions": [
+       "arith.4"
+      ],
+      "hints": [
+       "Teste la divisibilité par 7."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        "",
+        ""
+       ],
+       "values": [
+        "7",
+        "11",
+        "13"
+       ],
+       "unordered": true
+      },
+      "solution": "$1\\,001=7\\times143=7\\times11\\times13$."
+     },
+     {
+      "n": "4",
+      "text": "Combien 1 001 a-t-il de diviseurs positifs ?",
+      "points": 0.5,
+      "notions": [
+       "arith.4"
+      ],
+      "hints": [
+       "Pour $p_1^{a_1}p_2^{a_2}p_3^{a_3}$ : $(a_1+1)(a_2+1)(a_3+1)$ diviseurs."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "8"
+      },
+      "solution": "$1\\,001=7^1\\times11^1\\times13^1$ a $2\\times2\\times2=8$ diviseurs positifs."
+     },
+     {
+      "n": "5",
+      "text": "Résoudre dans $\\mathbb Z$ la congruence $3x\\equiv5\\ [11]$. Donner le plus petit entier naturel solution.",
+      "points": 1,
+      "notions": [
+       "arith.5",
+       "arith.3"
+      ],
+      "hints": [
+       "Cherche un inverse de 3 modulo 11 : un entier $u$ tel que $3u\\equiv1\\ [11]$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "9"
+      },
+      "solution": "$3\\times4=12\\equiv1\\ [11]$ : 4 est un inverse de 3. En multipliant par 4 : $x\\equiv20\\equiv9\\ [11]$. Les solutions sont $x=9+11k$, $k\\in\\mathbb Z$."
+     },
+     {
+      "n": "6",
+      "text": "Démontrer que, pour tout entier $n$, $n^{11}-n$ est divisible par 11.",
+      "points": 1,
+      "notions": [
+       "arith.5",
+       "arith.4"
+      ],
+      "solution": "Si 11 divise $n$, il divise $n^{11}-n=n(n^{10}-1)$. Sinon, d'après le petit théorème de Fermat, $n^{10}\\equiv1\\ [11]$, donc $n^{11}\\equiv n\\ [11]$. Dans les deux cas, $n^{11}-n\\equiv0\\ [11]$."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "Dans un repère orthonormé, on considère le cercle $\\mathcal C$ d'équation $x^2+y^2-4x+2y-4=0$ et la droite $D$ d'équation $3x+4y+8=0$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Déterminer le centre $\\Omega$ et le rayon $R$ de $\\mathcal C$.",
+      "points": 1,
+      "notions": [
+       "geo.5"
+      ],
+      "hints": [
+       "Fais apparaître $(x-2)^2$ et $(y+1)^2$ (forme canonique)."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_\\Omega=$",
+        "$y_\\Omega=$",
+        "$R=$"
+       ],
+       "values": [
+        "2",
+        "-1",
+        "3"
+       ]
+      },
+      "solution": "$x^2-4x+y^2+2y-4=(x-2)^2-4+(y+1)^2-1-4=0$, soit $(x-2)^2+(y+1)^2=9$ : $\\Omega(2\\,;-1)$ et $R=3$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer la distance de $\\Omega$ à la droite $D$.",
+      "points": 1,
+      "notions": [
+       "geo.5"
+      ],
+      "hints": [
+       "$d=\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$d(\\Omega,D)=\\dfrac{|6-4+8|}{\\sqrt{9+16}}=\\dfrac{10}5=2$."
+     },
+     {
+      "n": "3",
+      "text": "Quelle est la position relative de $D$ et $\\mathcal C$ ?",
+      "points": 0.5,
+      "notions": [
+       "geo.5"
+      ],
+      "hints": [
+       "Compare la distance trouvée au rayon."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$D$ coupe $\\mathcal C$ en deux points",
+        "$D$ est tangente à $\\mathcal C$",
+        "$D$ ne coupe pas $\\mathcal C$"
+       ],
+       "correct": 0
+      },
+      "solution": "$d(\\Omega,D)=2<R=3$ : la droite coupe le cercle en deux points."
+     },
+     {
+      "n": "4",
+      "text": "Calculer la longueur de la corde déterminée par $D$ sur $\\mathcal C$.",
+      "points": 1,
+      "notions": [
+       "geo.5",
+       "geo.1"
+      ],
+      "hints": [
+       "Le projeté $H$ de $\\Omega$ sur $D$ est le milieu de la corde ; utilise le théorème de Pythagore dans le triangle $\\Omega HA$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2sqrt(5)"
+      },
+      "solution": "Si $H$ est le projeté de $\\Omega$ et $A$ une extrémité de la corde : $HA^2=R^2-\\Omega H^2=9-4=5$. La corde mesure $2\\sqrt5\\approx4{,}47$."
+     },
+     {
+      "n": "5",
+      "text": "Vérifier que $A(2\\,;2)$ est sur $\\mathcal C$, puis déterminer une équation de la tangente à $\\mathcal C$ en $A$. Donner $y=\\ldots$",
+      "points": 1.5,
+      "notions": [
+       "geo.5",
+       "geo.1"
+      ],
+      "hints": [
+       "La tangente en $A$ est perpendiculaire à $\\overrightarrow{\\Omega A}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "2",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$(2-2)^2+(2+1)^2=9$ : $A\\in\\mathcal C$. $\\overrightarrow{\\Omega A}(0\\,;3)$ est normal à la tangente, qui a donc une équation $3y+c=0$ ; elle passe par $A$ : $y=2$."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Partie A : on considère le polynôme $P(x)=x^3-3x-2$. Partie B : on considère la fonction $f$ définie sur $]-1\\,;+\\infty[$ par $f(x)=x+\\dfrac{4}{x+1}$, et $\\mathcal C$ sa courbe.",
+    "questions": [
+     {
+      "n": "A.1",
+      "text": "Calculer $P(-1)$.",
+      "points": 0.5,
+      "notions": [
+       "alg.1"
+      ],
+      "hints": [
+       "Remplace $x$ par $-1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$P(-1)=-1+3-2=0$ : $-1$ est racine de $P$."
+     },
+     {
+      "n": "A.2",
+      "text": "Déterminer les réels $a$ et $b$ tels que $P(x)=(x+1)(x^2+ax+b)$, puis factoriser complètement $P$.",
+      "points": 1,
+      "notions": [
+       "alg.1"
+      ],
+      "hints": [
+       "Développe $(x+1)(x^2+ax+b)$ et identifie les coefficients avec $x^3-3x-2$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "-1",
+        "-2"
+       ]
+      },
+      "solution": "$(x+1)(x^2+ax+b)=x^3+(a+1)x^2+(a+b)x+b$. On identifie : $a+1=0$, $b=-2$ (et $a+b=-3$ ✓). $P(x)=(x+1)(x^2-x-2)=(x+1)^2(x-2)$."
+     },
+     {
+      "n": "A.3",
+      "text": "En déduire l'ensemble des solutions de $P(x)\\ge0$.",
+      "points": 0.5,
+      "notions": [
+       "alg.1"
+      ],
+      "hints": [
+       "$(x+1)^2\\ge0$ : le signe de $P$ est celui de $x-2$, sauf là où $(x+1)^2$ s'annule."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$\\{-1\\}\\cup[2\\,;+\\infty[$",
+        "$[-1\\,;2]$",
+        "$[2\\,;+\\infty[$"
+       ],
+       "correct": 0
+      },
+      "solution": "$(x+1)^2\\ge0$, nul seulement en $-1$. Donc $P(x)\\ge0\\iff x=-1$ ou $x\\ge2$ : $S=\\{-1\\}\\cup[2\\,;+\\infty[$."
+     },
+     {
+      "n": "B.1",
+      "text": "Déterminer les limites de $f$ en $-1$ et en $+\\infty$.",
+      "points": 1,
+      "notions": [
+       "ana.1"
+      ],
+      "hints": [
+       "Quand $x\\to-1^+$, $x+1\\to0^+$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$+\\infty$ en $-1$ et $+\\infty$ en $+\\infty$",
+        "$-\\infty$ en $-1$ et $+\\infty$ en $+\\infty$",
+        "$+\\infty$ en $-1$ et $4$ en $+\\infty$"
+       ],
+       "correct": 0
+      },
+      "solution": "En $-1^+$ : $\\frac4{x+1}\\to+\\infty$, donc $f\\to+\\infty$ : la droite $x=-1$ est asymptote verticale. En $+\\infty$ : $x\\to+\\infty$ et $\\frac4{x+1}\\to0$, donc $f\\to+\\infty$."
+     },
+     {
+      "n": "B.2",
+      "text": "Calculer $f'(x)$.",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "1-4/(x+1)^2",
+       "domain": [
+        0,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=1-\\dfrac{4}{(x+1)^2}=\\dfrac{(x+1)^2-4}{(x+1)^2}=\\dfrac{(x+3)(x-1)}{(x+1)^2}$."
+     },
+     {
+      "n": "B.3",
+      "text": "Étudier les variations de $f$ et donner son minimum.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Sur $]-1\\,;+\\infty[$, $x+3>0$ : $f'(x)$ a le signe de $x-1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "3"
+      },
+      "solution": "$f$ est décroissante sur $]-1\\,;1]$, croissante sur $[1\\,;+\\infty[$ ; son minimum est $f(1)=1+2=3$."
+     },
+     {
+      "n": "B.4",
+      "text": "Montrer que la droite $\\Delta$ d'équation $y=x$ est asymptote à $\\mathcal C$ en $+\\infty$, et préciser la position de $\\mathcal C$ par rapport à $\\Delta$.",
+      "points": 1,
+      "notions": [
+       "ana.6",
+       "ana.1"
+      ],
+      "solution": "$f(x)-x=\\dfrac4{x+1}\\to0$ en $+\\infty$ : $\\Delta$ est asymptote. Comme $\\dfrac4{x+1}>0$ sur $]-1\\,;+\\infty[$, $\\mathcal C$ est au-dessus de $\\Delta$."
+     },
+     {
+      "n": "B.6",
+      "text": "Calculer l'aire, en unités d'aire, du domaine compris entre $\\mathcal C$, $\\Delta$ et les droites $x=0$ et $x=e-1$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4",
+       "ana.3"
+      ],
+      "hints": [
+       "Quelle est la position de $\\mathcal C$ par rapport à $\\Delta$ ? Écris l'aire comme l'intégrale de $f(x)-x$.",
+       "Une primitive de $\\frac4{x+1}$ est $4\\ln(x+1)$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "4"
+      },
+      "solution": "$\\mathcal A=\\displaystyle\\int_0^{e-1}\\left(f(x)-x\\right)dx=\\left[4\\ln(x+1)\\right]_0^{e-1}=4\\ln e-4\\ln1=4$ unités d'aire."
+     },
+     {
+      "n": "B.7",
+      "text": "Résoudre l'équation $f(x)=5$ sur $]-1\\,;+\\infty[$.",
+      "points": 1.5,
+      "notions": [
+       "ana.6",
+       "alg.1"
+      ],
+      "hints": [
+       "Multiplie par $x+1>0$ : tu obtiens une équation du second degré."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "2-sqrt(5)",
+        "2+sqrt(5)"
+       ],
+       "unordered": true
+      },
+      "solution": "$f(x)=5\\iff x(x+1)+4=5(x+1)\\iff x^2-4x-1=0$. $\\Delta=20$ : $x=2\\pm\\sqrt5$. Les deux sont dans $]-1\\,;+\\infty[$ ($2-\\sqrt5\\approx-0{,}24$) : $S=\\{2-\\sqrt5\\,;2+\\sqrt5\\}$."
+     },
+     {
+      "n": "B.8",
+      "text": "En déduire l'ensemble des solutions de $f(x)\\le5$.",
+      "points": 1,
+      "notions": [
+       "ana.6",
+       "alg.1"
+      ],
+      "hints": [
+       "Sur $]-1\\,;+\\infty[$, $f(x)\\le5$ équivaut à $x^2-4x-1\\le0$ : un trinôme est du signe opposé à $a$ entre ses racines."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$[2-\\sqrt5\\,;2+\\sqrt5]$",
+        "$]-1\\,;2+\\sqrt5]$",
+        "$[2+\\sqrt5\\,;+\\infty[$"
+       ],
+       "correct": 0
+      },
+      "solution": "$f(x)\\le5\\iff x^2-4x-1\\le0\\iff2-\\sqrt5\\le x\\le2+\\sqrt5$ : $S=[2-\\sqrt5\\,;2+\\sqrt5]$."
+     }
+    ],
+    "sections": {
+     "0": "Partie A : un polynôme",
+     "3": "Partie B : une fonction rationnelle"
+    }
+   }
+  ]
+ },
+ "bac-008": {
+  "id": "bac-008",
+  "number": 8,
+  "title": "Équation diophantienne, jeu de dé et suite d’intégrales",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Un commerçant vend des sacs de 7 kg et de 12 kg de riz. Il veut livrer exactement 200 kg. On cherche les entiers naturels $x$ (sacs de 7 kg) et $y$ (sacs de 12 kg) tels que $7x+12y=200$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer $\\operatorname{PGCD}(7,12)$. L'équation $7x+12y=200$ a-t-elle des solutions entières ?",
+      "points": 0.5,
+      "notions": [
+       "arith.2",
+       "arith.6"
+      ],
+      "hints": [
+       "7 est premier et ne divise pas 12."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "solution": "$\\operatorname{PGCD}(7,12)=1$, qui divise 200 : d'après le théorème de Bézout, l'équation a des solutions dans $\\mathbb Z^2$."
+     },
+     {
+      "n": "2",
+      "text": "Déterminer un inverse de 7 modulo 12 dans $\\{0,\\dots,11\\}$.",
+      "points": 1,
+      "notions": [
+       "arith.5"
+      ],
+      "hints": [
+       "Cherche $u$ tel que $7u\\equiv1\\ [12]$ en essayant les petites valeurs."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "7"
+      },
+      "solution": "$7\\times7=49=4\\times12+1$ : $7\\times7\\equiv1\\ [12]$, donc 7 est son propre inverse modulo 12."
+     },
+     {
+      "n": "3",
+      "text": "En raisonnant modulo 12, trouver une solution particulière $(x_0,y_0)$ avec $0\\le x_0<12$.",
+      "points": 1,
+      "notions": [
+       "arith.5",
+       "arith.6"
+      ],
+      "hints": [
+       "L'équation donne $7x\\equiv200\\equiv8\\ [12]$ ; multiplie par l'inverse de 7."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_0=$",
+        "$y_0=$"
+       ],
+       "values": [
+        "8",
+        "12"
+       ]
+      },
+      "solution": "$7x\\equiv8\\ [12]$ donne $x\\equiv7\\times8=56\\equiv8\\ [12]$. Avec $x_0=8$ : $12y_0=200-56=144$, $y_0=12$."
+     },
+     {
+      "n": "4",
+      "text": "Résoudre l'équation dans $\\mathbb Z^2$. On écrira les solutions avec $x=8+12k$, $k\\in\\mathbb Z$ : exprimer alors $y$ en fonction de $k$.",
+      "points": 1,
+      "notions": [
+       "arith.3",
+       "arith.6"
+      ],
+      "hints": [
+       "$7(x-8)=12(12-y)$ : applique Gauss."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "k",
+       "value": "12-7k",
+       "domain": [
+        -5,
+        5
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$7(x-8)=12(12-y)$ ; 12 divise $7(x-8)$ et $\\operatorname{PGCD}(12,7)=1$, donc 12 divise $x-8$ : $x=8+12k$ et $y=12-7k$, $k\\in\\mathbb Z$. Réciproquement, $7(8+12k)+12(12-7k)=56+144=200$."
+     },
+     {
+      "n": "5",
+      "text": "Combien y a-t-il de façons de livrer exactement 200 kg ? Les donner.",
+      "points": 1.5,
+      "notions": [
+       "arith.6"
+      ],
+      "hints": [
+       "Impose $x\\ge0$ et $y\\ge0$ dans la solution générale."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$x=8+12k\\ge0$ donne $k\\ge0$ ; $y=12-7k\\ge0$ donne $k\\le1$. Donc $k=0$ ou $k=1$ : 2 façons, $(8\\,;12)$ et $(20\\,;5)$."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "On lance un dé cubique équilibré. Si on obtient 6, on gagne 10 F ; si on obtient 4 ou 5, on gagne 2 F ; sinon on perd 3 F. On note $X$ le gain algébrique (en francs).",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer l'espérance $E(X)$.",
+      "points": 1,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "$P(X=10)=\\frac16$, $P(X=2)=\\frac26$, $P(X=-3)=\\frac36$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "5/6"
+      },
+      "solution": "$E(X)=10\\times\\frac16+2\\times\\frac26-3\\times\\frac36=\\frac{10+4-9}{6}=\\frac56\\approx0{,}83$ F : le jeu est favorable au joueur."
+     },
+     {
+      "n": "2",
+      "text": "Calculer la variance $V(X)$.",
+      "points": 1,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "$V(X)=E(X^2)-E(X)^2$, avec $E(X^2)=\\frac{100+8+27}{6}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "785/36"
+      },
+      "solution": "$E(X^2)=\\frac{100\\times1+4\\times2+9\\times3}{6}=\\frac{135}6=22{,}5$, donc $V(X)=22{,}5-\\frac{25}{36}=\\frac{785}{36}\\approx21{,}81$."
+     },
+     {
+      "n": "3",
+      "text": "On joue 10 parties indépendantes et on note $Y$ le nombre de 6 obtenus. Calculer $P(Y=2)$ (à $10^{-3}$ près).",
+      "points": 1.5,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "$Y$ suit la loi binomiale $\\mathcal B\\left(10\\,;\\frac16\\right)$ ; $\\binom{10}2=45$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "45*(1/6)^2*(5/6)^8"
+      },
+      "solution": "Les 10 parties sont indépendantes et chacune a deux issues (6, avec la probabilité $\\frac16$, ou non) : $Y\\sim\\mathcal B\\left(10\\,;\\frac16\\right)$. $P(Y=2)=\\binom{10}{2}\\left(\\frac16\\right)^2\\left(\\frac56\\right)^8=45\\times\\frac{5^8}{6^{10}}\\approx0{,}291$."
+     },
+     {
+      "n": "4",
+      "text": "Calculer la probabilité d'obtenir au moins un 6 en 10 parties.",
+      "points": 1,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "Événement contraire : aucun 6."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1-(5/6)^10"
+      },
+      "solution": "$P(Y\\ge1)=1-\\left(\\frac56\\right)^{10}\\approx0{,}838$."
+     },
+     {
+      "n": "5",
+      "text": "Calculer $E(Y)$.",
+      "points": 0.5,
+      "notions": [
+       "alg.7"
+      ],
+      "hints": [
+       "Pour $\\mathcal B(n\\,;p)$ : $E=np$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "5/3"
+      },
+      "solution": "$E(Y)=10\\times\\frac16=\\frac53\\approx1{,}67$."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_0^1x^ne^{-x}\\,dx$.",
+    "questions": [
+     {
+      "n": "A.1",
+      "text": "Calculer $I_0$.",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "ana.3"
+      ],
+      "hints": [
+       "Une primitive de $e^{-x}$ est $-e^{-x}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1-e^(-1)"
+      },
+      "solution": "$I_0=\\left[-e^{-x}\\right]_0^1=1-e^{-1}\\approx0{,}632$."
+     },
+     {
+      "n": "A.2",
+      "text": "À l'aide d'une intégration par parties, calculer $I_1$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Pose $u=x$, $v'=e^{-x}$ : $u'=1$, $v=-e^{-x}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1-2/e"
+      },
+      "solution": "$I_1=\\left[-xe^{-x}\\right]_0^1+\\displaystyle\\int_0^1e^{-x}\\,dx=-e^{-1}+1-e^{-1}=1-\\frac2e\\approx0{,}264$."
+     },
+     {
+      "n": "A.3",
+      "text": "Démontrer que, pour tout $n$, $I_{n+1}=(n+1)I_n-\\dfrac1e$.",
+      "points": 2,
+      "notions": [
+       "ana.4",
+       "alg.4"
+      ],
+      "solution": "Par parties avec $u=x^{n+1}$, $v'=e^{-x}$ : $u'=(n+1)x^n$, $v=-e^{-x}$.\n$I_{n+1}=\\left[-x^{n+1}e^{-x}\\right]_0^1+(n+1)\\displaystyle\\int_0^1x^ne^{-x}\\,dx=-\\frac1e+(n+1)I_n$."
+     },
+     {
+      "n": "A.4",
+      "text": "En déduire $I_2$.",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "alg.4"
+      ],
+      "hints": [
+       "Applique la relation avec $n=1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2-5/e"
+      },
+      "solution": "$I_2=2I_1-\\frac1e=2-\\frac4e-\\frac1e=2-\\frac5e\\approx0{,}161$."
+     },
+     {
+      "n": "A.5",
+      "text": "Montrer que, pour tout $n$, $0\\le I_n\\le\\dfrac1{n+1}$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4",
+       "alg.4"
+      ],
+      "solution": "Pour $x\\in[0\\,;1]$ : $0\\le e^{-x}\\le1$, donc $0\\le x^ne^{-x}\\le x^n$. Par positivité de l'intégrale : $0\\le I_n\\le\\displaystyle\\int_0^1x^n\\,dx=\\frac1{n+1}$."
+     },
+     {
+      "n": "A.6",
+      "text": "En déduire la limite de $(I_n)$.",
+      "points": 0.5,
+      "notions": [
+       "alg.4",
+       "ana.1"
+      ],
+      "hints": [
+       "Théorème des gendarmes."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$\\frac1{n+1}\\to0$ : d'après le théorème des gendarmes, $\\lim I_n=0$."
+     },
+     {
+      "n": "B.1",
+      "text": "Déterminer la solution de l'équation différentielle $y'=-y$ qui vaut 1 en 0.",
+      "points": 1,
+      "notions": [
+       "ana.5",
+       "ana.3"
+      ],
+      "hints": [
+       "Les solutions de $y'=ay$ sont $Ce^{ax}$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "e^(-x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "Les solutions sont $y=Ce^{-x}$ ; $y(0)=C=1$ : $y=e^{-x}$ (la fonction intégrée dans $I_0$)."
+     },
+     {
+      "n": "B.2",
+      "text": "Déterminer la solution de $y''+4y=0$ vérifiant $y(0)=1$ et $y'(0)=2$.",
+      "points": 1.5,
+      "notions": [
+       "ana.5"
+      ],
+      "hints": [
+       "Les solutions de $y''+\\omega^2y=0$ sont $A\\cos\\omega x+B\\sin\\omega x$ ; ici $\\omega=2$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "cos(2x)+sin(2x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$y=A\\cos2x+B\\sin2x$ ; $y(0)=A=1$ et $y'(0)=2B=2$, donc $B=1$ : $y=\\cos2x+\\sin2x$."
+     }
+    ],
+    "sections": {
+     "0": "Partie A : une suite d’intégrales",
+     "6": "Partie B : équations différentielles"
+    }
+   }
+  ]
+ },
+ "bac-009": {
+  "id": "bac-009",
+  "number": 9,
+  "title": "Racines cubiques, matrice de transition et logarithme",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Le plan complexe est rapporté à un repère orthonormé direct. On cherche les solutions de l'équation $(E)$ : $z^3=8i$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Écrire $8i$ sous forme exponentielle : donner son module et son argument principal (dans $]-\\pi\\,;\\pi]$).",
+      "points": 1,
+      "notions": [
+       "alg.3"
+      ],
+      "hints": [
+       "$8i$ est un imaginaire pur positif : où est son image dans le plan ?"
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "module",
+        "argument"
+       ],
+       "values": [
+        "8",
+        "pi/2"
+       ]
+      },
+      "solution": "$8i=8e^{i\\pi/2}$ : module 8, argument $\\frac\\pi2$."
+     },
+     {
+      "n": "2",
+      "text": "Quel est le module de chaque solution de $(E)$ ?",
+      "points": 0.5,
+      "notions": [
+       "alg.3"
+      ],
+      "hints": [
+       "Si $z=re^{i\\theta}$, $|z^3|=r^3$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$r^3=8$ avec $r>0$ : $r=2$."
+     },
+     {
+      "n": "3",
+      "text": "Résoudre $(E)$ : écrire ses solutions sous forme exponentielle, puis donner sous forme algébrique la solution $z_0$ d'argument $\\frac\\pi6$.",
+      "points": 2,
+      "notions": [
+       "alg.3",
+       "alg.2"
+      ],
+      "hints": [
+       "Pose $z=2e^{i\\theta}$ : $z^3=8e^{3i\\theta}$ ; identifie les arguments à $2k\\pi$ près.",
+       "$\\cos\\frac\\pi6=\\frac{\\sqrt3}2$ et $\\sin\\frac\\pi6=\\frac12$."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "sqrt(3)",
+       "im": "1"
+      },
+      "solution": "Avec $z=2e^{i\\theta}$ : $8e^{3i\\theta}=8e^{i\\pi/2}\\iff3\\theta=\\frac\\pi2+2k\\pi\\iff\\theta=\\frac\\pi6+\\frac{2k\\pi}3$. Les solutions sont $z_k=2e^{i\\left(\\frac\\pi6+\\frac{2k\\pi}3\\right)}$, $k\\in\\{0,1,2\\}$.\n$z_0=2\\left(\\cos\\frac\\pi6+i\\sin\\frac\\pi6\\right)=\\sqrt3+i$. De même $z_1=2e^{5i\\pi/6}=-\\sqrt3+i$ et $z_2=2e^{3i\\pi/2}=-2i$."
+     },
+     {
+      "n": "4",
+      "text": "Calculer la somme $z_0+z_1+z_2$.",
+      "points": 0.5,
+      "notions": [
+       "alg.2"
+      ],
+      "hints": [
+       "Additionne les formes algébriques des trois solutions."
+      ],
+      "answer": {
+       "kind": "complex",
+       "re": "0",
+       "im": "0"
+      },
+      "solution": "$(\\sqrt3+i)+(-\\sqrt3+i)+(-2i)=0$."
+     },
+     {
+      "n": "5",
+      "text": "Les images $A_0$, $A_1$, $A_2$ des solutions forment un triangle équilatéral inscrit dans le cercle de centre $O$ et de rayon 2. Calculer l'aire de ce triangle.",
+      "points": 1,
+      "notions": [
+       "geo.2",
+       "alg.3"
+      ],
+      "hints": [
+       "Côté : $A_0A_1=|z_1-z_0|$. Aire d'un triangle équilatéral de côté $c$ : $\\frac{\\sqrt3}4c^2$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "3sqrt(3)"
+      },
+      "solution": "$A_0A_1=|-2\\sqrt3|=2\\sqrt3$. L'aire vaut $\\dfrac{\\sqrt3}4\\times(2\\sqrt3)^2=\\dfrac{\\sqrt3}4\\times12=3\\sqrt3\\approx5{,}20$."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "Chaque semaine, un élève révise soit les mathématiques (M), soit la physique (P). S'il a révisé les maths une semaine, il les révise encore la semaine suivante avec la probabilité 0,8 ; s'il a révisé la physique, il révise les maths la semaine suivante avec la probabilité 0,3. On note $a_n$ et $b_n$ les probabilités de réviser M et P la semaine $n$, $X_n=\\begin{pmatrix}a_n\\\\b_n\\end{pmatrix}$, et l'on admet que $X_{n+1}=MX_n$ avec $M=\\begin{pmatrix}0{,}8&0{,}3\\\\0{,}2&0{,}7\\end{pmatrix}$ et $X_0=\\begin{pmatrix}1\\\\0\\end{pmatrix}$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer $X_1$.",
+      "points": 0.5,
+      "notions": [
+       "alg.5"
+      ],
+      "hints": [
+       "Effectue le produit ligne × colonne de $M$ par $X_0$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a_1=$",
+        "$b_1=$"
+       ],
+       "values": [
+        "0.8",
+        "0.2"
+       ]
+      },
+      "solution": "$X_1=MX_0=\\begin{pmatrix}0{,}8\\\\0{,}2\\end{pmatrix}$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $X_2$.",
+      "points": 1,
+      "notions": [
+       "alg.5"
+      ],
+      "hints": [
+       "$a_2=0{,}8a_1+0{,}3b_1$ et $b_2=0{,}2a_1+0{,}7b_1$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a_2=$",
+        "$b_2=$"
+       ],
+       "values": [
+        "0.7",
+        "0.3"
+       ]
+      },
+      "solution": "$a_2=0{,}64+0{,}06=0{,}7$ et $b_2=0{,}16+0{,}14=0{,}3$."
+     },
+     {
+      "n": "3",
+      "text": "Calculer le déterminant de $M$.",
+      "points": 0.5,
+      "notions": [
+       "alg.5"
+      ],
+      "hints": [
+       "$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0.5"
+      },
+      "solution": "$\\det M=0{,}8\\times0{,}7-0{,}3\\times0{,}2=0{,}56-0{,}06=0{,}5$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer l'état stable : le vecteur $X=\\begin{pmatrix}a\\\\b\\end{pmatrix}$ tel que $MX=X$ et $a+b=1$.",
+      "points": 1.5,
+      "notions": [
+       "alg.5"
+      ],
+      "hints": [
+       "$0{,}8a+0{,}3b=a$ donne une relation entre $a$ et $b$ ; utilise $a+b=1$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$a=$",
+        "$b=$"
+       ],
+       "values": [
+        "0.6",
+        "0.4"
+       ]
+      },
+      "solution": "$0{,}8a+0{,}3b=a\\iff0{,}3b=0{,}2a\\iff a=1{,}5b$. Avec $a+b=1$ : $2{,}5b=1$, $b=0{,}4$ et $a=0{,}6$."
+     },
+     {
+      "n": "5",
+      "text": "Montrer que $a_{n+1}=0{,}5a_n+0{,}3$, puis exprimer $a_n$ en fonction de $n$.",
+      "points": 1.5,
+      "notions": [
+       "alg.4",
+       "alg.5"
+      ],
+      "hints": [
+       "$b_n=1-a_n$ ; puis étudie la suite $a_n-0{,}6$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "n",
+       "value": "0.6+0.4*0.5^n",
+       "domain": [
+        0,
+        8
+       ],
+       "label": "$a_n=$"
+      },
+      "solution": "$a_{n+1}=0{,}8a_n+0{,}3(1-a_n)=0{,}5a_n+0{,}3$. La suite $(a_n-0{,}6)$ est géométrique de raison 0,5 et de premier terme $0{,}4$ : $a_n=0{,}6+0{,}4\\times0{,}5^n$, qui tend vers 0,6."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "Soit $f$ la fonction définie sur $\\mathbb R$ par $f(x)=\\ln(x^2+1)-x$, et $\\mathcal C$ sa courbe.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Calculer $f(0)$.",
+      "points": 0.5,
+      "notions": [
+       "ana.3"
+      ],
+      "hints": [
+       "$\\ln1=0$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$f(0)=\\ln1-0=0$."
+     },
+     {
+      "n": "2",
+      "text": "Calculer $f'(x)$ et montrer que $f'(x)=-\\dfrac{(x-1)^2}{x^2+1}$.",
+      "points": 1,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "$(\\ln u)'=\\dfrac{u'}u$, puis réduis au même dénominateur."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "-(x-1)^2/(x^2+1)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=\\dfrac{2x}{x^2+1}-1=\\dfrac{2x-x^2-1}{x^2+1}=-\\dfrac{(x-1)^2}{x^2+1}$."
+     },
+     {
+      "n": "3",
+      "text": "En déduire le sens de variation de $f$.",
+      "points": 0.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Quel est le signe de $f'(x)$ ? Où s'annule-t-elle ?"
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$f$ est strictement décroissante sur $\\mathbb R$",
+        "$f$ est croissante sur $\\mathbb R$",
+        "$f$ admet un minimum en 1"
+       ],
+       "correct": 0
+      },
+      "solution": "$f'(x)\\le0$ et ne s'annule qu'en $x=1$ : $f$ est strictement décroissante sur $\\mathbb R$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer les limites de $f$ en $-\\infty$ et en $+\\infty$ (on admet que $\\dfrac{\\ln(x^2+1)}{x}\\to0$ en $\\pm\\infty$).",
+      "points": 1.5,
+      "notions": [
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "En $-\\infty$ : les deux termes tendent vers $+\\infty$. En $+\\infty$ : écris $f(x)=x\\left(\\frac{\\ln(x^2+1)}{x}-1\\right)$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$+\\infty$ en $-\\infty$ et $-\\infty$ en $+\\infty$",
+        "$-\\infty$ en $-\\infty$ et $+\\infty$ en $+\\infty$",
+        "$+\\infty$ des deux côtés"
+       ],
+       "correct": 0
+      },
+      "solution": "En $-\\infty$ : $\\ln(x^2+1)\\to+\\infty$ et $-x\\to+\\infty$, donc $f\\to+\\infty$. En $+\\infty$ : $f(x)=x\\left(\\frac{\\ln(x^2+1)}x-1\\right)$ avec la parenthèse qui tend vers $-1$ : $f\\to-\\infty$."
+     },
+     {
+      "n": "5",
+      "text": "Résoudre l'équation $f(x)=0$.",
+      "points": 1,
+      "notions": [
+       "ana.1",
+       "ana.6"
+      ],
+      "hints": [
+       "$f$ est strictement monotone : combien de fois peut-elle s'annuler ?"
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$f$ est continue et strictement décroissante : elle s'annule au plus une fois, et $f(0)=0$. La seule solution est $x=0$."
+     },
+     {
+      "n": "6",
+      "text": "En déduire que, pour tout $x\\ge0$, $\\ln(x^2+1)\\le x$.",
+      "points": 1,
+      "notions": [
+       "ana.6",
+       "ana.3"
+      ],
+      "solution": "$f$ est décroissante et $f(0)=0$ : pour $x\\ge0$, $f(x)\\le f(0)=0$, soit $\\ln(x^2+1)\\le x$ (avec égalité seulement en 0)."
+     },
+     {
+      "n": "7",
+      "text": "Déterminer une équation de la tangente à $\\mathcal C$ au point d'abscisse 1. Donner $y=\\ldots$",
+      "points": 1,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "$f'(1)=0$ : la tangente est horizontale."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "ln(2)-1",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$f'(1)=0$ et $f(1)=\\ln2-1$ : la tangente est horizontale, d'équation $y=\\ln2-1$. Comme $f''=g''$ change de signe en 1 (question 8), $\\mathcal C$ traverse sa tangente : c'est un point d'inflexion."
+     },
+     {
+      "n": "8",
+      "text": "On pose $g(x)=\\ln(x^2+1)$. On admet que $g''(x)=\\dfrac{2(1-x^2)}{(x^2+1)^2}$. Donner les abscisses des points d'inflexion de la courbe de $g$.",
+      "points": 1,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Cherche où $g''$ s'annule en changeant de signe."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "",
+        ""
+       ],
+       "values": [
+        "-1",
+        "1"
+       ],
+       "unordered": true
+      },
+      "solution": "$g''(x)$ a le signe de $1-x^2$ : elle change de signe en $-1$ et en 1. La courbe de $g$ a deux points d'inflexion, d'abscisses $-1$ et 1."
+     },
+     {
+      "n": "9",
+      "text": "Calculer $\\displaystyle\\int_0^1\\frac{x}{x^2+1}\\,dx$.",
+      "points": 1,
+      "notions": [
+       "ana.4",
+       "ana.3"
+      ],
+      "hints": [
+       "$\\dfrac{x}{x^2+1}=\\dfrac12\\times\\dfrac{u'}u$ avec $u=x^2+1$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "ln(2)/2"
+      },
+      "solution": "Une primitive est $\\frac12\\ln(x^2+1)$ : $\\displaystyle\\int_0^1\\frac{x}{x^2+1}\\,dx=\\frac12\\ln2\\approx0{,}347$."
+     },
+     {
+      "n": "10",
+      "text": "On définit $u_0=1$ et $u_{n+1}=\\ln(u_n^2+1)$. On admet que $u_n>0$ pour tout $n$. Montrer que $(u_n)$ est décroissante.",
+      "points": 1,
+      "notions": [
+       "alg.4",
+       "ana.6"
+      ],
+      "solution": "D'après la question 6, pour $x>0$, $\\ln(x^2+1)<x$ (égalité seulement en 0). Avec $x=u_n>0$ : $u_{n+1}<u_n$. La suite est décroissante."
+     },
+     {
+      "n": "11",
+      "text": "En déduire que $(u_n)$ converge et donner sa limite.",
+      "points": 0.5,
+      "notions": [
+       "alg.4",
+       "ana.1"
+      ],
+      "hints": [
+       "La limite $\\ell\\ge0$ vérifie $\\ell=\\ln(\\ell^2+1)$, soit $f(\\ell)=0$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$(u_n)$ est décroissante et minorée par 0 : elle converge vers $\\ell\\ge0$. Par continuité, $\\ell=\\ln(\\ell^2+1)$, soit $f(\\ell)=0$, donc $\\ell=0$."
+     }
+    ]
+   }
+  ]
+ },
+ "bac-010": {
+  "id": "bac-010",
+  "number": 10,
+  "title": "Divisibilité, barycentre dans l’espace et le nombre e",
+  "durationMin": 120,
+  "level": 2,
+  "parts": [
+   {
+    "title": "Exercice 1",
+    "points": 5,
+    "intro": "Soit $n$ un entier naturel. On pose $A_n=n(n+1)(2n+1)$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Justifier que $A_n$ est pair.",
+      "points": 0.5,
+      "notions": [
+       "arith.1"
+      ],
+      "solution": "$n$ et $n+1$ sont deux entiers consécutifs : l'un des deux est pair, donc leur produit l'est, et $A_n$ aussi."
+     },
+     {
+      "n": "2",
+      "text": "En étudiant les restes de $n$ modulo 3, montrer que $A_n$ est divisible par 3, puis par 6.",
+      "points": 1.5,
+      "notions": [
+       "arith.1",
+       "arith.5"
+      ],
+      "solution": "Si $n\\equiv0\\ [3]$, 3 divise $n$. Si $n\\equiv1\\ [3]$, $2n+1\\equiv3\\equiv0\\ [3]$. Si $n\\equiv2\\ [3]$, $n+1\\equiv0\\ [3]$. Dans tous les cas, 3 divise $A_n$.\n$A_n$ est divisible par 2 et par 3, premiers entre eux : il est divisible par 6 (corollaire du théorème de Gauss)."
+     },
+     {
+      "n": "3",
+      "text": "Soit $d=\\operatorname{PGCD}(n+1,\\ n^2+1)$. En remarquant que $n^2+1=(n+1)(n-1)+2$, montrer que $d$ divise 2. Quelle est la plus grande valeur possible de $d$ ?",
+      "points": 1,
+      "notions": [
+       "arith.2",
+       "arith.1"
+      ],
+      "hints": [
+       "$d$ divise $n^2+1$ et $(n+1)(n-1)$ : il divise leur différence."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$d$ divise $n^2+1$ et $(n+1)(n-1)$, donc leur différence $2$. Ainsi $d=1$ ou $d=2$."
+     },
+     {
+      "n": "4",
+      "text": "Déterminer $d$ selon la parité de $n$. Que vaut $d$ pour $n=7$ ?",
+      "points": 1,
+      "notions": [
+       "arith.2"
+      ],
+      "hints": [
+       "$n=7$ est impair : $n+1$ et $n^2+1$ sont-ils pairs ?"
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2"
+      },
+      "solution": "$\\operatorname{PGCD}(8,50)=2$. Plus généralement, $d=2$ si $n$ est impair ($n+1$ et $n^2+1$ pairs), $d=1$ si $n$ est pair."
+     },
+     {
+      "n": "5",
+      "text": "On admet que $1^2+2^2+\\dots+n^2=\\dfrac{A_n}{6}$. Calculer $1^2+2^2+\\dots+20^2$.",
+      "points": 1,
+      "notions": [
+       "alg.4",
+       "arith.1"
+      ],
+      "hints": [
+       "Remplace $n$ par la bonne valeur dans la formule admise."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "2870"
+      },
+      "solution": "$\\dfrac{20\\times21\\times41}{6}=\\dfrac{17\\,220}{6}=2\\,870$."
+     }
+    ]
+   },
+   {
+    "title": "Exercice 2",
+    "points": 5,
+    "intro": "L'espace est rapporté à un repère orthonormé. On considère les points $A(1\\,;2\\,;0)$, $B(3\\,;0\\,;2)$ et $C(-1\\,;4\\,;4)$.",
+    "questions": [
+     {
+      "n": "1",
+      "text": "Déterminer les coordonnées du barycentre $G$ de $(A,1)$, $(B,2)$, $(C,1)$.",
+      "points": 1,
+      "notions": [
+       "geo.4",
+       "geo.3"
+      ],
+      "hints": [
+       "$x_G=\\dfrac{1\\times x_A+2x_B+1\\times x_C}{4}$, de même pour $y_G$ et $z_G$."
+      ],
+      "answer": {
+       "kind": "numbers",
+       "labels": [
+        "$x_G=$",
+        "$y_G=$",
+        "$z_G=$"
+       ],
+       "values": [
+        "1.5",
+        "1.5",
+        "2"
+       ]
+      },
+      "solution": "$x_G=\\frac{1+6-1}4=\\frac32$, $y_G=\\frac{2+0+4}4=\\frac32$, $z_G=\\frac{0+4+4}4=2$ : $G\\left(\\frac32\\,;\\frac32\\,;2\\right)$."
+     },
+     {
+      "n": "2",
+      "text": "Soit $I$ le milieu de $[AC]$. Quelle est la position de $G$ ?",
+      "points": 1.5,
+      "notions": [
+       "geo.4"
+      ],
+      "hints": [
+       "Associativité : $(A,1),(C,1)$ peut être remplacé par $(I,2)$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$G$ est le milieu de $[IB]$",
+        "$G$ est le milieu de $[AB]$",
+        "$G=I$"
+       ],
+       "correct": 0
+      },
+      "solution": "$I(0\\,;3\\,;2)$ est le barycentre de $(A,1),(C,1)$ ; par associativité, $G$ est le barycentre de $(I,2),(B,2)$ : c'est le milieu de $[IB]$. Vérification : $\\frac{0+3}2=\\frac32$, $\\frac{3+0}2=\\frac32$, $\\frac{2+2}2=2$."
+     },
+     {
+      "n": "3",
+      "text": "Le plan médiateur de $[AB]$ a une équation de la forme $x-y+z+d=0$. Déterminer $d$.",
+      "points": 1.5,
+      "notions": [
+       "geo.3",
+       "geo.1"
+      ],
+      "hints": [
+       "$\\overrightarrow{AB}(2\\,;-2\\,;2)$ est normal au plan, qui passe par le milieu de $[AB]$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "-2"
+      },
+      "solution": "$\\overrightarrow{AB}(2\\,;-2\\,;2)$ est colinéaire à $(1\\,;-1\\,;1)$. Le milieu de $[AB]$ est $(2\\,;1\\,;1)$ : $2-1+1+d=0$, $d=-2$. Plan : $x-y+z-2=0$."
+     },
+     {
+      "n": "4",
+      "text": "Le point $C$ est-il équidistant de $A$ et de $B$ ?",
+      "points": 1,
+      "notions": [
+       "geo.3"
+      ],
+      "hints": [
+       "Remplace les coordonnées de $C$ dans l'équation du plan médiateur."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "correct": 0
+      },
+      "solution": "$-1-4+4-2=-3\\neq0$ : $C$ n'est pas dans le plan médiateur de $[AB]$, donc $CA\\neq CB$ (en effet $CA=\\sqrt{24}$ et $CB=\\sqrt{36}=6$)."
+     }
+    ]
+   },
+   {
+    "title": "Problème",
+    "points": 10,
+    "intro": "On considère la fonction $f$ définie sur $\\mathbb R$ par $f(x)=e^x-x-1$.",
+    "questions": [
+     {
+      "n": "A.1",
+      "text": "Calculer $f'(x)$.",
+      "points": 0.5,
+      "notions": [
+       "ana.2",
+       "ana.3"
+      ],
+      "hints": [
+       "$(e^x)'=e^x$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "e^x-1",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$f'(x)=$"
+      },
+      "solution": "$f'(x)=e^x-1$."
+     },
+     {
+      "n": "A.2",
+      "text": "Étudier les variations de $f$ et donner son minimum. En déduire que, pour tout réel $x$, $e^x\\ge1+x$.",
+      "points": 1,
+      "notions": [
+       "ana.6",
+       "ana.3"
+      ],
+      "hints": [
+       "$e^x-1>0\\iff x>0$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "0"
+      },
+      "solution": "$f$ est décroissante sur $]-\\infty\\,;0]$, croissante sur $[0\\,;+\\infty[$ ; son minimum est $f(0)=0$. Donc $f(x)\\ge0$ : $e^x\\ge1+x$ pour tout réel $x$."
+     },
+     {
+      "n": "A.3",
+      "text": "Étudier la convexité de $f$.",
+      "points": 0.5,
+      "notions": [
+       "ana.6"
+      ],
+      "hints": [
+       "Calcule $f''(x)$."
+      ],
+      "answer": {
+       "kind": "choice",
+       "options": [
+        "$f$ est convexe sur $\\mathbb R$",
+        "$f$ est concave sur $\\mathbb R$",
+        "$f$ change de convexité en 0"
+       ],
+       "correct": 0
+      },
+      "solution": "$f''(x)=e^x>0$ : $f$ est convexe sur $\\mathbb R$."
+     },
+     {
+      "n": "A.4",
+      "text": "Déterminer une équation de la tangente à la courbe de la fonction exponentielle au point d'abscisse 0. Donner $y=\\ldots$",
+      "points": 0.5,
+      "notions": [
+       "ana.2"
+      ],
+      "hints": [
+       "$e^0=1$ et $(e^x)'=e^x$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "x+1",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "$y=e^0(x-0)+e^0=x+1$. L'inégalité $e^x\\ge1+x$ dit que la courbe de $\\exp$ est au-dessus de cette tangente (fonction convexe)."
+     },
+     {
+      "n": "A.5",
+      "text": "Combien de solutions l'équation $e^x=x+1$ a-t-elle ?",
+      "points": 0.5,
+      "notions": [
+       "ana.6",
+       "ana.3"
+      ],
+      "hints": [
+       "$e^x=x+1\\iff f(x)=0$ : utilise le tableau de variations."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "1"
+      },
+      "solution": "$f(x)=0$ seulement en son minimum strict, $x=0$ : l'équation a une seule solution."
+     },
+     {
+      "n": "B.1",
+      "text": "En appliquant l'inégalité $e^x\\ge1+x$ à $x=\\ln(1+t)$, montrer que $\\ln(1+t)\\le t$ pour tout $t>-1$.",
+      "points": 1.5,
+      "notions": [
+       "ana.3"
+      ],
+      "solution": "Pour $t>-1$, posons $x=\\ln(1+t)$ : $e^{\\ln(1+t)}=1+t\\ge1+\\ln(1+t)$, d'où $\\ln(1+t)\\le t$."
+     },
+     {
+      "n": "B.2",
+      "text": "Pour $n\\ge1$, on pose $u_n=\\left(1+\\frac1n\\right)^n$. Montrer que $u_n\\le e$.",
+      "points": 1.5,
+      "notions": [
+       "alg.4",
+       "ana.3"
+      ],
+      "solution": "$\\ln u_n=n\\ln\\left(1+\\frac1n\\right)\\le n\\times\\frac1n=1$ (question B.1 avec $t=\\frac1n$). Comme $\\exp$ est croissante, $u_n\\le e^1=e$."
+     },
+     {
+      "n": "B.3",
+      "text": "On admet que $\\lim_{h\\to0}\\dfrac{\\ln(1+h)}{h}=1$. Déterminer la limite de $(u_n)$.",
+      "points": 1.5,
+      "notions": [
+       "alg.4",
+       "ana.1",
+       "ana.3"
+      ],
+      "hints": [
+       "Pose $h=\\frac1n$ : $\\ln u_n=\\dfrac{\\ln(1+h)}{h}$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e"
+      },
+      "solution": "$\\ln u_n=\\dfrac{\\ln\\left(1+\\frac1n\\right)}{\\frac1n}\\to1$ quand $n\\to+\\infty$. Par continuité de $\\exp$, $u_n=e^{\\ln u_n}\\to e$."
+     },
+     {
+      "n": "C.1",
+      "text": "Déterminer la solution de l'équation différentielle $y'=-y+3$ qui vaut 1 en 0.",
+      "points": 1,
+      "notions": [
+       "ana.5",
+       "ana.3"
+      ],
+      "hints": [
+       "Cherche une solution constante, puis les solutions de $y'=-y$."
+      ],
+      "answer": {
+       "kind": "expr",
+       "variable": "x",
+       "value": "3-2e^(-x)",
+       "domain": [
+        -3,
+        3
+       ],
+       "label": "$y=$"
+      },
+      "solution": "La constante 3 est solution ; les solutions sont $y=Ce^{-x}+3$. $y(0)=C+3=1$ donne $C=-2$ : $y=3-2e^{-x}$."
+     },
+     {
+      "n": "C.2",
+      "text": "Calculer $\\displaystyle\\int_0^1f(x)\\,dx$.",
+      "points": 1.5,
+      "notions": [
+       "ana.4"
+      ],
+      "hints": [
+       "Intègre terme à terme : $e^x$, $x$ et 1.",
+       "Une primitive de $f$ est $e^x-\\frac{x^2}2-x$."
+      ],
+      "answer": {
+       "kind": "number",
+       "value": "e-5/2"
+      },
+      "solution": "$\\displaystyle\\int_0^1f(x)\\,dx=\\left[e^x-\\frac{x^2}2-x\\right]_0^1=e-\\frac12-1-1=e-\\frac52\\approx0{,}218$."
+     }
+    ],
+    "sections": {
+     "0": "Partie A : une inégalité fondamentale",
+     "5": "Partie B : une suite qui tend vers e",
+     "8": "Partie C : prolongements"
+    }
+   }
+  ]
+ }
+}

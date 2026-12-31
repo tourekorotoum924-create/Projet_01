@@ -8,6 +8,8 @@ export interface Course {
   instructorId: string
   active: boolean
   archived?: boolean
+  /** produit vendu comme un cours : « bac_bank » pour la banque de sujets de bac */
+  product?: string | null
   createdAt: string
 }
 

@@ -95,6 +95,12 @@ const CourseDetailPage = () => {
           )}
         </Flex>
 
+        {resume && course.product === "bac_bank" && (
+          <Button asChild alignSelf="start" minH="11" colorPalette="teal">
+            <RouterLink to="/sujets-bac">Ouvrir les sujets de bac</RouterLink>
+          </Button>
+        )}
+
         {resume ? (
           <Stack gap="3" borderWidth="1px" borderRadius="lg" p="4" bg="bg.panel">
             <Progress.Root value={percent} size="sm" colorPalette="blue">
