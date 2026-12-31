@@ -42,7 +42,7 @@ $\det=(-1)^{10}=1$.
 
 EXERCICE 3 · Niveau difficile
 $u_0=1$, $v_0=0$, $u_{n+1}=2u_n+v_n$, $v_{n+1}=u_n+2v_n$. Exprimer $u_n$ et $v_n$.
-Indice 1 : étudiez $s_n=u_n+v_n$ et $d_n=u_n-v_n$.
+Indice 1 : étudie $s_n=u_n+v_n$ et $d_n=u_n-v_n$.
 —— SOLUTION ——
 $s_{n+1}=3s_n$ donc $s_n=3^n$ ; $d_{n+1}=d_n$ donc $d_n=1$. D'où $u_n=\dfrac{3^n+1}2$ et $v_n=\dfrac{3^n-1}2$. Vérification : $u_1=2$ et $v_1=1$ ✓.
 
@@ -112,7 +112,7 @@ La dérivée de $\sin$ est $\cos$, bornée par 1 en valeur absolue.
 
 EXERCICE 2 · Niveau moyen
 Montrer que pour $x>0$ : $\ln(1+x)\le x$.
-Indice 1 : TAF pour $\ln$ entre 1 et $1+x$, ou étudiez $g(x)=x-\ln(1+x)$.
+Indice 1 : TAF pour $\ln$ entre 1 et $1+x$, ou étudie $g(x)=x-\ln(1+x)$.
 —— SOLUTION ——
 $g'(x)=1-\frac1{1+x}=\frac x{1+x}\ge0$ et $g(0)=0$ : $g\ge0$.
 

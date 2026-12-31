@@ -42,14 +42,14 @@ $\begin{vmatrix}2&1&0\\0&3&1\\0&0&4\end{vmatrix}=2\times3\times4=24$.
         lesson("8.3 Exercices corrigés et défis", 40, r"""
 EXERCICE 1 · Niveau facile
 Calculer le déterminant de $\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$. Est-elle inversible ?
-Indice 1 : appliquez Sarrus.
+Indice 1 : applique Sarrus.
 Indice 2 : $45+84+96=225$ et $105+48+72=225$.
 —— SOLUTION ——
 $\det=225-225=0$ : la matrice n'est pas inversible (les lignes sont en progression arithmétique : $L_3-L_2=L_2-L_1$).
 
 EXERCICE 2 · Niveau moyen
 Résoudre $\begin{cases}x+y=3\\y+z=5\\x+z=4\end{cases}$.
-Indice 1 : additionnez les trois équations.
+Indice 1 : additionne les trois équations.
 —— SOLUTION ——
 $2(x+y+z)=12$ donc $x+y+z=6$ ; alors $z=3$, $x=1$, $y=2$. Vérification : $1+2=3$, $2+3=5$, $1+3=4$ ✓.
 

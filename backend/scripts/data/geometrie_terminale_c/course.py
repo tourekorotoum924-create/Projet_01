@@ -49,7 +49,7 @@ $\cos\theta=\frac{1}{\sqrt2}$ : $\theta=45^\circ$.
 
 EXERCICE 2 · Niveau moyen
 $\|\vec u\|=3$, $\|\vec v\|=4$ et $\vec u\cdot\vec v=6$. Calculer $\|\vec u+\vec v\|$.
-Indice 1 : développez $\|\vec u+\vec v\|^2$.
+Indice 1 : développe $\|\vec u+\vec v\|^2$.
 —— SOLUTION ——
 $9+12+16=37$, donc $\|\vec u+\vec v\|=\sqrt{37}$.
 
@@ -61,7 +61,7 @@ $\cos\hat C=\dfrac{36+49-64}{2\cdot6\cdot7}=\dfrac{21}{84}=\dfrac14$.
 
 DÉFI BRONZE
 Quel est l'ensemble des points $M$ tels que $MA=MB$ ?
-Indice 1 : $MA^2-MB^2=0$, développez avec le milieu $I$.
+Indice 1 : $MA^2-MB^2=0$, développe avec le milieu $I$.
 —— SOLUTION ——
 La médiatrice de $[AB]$.
 
@@ -149,7 +149,7 @@ Homothétie de centre $O$ et de rapport 2.
 
 DÉFI ARGENT
 Déterminer la nature et les éléments de $z'=iz+1+i$.
-Indice 1 : cherchez le point fixe $z=iz+1+i$.
+Indice 1 : cherche le point fixe $z=iz+1+i$.
 —— SOLUTION ——
 $z(1-i)=1+i$ donc $z=\frac{1+i}{1-i}=i$. Comme $|i|=1$ et $\arg i=\frac\pi2$, c'est la rotation de centre le point d'affixe $i$ et d'angle $\frac\pi2$. Vérification : $i\cdot i+1+i=i$ ✓.
 """),
@@ -220,13 +220,13 @@ $\dfrac{|1+2+2-9|}{3}=\dfrac43$.
 
 EXERCICE 3 · Niveau difficile
 Intersection du plan $x+y+z=3$ et de la droite $(1+t,\ 2-t,\ t)$.
-Indice 1 : remplacez les coordonnées dans l'équation du plan.
+Indice 1 : remplace les coordonnées dans l'équation du plan.
 —— SOLUTION ——
 $1+t+2-t+t=3$ donne $t=0$ : le point $(1,2,0)$.
 
 DÉFI BRONZE
 Les vecteurs $(1,2,3)$ et $(2,-1,0)$ sont-ils orthogonaux ?
-Indice 1 : calculez le produit scalaire.
+Indice 1 : calcule le produit scalaire.
 —— SOLUTION ——
 $2-2+0=0$ : oui.
 
@@ -291,13 +291,13 @@ Pour $A(0,0)$, $B(6,0)$, $C(0,3)$ : $G=(2,1)$.
         lesson("4.3 Exercices corrigés et défis", 35, r"""
 EXERCICE 1 · Niveau facile
 Coordonnées du barycentre de $(A,2),(B,1)$ avec $A(1,2)$ et $B(5,6)$.
-Indice 1 : divisez par la somme des poids, 3.
+Indice 1 : divise par la somme des poids, 3.
 —— SOLUTION ——
 $G=\left(\frac{2+5}{3},\frac{4+6}{3}\right)=\left(\frac73,\frac{10}3\right)$.
 
 EXERCICE 2 · Niveau moyen
 Quel est l'ensemble des points $M$ tels que $\|\overrightarrow{MA}+2\overrightarrow{MB}\|=3$ ?
-Indice 1 : réduisez avec $G$ barycentre de $(A,1),(B,2)$.
+Indice 1 : réduis avec $G$ barycentre de $(A,1),(B,2)$.
 —— SOLUTION ——
 $3MG=3$ donc $MG=1$ : cercle de centre $G$ et de rayon 1.
 
@@ -315,7 +315,7 @@ $\overrightarrow{AG}=\frac35\overrightarrow{AB}$.
 
 DÉFI ARGENT
 Montrer que les médianes d'un triangle sont concourantes en $G$ (centre de gravité).
-Indice 1 : le milieu $A'$ de $[BC]$ est le barycentre de $(B,1),(C,1)$ ; utilisez l'associativité.
+Indice 1 : le milieu $A'$ de $[BC]$ est le barycentre de $(B,1),(C,1)$ ; utilise l'associativité.
 —— SOLUTION ——
 $G$, barycentre de $(A,1),(B,1),(C,1)$, est aussi le barycentre de $(A,1),(A',2)$, donc il est sur $(AA')$. De même sur $(BB')$ et $(CC')$ : les trois médianes passent par $G$.
 """),

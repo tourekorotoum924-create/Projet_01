@@ -39,7 +39,7 @@ $Ce^3=e^3$ donc $C=1$ : $y=e^{3x}$.
 
 EXERCICE 2 · Niveau moyen
 Résoudre $y'+2y=6$ avec $y(0)=0$.
-Indice 1 : mettez sous la forme $y'=-2y+6$.
+Indice 1 : mets sous la forme $y'=-2y+6$.
 —— SOLUTION ——
 Solution constante $y=3$ ; $y=Ce^{-2x}+3$ ; $C=-3$ : $y=3-3e^{-2x}$.
 
@@ -51,7 +51,7 @@ $A=0$ et $B=\frac33=1$ : $y=\sin3x$.
 
 DÉFI BRONZE
 Vérifier que $y=e^{-x}\cdot5$ est solution de $y'+y=0$.
-Indice 1 : dérivez.
+Indice 1 : dérive.
 —— SOLUTION ——
 $y'=-5e^{-x}=-y$ donc $y'+y=0$ ✓.
 
@@ -114,13 +114,13 @@ $f'(x)=(1-x)e^{-x}$ et $f''(x)=(x-2)e^{-x}$ : $f$ est concave sur $]-\infty,2]$,
         lesson("6.3 Exercices corrigés et défis", 35, r"""
 EXERCICE 1 · Niveau facile
 Montrer que $\ln$ est concave sur $]0,+\infty[$.
-Indice 1 : calculez la dérivée seconde.
+Indice 1 : calcule la dérivée seconde.
 —— SOLUTION ——
 $(\ln x)''=-\frac1{x^2}<0$.
 
 EXERCICE 2 · Niveau moyen
 Donner l'asymptote oblique de $f(x)=\dfrac{x^2+1}{x}$.
-Indice 1 : divisez.
+Indice 1 : divise.
 —— SOLUTION ——
 $f(x)=x+\frac1x$, asymptote $y=x$.
 

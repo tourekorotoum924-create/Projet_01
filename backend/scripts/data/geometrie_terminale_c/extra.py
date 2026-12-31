@@ -40,13 +40,13 @@ $3x+4y+c=0$ avec $9+16+c=0$ : la tangente est $3x+4y=25$.
 
 EXERCICE 2 · Niveau moyen
 Intersection du cercle $x^2+y^2=25$ et de la droite $x+y=7$.
-Indice 1 : remplacez $y=7-x$.
+Indice 1 : remplace $y=7-x$.
 —— SOLUTION ——
 $2x^2-14x+24=0$, soit $x^2-7x+12=0$ : $x=3$ ou $x=4$. Points $(3,4)$ et $(4,3)$.
 
 EXERCICE 3 · Niveau difficile
 Distance entre les droites parallèles $3x+4y+1=0$ et $3x+4y-9=0$.
-Indice 1 : prenez un point de la seconde droite, par exemple $(3,0)$.
+Indice 1 : prends un point de la seconde droite, par exemple $(3,0)$.
 —— SOLUTION ——
 $d=\dfrac{|9+0+1|}5=2$.
 

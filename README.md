@@ -496,6 +496,13 @@ barre d'outils insère la ligne.
   Pour un cours déjà en base : `docker compose exec api python -m scripts.add_tutorial_links --dry-run`, puis sans
   `--dry-run` (sans risque à relancer ; les exercices qui ont déjà une ligne « Tutoriel : » ne changent pas).
 
+- Corriger le texte d'une leçon après la création du cours (tutoiement, formules en LaTeX…) : on modifie les données
+  dans `backend/scripts/data`, en gardant le même découpage en lignes, et la table `scripts/data/lesson_updates.py`
+  (lignes d'origine → lignes corrigées) porte la correction jusqu'aux cours déjà en base :
+  `docker compose exec api python -m scripts.update_lesson_text --dry-run`, puis sans `--dry-run`. Une ligne n'est
+  remplacée que si elle est restée identique au texte d'origine : ce qu'un enseignant a modifié dans l'Espace
+  formateur est conservé (et signalé), comme les lignes « Tutoriel : ». Sans risque à relancer.
+
 ## Protection du contenu contre l'aspiration et l'entraînement d'IA
 
 | Mesure | Où | Effet |

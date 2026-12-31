@@ -55,7 +55,7 @@ Montrons que $x^3+x-1=0$ a une unique solution dans $[0,1]$. La fonction $f(x)=x
             r"""
 EXERCICE 1 · Niveau facile
 Calculer $\lim_{x\to+\infty}\left(\sqrt{x+1}-\sqrt x\right)$.
-Indice 1 : multipliez et divisez par la quantité conjuguée $\sqrt{x+1}+\sqrt x$.
+Indice 1 : multiplie et divise par la quantité conjuguée $\sqrt{x+1}+\sqrt x$.
 —— SOLUTION ——
 $\sqrt{x+1}-\sqrt x=\dfrac{1}{\sqrt{x+1}+\sqrt x}\to0$.
 
@@ -68,7 +68,7 @@ La limite de $x^2+x+1$ en 1 vaut 3.
 EXERCICE 3 · Niveau difficile
 Calculer $\lim_{x\to+\infty}\dfrac{2x+\sin x}{x}$.
 Indice 1 : $-1\le\sin x\le1$.
-Indice 2 : encadrez par $\frac{2x-1}{x}$ et $\frac{2x+1}{x}$.
+Indice 2 : encadre par $\frac{2x-1}{x}$ et $\frac{2x+1}{x}$.
 —— SOLUTION ——
 Les deux bornes tendent vers 2 : par les gendarmes, la limite vaut 2.
 
@@ -80,7 +80,7 @@ Asymptote horizontale $y=2$ et asymptote verticale $x=3$.
 
 DÉFI ARGENT
 Montrer que $x^3-3x+1=0$ a trois solutions dans $[-2,2]$.
-Indice 1 : calculez $f(-2),f(0),f(1),f(2)$ pour $f(x)=x^3-3x+1$.
+Indice 1 : calcule $f(-2),f(0),f(1),f(2)$ pour $f(x)=x^3-3x+1$.
 —— SOLUTION ——
 $f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$. Les changements de signe donnent une solution dans chacun des intervalles $]-2,0[$, $]0,1[$ et $]1,2[$. Un polynôme de degré 3 a au plus 3 racines : ce sont toutes les solutions.
 """,
@@ -297,7 +297,7 @@ $f'(x)=e^{-x}-xe^{-x}=(1-x)e^{-x}$. Le signe est celui de $1-x$ : maximum en $x=
             r"""
 EXERCICE 1 · Niveau facile
 Résoudre $e^x>5$.
-Indice 1 : composez par $\ln$, strictement croissante.
+Indice 1 : compose par $\ln$, strictement croissante.
 —— SOLUTION ——
 $x>\ln5$.
 
@@ -321,7 +321,7 @@ $0<2x-1\le1$, soit $\frac12<x\le1$.
 
 DÉFI ARGENT
 Montrer que $\ln x\le x-1$ pour tout $x>0$.
-Indice 1 : étudiez $g(x)=x-1-\ln x$.
+Indice 1 : étudie $g(x)=x-1-\ln x$.
 —— SOLUTION ——
 $g'(x)=1-\frac1x$ s'annule en 1 en passant de − à + : $g$ a un minimum $g(1)=0$, donc $g\ge0$.
 """,

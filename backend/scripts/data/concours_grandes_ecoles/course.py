@@ -43,13 +43,13 @@ $x+\frac4x\ge2\sqrt4=4$, avec égalité si $x=\frac4x$, soit $x=2$. Le minimum e
 
 EXERCICE 2 · Niveau moyen
 Montrer que $a^2+b^2+c^2\ge ab+bc+ca$ pour tous réels.
-Indice 1 : considérez $(a-b)^2+(b-c)^2+(c-a)^2\ge0$.
+Indice 1 : considère $(a-b)^2+(b-c)^2+(c-a)^2\ge0$.
 —— SOLUTION ——
 $(a-b)^2+(b-c)^2+(c-a)^2=2(a^2+b^2+c^2)-2(ab+bc+ca)\ge0$.
 
 EXERCICE 3 · Niveau difficile
 Maximum de $xy$ pour $x,y>0$ avec $2x+3y=12$.
-Indice 1 : appliquez AM-GM à $2x$ et $3y$, dont la somme est constante.
+Indice 1 : applique AM-GM à $2x$ et $3y$, dont la somme est constante.
 —— SOLUTION ——
 $2x\cdot3y\le\left(\frac{12}2\right)^2=36$, donc $xy\le6$. Égalité pour $2x=3y=6$, soit $x=3$ et $y=2$ : le maximum 6 est atteint.
 
@@ -61,7 +61,7 @@ $a+b\ge2\sqrt{ab}=2$.
 
 DÉFI ARGENT
 Montrer que pour $x,y>0$ : $(x+y)\left(\dfrac1x+\dfrac1y\right)\ge4$.
-Indice 1 : développez, puis utilisez $\frac xy+\frac yx\ge2$.
+Indice 1 : développe, puis utilise $\frac xy+\frac yx\ge2$.
 —— SOLUTION ——
 $(x+y)\left(\frac1x+\frac1y\right)=2+\frac xy+\frac yx\ge2+2=4$.
 """),
@@ -106,7 +106,7 @@ Les constantes $A,B$ se déterminent avec $u_0$ et $u_1$.
 (Pour $u_{n+2}=u_{n+1}+u_n$, on retrouve la suite de Fibonacci et le nombre d'or.)
 
 CONSEIL
-Après avoir trouvé une formule, vérifiez-la sur les premiers termes : c'est le meilleur filet de sécurité en concours.
+Après avoir trouvé une formule, vérifie-la sur les premiers termes : c'est le meilleur filet de sécurité en concours.
 """),
         lesson("2.2 Exemples résolus pas à pas", 20, r"""
 EXEMPLE 1 : $\sum_{k=1}^n\frac1{k(k+1)}$
@@ -126,7 +126,7 @@ $\left(\frac{20\cdot21}{2}\right)^2=210^2=44100$.
 
 EXERCICE 2 · Niveau moyen
 Calculer $\sum_{k=1}^{99}\dfrac1{\sqrt k+\sqrt{k+1}}$.
-Indice 1 : multipliez par la quantité conjuguée : $\frac1{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k$.
+Indice 1 : multiplie par la quantité conjuguée : $\frac1{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k$.
 —— SOLUTION ——
 Somme télescopique : $\sqrt{100}-\sqrt1=9$.
 
@@ -208,13 +208,13 @@ On lance 3 fois une pièce équilibrée : $P(X=2)=\binom32\left(\frac12\right)^3
         lesson("3.3 Exercices corrigés et défis", 40, r"""
 EXERCICE 1 · Niveau facile
 Combien de comités de 2 hommes et 3 femmes parmi 5 hommes et 6 femmes ?
-Indice 1 : choisissez les hommes, puis les femmes, et multipliez.
+Indice 1 : choisis les hommes, puis les femmes, et multiplie.
 —— SOLUTION ——
 $\binom52\binom63=10\times20=200$.
 
 EXERCICE 2 · Niveau moyen
 Probabilité d'obtenir au moins un six en lançant trois dés équilibrés.
-Indice 1 : passez par l'événement contraire.
+Indice 1 : passe par l'événement contraire.
 —— SOLUTION ——
 $1-\left(\frac56\right)^3=1-\frac{125}{216}=\frac{91}{216}$.
 
@@ -267,7 +267,7 @@ PRINCIPE DES TIROIRS
 Si on range $n+1$ objets dans $n$ tiroirs, l'un des tiroirs contient au moins deux objets.
 
 PARITÉ ET INVARIANTS
-Pour montrer qu'une situation est impossible, cherchez une quantité qui ne change jamais (un invariant) : parité, reste dans une division, coloration.
+Pour montrer qu'une situation est impossible, cherche une quantité qui ne change jamais (un invariant) : parité, reste dans une division, coloration.
 
 FACTORISATION EN ARITHMÉTIQUE
 Une équation en entiers se résout souvent en factorisant : $x^2-y^2=(x-y)(x+y)$. On énumère alors les diviseurs du second membre, en pensant aux signes.
@@ -307,7 +307,7 @@ Le produit est divisible par 2 et par 3, qui sont premiers entre eux : il est di
 EXERCICE 3 · Niveau difficile
 Trouver les couples d'entiers $(x,y)$ tels que $x^2-y^2=15$.
 Indice 1 : $(x-y)(x+y)=15$.
-Indice 2 : $x-y$ et $x+y$ ont la même parité ; listez les diviseurs de 15 avec leurs signes.
+Indice 2 : $x-y$ et $x+y$ ont la même parité ; liste les diviseurs de 15 avec leurs signes.
 —— SOLUTION ——
 Les couples $(x-y,x+y)$ possibles sont $(1,15),(3,5),(5,3),(15,1)$ et leurs opposés. On obtient $x=\frac{s+d}2$ et $y=\frac{s-d}2$ : $(\pm8,\pm7)$ et $(\pm4,\pm1)$, soit 8 solutions.
 
@@ -319,7 +319,7 @@ Deux chaussettes au moins ont la même couleur.
 
 DÉFI ARGENT
 Trouver toutes les fonctions $f:\mathbb R\to\mathbb R$ telles que $2f(x)+f(1-x)=x^2$.
-Indice 1 : échangez $x$ et $1-x$, puis résolvez le système.
+Indice 1 : échange $x$ et $1-x$, puis résous le système.
 —— SOLUTION ——
 $2A+B=x^2$ et $2B+A=(1-x)^2$. Alors $3A=2x^2-(1-x)^2=x^2+2x-1$, donc $f(x)=\dfrac{x^2+2x-1}{3}$. Vérification : $2f(x)+f(1-x)=\frac{2x^2+4x-2+(1-x)^2+2(1-x)-1}{3}=\frac{3x^2}{3}=x^2$ ✓.
 """),

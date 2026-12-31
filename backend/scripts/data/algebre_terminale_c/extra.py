@@ -39,7 +39,7 @@ $\det=6-1=5$ ; $x=\dfrac{5\cdot3-1\cdot5}{5}=2$ et $y=\dfrac{2\cdot5-5\cdot1}{5}
         lesson("5.3 Exercices corrigés et défis", 35, r"""
 EXERCICE 1 · Niveau facile
 Inverser $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
-Indice 1 : calculez d'abord $\det A$.
+Indice 1 : calcule d'abord $\det A$.
 —— SOLUTION ——
 $\det A=1$ et $A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$.
 
@@ -51,7 +51,7 @@ $x=\dfrac{4\cdot1-2\cdot7}{-5}=2$ et $y=\dfrac{1\cdot7-4\cdot3}{-5}=1$. Vérific
 
 EXERCICE 3 · Niveau difficile
 Montrer par récurrence que $\begin{pmatrix}1&1\\0&1\end{pmatrix}^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$.
-Indice 1 : à l'hérédité, multipliez par $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+Indice 1 : à l'hérédité, multiplie par $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 —— SOLUTION ——
 $n=1$ : vrai. Si vrai au rang $n$ : $\begin{pmatrix}1&n\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}$.
 
@@ -63,7 +63,7 @@ $\det=4-4=0$ : non.
 
 DÉFI ARGENT
 $M=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. Calculer $M^5$ et reconnaître les nombres.
-Indice 1 : calculez $M^2$, $M^3$, ... de proche en proche.
+Indice 1 : calcule $M^2$, $M^3$, ... de proche en proche.
 —— SOLUTION ——
 $M^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$ avec la suite de Fibonacci $1,1,2,3,5,8,\dots$ : $M^5=\begin{pmatrix}8&5\\5&3\end{pmatrix}$.
 """),
@@ -116,7 +116,7 @@ $\bar x=2{,}5$ et $\bar y=4$. $\sum(x-\bar x)(y-\bar y)=3+0{,}5+0{,}5+3=7$ et $\
         lesson("6.3 Exercices corrigés et défis", 35, r"""
 EXERCICE 1 · Niveau facile
 Moyenne et variance de $12,15,18,15,20$.
-Indice 1 : calculez la moyenne, puis les écarts au carré.
+Indice 1 : calcule la moyenne, puis les écarts au carré.
 —— SOLUTION ——
 Moyenne $=\frac{80}5=16$ ; $V=\frac{16+1+4+1+16}5=7{,}6$.
 
@@ -134,12 +134,12 @@ $\bar y=19$ et $\sigma_y=6$.
 
 DÉFI BRONZE
 Quelle est la médiane de $3,9,4,7,5$ ?
-Indice 1 : rangez dans l'ordre.
+Indice 1 : range dans l'ordre.
 —— SOLUTION ——
 Série ordonnée $3,4,5,7,9$ : médiane 5.
 
 DÉFI ARGENT
-Pour la série du chapitre (EXEMPLE 2), que signifie un coefficient de corrélation $r\approx0{,}99$ ? Calculez $r$.
+Pour la série du chapitre (EXEMPLE 2), que signifie un coefficient de corrélation $r\approx0{,}99$ ? Calcule $r$.
 Indice 1 : $V(y)=\frac{4+1+1+4}{4}=2{,}5$ et $V(x)=1{,}25$, $\operatorname{cov}=\frac74=1{,}75$.
 —— SOLUTION ——
 $r=\dfrac{1{,}75}{\sqrt{1{,}25}\sqrt{2{,}5}}=\dfrac{1{,}75}{1{,}7678}\approx0{,}99$ : les points sont presque alignés, l'ajustement affine est excellent.
@@ -202,7 +202,7 @@ $\binom42\left(\frac12\right)^4=\frac6{16}=\frac38$.
 
 EXERCICE 2 · Niveau moyen
 $X$ prend les valeurs $-1,0,2$ avec les probabilités $0{,}2;\ 0{,}5;\ 0{,}3$. Calculer $E(X)$ et $V(X)$.
-Indice 1 : calculez aussi $E(X^2)$.
+Indice 1 : calcule aussi $E(X^2)$.
 —— SOLUTION ——
 $E(X)=-0{,}2+0+0{,}6=0{,}4$ ; $E(X^2)=0{,}2+0+1{,}2=1{,}4$ ; $V(X)=1{,}4-0{,}16=1{,}24$.
 

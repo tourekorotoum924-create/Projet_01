@@ -6,62 +6,62 @@ CHAPITRE = {
             "title": "8.1 Fiche de méthodes",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 Cette fiche résume les méthodes à maîtriser pour l'examen final.
 
 1. MONTRER UNE DIVISIBILITÉ
-• Factoriser (n³ − n = n(n − 1)(n + 1) est un produit de trois entiers consécutifs : divisible par 2 et par 3, donc par 6 d'après Gauss).
-• Raisonner par les restes (n = 3k, 3k + 1, 3k + 2) ou par congruences.
+• Factoriser ($n^3-n=n(n-1)(n+1)$ est un produit de trois entiers consécutifs : divisible par 2 et par 3, donc par 6 d'après Gauss).
+• Raisonner par les restes ($n=3k$, $3k+1$, $3k+2$) ou par congruences.
 
 2. CALCULER UN PGCD ; MONTRER QUE DEUX ENTIERS SONT PREMIERS ENTRE EUX
 • Algorithme d'Euclide.
 • Pour deux expressions : chercher une combinaison linéaire égale à 1 (Bézout).
-  Exemple : 2n + 3 et n + 1 sont premiers entre eux car (2n + 3) − 2(n + 1) = 1.
+  Exemple : $2n+3$ et $n+1$ sont premiers entre eux car $(2n+3)-2(n+1)=1$.
 
 3. RÉSOUDRE UNE ÉQUATION EN ENTIERS
-• Équation ax + by = c : PGCD(a, b) divise-t-il c ? solution particulière, puis solutions générales.
+• Équation $ax+by=c$ : $\operatorname{PGCD}(a,b)$ divise-t-il $c$ ? solution particulière, puis solutions générales.
 • Produit égal à une constante : factoriser.
-  Exemple : xy − 2x − 3y = 1 équivaut à (x − 3)(y − 2) = 7. Les facteurs sont des diviseurs de 7 : (x − 3, y − 2) ∈ {(1, 7), (7, 1), (−1, −7), (−7, −1)}, d'où (x, y) ∈ {(4, 9), (10, 3), (2, −5), (−4, 1)}.
+  Exemple : $xy-2x-3y=1$ équivaut à $(x-3)(y-2)=7$. Les facteurs sont des diviseurs de 7 : $(x-3,\ y-2)\in\{(1,7),(7,1),(-1,-7),(-7,-1)\}$, d'où $(x,y)\in\{(4,9),(10,3),(2,-5),(-4,1)\}$.
 
 4. LES RESTES DE PUISSANCES
-• Chercher le cycle des puissances modulo n, ou utiliser le petit théorème de Fermat.
-  Exemple : 3¹⁰⁰ modulo 7. 3⁶ ≡ 1 [7] et 100 = 6 × 16 + 4, donc 3¹⁰⁰ ≡ 3⁴ = 81 ≡ 4 [7].
+• Chercher le cycle des puissances modulo $n$, ou utiliser le petit théorème de Fermat.
+  Exemple : $3^{100}$ modulo 7. $3^6\equiv1\ [7]$ et $100=6\times16+4$, donc $3^{100}\equiv3^4=81\equiv4\ [7]$.
 
 5. SYSTÈMES DE CONGRUENCES
-• Écrire x = r + n k pour la première congruence, la reporter dans la seconde.
+• Écrire $x=r+nk$ pour la première congruence, la reporter dans la seconde.
 
 6. NUMÉRATION
-• Base b vers base 10 : développer. Base 10 vers base b : divisions successives.
+• Base $b$ vers base 10 : développer. Base 10 vers base $b$ : divisions successives.
 
 ERREURS À ÉVITER
-• Conclure « PGCD = 1 » à partir d'une égalité au + bv = 2.
+• Conclure « PGCD $=1$ » à partir d'une égalité $au+bv=2$.
 • Oublier que le reste d'une division euclidienne est positif ou nul.
-• Simplifier une congruence par un facteur non inversible modulo n.
+• Simplifier une congruence par un facteur non inversible modulo $n$.
 """,
         },
         {
             "title": "8.2 Étude de cas : la clé de contrôle d'un code ISBN-10",
             "duration": 30,
             "video_url": None,
-            "content": """
+            "content": r"""
 CONTEXTE
-Un code ISBN-10 identifie un livre. Il comporte 9 chiffres d₁d₂…d₉ suivis d'une clé de contrôle c, qui peut valoir de 0 à 10 (10 s'écrit X). La clé est choisie pour que
-10d₁ + 9d₂ + 8d₃ + 7d₄ + 6d₅ + 5d₆ + 4d₇ + 3d₈ + 2d₉ + c ≡ 0 [11].
+Un code ISBN-10 identifie un livre. Il comporte 9 chiffres $d_1d_2\dots d_9$ suivis d'une clé de contrôle $c$, qui peut valoir de 0 à 10 (10 s'écrit X). La clé est choisie pour que
+$10d_1+9d_2+8d_3+7d_4+6d_5+5d_6+4d_7+3d_8+2d_9+c\equiv0\ [11]$.
 
 EXEMPLE : 0-306-40615-?
 Chiffres : 0, 3, 0, 6, 4, 0, 6, 1, 5.
-Somme pondérée : 10×0 + 9×3 + 8×0 + 7×6 + 6×4 + 5×0 + 4×6 + 3×1 + 2×5 = 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 = 130.
-130 = 11 × 11 + 9, donc 130 ≡ 9 [11]. On veut 9 + c ≡ 0 [11], soit c ≡ −9 ≡ 2 [11].
+Somme pondérée : $10\times0+9\times3+8\times0+7\times6+6\times4+5\times0+4\times6+3\times1+2\times5=0+27+0+42+24+0+24+3+10=130$.
+$130=11\times11+9$, donc $130\equiv9\ [11]$. On veut $9+c\equiv0\ [11]$, soit $c\equiv-9\equiv2\ [11]$.
 La clé est 2 : le code complet est 0-306-40615-2.
 
 POURQUOI 11 ?
 11 est un nombre premier. Cela permet de démontrer deux propriétés de détection d'erreurs.
 
 1. Une erreur sur un seul chiffre est toujours détectée.
-Si le chiffre de poids w (1 ≤ w ≤ 10) est remplacé par un autre chiffre, la somme pondérée change de w × δ, où δ est la différence entre les deux chiffres, avec 1 ≤ |δ| ≤ 10. Or 11 est premier et ne divise ni w ni δ : d'après le lemme d'Euclide, 11 ne divise pas wδ. La somme n'est plus divisible par 11.
+Si le chiffre de poids $w$ ($1\le w\le10$) est remplacé par un autre chiffre, la somme pondérée change de $w\times\delta$, où $\delta$ est la différence entre les deux chiffres, avec $1\le|\delta|\le10$. Or 11 est premier et ne divise ni $w$ ni $\delta$ : d'après le lemme d'Euclide, 11 ne divise pas $w\delta$. La somme n'est plus divisible par 11.
 
 2. L'échange de deux chiffres voisins est toujours détecté.
-Si les chiffres de poids w + 1 et w sont échangés (a et b), la somme change de (w + 1)b + wa − (w + 1)a − wb = b − a. Cette différence est non nulle et strictement comprise entre −11 et 11 : elle n'est pas divisible par 11.
+Si les chiffres de poids $w+1$ et $w$ sont échangés ($a$ et $b$), la somme change de $(w+1)b+wa-(w+1)a-wb=b-a$. Cette différence est non nulle et strictement comprise entre $-11$ et 11 : elle n'est pas divisible par 11.
 
 MINI-PROJET
 1. Calculer à la main la clé de 0-201-03801-? (réponse à vérifier à la fin).
@@ -69,8 +69,8 @@ MINI-PROJET
    def cle(chiffres):
        s = sum((10 - i) * d for i, d in enumerate(chiffres))
        return (-s) % 11
-3. Tester votre programme sur 0-306-40615.
-Réponse de la question 1 : la somme pondérée vaut 74, 74 ≡ 8 [11], donc c ≡ −8 ≡ 3 [11] : la clé est 3.
+3. Tester ton programme sur 0-306-40615.
+Réponse de la question 1 : la somme pondérée vaut 74, $74\equiv8\ [11]$, donc $c\equiv-8\equiv3\ [11]$ : la clé est 3.
 """,
         },
         {
@@ -83,15 +83,15 @@ L'examen final est un quiz chronométré de 8 questions qui couvrent tout le cou
 
 CONDITIONS DE RÉUSSITE
 • Score minimum : 70 %.
-• Durée : 20 minutes. Le chronomètre démarre dès que vous cliquez sur « Commencer le quiz » et continue si vous quittez la page.
+• Durée : 20 minutes. Le chronomètre démarre dès que tu cliques sur « Commencer le quiz » et continue si tu quittes la page.
 • Nombre de tentatives : 2.
 • Pour obtenir l'attestation, toutes les leçons du cours doivent être terminées et tous les quiz réussis, examen final compris.
 
 CONSEILS
-• Relisez la fiche de méthodes (leçon 8.1).
-• Entraînez-vous avec les défis Or de chaque chapitre.
-• Ne passez pas l'examen au dernier moment : une remise après l'heure limite est refusée.
-• Gardez du papier : les calculs se font à la main.
+• Relis la fiche de méthodes (leçon 8.1).
+• Entraîne-toi avec les défis Or de chaque chapitre.
+• Ne passe pas l'examen au dernier moment : une remise après l'heure limite est refusée.
+• Garde du papier : les calculs se font à la main.
 """,
         },
     ],

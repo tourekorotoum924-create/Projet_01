@@ -11,7 +11,8 @@ Le compte doit exister et être formateur ou administrateur (voir scripts/set_ro
 Le cours est créé au nom de ce compte, qui pourra le modifier dans l'Espace formateur.
 Refuse de s'exécuter si ce formateur a déjà un cours du même titre.
 
-Les leçons ne se modifient pas après création : pour ajouter les vidéos, renseigne `video_url` dans
+Les corrections de texte des leçons faites ensuite dans scripts/data s'appliquent à un cours déjà en base
+avec scripts/update_lesson_text.py. Pour ajouter les vidéos, renseigne `video_url` dans
 scripts/data/arithmetique_terminale_c/chapitre*.py, supprime le cours puis relance le script.
 """
 

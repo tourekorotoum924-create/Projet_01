@@ -6,126 +6,126 @@ CHAPITRE = {
             "title": "5.1 Leçon : congruences modulo n",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 DÉFINITION
-Soit n ∈ ℕ*. Deux entiers a et b sont congrus modulo n, noté a ≡ b [n], si n divise a − b, c'est-à-dire si a et b ont le même reste dans la division euclidienne par n.
-Exemples : 2 023 ≡ 3 [10] ; 17 ≡ −4 [7] car 17 − (−4) = 21 = 7 × 3.
+Soit $n\in\mathbb N^*$. Deux entiers $a$ et $b$ sont congrus modulo $n$, noté $a\equiv b\ [n]$, si $n$ divise $a-b$, c'est-à-dire si $a$ et $b$ ont le même reste dans la division euclidienne par $n$.
+Exemples : $2\,023\equiv3\ [10]$ ; $17\equiv-4\ [7]$ car $17-(-4)=21=7\times3$.
 
 PROPRIÉTÉS
-La congruence modulo n est réflexive, symétrique et transitive.
-Si a ≡ b [n] et c ≡ d [n], alors :
-• a + c ≡ b + d [n]
-• a − c ≡ b − d [n]
-• a × c ≡ b × d [n]
-• aᵏ ≡ bᵏ [n] pour tout k ∈ ℕ
+La congruence modulo $n$ est réflexive, symétrique et transitive.
+Si $a\equiv b\ [n]$ et $c\equiv d\ [n]$, alors :
+• $a+c\equiv b+d\ [n]$
+• $a-c\equiv b-d\ [n]$
+• $a\times c\equiv b\times d\ [n]$
+• $a^k\equiv b^k\ [n]$ pour tout $k\in\mathbb N$
 
-Attention : on ne peut pas toujours « simplifier ». Par exemple 2 × 3 ≡ 2 × 6 [6] (les deux valent 0 modulo 6), mais 3 ≢ 6 [6].
+Attention : on ne peut pas toujours « simplifier ». Par exemple $2\times3\equiv2\times6\ [6]$ (les deux valent 0 modulo 6), mais $3\not\equiv6\ [6]$.
 
 MÉTHODE : le reste d'une puissance
-Quel est le reste de 7²⁰²⁴ dans la division par 10 ?
-7¹ ≡ 7, 7² = 49 ≡ 9, 7³ ≡ 9 × 7 = 63 ≡ 3, 7⁴ ≡ 3 × 7 = 21 ≡ 1 [10].
-Comme 2 024 = 4 × 506, 7²⁰²⁴ = (7⁴)⁵⁰⁶ ≡ 1⁵⁰⁶ = 1 [10]. Le reste est 1.
+Quel est le reste de $7^{2024}$ dans la division par 10 ?
+$7^1\equiv7$, $7^2=49\equiv9$, $7^3\equiv9\times7=63\equiv3$, $7^4\equiv3\times7=21\equiv1\ [10]$.
+Comme $2\,024=4\times506$, $7^{2024}=(7^4)^{506}\equiv1^{506}=1\ [10]$. Le reste est 1.
 """,
         },
         {
             "title": "5.2 Leçon : applications des congruences",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 1. CRITÈRES DE DIVISIBILITÉ (10 ≡ 1 [3] et [9] ; 10 ≡ −1 [11] ; 100 ≡ 0 [4])
 • Un entier est divisible par 3 (respectivement 9) si et seulement si la somme de ses chiffres l'est.
 • Il est divisible par 11 si et seulement si la somme alternée de ses chiffres l'est (chiffres de droite à gauche : + − + − …).
 • Il est divisible par 4 si et seulement si le nombre formé par ses deux derniers chiffres l'est.
-Exemple : 7 128 : 7 + 1 + 2 + 8 = 18, divisible par 9. Donc 7 128 est divisible par 9 (7 128 = 9 × 792).
+Exemple : 7 128 : $7+1+2+8=18$, divisible par 9. Donc 7 128 est divisible par 9 ($7\,128=9\times792$).
 
-2. RÉSOUDRE UNE ÉQUATION ax ≡ b [n]
-Si PGCD(a, n) = 1, a est inversible modulo n (Bézout : au + nv = 1 donne au ≡ 1 [n]) ; on multiplie par u : x ≡ ub [n].
-Exemple : 5x ≡ 3 [7]. Comme 5 × 3 = 15 ≡ 1 [7], 3 est l'inverse de 5 modulo 7. Donc x ≡ 3 × 3 = 9 ≡ 2 [7].
-Vérification : 5 × 2 = 10 ≡ 3 [7] ✓.
+2. RÉSOUDRE UNE ÉQUATION $ax\equiv b\ [n]$
+Si $\operatorname{PGCD}(a,n)=1$, $a$ est inversible modulo $n$ (Bézout : $au+nv=1$ donne $au\equiv1\ [n]$) ; on multiplie par $u$ : $x\equiv ub\ [n]$.
+Exemple : $5x\equiv3\ [7]$. Comme $5\times3=15\equiv1\ [7]$, 3 est l'inverse de 5 modulo 7. Donc $x\equiv3\times3=9\equiv2\ [7]$.
+Vérification : $5\times2=10\equiv3\ [7]$ ✓.
 
 3. PETIT THÉORÈME DE FERMAT
-Si p est un nombre premier et si p ne divise pas a, alors a^(p−1) ≡ 1 [p].
-Exemple : 2¹⁰ = 1 024 = 93 × 11 + 1, donc 2¹⁰ ≡ 1 [11].
-Conséquence : pour p premier et a quelconque, aᵖ ≡ a [p].
+Si $p$ est un nombre premier et si $p$ ne divise pas $a$, alors $a^{p-1}\equiv1\ [p]$.
+Exemple : $2^{10}=1\,024=93\times11+1$, donc $2^{10}\equiv1\ [11]$.
+Conséquence : pour $p$ premier et $a$ quelconque, $a^p\equiv a\ [p]$.
 """,
         },
         {
             "title": "5.3 Exemples résolus pas à pas",
             "duration": 15,
             "video_url": None,
-            "content": """
-EXEMPLE 1 : reste de 2²⁰²⁴ dans la division par 7
-Étape 1. 2³ = 8 ≡ 1 [7].
-Étape 2. 2 024 = 3 × 674 + 2.
-Étape 3. 2²⁰²⁴ = (2³)⁶⁷⁴ × 2² ≡ 1 × 4 = 4 [7].
+            "content": r"""
+EXEMPLE 1 : reste de $2^{2024}$ dans la division par 7
+Étape 1. $2^3=8\equiv1\ [7]$.
+Étape 2. $2\,024=3\times674+2$.
+Étape 3. $2^{2024}=(2^3)^{674}\times2^2\equiv1\times4=4\ [7]$.
 Solution finale : le reste est 4.
 
-EXEMPLE 2 : montrer que 7 divise 3²ⁿ⁺¹ + 2ⁿ⁺² pour tout n ∈ ℕ
-Étape 1. 3²ⁿ⁺¹ = 3 × 9ⁿ et 9 ≡ 2 [7], donc 3²ⁿ⁺¹ ≡ 3 × 2ⁿ [7].
-Étape 2. 2ⁿ⁺² = 4 × 2ⁿ.
-Étape 3. La somme est congrue à (3 + 4) × 2ⁿ = 7 × 2ⁿ ≡ 0 [7].
-Conclusion : 7 divise 3²ⁿ⁺¹ + 2ⁿ⁺².
+EXEMPLE 2 : montrer que 7 divise $3^{2n+1}+2^{n+2}$ pour tout $n\in\mathbb N$
+Étape 1. $3^{2n+1}=3\times9^n$ et $9\equiv2\ [7]$, donc $3^{2n+1}\equiv3\times2^n\ [7]$.
+Étape 2. $2^{n+2}=4\times2^n$.
+Étape 3. La somme est congrue à $(3+4)\times2^n=7\times2^n\equiv0\ [7]$.
+Conclusion : 7 divise $3^{2n+1}+2^{n+2}$.
 
-EXEMPLE 3 : résoudre 3x ≡ 5 [8]
-Étape 1. PGCD(3, 8) = 1 : 3 est inversible modulo 8.
-Étape 2. 3 × 3 = 9 ≡ 1 [8] : l'inverse de 3 est 3.
-Étape 3. x ≡ 3 × 5 = 15 ≡ 7 [8].
-Vérification : 3 × 7 = 21 = 16 + 5 ≡ 5 [8] ✓.
+EXEMPLE 3 : résoudre $3x\equiv5\ [8]$
+Étape 1. $\operatorname{PGCD}(3,8)=1$ : 3 est inversible modulo 8.
+Étape 2. $3\times3=9\equiv1\ [8]$ : l'inverse de 3 est 3.
+Étape 3. $x\equiv3\times5=15\equiv7\ [8]$.
+Vérification : $3\times7=21=16+5\equiv5\ [8]$ ✓.
 """,
         },
         {
             "title": "5.4 Exercices corrigés (avec indices)",
             "duration": 25,
             "video_url": None,
-            "content": """
-Essayez chaque exercice avant de lire la solution.
+            "content": r"""
+Essaie chaque exercice avant de lire la solution.
 
 EXERCICE 1 · Niveau facile
 Énoncé : quel est le reste de la division de 1 234 567 par 9 ?
 Indice 1 : un entier est congru modulo 9 à la somme de ses chiffres.
-Indice 2 : calculez 1 + 2 + 3 + 4 + 5 + 6 + 7.
+Indice 2 : calcule $1+2+3+4+5+6+7$.
 —— SOLUTION ——
-1 + 2 + 3 + 4 + 5 + 6 + 7 = 28 et 28 = 3 × 9 + 1. Le reste est 1.
+$1+2+3+4+5+6+7=28$ et $28=3\times9+1$. Le reste est 1.
 
 EXERCICE 2 · Niveau moyen
-Énoncé : quel est le reste de la division de 13²⁰²⁵ par 5 ?
-Indice 1 : 13 ≡ 3 [5].
-Indice 2 : calculez les premières puissances de 3 modulo 5 pour repérer un cycle.
+Énoncé : quel est le reste de la division de $13^{2025}$ par 5 ?
+Indice 1 : $13\equiv3\ [5]$.
+Indice 2 : calcule les premières puissances de 3 modulo 5 pour repérer un cycle.
 —— SOLUTION ——
-3¹ ≡ 3, 3² = 9 ≡ 4, 3³ ≡ 12 ≡ 2, 3⁴ ≡ 6 ≡ 1 [5] : le cycle a pour longueur 4.
-2 025 = 4 × 506 + 1, donc 13²⁰²⁵ ≡ 3¹ = 3 [5]. Le reste est 3.
+$3^1\equiv3$, $3^2=9\equiv4$, $3^3\equiv12\equiv2$, $3^4\equiv6\equiv1\ [5]$ : le cycle a pour longueur 4.
+$2\,025=4\times506+1$, donc $13^{2025}\equiv3^1=3\ [5]$. Le reste est 3.
 
 EXERCICE 3 · Niveau avancé
-Énoncé : montrer que, pour tout entier n, n⁵ − n est divisible par 5.
-Indice 1 : factorisez n⁵ − n = n(n − 1)(n + 1)(n² + 1).
-Indice 2 : étudiez n modulo 5.
+Énoncé : montrer que, pour tout entier $n$, $n^5-n$ est divisible par 5.
+Indice 1 : factorise $n^5-n=n(n-1)(n+1)(n^2+1)$.
+Indice 2 : étudie $n$ modulo 5.
 —— SOLUTION ——
-Si n ≡ 0, 1 ou 4 [5], l'un des facteurs n, n − 1, n + 1 est divisible par 5.
-Si n ≡ 2 [5], n² + 1 ≡ 5 ≡ 0 [5]. Si n ≡ 3 [5], n² + 1 ≡ 10 ≡ 0 [5].
-Dans tous les cas, 5 divise n⁵ − n. (C'est le petit théorème de Fermat : n⁵ ≡ n [5].)
+Si $n\equiv0$, 1 ou $4\ [5]$, l'un des facteurs $n$, $n-1$, $n+1$ est divisible par 5.
+Si $n\equiv2\ [5]$, $n^2+1\equiv5\equiv0\ [5]$. Si $n\equiv3\ [5]$, $n^2+1\equiv10\equiv0\ [5]$.
+Dans tous les cas, 5 divise $n^5-n$. (C'est le petit théorème de Fermat : $n^5\equiv n\ [5]$.)
 """,
         },
         {
             "title": "5.5 Défis : Bronze, Argent, Or",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 DÉFI BRONZE
-Quel est le dernier chiffre de 3²⁰²⁶ ?
+Quel est le dernier chiffre de $3^{2026}$ ?
 —— SOLUTION ——
-Le dernier chiffre est le reste modulo 10. 3¹ ≡ 3, 3² ≡ 9, 3³ ≡ 7, 3⁴ ≡ 1 [10]. 2 026 = 4 × 506 + 2, donc 3²⁰²⁶ ≡ 3² = 9 [10]. Le dernier chiffre est 9.
+Le dernier chiffre est le reste modulo 10. $3^1\equiv3$, $3^2\equiv9$, $3^3\equiv7$, $3^4\equiv1\ [10]$. $2\,026=4\times506+2$, donc $3^{2026}\equiv3^2=9\ [10]$. Le dernier chiffre est 9.
 
 DÉFI ARGENT
-Résoudre dans ℤ le système x ≡ 2 [3] et x ≡ 3 [5].
+Résoudre dans $\mathbb Z$ le système $x\equiv2\ [3]$ et $x\equiv3\ [5]$.
 —— SOLUTION ——
-x ≡ 3 [5] donne x = 3 + 5k. Alors 3 + 5k ≡ 2 [3], soit 5k ≡ −1 ≡ 2 [3], soit 2k ≡ 2 [3], donc k ≡ 1 [3] (2 est inversible modulo 3). Donc k = 1 + 3m et x = 8 + 15m.
-Les solutions sont les entiers x ≡ 8 [15].
-Vérification : 8 = 3 × 2 + 2 et 8 = 5 × 1 + 3 ✓.
+$x\equiv3\ [5]$ donne $x=3+5k$. Alors $3+5k\equiv2\ [3]$, soit $5k\equiv-1\equiv2\ [3]$, soit $2k\equiv2\ [3]$, donc $k\equiv1\ [3]$ (2 est inversible modulo 3). Donc $k=1+3m$ et $x=8+15m$.
+Les solutions sont les entiers $x\equiv8\ [15]$.
+Vérification : $8=3\times2+2$ et $8=5\times1+3$ ✓.
 
 DÉFI OR
-Montrer que, pour tout n ∈ ℕ, 7 divise 2³ⁿ⁺² + 3.
+Montrer que, pour tout $n\in\mathbb N$, 7 divise $2^{3n+2}+3$.
 —— SOLUTION ——
-2³ⁿ⁺² = 4 × 8ⁿ et 8 ≡ 1 [7], donc 2³ⁿ⁺² ≡ 4 × 1 = 4 [7]. Alors 2³ⁿ⁺² + 3 ≡ 4 + 3 = 7 ≡ 0 [7].
+$2^{3n+2}=4\times8^n$ et $8\equiv1\ [7]$, donc $2^{3n+2}\equiv4\times1=4\ [7]$. Alors $2^{3n+2}+3\equiv4+3=7\equiv0\ [7]$.
 """,
         },
     ],

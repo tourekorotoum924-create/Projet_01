@@ -6,43 +6,43 @@ CHAPITRE = {
             "title": "4.1 Leçon : nombres premiers, crible et infinité",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 DÉFINITION
-Un entier naturel p est premier s'il admet exactement deux diviseurs positifs : 1 et lui-même (donc p ≥ 2).
+Un entier naturel $p$ est premier s'il admet exactement deux diviseurs positifs : 1 et lui-même (donc $p\ge2$).
 Les premiers nombres premiers : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31…
 2 est le seul nombre premier pair. 0 et 1 ne sont pas premiers.
 
 PROPRIÉTÉS
-1. Tout entier n ≥ 2 admet au moins un diviseur premier.
-2. Si n n'est pas premier, il admet un diviseur premier p tel que p ≤ √n. Pour savoir si n est premier, il suffit donc de tester la divisibilité par les nombres premiers inférieurs ou égaux à √n.
-   Exemple : 97 est-il premier ? √97 ≈ 9,8. On teste 2, 3, 5, 7 : aucun ne divise 97 (97 = 7 × 13 + 6). Donc 97 est premier.
-3. Si p est premier et ne divise pas a, alors p et a sont premiers entre eux.
-4. (Lemme d'Euclide) Si p est premier et divise ab, alors p divise a ou p divise b.
+1. Tout entier $n\ge2$ admet au moins un diviseur premier.
+2. Si $n$ n'est pas premier, il admet un diviseur premier $p$ tel que $p\le\sqrt n$. Pour savoir si $n$ est premier, il suffit donc de tester la divisibilité par les nombres premiers inférieurs ou égaux à $\sqrt n$.
+   Exemple : 97 est-il premier ? $\sqrt{97}\approx9{,}8$. On teste 2, 3, 5, 7 : aucun ne divise 97 ($97=7\times13+6$). Donc 97 est premier.
+3. Si $p$ est premier et ne divise pas $a$, alors $p$ et $a$ sont premiers entre eux.
+4. (Lemme d'Euclide) Si $p$ est premier et divise $ab$, alors $p$ divise $a$ ou $p$ divise $b$.
 
 CRIBLE D'ÉRATOSTHÈNE
-Pour obtenir les nombres premiers jusqu'à N : on écrit les entiers de 2 à N, on garde 2 et on barre ses multiples, on garde le premier nombre non barré (3) et on barre ses multiples, et ainsi de suite jusqu'à √N. Les nombres restants sont premiers.
+Pour obtenir les nombres premiers jusqu'à $N$ : on écrit les entiers de 2 à $N$, on garde 2 et on barre ses multiples, on garde le premier nombre non barré (3) et on barre ses multiples, et ainsi de suite jusqu'à $\sqrt N$. Les nombres restants sont premiers.
 
 THÉORÈME : il existe une infinité de nombres premiers.
-Démonstration (Euclide) : supposons qu'il n'y en ait qu'un nombre fini, p₁, …, pₙ. Posons N = p₁p₂…pₙ + 1. N admet un diviseur premier pᵢ ; alors pᵢ divise N − p₁…pₙ = 1, ce qui est absurde.
+Démonstration (Euclide) : supposons qu'il n'y en ait qu'un nombre fini, $p_1,\dots,p_n$. Posons $N=p_1p_2\cdots p_n+1$. $N$ admet un diviseur premier $p_i$ ; alors $p_i$ divise $N-p_1\cdots p_n=1$, ce qui est absurde.
 """,
         },
         {
             "title": "4.2 Leçon : décomposition en facteurs premiers",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 THÉORÈME FONDAMENTAL DE L'ARITHMÉTIQUE
-Tout entier naturel n ≥ 2 s'écrit, de façon unique à l'ordre des facteurs près, comme produit de nombres premiers :
-n = p₁^α₁ × p₂^α₂ × … × pₖ^αₖ (p₁ < p₂ < … < pₖ premiers, αᵢ ≥ 1).
-Exemple : 360 = 2³ × 3² × 5.
+Tout entier naturel $n\ge2$ s'écrit, de façon unique à l'ordre des facteurs près, comme produit de nombres premiers :
+$n=p_1^{\alpha_1}\times p_2^{\alpha_2}\times\dots\times p_k^{\alpha_k}$ ($p_1<p_2<\dots<p_k$ premiers, $\alpha_i\ge1$).
+Exemple : $360=2^3\times3^2\times5$.
 
 CONSÉQUENCES
-• Diviseurs : les diviseurs positifs de n sont les entiers de la forme p₁^β₁ … pₖ^βₖ avec 0 ≤ βᵢ ≤ αᵢ. Leur nombre est (α₁ + 1)(α₂ + 1)…(αₖ + 1).
-  360 admet (3 + 1)(2 + 1)(1 + 1) = 24 diviseurs.
+• Diviseurs : les diviseurs positifs de $n$ sont les entiers de la forme $p_1^{\beta_1}\cdots p_k^{\beta_k}$ avec $0\le\beta_i\le\alpha_i$. Leur nombre est $(\alpha_1+1)(\alpha_2+1)\cdots(\alpha_k+1)$.
+  360 admet $(3+1)(2+1)(1+1)=24$ diviseurs.
 • PGCD : produit des facteurs premiers communs, avec le plus petit exposant.
 • PPCM : produit de tous les facteurs premiers, avec le plus grand exposant.
-  Exemple : 360 = 2³ × 3² × 5 et 84 = 2² × 3 × 7.
-  PGCD(360, 84) = 2² × 3 = 12 ; PPCM(360, 84) = 2³ × 3² × 5 × 7 = 2 520.
+  Exemple : $360=2^3\times3^2\times5$ et $84=2^2\times3\times7$.
+  $\operatorname{PGCD}(360,84)=2^2\times3=12$ ; $\operatorname{PPCM}(360,84)=2^3\times3^2\times5\times7=2\,520$.
 • Un entier est un carré parfait si et seulement si tous les exposants de sa décomposition sont pairs.
 """,
         },
@@ -50,83 +50,83 @@ CONSÉQUENCES
             "title": "4.3 Exemples résolus pas à pas",
             "duration": 15,
             "video_url": None,
-            "content": """
+            "content": r"""
 EXEMPLE 1 : décomposer 1 260 et compter ses diviseurs
-Étape 1. 1 260 = 2 × 630.
-Étape 2. 630 = 2 × 315, donc 1 260 = 2² × 315.
-Étape 3. 315 = 3 × 105 = 3² × 35 = 3² × 5 × 7.
-Décomposition : 1 260 = 2² × 3² × 5 × 7.
-Nombre de diviseurs : (2 + 1)(2 + 1)(1 + 1)(1 + 1) = 36.
+Étape 1. $1\,260=2\times630$.
+Étape 2. $630=2\times315$, donc $1\,260=2^2\times315$.
+Étape 3. $315=3\times105=3^2\times35=3^2\times5\times7$.
+Décomposition : $1\,260=2^2\times3^2\times5\times7$.
+Nombre de diviseurs : $(2+1)(2+1)(1+1)(1+1)=36$.
 
 EXEMPLE 2 : par quel plus petit entier multiplier 1 260 pour obtenir un carré parfait ?
-Étape 1. Un carré a tous ses exposants pairs. Dans 2² × 3² × 5¹ × 7¹, il faut rendre pairs les exposants de 5 et de 7.
-Étape 2. On multiplie par 5 × 7 = 35.
-Étape 3. 1 260 × 35 = 44 100 = 2² × 3² × 5² × 7² = 210².
+Étape 1. Un carré a tous ses exposants pairs. Dans $2^2\times3^2\times5^1\times7^1$, il faut rendre pairs les exposants de 5 et de 7.
+Étape 2. On multiplie par $5\times7=35$.
+Étape 3. $1\,260\times35=44\,100=2^2\times3^2\times5^2\times7^2=210^2$.
 Solution finale : 35.
 
-EXEMPLE 3 : trouver les nombres premiers p tels que p, p + 2 et p + 4 soient tous premiers
-Étape 1. Modulo 3, les restes de p, p + 2, p + 4 sont ceux de p, p + 2, p + 1 : ce sont les trois restes 0, 1 et 2 dans un certain ordre.
+EXEMPLE 3 : trouver les premiers $p$ tels que $p$, $p+2$ et $p+4$ soient tous premiers
+Étape 1. Modulo 3, les restes de $p$, $p+2$, $p+4$ sont ceux de $p$, $p+2$, $p+1$ : ce sont les trois restes 0, 1 et 2 dans un certain ordre.
 Étape 2. Donc l'un de ces trois nombres est divisible par 3. Étant premier, il vaut 3.
-Étape 3. p = 3 convient (3, 5, 7). Les cas p + 2 = 3 ou p + 4 = 3 donneraient p = 1 ou p = −1, qui ne sont pas premiers.
-Solution finale : p = 3, avec le triplet (3, 5, 7).
+Étape 3. $p=3$ convient (3, 5, 7). Les cas $p+2=3$ ou $p+4=3$ donneraient $p=1$ ou $p=-1$, qui ne sont pas premiers.
+Solution finale : $p=3$, avec le triplet $(3,5,7)$.
 """,
         },
         {
             "title": "4.4 Exercices corrigés (avec indices)",
             "duration": 25,
             "video_url": None,
-            "content": """
-Essayez chaque exercice avant de lire la solution.
+            "content": r"""
+Essaie chaque exercice avant de lire la solution.
 
 EXERCICE 1 · Niveau facile
 Énoncé : 131 est-il un nombre premier ?
-Indice 1 : calculez √131.
-Indice 2 : testez les nombres premiers inférieurs ou égaux à 11.
+Indice 1 : calcule $\sqrt{131}$.
+Indice 2 : teste les nombres premiers inférieurs ou égaux à 11.
 —— SOLUTION ——
-√131 ≈ 11,4. On teste 2, 3, 5, 7, 11.
-131 est impair ; la somme de ses chiffres est 5 (non divisible par 3) ; il ne finit ni par 0 ni par 5 ; 131 = 7 × 18 + 5 ; 131 = 11 × 11 + 10.
+$\sqrt{131}\approx11{,}4$. On teste 2, 3, 5, 7, 11.
+131 est impair ; la somme de ses chiffres est 5 (non divisible par 3) ; il ne finit ni par 0 ni par 5 ; $131=7\times18+5$ ; $131=11\times11+10$.
 Aucun ne divise 131 : 131 est premier.
 
 EXERCICE 2 · Niveau moyen
 Énoncé : décomposer 5 400 en facteurs premiers et donner son nombre de diviseurs positifs.
-Indice 1 : 5 400 = 54 × 100.
-Indice 2 : 54 = 2 × 3³ et 100 = 2² × 5².
+Indice 1 : $5\,400=54\times100$.
+Indice 2 : $54=2\times3^3$ et $100=2^2\times5^2$.
 —— SOLUTION ——
-5 400 = 2 × 3³ × 2² × 5² = 2³ × 3³ × 5².
-Nombre de diviseurs : (3 + 1)(3 + 1)(2 + 1) = 48.
+$5\,400=2\times3^3\times2^2\times5^2=2^3\times3^3\times5^2$.
+Nombre de diviseurs : $(3+1)(3+1)(2+1)=48$.
 
 EXERCICE 3 · Niveau avancé
-Énoncé : trouver tous les entiers naturels n tels que n² − 1 soit un nombre premier.
-Indice 1 : factorisez n² − 1.
+Énoncé : trouver tous les entiers naturels $n$ tels que $n^2-1$ soit un nombre premier.
+Indice 1 : factorise $n^2-1$.
 Indice 2 : un nombre premier n'a pour diviseurs positifs que 1 et lui-même.
 —— SOLUTION ——
-n² − 1 = (n − 1)(n + 1). Pour n ≥ 2, ce produit est premier si et seulement si le plus petit facteur n − 1 vaut 1, donc n = 2, et alors n² − 1 = 3 est premier.
-Pour n = 0 ou n = 1, n² − 1 vaut −1 ou 0 : non premier.
-Solution : n = 2.
+$n^2-1=(n-1)(n+1)$. Pour $n\ge2$, ce produit est premier si et seulement si le plus petit facteur $n-1$ vaut 1, donc $n=2$, et alors $n^2-1=3$ est premier.
+Pour $n=0$ ou $n=1$, $n^2-1$ vaut $-1$ ou 0 : non premier.
+Solution : $n=2$.
 """,
         },
         {
             "title": "4.5 Défis : Bronze, Argent, Or",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 DÉFI BRONZE
 Décomposer 2 024 en facteurs premiers.
 —— SOLUTION ——
-2 024 = 2 × 1 012 = 2² × 506 = 2³ × 253 = 2³ × 11 × 23.
+$2\,024=2\times1\,012=2^2\times506=2^3\times253=2^3\times11\times23$.
 
 DÉFI ARGENT
-Montrer que tout nombre premier p > 3 s'écrit 6k + 1 ou 6k − 1.
+Montrer que tout nombre premier $p>3$ s'écrit $6k+1$ ou $6k-1$.
 —— SOLUTION ——
-Le reste de p dans la division par 6 est 0, 1, 2, 3, 4 ou 5. Si le reste est 0, 2 ou 4, p est pair ; si c'est 3, p est divisible par 3. Comme p est premier et p > 3, ces cas sont impossibles : le reste est 1 ou 5, soit p = 6k + 1 ou p = 6k + 5 = 6(k + 1) − 1.
+Le reste de $p$ dans la division par 6 est 0, 1, 2, 3, 4 ou 5. Si le reste est 0, 2 ou 4, $p$ est pair ; si c'est 3, $p$ est divisible par 3. Comme $p$ est premier et $p>3$, ces cas sont impossibles : le reste est 1 ou 5, soit $p=6k+1$ ou $p=6k+5=6(k+1)-1$.
 
 DÉFI OR
-Déterminer les entiers naturels n tels que n⁴ + 4 soit premier.
+Déterminer les entiers naturels $n$ tels que $n^4+4$ soit premier.
 —— SOLUTION ——
-n⁴ + 4 = (n² + 2)² − (2n)² = (n² + 2n + 2)(n² − 2n + 2).
-Pour n ≥ 2, le second facteur (n − 1)² + 1 vaut au moins 2, et le premier est plus grand : n⁴ + 4 est un produit de deux entiers supérieurs ou égaux à 2, donc non premier.
-Pour n = 0, 4 n'est pas premier. Pour n = 1, 5 est premier.
-Solution : n = 1.
+$n^4+4=(n^2+2)^2-(2n)^2=(n^2+2n+2)(n^2-2n+2)$.
+Pour $n\ge2$, le second facteur $(n-1)^2+1$ vaut au moins 2, et le premier est plus grand : $n^4+4$ est un produit de deux entiers supérieurs ou égaux à 2, donc non premier.
+Pour $n=0$, 4 n'est pas premier. Pour $n=1$, 5 est premier.
+Solution : $n=1$.
 """,
         },
     ],

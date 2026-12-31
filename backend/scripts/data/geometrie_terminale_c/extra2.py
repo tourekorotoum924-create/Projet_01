@@ -42,7 +42,7 @@ Rapport $\sqrt2$, point fixe $0$. Comme $1+i=\sqrt2\,e^{i\pi/4}=k\,e^{2i\theta}$
         lesson("7.3 Exercices corrigés et défis", 40, r"""
 EXERCICE 1 · Niveau facile
 Image du point d'affixe $1+2i$ par $z'=\bar z$ puis par $z'=i\bar z$.
-Indice 1 : conjuguez d'abord.
+Indice 1 : conjugue d'abord.
 —— SOLUTION ——
 Par $z'=\bar z$ : $1-2i$. Par $z'=i\bar z$ : $i(1-2i)=i+2=2+i$ (symétrique de $1+2i$ par rapport à la droite $y=x$ ✓).
 
@@ -66,7 +66,7 @@ Rapport 2.
 
 DÉFI ARGENT
 Composer la symétrie $s_1$ d'axe $(Ox)$ ($z'=\bar z$) puis la symétrie $s_2$ d'axe $y=x$ ($z'=i\bar z$). Quelle est la nature de $s_2\circ s_1$ ?
-Indice 1 : calculez $i\,\overline{\bar z}$.
+Indice 1 : calcule $i\,\overline{\bar z}$.
 —— SOLUTION ——
 $z''=i\,\overline{\bar z}=iz$ : rotation de centre $O$ et d'angle $\frac\pi2$, soit le double de l'angle $\frac\pi4$ entre les deux axes.
 """),

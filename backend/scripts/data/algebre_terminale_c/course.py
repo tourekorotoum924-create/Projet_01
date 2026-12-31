@@ -61,7 +61,7 @@ Il faut $\Delta'>0$ : $m<-1$ ou $m>2$.
             r"""
 EXERCICE 1 · Niveau facile
 Résoudre $x^2-7x+12=0$.
-Indice 1 : cherchez deux nombres de somme 7 et de produit 12.
+Indice 1 : cherche deux nombres de somme 7 et de produit 12.
 Indice 2 : $3+4=7$ et $3\times4=12$.
 —— SOLUTION ——
 Les solutions sont $3$ et $4$ ($\Delta=49-48=1$, $x=\frac{7\pm1}{2}$).
@@ -82,7 +82,7 @@ $P(1)=a+b-5=0$ et $P(2)=4a+2b+2=0$, soit $a+b=5$ et $2a+b=-1$. Donc $a=-6$ et $b
 
 DÉFI BRONZE
 Résoudre $x^4-5x^2+4=0$.
-Indice 1 : posez $X=x^2$.
+Indice 1 : pose $X=x^2$.
 —— SOLUTION ——
 $X^2-5X+4=0$ donne $X=1$ ou $X=4$, donc $x\in\{-2,-1,1,2\}$.
 
@@ -192,14 +192,14 @@ $(1+i)^2=2i$ et $(1+i)^4=(2i)^2=-4$.
 
 EXERCICE 2 · Niveau moyen
 Écrire $\dfrac{3-4i}{1+2i}$ sous forme algébrique, puis donner son module.
-Indice 1 : multipliez par le conjugué $1-2i$.
+Indice 1 : multiplie par le conjugué $1-2i$.
 —— SOLUTION ——
 $\dfrac{(3-4i)(1-2i)}{5}=\dfrac{3-6i-4i+8i^2}{5}=\dfrac{-5-10i}{5}=-1-2i$. Son module est $\sqrt{1+4}=\sqrt5$ (on retrouve $\frac{|3-4i|}{|1+2i|}=\frac{5}{\sqrt5}$).
 
 EXERCICE 3 · Niveau difficile
 Résoudre dans $\mathbb C$ : $z+2\bar z=3+i$.
-Indice 1 : posez $z=a+ib$.
-Indice 2 : identifiez parties réelles et imaginaires.
+Indice 1 : pose $z=a+ib$.
+Indice 2 : identifie parties réelles et imaginaires.
 —— SOLUTION ——
 $a+ib+2a-2ib=3a-ib=3+i$, donc $a=1$ et $b=-1$ : $z=1-i$.
 
@@ -211,8 +211,8 @@ $z=\dfrac{-1\pm i\sqrt3}{2}$.
 
 DÉFI ARGENT
 Trouver les racines carrées de $3+4i$ : les $z$ tels que $z^2=3+4i$.
-Indice 1 : posez $z=a+ib$ : $a^2-b^2=3$ et $2ab=4$.
-Indice 2 : utilisez aussi $|z|^2=|3+4i|=5$, soit $a^2+b^2=5$.
+Indice 1 : pose $z=a+ib$ : $a^2-b^2=3$ et $2ab=4$.
+Indice 2 : utilise aussi $|z|^2=|3+4i|=5$, soit $a^2+b^2=5$.
 —— SOLUTION ——
 $a^2=4$ et $b^2=1$, avec $ab>0$ : $z=2+i$ ou $z=-2-i$.
 """,
@@ -299,14 +299,14 @@ On écrit $-8=8e^{i\pi}$. Les solutions sont $z_k=2e^{i(\pi+2k\pi)/3}$, $k=0,1,2
             r"""
 EXERCICE 1 · Niveau facile
 Écrire $-1+i\sqrt3$ sous forme exponentielle.
-Indice 1 : calculez d'abord le module.
+Indice 1 : calcule d'abord le module.
 Indice 2 : $\cos\theta=-\frac12$ et $\sin\theta=\frac{\sqrt3}2$.
 —— SOLUTION ——
 Le module vaut 2 et $\theta=\frac{2\pi}3$ : $-1+i\sqrt3=2e^{2i\pi/3}$.
 
 EXERCICE 2 · Niveau moyen
 Calculer $(\sqrt3+i)^6$.
-Indice 1 : mettez $\sqrt3+i$ sous forme exponentielle.
+Indice 1 : mets $\sqrt3+i$ sous forme exponentielle.
 —— SOLUTION ——
 $\sqrt3+i=2e^{i\pi/6}$ donc $(\sqrt3+i)^6=64\,e^{i\pi}=-64$.
 
@@ -324,8 +324,8 @@ Comme $j\neq1$, on a $1+j+j^2=0$.
 
 DÉFI ARGENT
 Montrer que $\cos3\theta=4\cos^3\theta-3\cos\theta$.
-Indice 1 : prenez la partie réelle de $(\cos\theta+i\sin\theta)^3$ (Moivre).
-Indice 2 : développez, puis remplacez $\sin^2\theta$ par $1-\cos^2\theta$.
+Indice 1 : prends la partie réelle de $(\cos\theta+i\sin\theta)^3$ (Moivre).
+Indice 2 : développe, puis remplace $\sin^2\theta$ par $1-\cos^2\theta$.
 —— SOLUTION ——
 $\cos3\theta=\cos^3\theta-3\cos\theta\sin^2\theta=\cos^3\theta-3\cos\theta(1-\cos^2\theta)=4\cos^3\theta-3\cos\theta$.
 """,
@@ -434,7 +434,7 @@ Si $3\mid4^n-1$, alors $3\mid4(4^n-1)+3=4^{n+1}-1$ ; c'est vrai pour $n=0$ ($0$)
 
 DÉFI ARGENT
 $u_0=4$ et $u_{n+1}=\dfrac{u_n+2}3$. Exprimer $u_n$ puis donner sa limite.
-Indice 1 : point fixe $\ell=\frac{\ell+2}3$ donc $\ell=1$ ; posez $v_n=u_n-1$.
+Indice 1 : point fixe $\ell=\frac{\ell+2}3$ donc $\ell=1$ ; pose $v_n=u_n-1$.
 —— SOLUTION ——
 $v_{n+1}=\frac{v_n}3$ et $v_0=3$, donc $v_n=3\left(\frac13\right)^n$ et $u_n=1+3^{1-n}$. La limite est 1.
 """,

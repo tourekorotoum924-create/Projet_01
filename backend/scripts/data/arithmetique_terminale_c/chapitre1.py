@@ -6,81 +6,81 @@ CHAPITRE = {
             "title": "1.1 Leçon : divisibilité dans ℤ",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 DÉFINITION
-Soient a et b deux entiers relatifs, avec a ≠ 0. On dit que a divise b (on note a | b) s'il existe un entier relatif k tel que b = a × k. On dit aussi que a est un diviseur de b, ou que b est un multiple de a.
+Soient $a$ et $b$ deux entiers relatifs, avec $a\neq0$. On dit que $a$ divise $b$ (on note $a\mid b$) s'il existe un entier relatif $k$ tel que $b=a\times k$. On dit aussi que $a$ est un diviseur de $b$, ou que $b$ est un multiple de $a$.
 
 Exemples
-• 6 | 42 car 42 = 6 × 7.
-• −5 | 35 car 35 = (−5) × (−7).
-• 0 est multiple de tout entier (0 = a × 0) ; 1 et −1 divisent tous les entiers.
+• $6\mid42$ car $42=6\times7$.
+• $-5\mid35$ car $35=(-5)\times(-7)$.
+• 0 est multiple de tout entier ($0=a\times0$) ; 1 et $-1$ divisent tous les entiers.
 
 PROPRIÉTÉS (a, b, c entiers relatifs non nuls quand ils sont diviseurs)
-1. Réflexivité : a | a.
-2. Transitivité : si a | b et b | c, alors a | c.
-3. Si a | b et b | a, alors a = b ou a = −b.
-4. Combinaisons linéaires : si a | b et a | c, alors a | (bu + cv) pour tous entiers u et v. En particulier a | (b + c) et a | (b − c).
-5. Si a | b et b ≠ 0, alors |a| ≤ |b|. Un entier non nul n'a donc qu'un nombre fini de diviseurs.
+1. Réflexivité : $a\mid a$.
+2. Transitivité : si $a\mid b$ et $b\mid c$, alors $a\mid c$.
+3. Si $a\mid b$ et $b\mid a$, alors $a=b$ ou $a=-b$.
+4. Combinaisons linéaires : si $a\mid b$ et $a\mid c$, alors $a\mid(bu+cv)$ pour tous entiers $u$ et $v$. En particulier $a\mid(b+c)$ et $a\mid(b-c)$.
+5. Si $a\mid b$ et $b\neq0$, alors $|a|\le|b|$. Un entier non nul n'a donc qu'un nombre fini de diviseurs.
 
 DÉMONSTRATION DE LA PROPRIÉTÉ 4
-Si b = ak et c = ak', alors bu + cv = a(ku + k'v), et ku + k'v est un entier : a divise bu + cv.
+Si $b=ak$ et $c=ak'$, alors $bu+cv=a(ku+k'v)$, et $ku+k'v$ est un entier : $a$ divise $bu+cv$.
 
 À RETENIR
-Pour montrer qu'un entier divise un autre, on exhibe le quotient k. Pour chercher les diviseurs d'un entier non nul, on utilise la propriété 5 : ils sont bornés par sa valeur absolue.
+Pour montrer qu'un entier divise un autre, on exhibe le quotient $k$. Pour chercher les diviseurs d'un entier non nul, on utilise la propriété 5 : ils sont bornés par sa valeur absolue.
 """,
         },
         {
             "title": "1.2 Leçon : division euclidienne",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 THÉORÈME (division euclidienne dans ℤ)
-Soient a ∈ ℤ et b ∈ ℕ*. Il existe un unique couple (q, r) d'entiers tel que :
-a = b × q + r avec 0 ≤ r < b.
-a est le dividende, b le diviseur, q le quotient et r le reste.
+Soient $a\in\mathbb Z$ et $b\in\mathbb N^*$. Il existe un unique couple $(q,r)$ d'entiers tel que :
+$a=b\times q+r$ avec $0\le r<b$.
+$a$ est le dividende, $b$ le diviseur, $q$ le quotient et $r$ le reste.
 
 Exemples
-• 100 = 7 × 14 + 2 (q = 14, r = 2).
-• −23 = 5 × (−5) + 2 (q = −5, r = 2) : le reste est toujours positif ou nul, même pour un dividende négatif.
+• $100=7\times14+2$ ($q=14$, $r=2$).
+• $-23=5\times(-5)+2$ ($q=-5$, $r=2$) : le reste est toujours positif ou nul, même pour un dividende négatif.
 
-Remarque fondamentale : b divise a si et seulement si r = 0.
+Remarque fondamentale : $b$ divise $a$ si et seulement si $r=0$.
 
 POURQUOI L'UNICITÉ ?
-Si a = bq + r = bq' + r' avec 0 ≤ r, r' < b, alors b(q − q') = r' − r, et |r' − r| < b. Le seul multiple de b strictement compris entre −b et b est 0 : donc r = r' et q = q'.
+Si $a=bq+r=bq'+r'$ avec $0\le r,r'<b$, alors $b(q-q')=r'-r$, et $|r'-r|<b$. Le seul multiple de $b$ strictement compris entre $-b$ et $b$ est 0 : donc $r=r'$ et $q=q'$.
 
 APPLICATIONS
-• Parité : tout entier s'écrit 2k ou 2k + 1.
-• Raisonnement « par les restes » : tout entier n s'écrit bk + r avec r ∈ {0, 1, …, b − 1}, et on étudie chaque cas.
-  Exemple : un carré est toujours de la forme 3k ou 3k + 1.
-  – n = 3k : n² = 9k² = 3(3k²).
-  – n = 3k + 1 : n² = 9k² + 6k + 1 = 3(3k² + 2k) + 1.
-  – n = 3k + 2 : n² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1.
+• Parité : tout entier s'écrit $2k$ ou $2k+1$.
+• Raisonnement « par les restes » : tout entier $n$ s'écrit $bk+r$ avec $r\in\{0,1,\dots,b-1\}$, et on étudie chaque cas.
+  Exemple : un carré est toujours de la forme $3k$ ou $3k+1$.
+  – $n=3k$ : $n^2=9k^2=3(3k^2)$.
+  – $n=3k+1$ : $n^2=9k^2+6k+1=3(3k^2+2k)+1$.
+  – $n=3k+2$ : $n^2=9k^2+12k+4=3(3k^2+4k+1)+1$.
 """,
         },
         {
             "title": "1.3 Exemples résolus pas à pas",
             "duration": 15,
             "video_url": None,
-            "content": """
-EXEMPLE 1 : trouver les entiers n tels que (n + 3) divise (2n + 11)
-Étape 1. On fait apparaître n + 3 : 2n + 11 = 2(n + 3) + 5.
-Étape 2. n + 3 divise 2n + 11 et n + 3 divise 2(n + 3) ; il divise donc leur différence : n + 3 | 5.
-Étape 3. Les diviseurs de 5 sont −5, −1, 1 et 5 : n + 3 ∈ {−5, −1, 1, 5}.
-Étape 4. On en déduit n ∈ {−8, −4, −2, 2}.
-Vérification (n = 2) : n + 3 = 5 et 2n + 11 = 15 ; 5 | 15 ✓.
-Solution finale : n ∈ {−8, −4, −2, 2}.
+            "content": r"""
+EXEMPLE 1 : trouver les entiers $n$ tels que $(n+3)$ divise $(2n+11)$
+Étape 1. On fait apparaître $n+3$ : $2n+11=2(n+3)+5$.
+Étape 2. $n+3$ divise $2n+11$ et $n+3$ divise $2(n+3)$ ; il divise donc leur différence : $n+3\mid5$.
+Étape 3. Les diviseurs de 5 sont $-5$, $-1$, 1 et 5 : $n+3\in\{-5,-1,1,5\}$.
+Étape 4. On en déduit $n\in\{-8,-4,-2,2\}$.
+Vérification ($n=2$) : $n+3=5$ et $2n+11=15$ ; $5\mid15$ ✓.
+Solution finale : $n\in\{-8,-4,-2,2\}$.
 
-EXEMPLE 2 : montrer que n(n + 1)(n + 2) est divisible par 3 pour tout entier n
-Étape 1. On écrit n par les restes de la division par 3 : n = 3k, n = 3k + 1 ou n = 3k + 2.
-Étape 2. Si n = 3k : le facteur n est un multiple de 3.
-Étape 3. Si n = 3k + 1 : n + 2 = 3k + 3 = 3(k + 1) est un multiple de 3.
-Étape 4. Si n = 3k + 2 : n + 1 = 3k + 3 = 3(k + 1) est un multiple de 3.
+EXEMPLE 2 : montrer que $n(n+1)(n+2)$ est divisible par 3 pour tout entier $n$
+Étape 1. On écrit $n$ par les restes de la division par 3 : $n=3k$, $n=3k+1$ ou $n=3k+2$.
+Étape 2. Si $n=3k$ : le facteur $n$ est un multiple de 3.
+Étape 3. Si $n=3k+1$ : $n+2=3k+3=3(k+1)$ est un multiple de 3.
+Étape 4. Si $n=3k+2$ : $n+1=3k+3=3(k+1)$ est un multiple de 3.
 Dans tous les cas, l'un des facteurs est multiple de 3, donc le produit l'est.
 
 EXEMPLE 3 : retrouver le dividende
 Dans une division euclidienne, le diviseur est 17, le quotient 12 et le reste est le plus grand possible. Quel est le dividende ?
-Étape 1. Le reste vérifie 0 ≤ r < 17 ; le plus grand possible est r = 16.
-Étape 2. a = 17 × 12 + 16 = 204 + 16 = 220.
+Étape 1. Le reste vérifie $0\le r<17$ ; le plus grand possible est $r=16$.
+Étape 2. $a=17\times12+16=204+16=220$.
 Solution finale : le dividende est 220.
 """,
         },
@@ -88,55 +88,55 @@ Solution finale : le dividende est 220.
             "title": "1.4 Exercices corrigés (avec indices)",
             "duration": 25,
             "video_url": None,
-            "content": """
-Essayez chaque exercice avant de lire la solution : les indices sont donnés par paliers.
+            "content": r"""
+Essaie chaque exercice avant de lire la solution : les indices sont donnés par paliers.
 
 EXERCICE 1 · Niveau facile
 Énoncé : déterminer le quotient et le reste de la division euclidienne de 1 234 par 56.
-Indice 1 : cherchez le plus grand multiple de 56 inférieur ou égal à 1 234.
-Indice 2 : 56 × 20 = 1 120, et il reste 114.
+Indice 1 : cherche le plus grand multiple de 56 inférieur ou égal à 1 234.
+Indice 2 : $56\times20=1\,120$, et il reste 114.
 —— SOLUTION ——
-56 × 22 = 1 232 ≤ 1 234 < 56 × 23 = 1 288. Donc 1 234 = 56 × 22 + 2 : quotient 22, reste 2.
+$56\times22=1\,232\le1\,234<56\times23=1\,288$. Donc $1\,234=56\times22+2$ : quotient 22, reste 2.
 
 EXERCICE 2 · Niveau moyen
-Énoncé : quels sont les restes possibles de n² dans la division par 4 ? En déduire qu'un entier de la forme 4m + 3 n'est jamais un carré.
-Indice 1 : distinguez n pair et n impair.
-Indice 2 : écrivez n = 2k puis n = 2k + 1 et développez n².
+Énoncé : quels sont les restes possibles de $n^2$ dans la division par 4 ? En déduire qu'un entier de la forme $4m+3$ n'est jamais un carré.
+Indice 1 : distingue $n$ pair et $n$ impair.
+Indice 2 : écris $n=2k$ puis $n=2k+1$ et développe $n^2$.
 —— SOLUTION ——
-Si n = 2k, n² = 4k² : reste 0. Si n = 2k + 1, n² = 4k² + 4k + 1 = 4(k² + k) + 1 : reste 1.
-Les restes possibles sont donc 0 et 1. Un entier 4m + 3 a pour reste 3 : ce n'est jamais un carré.
+Si $n=2k$, $n^2=4k^2$ : reste 0. Si $n=2k+1$, $n^2=4k^2+4k+1=4(k^2+k)+1$ : reste 1.
+Les restes possibles sont donc 0 et 1. Un entier $4m+3$ a pour reste 3 : ce n'est jamais un carré.
 
 EXERCICE 3 · Niveau avancé
-Énoncé : trouver tous les entiers n tels que (n − 1) divise (n² + 3).
-Indice 1 : factorisez n² − 1.
-Indice 2 : n² + 3 = (n − 1)(n + 1) + 4.
+Énoncé : trouver tous les entiers $n$ tels que $(n-1)$ divise $(n^2+3)$.
+Indice 1 : factorise $n^2-1$.
+Indice 2 : $n^2+3=(n-1)(n+1)+4$.
 —— SOLUTION ——
-n − 1 divise (n − 1)(n + 1) et n² + 3 ; il divise donc leur différence 4. Les diviseurs de 4 sont ±1, ±2, ±4.
-n − 1 ∈ {−4, −2, −1, 1, 2, 4}, soit n ∈ {−3, −1, 0, 2, 3, 5}.
-Vérification (n = −3) : n − 1 = −4 et n² + 3 = 12 ; −4 | 12 ✓.
+$n-1$ divise $(n-1)(n+1)$ et $n^2+3$ ; il divise donc leur différence 4. Les diviseurs de 4 sont $\pm1$, $\pm2$, $\pm4$.
+$n-1\in\{-4,-2,-1,1,2,4\}$, soit $n\in\{-3,-1,0,2,3,5\}$.
+Vérification ($n=-3$) : $n-1=-4$ et $n^2+3=12$ ; $-4\mid12$ ✓.
 """,
         },
         {
             "title": "1.5 Défis : Bronze, Argent, Or",
             "duration": 20,
             "video_url": None,
-            "content": """
+            "content": r"""
 DÉFI BRONZE
-Trouver le plus petit entier naturel n qui laisse pour reste 1 dans la division par 2, 2 dans la division par 3 et 3 dans la division par 4.
+Trouver le plus petit entier naturel $n$ qui laisse pour reste 1 dans la division par 2, 2 dans la division par 3 et 3 dans la division par 4.
 —— SOLUTION ——
-Dans chaque cas, n + 1 est un multiple du diviseur : n + 1 est multiple de 2, de 3 et de 4, donc de 12. Le plus petit n + 1 est 12 : n = 11.
-Vérification : 11 = 2 × 5 + 1 = 3 × 3 + 2 = 4 × 2 + 3 ✓.
+Dans chaque cas, $n+1$ est un multiple du diviseur : $n+1$ est multiple de 2, de 3 et de 4, donc de 12. Le plus petit $n+1$ est 12 : $n=11$.
+Vérification : $11=2\times5+1=3\times3+2=4\times2+3$ ✓.
 
 DÉFI ARGENT
-Trouver tous les entiers naturels n tels que n + 2 divise n² + 5.
+Trouver tous les entiers naturels $n$ tels que $n+2$ divise $n^2+5$.
 —— SOLUTION ——
-n² + 5 = (n + 2)(n − 2) + 9, donc n + 2 divise 9. Comme n ≥ 0, n + 2 ≥ 2 et n + 2 ∈ {3, 9}.
-D'où n = 1 ou n = 7. Vérification : 3 | 6 et 9 | 54 ✓.
+$n^2+5=(n+2)(n-2)+9$, donc $n+2$ divise 9. Comme $n\ge0$, $n+2\ge2$ et $n+2\in\{3,9\}$.
+D'où $n=1$ ou $n=7$. Vérification : $3\mid6$ et $9\mid54$ ✓.
 
 DÉFI OR
-Montrer que n² + 1 n'est jamais divisible par 3.
+Montrer que $n^2+1$ n'est jamais divisible par 3.
 —— SOLUTION ——
-D'après le cours, n² est de la forme 3k ou 3k + 1. Alors n² + 1 est de la forme 3k + 1 ou 3k + 2 : le reste dans la division par 3 n'est jamais 0.
+D'après le cours, $n^2$ est de la forme $3k$ ou $3k+1$. Alors $n^2+1$ est de la forme $3k+1$ ou $3k+2$ : le reste dans la division par 3 n'est jamais 0.
 """,
         },
     ],
