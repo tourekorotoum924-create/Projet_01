@@ -57,7 +57,7 @@ class Settings(BaseSettings):
     SMTP_PORT: int = 587  # 465 = SSL, sinon STARTTLS
     SMTP_USER: str | None = None
     SMTP_PASSWORD: str | None = None
-    SMTP_FROM: str = "Sira Mathlab <no-reply@localhost>"
+    SMTP_FROM: str = "Sira MathLab <no-reply@localhost>"
     SMTP_STARTTLS: bool = True
     RESET_TOKEN_TTL_MINUTES: int = 60
     VERIFY_TOKEN_TTL_HOURS: int = 48
@@ -122,7 +122,7 @@ class Settings(BaseSettings):
     # Double authentification (2FA). Administrateurs : obligatoire par défaut en production (None),
     # sinon facultative. Sans 2FA, un administrateur n'a que les droits d'un formateur.
     REQUIRE_ADMIN_2FA: bool | None = None
-    TWO_FACTOR_ISSUER: str = "Sira Mathlab"
+    TWO_FACTOR_ISSUER: str = "Sira MathLab"
 
     # Lecture du contenu par compte (contre l'aspiration automatique, voir rate_limit.user_rate_limit) :
     # leçons et exercices guidés confondus, élèves seulement (formateurs et administrateurs exemptés).

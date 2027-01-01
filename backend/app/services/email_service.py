@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 OUTBOX: list[dict] = []
 _tasks: set[asyncio.Task] = set()
 
-EXPEDITEUR_PAR_DEFAUT = "Sira Mathlab <no-reply@localhost>"
+EXPEDITEUR_PAR_DEFAUT = "Sira MathLab <no-reply@localhost>"
 # Remplaçables par les tests (faux serveur HTTP, pas d'attente entre deux essais)
 _http_transport: httpx.AsyncBaseTransport | None = None
 _PAUSE_AVANT_NOUVEL_ESSAI = 1.0
@@ -71,7 +71,7 @@ def _send_sync(message: EmailMessage) -> None:
 
 
 def _expediteur() -> dict:
-    """« Sira Mathlab <no-reply@domaine> » → {"name": "Sira Mathlab", "email": "no-reply@domaine"}."""
+    """« Sira MathLab <no-reply@domaine> » → {"name": "Sira MathLab", "email": "no-reply@domaine"}."""
     nom, adresse = parseaddr(settings.SMTP_FROM or EXPEDITEUR_PAR_DEFAUT)
     expediteur = {"email": adresse or "no-reply@localhost"}
     if nom:

@@ -11,7 +11,7 @@ const Footer = () => {
       <Container maxW="7xl">
         <Flex justify="space-between" gap="6" wrap="wrap">
           <Stack gap="1">
-            <Text fontWeight="semibold">{site?.companyName ?? "Sira Mathlab"}</Text>
+            <Text fontWeight="semibold">{site?.companyName ?? "Sira MathLab"}</Text>
             {site?.tagline && (
               <Text fontSize="sm" color="fg.muted">
                 {site.tagline}
@@ -45,7 +45,7 @@ const Footer = () => {
         <Stack gap="3" mt="4">
           <DataSaverToggle />
           <Text fontSize="sm" color="fg.muted">
-            © {new Date().getFullYear()} {site?.companyName ?? "Sira Mathlab"}. Tous droits réservés.
+            © {new Date().getFullYear()} {site?.companyName ?? "Sira MathLab"}. Tous droits réservés.
           </Text>
         </Stack>
       </Container>

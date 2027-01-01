@@ -1,5 +1,5 @@
 #!/bin/sh
-# Durcissement d'un serveur Ubuntu/Debian qui héberge Sira Mathlab (docker compose).
+# Durcissement d'un serveur Ubuntu/Debian qui héberge Sira MathLab (docker compose).
 # Sans risque à relancer. Chaque étape affiche ce qu'elle fait.
 #
 #   sudo sh deploy/harden-server.sh                      # pare-feu, mises à jour auto, fail2ban, .env, sauvegarde nocturne

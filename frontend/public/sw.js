@@ -1,4 +1,4 @@
-// Service worker Sira Mathlab : lecture hors ligne des cours/leçons déjà consultés.
+// Service worker Sira MathLab : lecture hors ligne des cours/leçons déjà consultés.
 // Jamais mis en cache : auth, paiements, quiz, progression (données personnelles ou sensibles).
 const VERSION = "v1"
 const STATIC = `static-${VERSION}`

@@ -5,7 +5,7 @@ import { useGetSiteSettingsQuery } from "../siteApi"
 /** Logo du site (image envoyée par l'administration) ou, à défaut, le symbole Sira MathLab, suivi du nom. */
 const Logo = ({ height = "36px" }: { height?: string }) => {
   const { data, isLoading } = useGetSiteSettingsQuery()
-  const name = data?.companyName ?? "Sira Mathlab"
+  const name = data?.companyName ?? "Sira MathLab"
   return (
     <HStack gap="2">
       {data?.logo && <Image src={data.logo} alt={`Logo ${name}`} h={height} w="auto" />}

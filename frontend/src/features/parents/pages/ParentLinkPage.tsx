@@ -22,7 +22,7 @@ const ParentLinkPage = ({ action }: { action: "confirm" | "stop" }) => {
   return (
     <Stack gap="5" maxW="lg" mx="auto" py="8">
       <Heading as="h2" size="xl">
-        Bilan de {student} sur Sira Mathlab
+        Bilan de {student} sur Sira MathLab
       </Heading>
       <ErrorAlert error={result.error} />
 
@@ -60,7 +60,7 @@ const ParentLinkPage = ({ action }: { action: "confirm" | "stop" }) => {
       )}
 
       <Button asChild variant="ghost" alignSelf="start" size="sm">
-        <RouterLink to="/">Découvrir Sira Mathlab</RouterLink>
+        <RouterLink to="/">Découvrir Sira MathLab</RouterLink>
       </Button>
     </Stack>
   )

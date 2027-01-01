@@ -37,7 +37,7 @@ const TwoFactorStep = ({ challenge, onDone, onCancel }: { challenge: string; onD
       <Stack gap="4">
         <ErrorAlert error={error} title="Code refusé" />
         <Text>
-          Ouvre ton application d'authentification et saisis le code à 6 chiffres affiché pour Sira Mathlab. Sans ton
+          Ouvre ton application d'authentification et saisis le code à 6 chiffres affiché pour Sira MathLab. Sans ton
           téléphone, utilise un de tes codes de secours.
         </Text>
         <Field.Root required>

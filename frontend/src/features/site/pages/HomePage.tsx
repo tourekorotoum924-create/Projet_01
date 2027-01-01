@@ -165,7 +165,7 @@ const HomePage = () => {
             <Text fontSize={{ base: "lg", md: "xl" }} color="whiteAlpha.800" maxW="lg">
               {site?.tagline && site.tagline !== "Les mathématiques, pas à pas"
                 ? site.tagline
-                : "Cours, exercices corrigés, tutoriels interactifs et quiz avec brouillon : Sira Mathlab accompagne chaque élève jusqu'à la réussite, même avec une petite connexion."}
+                : "Cours, exercices corrigés, tutoriels interactifs et quiz avec brouillon : Sira MathLab accompagne chaque élève jusqu'à la réussite, même avec une petite connexion."}
             </Text>
             <HStack gap="3" wrap="wrap">
               <Button asChild size="xl" colorPalette="xp">

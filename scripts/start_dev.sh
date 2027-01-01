@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Démarre l'environnement de développement de Sira Mathlab :
+# Démarre l'environnement de développement de Sira MathLab :
 # MongoDB + Redis (Docker, si la base est locale), API FastAPI (port 8000) et frontend Vite (port 5173).
 #
 #   ./scripts/start_dev.sh          # tout démarrer

@@ -1,4 +1,4 @@
-# Sira Mathlab — https://www.robotstxt.org/
+# Sira MathLab — https://www.robotstxt.org/
 #
 # Le contenu de ce site (cours, exercices, corrections) n'est pas mis à disposition pour l'entraînement
 # de modèles d'intelligence artificielle ni pour la fouille de textes et de données (TDM) : les droits

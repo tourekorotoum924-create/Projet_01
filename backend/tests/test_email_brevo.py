@@ -19,7 +19,7 @@ def brevo(monkeypatch):
     monkeypatch.setattr(settings, "EMAIL_PROVIDER", "auto")
     monkeypatch.setattr(settings, "BREVO_API_KEY", CLE)
     monkeypatch.setattr(settings, "SMTP_HOST", None)
-    monkeypatch.setattr(settings, "SMTP_FROM", "Sira Mathlab <no-reply@sira-mathlab.test>")
+    monkeypatch.setattr(settings, "SMTP_FROM", "Sira MathLab <no-reply@sira-mathlab.test>")
     monkeypatch.setattr(email_service, "_PAUSE_AVANT_NOUVEL_ESSAI", 0)
 
     etat = {"requetes": [], "reponses": [httpx.Response(201, json={"messageId": "<1@relay>"})]}
@@ -45,7 +45,7 @@ async def test_sends_the_expected_request(brevo):
     assert requete.headers["api-key"] == CLE
     corps = json.loads(requete.content)
     assert corps == {
-        "sender": {"name": "Sira Mathlab", "email": "no-reply@sira-mathlab.test"},
+        "sender": {"name": "Sira MathLab", "email": "no-reply@sira-mathlab.test"},
         "to": [{"email": "eleve@example.com"}],
         "subject": "Objet",
         "htmlContent": "<p>Bonjour</p>",

@@ -9,7 +9,7 @@ async def _admin():
 
 async def test_public_settings_defaults_and_admin_update():
     anon = new_client()
-    assert (await anon.get("/api/site/settings")).json()["company_name"] == "Sira Mathlab"
+    assert (await anon.get("/api/site/settings")).json()["company_name"] == "Sira MathLab"
     admin = await _admin()
     r = await admin.put("/api/site/admin/settings", json={"presentation": "Bienvenue", "contact_email": "a@b.ml"})
     assert r.status_code == 200 and r.json()["presentation"] == "Bienvenue"
