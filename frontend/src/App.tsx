@@ -20,6 +20,8 @@ const CourseAnalyticsPage = lazy(() => import("./features/studio/pages/CourseAna
 const LessonPage = lazy(() => import("./features/lessons/pages/LessonPage"))
 const QuizPage = lazy(() => import("./features/quizzes/pages/QuizPage"))
 const CertificatesPage = lazy(() => import("./features/certificates/pages/CertificatesPage"))
+const CertificatePrintPage = lazy(() => import("./features/certificates/pages/CertificatePrintPage"))
+const VerifyCertificatePage = lazy(() => import("./features/certificates/pages/VerifyCertificatePage"))
 const ProgressPage = lazy(() => import("./features/gamification/pages/ProgressPage"))
 const PaymentsPage = lazy(() => import("./features/payments/pages/PaymentsPage"))
 const HomePage = lazy(() => import("./features/site/pages/HomePage"))
@@ -55,9 +57,10 @@ const App = () => (
   <ErrorBoundary>
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        {/* Version imprimable d'un sujet de bac : sans menu ni en-tête */}
+        {/* Versions imprimables (sujet de bac, attestation) : sans menu ni en-tête */}
         <Route element={<RequireAuth />}>
           <Route path="sujets-bac/:subjectId/imprimer" element={<BacPrintPage />} />
+          <Route path="certificates/:certificateId/imprimer" element={<CertificatePrintPage />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
@@ -75,6 +78,10 @@ const App = () => (
           <Route path="verify-email" element={<VerifyEmailPage />} />
           <Route path="courses" element={<CoursesPage />} />
           <Route path="courses/:courseId" element={<CourseDetailPage />} />
+
+          {/* Vérification d'une attestation (QR code), sans compte */}
+          <Route path="verifier" element={<VerifyCertificatePage />} />
+          <Route path="verifier/:number" element={<VerifyCertificatePage />} />
 
           {/* Liens reçus par SMS par les parents (sans compte) */}
           <Route path="p/o/:token" element={<ParentLinkPage action="confirm" />} />

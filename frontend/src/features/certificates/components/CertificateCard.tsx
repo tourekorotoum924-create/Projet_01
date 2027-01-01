@@ -1,4 +1,5 @@
-import { Box, Card, HStack, Text } from "@chakra-ui/react"
+import { Link as RouterLink } from "react-router-dom"
+import { Box, Button, Card, HStack, Text } from "@chakra-ui/react"
 import CourseTitle from "../../../components/common/CourseTitle"
 import { Monogramme } from "../../../components/layout/Sidebar"
 import { formatDate } from "../../../utils/format"
@@ -18,6 +19,11 @@ const CertificateCard = ({ certificate }: { certificate: Certificate }) => (
       </Text>
       <Text fontSize="sm">Numéro : {certificate.certificateNumber}</Text>
     </Card.Body>
+    <Card.Footer>
+      <Button asChild minH="11" colorPalette="teal">
+        <RouterLink to={`/certificates/${certificate.id}/imprimer`}>Voir et imprimer</RouterLink>
+      </Button>
+    </Card.Footer>
   </Card.Root>
 )
 

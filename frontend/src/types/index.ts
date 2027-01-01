@@ -24,6 +24,8 @@ export interface User {
   organizationId?: string | null
   /** rôle dans l'école : direction, enseignant ou élève */
   orgRole?: "director" | "teacher" | "student" | null
+  /** nom imprimé sur les attestations (liste des utilisateurs, administration) */
+  fullName?: string | null
   createdAt?: string | null
   updatedAt?: string | null
 }

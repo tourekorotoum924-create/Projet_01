@@ -61,6 +61,9 @@ class UserResponse(BaseSchema):
 
     two_factor_enabled: bool = False
 
+    # Nom imprimé sur les attestations
+    full_name: str | None = None
+
     created_at: datetime | None = None
 
     updated_at: datetime | None = None

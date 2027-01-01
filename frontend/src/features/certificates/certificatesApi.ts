@@ -1,10 +1,9 @@
 import { apiSlice } from "../../app/api/apiSlice"
-import { providesList, providesOne } from "../../app/api/tags"
-import type { Certificate } from "./types"
+import { invalidatesList, providesList, providesOne } from "../../app/api/tags"
+import type { Certificate, CertificateCheck, HolderName } from "./types"
 
 export const certificatesApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    // Route à créer côté backend : l'utilisateur vient du token
     getMyCertificates: builder.query<Certificate[], void>({
       query: () => "/certificates/me",
       providesTags: (result) => providesList(result, "Certificate"),
@@ -14,7 +13,39 @@ export const certificatesApi = apiSlice.injectEndpoints({
       query: (id) => `/certificates/${id}`,
       providesTags: (_res, _err, id) => providesOne("Certificate", id),
     }),
+
+    getHolderName: builder.query<HolderName, void>({
+      query: () => "/certificates/holder-name",
+      providesTags: [{ type: "Certificate", id: "HOLDER" }],
+    }),
+
+    // Une seule fois par élève : le serveur refuse ensuite (409)
+    setHolderName: builder.mutation<HolderName, { fullName: string }>({
+      query: (body) => ({ url: "/certificates/holder-name", method: "POST", body }),
+      invalidatesTags: ["Certificate"],
+    }),
+
+    // Administration : corriger une faute de frappe
+    correctHolderName: builder.mutation<HolderName, { userId: string; fullName: string }>({
+      query: ({ userId, fullName }) => ({
+        url: `/certificates/holder-name/${userId}`,
+        method: "PUT",
+        body: { fullName },
+      }),
+      invalidatesTags: ["Certificate", ...invalidatesList("User")],
+    }),
+
+    verifyCertificate: builder.query<CertificateCheck, string>({
+      query: (number) => `/certificates/verify/${encodeURIComponent(number)}`,
+    }),
   }),
 })
 
-export const { useGetMyCertificatesQuery, useGetCertificateQuery } = certificatesApi
+export const {
+  useGetMyCertificatesQuery,
+  useGetCertificateQuery,
+  useGetHolderNameQuery,
+  useSetHolderNameMutation,
+  useCorrectHolderNameMutation,
+  useVerifyCertificateQuery,
+} = certificatesApi

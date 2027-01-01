@@ -1,5 +1,8 @@
 import { Badge, Button, Flex, HStack, NativeSelect, Text } from "@chakra-ui/react"
 import type { Role, User } from "../../../types"
+import { useCorrectHolderNameMutation } from "../../certificates/certificatesApi"
+import { getErrorMessage } from "../../../app/api/errors"
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query"
 import {
   useDeleteUserMutation,
   useResetUserTwoFactorMutation,
@@ -18,6 +21,17 @@ const UserRow = ({ user }: { user: User }) => {
   const [setActive, { isLoading: toggling }] = useSetUserActiveMutation()
   const [deleteUser, { isLoading: deleting }] = useDeleteUserMutation()
   const [resetTwoFactor, { isLoading: resetting }] = useResetUserTwoFactorMutation()
+  const [correctName, { isLoading: renaming }] = useCorrectHolderNameMutation()
+
+  const askName = async () => {
+    const fullName = window.prompt(`Nom imprimé sur les attestations de ${user.username} :`, user.fullName ?? "")
+    if (!fullName?.trim()) return
+    try {
+      await correctName({ userId: user.id, fullName }).unwrap()
+    } catch (err) {
+      window.alert(getErrorMessage(err as FetchBaseQueryError))
+    }
+  }
 
   return (
     <Flex
@@ -34,6 +48,7 @@ const UserRow = ({ user }: { user: User }) => {
         <Text fontSize="sm" color="fg.muted">
           {[user.email, user.phone].filter(Boolean).join(" · ") || "—"}
         </Text>
+        {user.fullName && <Text fontSize="sm">Attestations : {user.fullName}</Text>}
       </div>
 
       <HStack gap="3" wrap="wrap">
@@ -66,6 +81,12 @@ const UserRow = ({ user }: { user: User }) => {
         >
           {user.active ? "Désactiver" : "Activer"}
         </Button>
+
+        {user.fullName && (
+          <Button size="sm" variant="outline" loading={renaming} onClick={askName}>
+            Corriger le nom
+          </Button>
+        )}
 
         {user.twoFactorEnabled && (
           <Button

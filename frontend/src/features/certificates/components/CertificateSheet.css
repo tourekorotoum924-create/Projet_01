@@ -1,0 +1,36 @@
+/* Attestation au format A4 paysage. Tailles en cqw : la feuille garde ses proportions sur téléphone et à l'impression. */
+.attestation-cadre { container-type: inline-size; width: 100%; max-width: 1120px; }
+.attestation {
+  box-sizing: border-box; width: 100%; aspect-ratio: 297 / 209; padding: 2cqw;
+  background: #fff; color: #1b2050;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.attestation-bord {
+  box-sizing: border-box; height: 100%; padding: 3.4cqw 5cqw 2.6cqw;
+  border: 0.45cqw solid #232b7a; outline: 0.12cqw solid #ff8a1f; outline-offset: -1.1cqw;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+}
+.attestation-logo { height: 6cqw; width: auto; }
+.attestation h1 { font-size: 4cqw; font-weight: 700; line-height: 1.15; color: #232b7a; margin: 0; }
+.attestation p { font-size: 1.75cqw; line-height: 1.45; margin: 0; }
+.attestation .attestation-nom {
+  font-size: 4.4cqw; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere;
+  padding: 0 3cqw 0.6cqw; border-bottom: 0.2cqw solid #ff8a1f;
+}
+.attestation .attestation-nom.long { font-size: 3cqw; }
+.attestation .attestation-cours { font-size: 2.8cqw; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.attestation-pied { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 3cqw; }
+.attestation-controle { display: flex; align-items: center; gap: 1.4cqw; text-align: left; }
+.attestation-controle img { width: 9.5cqw; height: 9.5cqw; }
+.attestation-controle p { font-size: 1.25cqw; }
+.attestation-signature { text-align: center; }
+.attestation-signature p { font-size: 1.6cqw; }
+.attestation-signature p:last-child { font-weight: 700; margin-top: 0.8cqw; padding-top: 0.8cqw; border-top: 0.12cqw solid #232b7a; }
+
+@page attestation { size: A4 landscape; margin: 0; }
+@media print {
+  .attestation-page { page: attestation; padding: 0 !important; min-height: 0 !important; }
+  .attestation-page .no-print { display: none !important; }
+  .attestation-cadre { width: 297mm; max-width: none; }
+  .attestation { break-inside: avoid; }
+}

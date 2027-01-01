@@ -46,6 +46,8 @@ const TRADUCTIONS: Record<string, string> = {
   "Subscription expired": "Ton abonnement a expiré.",
   "School licence expired": "La licence de ton établissement a expiré.",
   "The course is not completed": "Termine d'abord le cours pour obtenir l'attestation.",
+  "Full name already set": "Ton nom est déjà enregistré. Pour le corriger, écris à l'administration.",
+  "No certificate for this account": "Termine d'abord un cours pour obtenir une attestation.",
   // Quiz (anciens messages du serveur)
   "Maximum number of attempts reached":
     "Tu as utilisé toutes tes tentatives. Termine « À retravailler » pour en débloquer une.",
