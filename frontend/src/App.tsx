@@ -27,6 +27,7 @@ const AboutPage = lazy(() => import("./features/site/pages/AboutPage"))
 const BlogPage = lazy(() => import("./features/site/pages/BlogPage"))
 const BlogPostPage = lazy(() => import("./features/site/pages/BlogPostPage"))
 const ContactPage = lazy(() => import("./features/site/pages/ContactPage"))
+const PricingPage = lazy(() => import("./features/site/pages/PricingPage"))
 const AdminSitePage = lazy(() => import("./features/site/pages/AdminSitePage"))
 const AdminPaymentsPage = lazy(() => import("./features/payments/pages/AdminPaymentsPage"))
 const UsersPage = lazy(() => import("./features/users/pages/UsersPage"))
@@ -64,6 +65,7 @@ const App = () => (
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogPostPage />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="tarifs" element={<PricingPage />} />
 
           {/* Public */}
           <Route path="login" element={<LoginPage />} />

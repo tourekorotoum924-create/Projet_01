@@ -49,6 +49,7 @@ bac_exams_collection = db["bac_exams"]
 # Tirage au hasard des questions d'une tentative de quiz : un par (élève, quiz)
 quiz_draws_collection = db["quiz_draws"]
 organizations_collection = db["organizations"]  # écoles sous licence
+licence_requests_collection = db["licence_requests"]  # demandes de licence (page Tarifs)
 simulated_payments_collection = db["simulated_payments"]  # CinetPay simulé (développement)
 
 

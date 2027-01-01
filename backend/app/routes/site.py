@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.core.permissions import get_current_user_id, require_admin
 from app.core.rate_limit import rate_limit
@@ -7,10 +7,13 @@ from app.schemas.site import (
     BlogPostIn,
     BlogPostUpdate,
     ContactIn,
+    LicenceRequestIn,
+    LicenceRequestStatus,
     SiteSettingsUpdate,
     TestimonialIn,
     TestimonialUpdate,
 )
+from app.services import offers_service
 from app.services import site_service as svc
 from app.services.user_service import get_user
 
@@ -52,6 +55,24 @@ async def public_testimonials():
 async def contact(data: ContactIn):
     await svc.save_contact_message(data.model_dump())
     return {"success": True}
+
+
+# Les trois formules (Pass Bac, abonnement, licence d'école) et leurs prix, pour la page Tarifs
+@router.get("/offers")
+async def offers():
+    return await offers_service.get_offers()
+
+
+@router.post(
+    "/licence-requests",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("licence_requests", 5, 3600))],
+)
+async def request_licence(data: LicenceRequestIn):
+    if not (await offers_service.get_offers())["licence"]["available"]:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="School licences are not offered")
+    quote = await offers_service.save_licence_request(data.model_dump())
+    return {"success": True, "quote": quote or offers_service.licence_quote(data.students)}
 
 
 @router.post("/testimonials", status_code=status.HTTP_201_CREATED)
@@ -153,6 +174,22 @@ async def admin_message_read(message_id: str, read: bool = True):
 @admin.delete("/messages/{message_id}")
 async def admin_delete_message(message_id: str):
     await svc.delete_message(message_id)
+    return {"success": True}
+
+
+@admin.get("/licence-requests")
+async def admin_licence_requests():
+    return await offers_service.list_licence_requests()
+
+
+@admin.patch("/licence-requests/{request_id}")
+async def admin_licence_request_status(request_id: str, data: LicenceRequestStatus):
+    return await offers_service.set_licence_request_status(request_id, data.status)
+
+
+@admin.delete("/licence-requests/{request_id}")
+async def admin_delete_licence_request(request_id: str):
+    await offers_service.delete_licence_request(request_id)
     return {"success": True}
 
 

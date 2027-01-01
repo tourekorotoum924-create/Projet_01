@@ -78,3 +78,43 @@ export interface ContactMessage {
   read: boolean
   createdAt: string
 }
+
+/** Les trois formules de la page Tarifs (GET /site/offers) */
+export interface Offers {
+  currency: string
+  passBac: { available: boolean; courseId: string | null; price: number; subjects: number }
+  subscription: { available: boolean; price: number; periodDays: number }
+  licence: { available: boolean; pricePerStudent: number; minSeats: number }
+}
+
+export interface LicenceQuote {
+  seats: number
+  total: number
+}
+
+export interface LicenceRequestInput {
+  school: string
+  city: string
+  contactName: string
+  phone: string
+  email?: string
+  students: number
+  message: string
+  website: string
+}
+
+export type LicenceRequestStatus = "new" | "contacted" | "won" | "lost"
+
+export interface LicenceRequest extends LicenceQuote {
+  id: string
+  school: string
+  city: string
+  contactName: string
+  phone: string
+  email: string | null
+  students: number
+  message: string
+  pricePerStudent: number
+  status: LicenceRequestStatus
+  createdAt: string
+}

@@ -89,6 +89,11 @@ class Settings(BaseSettings):
     SUBSCRIPTION_PRICE: float = 0.0
     SUBSCRIPTION_PERIOD_DAYS: int = 30
 
+    # Licence d'école : prix annuel par élève (0 = formule non proposée sur la page Tarifs) et nombre
+    # minimal de places facturées. La licence est ensuite créée par l'administration (page Écoles).
+    LICENCE_PRICE_PER_STUDENT: float = 0.0
+    LICENCE_MIN_SEATS: int = 30
+
     # Paiement mobile (Mali). Les numéros marchands sont affichés aux acheteurs ;
     # sans eux, un moyen « mobile_money » générique est proposé (l'admin communique le numéro).
     PAYMENT_CURRENCY: str = "XOF"

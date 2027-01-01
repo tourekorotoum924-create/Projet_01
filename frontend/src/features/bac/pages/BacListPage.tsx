@@ -93,13 +93,18 @@ export default function BacListPage() {
               <Alert.Title>Accès réservé</Alert.Title>
               <Alert.Description>
                 {data.courseId
-                  ? `Les sujets s'ouvrent avec la banque de sujets de bac (${formatPrice(data.price ?? 0)}), ou avec un abonnement ou la licence de ton école.`
+                  ? `Les sujets s'ouvrent avec le Pass Bac (${formatPrice(data.price ?? 0)}, une seule fois), avec un abonnement en cours ou avec la licence de ton école.`
                   : "La banque de sujets sera bientôt disponible."}
               </Alert.Description>
               {data.courseId && (
-                <Button asChild size="sm" mt="2" minH="11" colorPalette="teal">
-                  <RouterLink to={`/courses/${data.courseId}`}>Débloquer les sujets</RouterLink>
-                </Button>
+                <HStack gap="2" mt="2" wrap="wrap">
+                  <Button asChild size="sm" minH="11" colorPalette="teal">
+                    <RouterLink to={`/courses/${data.courseId}`}>Acheter le Pass Bac</RouterLink>
+                  </Button>
+                  <Button asChild size="sm" minH="11" variant="outline">
+                    <RouterLink to="/tarifs">Voir les trois formules</RouterLink>
+                  </Button>
+                </HStack>
               )}
             </Alert.Content>
           </Alert.Root>

@@ -3,6 +3,7 @@ import { Badge, Box, Button, Checkbox, Field, Heading, HStack, Input, SimpleGrid
 import ErrorAlert from "../../../components/common/ErrorAlert"
 import PageLoader from "../../../components/common/PageLoader"
 import { useGetCoursesQuery } from "../../courses/coursesApi"
+import LicenceRequestsPanel from "../components/LicenceRequestsPanel"
 import { formatLicenceDate } from "../csvFile"
 import {
   useAddDirectorMutation,
@@ -206,6 +207,7 @@ const AdminSchoolsPage = () => {
       )}
       {schools?.length === 0 && !showForm && <Text color="fg.muted">Aucune école pour le moment.</Text>}
       {schools?.map((s) => <SchoolCard key={s.id} school={s} />)}
+      <LicenceRequestsPanel />
     </Stack>
   )
 }

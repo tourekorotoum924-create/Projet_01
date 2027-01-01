@@ -22,6 +22,7 @@ import {
   LuUsers,
   LuUsersRound,
   LuWallet,
+  LuTag,
 } from "react-icons/lu"
 
 export interface NavItem {
@@ -115,6 +116,7 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin, i
     items: [
       { to: "/blog", label: "Blog", icon: LuNewspaper },
       { to: "/about", label: "À propos", icon: LuInfo },
+      { to: "/tarifs", label: "Tarifs", icon: LuTag },
       { to: "/contact", label: "Contact", icon: LuMail },
     ],
   })

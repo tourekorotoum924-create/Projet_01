@@ -6,6 +6,11 @@ import type {
   BlogPostInput,
   ContactInput,
   ContactMessage,
+  LicenceQuote,
+  LicenceRequest,
+  LicenceRequestInput,
+  LicenceRequestStatus,
+  Offers,
   SiteSettings,
   SiteSettingsUpdate,
   Testimonial,
@@ -28,11 +33,27 @@ export const siteApi = apiSlice.injectEndpoints({
     sendContact: builder.mutation<void, ContactInput>({
       query: (body) => ({ url: "/site/contact", method: "POST", body }),
     }),
+    getOffers: builder.query<Offers, void>({ query: () => "/site/offers", providesTags: SITE }),
+    requestLicence: builder.mutation<{ success: boolean; quote: LicenceQuote }, LicenceRequestInput>({
+      query: (body) => ({ url: "/site/licence-requests", method: "POST", body }),
+    }),
     submitTestimonial: builder.mutation<void, TestimonialInput>({
       query: (body) => ({ url: "/site/testimonials", method: "POST", body }),
     }),
 
     // --- Administration ---
+    getLicenceRequests: builder.query<LicenceRequest[], void>({
+      query: () => "/site/admin/licence-requests",
+      providesTags: [{ type: "Site" as const, id: "LICENCES" }],
+    }),
+    setLicenceRequestStatus: builder.mutation<LicenceRequest, { id: string; status: LicenceRequestStatus }>({
+      query: ({ id, status }) => ({ url: `/site/admin/licence-requests/${id}`, method: "PATCH", body: { status } }),
+      invalidatesTags: [{ type: "Site" as const, id: "LICENCES" }],
+    }),
+    deleteLicenceRequest: builder.mutation<void, string>({
+      query: (id) => ({ url: `/site/admin/licence-requests/${id}`, method: "DELETE" }),
+      invalidatesTags: [{ type: "Site" as const, id: "LICENCES" }],
+    }),
     updateSiteSettings: builder.mutation<SiteSettings, SiteSettingsUpdate>({
       query: (body) => ({ url: "/site/admin/settings", method: "PUT", body }),
       invalidatesTags: SITE,
@@ -117,4 +138,9 @@ export const {
   useGetMessagesQuery,
   useSetMessageReadMutation,
   useDeleteMessageMutation,
+  useGetOffersQuery,
+  useRequestLicenceMutation,
+  useGetLicenceRequestsQuery,
+  useSetLicenceRequestStatusMutation,
+  useDeleteLicenceRequestMutation,
 } = siteApi

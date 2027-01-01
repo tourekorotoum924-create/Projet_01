@@ -3,9 +3,11 @@
 Le contenu vient de app/data/bac_subjects.json, produit par le frontend (`npm run export:bac`, depuis
 frontend/src/features/bac/content). Il n'est jamais dans les fichiers publics du site.
 
-Accès payant : la banque est vendue comme un cours du catalogue, repéré par product = "bac_bank"
-(créé par scripts/seed_bac_bank.py). Ceux qui y sont inscrits (achat, abonnement ou licence d'école en
-cours de validité) lisent les sujets ; les formateurs et administrateurs aussi. La liste des sujets
+Accès payant : la banque est vendue comme un cours du catalogue (le « Pass Bac »), repéré par
+product = "bac_bank" (créé par scripts/seed_bac_bank.py). Les trois formules de la page Tarifs ouvrent
+les sujets : l'achat de la banque, l'abonnement mensuel en cours, ou la licence d'une école qui inclut la
+banque ; les formateurs et administrateurs aussi. L'abonné et l'élève sous licence n'ont pas à s'inscrire
+au cours : l'accès suit l'abonnement ou la licence. La liste des sujets
 (titres, notions, barème) reste visible de tous les comptes connectés, pour savoir ce que l'on achète.
 
 Mode examen : le début est enregistré au serveur (le chronomètre continue si l'élève ferme la page) ;
@@ -22,7 +24,8 @@ from fastapi import HTTPException, status
 from app.core.database import bac_exams_collection, courses_collection, enrollments_collection
 from app.services.access_service import is_instructor
 from app.services.common import now
-from app.services.subscription_service import ensure_access_valid
+from app.services.licence import licence_covers
+from app.services.subscription_service import ensure_access_valid, has_active_subscription
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "bac_subjects.json"
 PRODUCT = "bac_bank"
@@ -35,6 +38,10 @@ def _all() -> dict[str, dict]:
     if not DATA_FILE.exists():
         return {}
     return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+
+
+def subject_count() -> int:
+    return len(_all())
 
 
 def get_subject(subject_id: str) -> dict | None:
@@ -83,9 +90,11 @@ async def has_access(payload: dict) -> bool:
     course = await bank_course()
     if not course:
         return False
-    enrollment = await enrollments_collection.find_one(
-        {"user_id": str(payload["sub"]), "course_id": str(course["_id"])}
-    )
+    user_id, course_id = str(payload["sub"]), str(course["_id"])
+    # Abonnement en cours ou licence de l'école : les sujets s'ouvrent sans inscription
+    if await has_active_subscription(user_id) or await licence_covers(user_id, course_id):
+        return True
+    enrollment = await enrollments_collection.find_one({"user_id": user_id, "course_id": course_id})
     if not enrollment:
         return False
     try:

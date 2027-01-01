@@ -11,6 +11,7 @@ describe("bandeau latéral", () => {
       "/courses",
       "/blog",
       "/about",
+      "/tarifs",
       "/contact",
     ])
   })

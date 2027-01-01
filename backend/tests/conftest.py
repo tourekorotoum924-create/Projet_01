@@ -14,6 +14,8 @@ os.environ.setdefault("REDIS_HOST", "localhost")
 os.environ["REDIS_DB"] = "15"
 os.environ["SUBSCRIPTION_PRICE"] = "5"
 os.environ["SUBSCRIPTION_PERIOD_DAYS"] = "30"
+os.environ["LICENCE_PRICE_PER_STUDENT"] = "2500"
+os.environ["LICENCE_MIN_SEATS"] = "30"
 os.environ["PAYMENT_WEBHOOK_SECRET"] = "w" * 40
 os.environ["ORANGE_MONEY_NUMBER"] = "+22370000000"
 

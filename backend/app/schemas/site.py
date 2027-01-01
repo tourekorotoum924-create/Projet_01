@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import EmailStr, Field, field_validator
 
 from app.schemas.base import BaseSchema
@@ -98,3 +100,20 @@ class ContactIn(BaseSchema):
     subject: str = Field(default="", max_length=150)
     message: str = Field(min_length=10, max_length=3000)
     website: str = ""  # piège à robots : un humain ne remplit jamais ce champ caché
+
+
+class LicenceRequestIn(BaseSchema):
+    """Demande de licence déposée par un établissement depuis la page Tarifs."""
+
+    school: str = Field(min_length=2, max_length=120)
+    city: str = Field(default="", max_length=80)
+    contact_name: str = Field(min_length=1, max_length=80)
+    phone: str = Field(min_length=6, max_length=20, pattern=r"^[+0-9 ().-]+$")
+    email: EmailStr | None = None
+    students: int = Field(ge=1, le=5000)
+    message: str = Field(default="", max_length=1000)
+    website: str = ""  # piège à robots, comme le formulaire de contact
+
+
+class LicenceRequestStatus(BaseSchema):
+    status: Literal["new", "contacted", "won", "lost"]
