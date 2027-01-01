@@ -239,13 +239,13 @@ const ContenuBandeau = ({
       px="3"
       gap="3"
     >
-      <RouterLink to="/" onClick={onNavigate} aria-label="Accueil Sira Mathlab">
+      <RouterLink to="/" onClick={onNavigate} aria-label="Accueil Sira MathLab">
         <HStack gap="3" px={deplie ? "1" : "0"} justify={deplie ? "flex-start" : "center"}>
           <Monogramme />
           {deplie && (
             <Box minW="0">
               <Text fontWeight="bold" fontSize="md" lineHeight="1.2" truncate>
-                {site?.companyName ?? "Sira Mathlab"}
+                {site?.companyName ?? "Sira MathLab"}
               </Text>
               <Text fontSize="xs" color="xp.300" truncate>
                 Les maths, pas à pas
@@ -366,10 +366,10 @@ export const BarreMobile = (props: FlexProps) => {
       >
         <LuMenu />
       </IconButton>
-      <RouterLink to="/" aria-label="Accueil Sira Mathlab">
+      <RouterLink to="/" aria-label="Accueil Sira MathLab">
         <HStack gap="2">
           <Monogramme taille="8" />
-          <Text fontWeight="bold">{site?.companyName ?? "Sira Mathlab"}</Text>
+          <Text fontWeight="bold">{site?.companyName ?? "Sira MathLab"}</Text>
         </HStack>
       </RouterLink>
       <Box flex="1" />

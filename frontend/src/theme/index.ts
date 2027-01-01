@@ -1,7 +1,7 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
 
 /**
- * Thème Sira Mathlab : « bleu nuit et or ».
+ * Thème Sira MathLab : « bleu nuit et or ».
  * - brand : bleu nuit (sérieux, lisible en plein soleil). Blanc sur brand.500 : contraste 8,2:1.
  * - xp : or, pour les accents et la gamification (points, niveaux, badges).
  * - Mode sombre : fonds bleu nuit plutôt que gris, pour garder l'identité.

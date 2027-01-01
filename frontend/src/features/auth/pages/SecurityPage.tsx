@@ -16,7 +16,7 @@ import PhoneCard from "../components/PhoneCard"
 /** Codes de secours : montrés une seule fois, à recopier ou télécharger. */
 const RecoveryCodesBox = ({ codes, onClose }: { codes: string[]; onClose: () => void }) => {
   const download = () => {
-    const text = `Codes de secours Sira Mathlab (chacun ne sert qu'une fois)\n\n${codes.join("\n")}\n`
+    const text = `Codes de secours Sira MathLab (chacun ne sert qu'une fois)\n\n${codes.join("\n")}\n`
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }))
     const a = document.createElement("a")
     a.href = url

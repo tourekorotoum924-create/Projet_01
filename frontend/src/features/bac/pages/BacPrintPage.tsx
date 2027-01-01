@@ -40,7 +40,7 @@ export default function BacPrintPage() {
         <Stack gap="5">
           <Stack gap="1" textAlign="center" borderBottomWidth="2px" borderColor="black" pb="3">
             <Text fontSize="xs" textTransform="uppercase" letterSpacing="wide">
-              Sira Mathlab · Baccalauréat blanc · Série C · Mathématiques
+              Sira MathLab · Baccalauréat blanc · Série C · Mathématiques
             </Text>
             <Heading size="lg">
               Sujet n° {subject.number} : {subject.title}

@@ -23,10 +23,10 @@ logger = logging.getLogger(__name__)
 def reminder_text(kind: str, until: datetime, link: str) -> str:
     if kind == "before":
         return gsm_safe(
-            f"Sira Mathlab : ton abonnement se termine le {until:%d/%m}. "
+            f"Sira MathLab : ton abonnement se termine le {until:%d/%m}. "
             f"Renouvelle-le en une minute pour garder tes cours : {link}"
         )
-    return gsm_safe(f"Sira Mathlab : ton abonnement est terminé. Pour retrouver tes cours : {link}")
+    return gsm_safe(f"Sira MathLab : ton abonnement est terminé. Pour retrouver tes cours : {link}")
 
 
 def reminder_key(kind: str, until: datetime) -> str:

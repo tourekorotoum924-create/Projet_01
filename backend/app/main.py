@@ -69,7 +69,7 @@ def create_app() -> FastAPI:
     prefix = settings.API_PREFIX.rstrip("/")
 
     app = FastAPI(
-        title="Sira Mathlab API",
+        title="Sira MathLab API",
         version="1.0.0",
         lifespan=lifespan,
         # Documentation désactivée en production

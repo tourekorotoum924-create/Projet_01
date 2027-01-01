@@ -1,4 +1,4 @@
-# Sira Mathlab : plateforme de cours et de quiz (FARM)
+# Sira MathLab : plateforme de cours et de quiz (FARM)
 
 React + TypeScript + Chakra UI v3 · FastAPI · MongoDB · Redis · Caddy (HTTPS automatique)
 
@@ -241,7 +241,7 @@ Collections `classrooms` et `classroom_members` (index créés au démarrage).
 avec un lien `/p/o/<jeton>` et doit **cliquer pour accepter** (ouvrir le lien ne suffit pas : les aperçus de liens des
 messageries ne valident rien). Ensuite, chaque dimanche soir, un SMS court (alphabet GSM, 1 ou 2 SMS) :
 
-    Sira Mathlab - Bilan de Awa : 4 lecon(s), 2 quiz réussi(s) sur 3. Progression 62%. A revoir : Congruences. Arret : https://…/p/s/<jeton>
+    Sira MathLab - Bilan de Awa : 4 lecon(s), 2 quiz réussi(s) sur 3. Progression 62%. A revoir : Congruences. Arret : https://…/p/s/<jeton>
 
 Le lien d'arrêt marche sans compte. Un parent par élève ; un nouveau numéro invalide les anciens liens ; 3 invitations
 par élève et par jour au plus, et les limites SMS par numéro et par jour (`SMS_DAILY_LIMIT`) s'appliquent.
@@ -314,7 +314,7 @@ une réinitialisation ferme toutes les sessions.
 Configuration (dans `.env`) :
 
 - **Recommandé : API HTTP de Brevo.** `BREVO_API_KEY` (dans Brevo : Paramètres > SMTP & API > onglet « Clés API » ;
-  c'est une clé API, pas la clé SMTP) et `SMTP_FROM` (expéditeur vérifié dans Brevo, ex. `Sira Mathlab <no-reply@ton-domaine>`).
+  c'est une clé API, pas la clé SMTP) et `SMTP_FROM` (expéditeur vérifié dans Brevo, ex. `Sira MathLab <no-reply@ton-domaine>`).
   Un simple appel HTTPS : pas de port SMTP bloqué par l'hébergeur. En cas de panne passagère (réseau, 429, 5xx),
   un second essai est fait, puis le SMTP sert de secours s'il est configuré.
 - **SMTP** : `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS ou 465 SSL), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`.
@@ -714,4 +714,4 @@ Règles pures dans `backend/app/services/remediation.py` ; progression dans la c
 
 ## Design system et architecture
 
-Le document « Sira Mathlab : design et architecture complète » décrit personas, parcours, maquettes, système de design et architecture. Le thème est codé dans `frontend/src/theme/index.ts` (palettes `brand` et `xp`, police système, focus visible, animations réduites) et appliqué par `components/ui/provider.tsx`.
+Le document « Sira MathLab : design et architecture complète » décrit personas, parcours, maquettes, système de design et architecture. Le thème est codé dans `frontend/src/theme/index.ts` (palettes `brand` et `xp`, police système, focus visible, animations réduites) et appliqué par `components/ui/provider.tsx`.

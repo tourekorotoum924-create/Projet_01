@@ -16,7 +16,7 @@ from app.services.email_service import fire_and_forget, send_email
 from app.services.site_rules import slugify
 
 DEFAULT_SETTINGS = {
-    "company_name": "Sira Mathlab",
+    "company_name": "Sira MathLab",
     "tagline": "Les mathématiques, pas à pas",
     "presentation": "",
     "logo": None,

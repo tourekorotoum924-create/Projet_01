@@ -43,6 +43,6 @@ def test_new_secret_and_uri():
     secret = totp.new_secret()
     assert len(secret) == 32 and secret.isalnum()
     assert totp.new_secret() != secret
-    uri = totp.otpauth_uri(secret, "alice@example.com", "Sira Mathlab")
-    assert uri.startswith("otpauth://totp/Sira%20Mathlab%3Aalice%40example.com?")
-    assert f"secret={secret}" in uri and "issuer=Sira+Mathlab" in uri
+    uri = totp.otpauth_uri(secret, "alice@example.com", "Sira MathLab")
+    assert uri.startswith("otpauth://totp/Sira%20MathLab%3Aalice%40example.com?")
+    assert f"secret={secret}" in uri and "issuer=Sira+MathLab" in uri

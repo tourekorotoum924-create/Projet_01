@@ -27,9 +27,9 @@ ATTENTE_SECONDES = 60
 SMS_PAR_JOUR_ET_NUMERO = 5
 
 MESSAGES = {
-    "verify": "Sira Mathlab : ton code de vérification est {code}. Il expire dans {minutes} min. Ne le donne à personne.",
-    "confirm": "Sira Mathlab : code pour ajouter ce numéro à ton compte : {code}. Il expire dans {minutes} min.",
-    "reset": "Sira Mathlab : code pour choisir un nouveau mot de passe : {code}. Il expire dans {minutes} min. "
+    "verify": "Sira MathLab : ton code de vérification est {code}. Il expire dans {minutes} min. Ne le donne à personne.",
+    "confirm": "Sira MathLab : code pour ajouter ce numéro à ton compte : {code}. Il expire dans {minutes} min.",
+    "reset": "Sira MathLab : code pour choisir un nouveau mot de passe : {code}. Il expire dans {minutes} min. "
     "Si tu n'as rien demandé, ignore ce message.",
 }
 

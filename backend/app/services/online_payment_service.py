@@ -40,9 +40,9 @@ def _unavailable() -> HTTPException:
 
 async def _description(payment: dict) -> str:
     if payment.get("kind") == "subscription":
-        return f"Abonnement Sira Mathlab {settings.SUBSCRIPTION_PERIOD_DAYS} jours"
+        return f"Abonnement Sira MathLab {settings.SUBSCRIPTION_PERIOD_DAYS} jours"
     course = await courses_collection.find_one({"_id": oid(payment["course_id"])}, {"title": 1})
-    return f"Cours {course['title']}" if course else "Cours Sira Mathlab"
+    return f"Cours {course['title']}" if course else "Cours Sira MathLab"
 
 
 async def start_online_payment(payment_id: str, user_id: str) -> dict:

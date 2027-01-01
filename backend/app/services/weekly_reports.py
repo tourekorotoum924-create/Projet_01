@@ -33,14 +33,14 @@ def invite_sms(student: str, link: str, plural: bool = False) -> str:
     """« Awa souhaite… son bilan » ; pour une fratrie : « Awa et Issa souhaitent… leur bilan »."""
     verb, their = ("souhaitent", "leur") if plural else ("souhaite", "son")
     return gsm_safe(
-        f"Sira Mathlab : {student} {verb} vous envoyer chaque dimanche {their} bilan de mathématiques. "
+        f"Sira MathLab : {student} {verb} vous envoyer chaque dimanche {their} bilan de mathématiques. "
         f"Pour accepter : {link}"
     )
 
 
 def weekly_sms(*, student: str, stats: dict, stop_link: str) -> str:
     """stats : lessons, quizzes, quizzes_passed, progress (0-100 ou None), rework (titres de chapitres)."""
-    head = f"Sira Mathlab - Bilan de {student} : "
+    head = f"Sira MathLab - Bilan de {student} : "
     tail = f" Arrêt : {stop_link}"
     if stats["lessons"] == 0 and stats["quizzes"] == 0:
         body = "aucune activité cette semaine."

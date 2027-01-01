@@ -112,7 +112,7 @@ export function sectionsDeNavigation({ isAuthenticated, isInstructor, isAdmin, i
 
   sections.push({
     id: "site",
-    title: "Sira Mathlab",
+    title: "Sira MathLab",
     items: [
       { to: "/blog", label: "Blog", icon: LuNewspaper },
       { to: "/about", label: "À propos", icon: LuInfo },

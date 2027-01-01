@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { system } from "./index"
 
-describe("thème Sira Mathlab", () => {
+describe("thème Sira MathLab", () => {
   it("expose les palettes de marque et d'XP", () => {
     expect(system.token("colors.brand.500")).toBe("#2f4a9a")
     expect(system.token("colors.xp.400")).toBe("#e8b52e")
