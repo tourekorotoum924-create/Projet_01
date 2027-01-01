@@ -33,7 +33,8 @@ const CheckoutButton = ({ courseId, price }: Props) => {
 
   return (
     <>
-      <HStack gap="3">
+      {/* Téléphone : le bouton passe sous le choix du moyen de paiement au lieu de sortir de l'écran */}
+      <HStack gap="3" wrap="wrap">
         <MethodSelect value={method} onChange={setMethod} />
 
         <Button loading={isLoading} disabled={!method} onClick={handleClick}>

@@ -48,7 +48,7 @@ const SubscriptionCard = () => {
         </Alert.Root>
       )}
 
-      <HStack gap="3">
+      <HStack gap="3" wrap="wrap">
         <MethodSelect value={method} onChange={setMethod} />
         <Button loading={isLoading} disabled={!method} onClick={() => subscribe({ method })}>
           {subscription.active ? "Prolonger" : "S'abonner"}
