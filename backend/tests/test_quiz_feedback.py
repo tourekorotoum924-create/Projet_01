@@ -168,3 +168,35 @@ async def test_status_is_private():
         f"/api/attempts/{ids['quiz']}/status", params={"enrollment_id": ids["enrollment"]}
     )
     assert r.status_code == 403
+
+
+async def _unlock(student) -> tuple[int, str | None]:
+    plan = (await student.get("/api/remediation/")).json()["chapters"][0]
+    quiz = next(s for s in plan["steps"] if s["key"] == "quiz")["quizzes"][0]
+    return quiz["attempts_left"], quiz["unlock"]
+
+
+async def test_rework_page_says_how_to_get_another_attempt():
+    """« À retravailler » ouvre le quiz dès que l'entraînement est fini, sans renvoyer vers l'enseignant."""
+    _, student, ids = await _setup(max_attempts=2)
+    await _answer(student, ids, "3", "6")
+    assert await _unlock(student) == (1, None)
+    await _answer(student, ids, "3", "6")
+    assert await _unlock(student) == (0, "practice")
+
+    chapter = (await student.get("/api/remediation/")).json()["chapters"][0]["chapter_id"]
+    for qid, good, expected in (
+        (ids["question"], "4", "practice"),  # il en reste une à refaire
+        (ids["question2"], "9", "ready"),
+    ):
+        await student.post(
+            f"/api/remediation/{chapter}/practice", json={"question_id": qid, "answer": good}
+        )
+        assert await _unlock(student) == (0, expected)
+
+    # Tentative débloquée consommée sans note (temps écoulé) : l'entraînement n'en rendra pas d'autre
+    r = await student.post(
+        f"/api/attempts/{ids['quiz']}/start", params={"enrollment_id": ids["enrollment"]}
+    )
+    assert r.status_code in (200, 201), r.text
+    assert await _unlock(student) == (0, "teacher")

@@ -6,7 +6,7 @@ import PageLoader from "../../../components/common/PageLoader"
 import { tutorialLabel, tutorialUrl } from "../../lessons/tutorials"
 import PracticeQuestion from "../components/PracticeQuestion"
 import { useGetRemediationChapterQuery, useMarkRemediationStepMutation } from "../remediationApi"
-import { STEP_LABEL, stepProgress } from "../steps"
+import { quizAccess, STEP_LABEL, stepProgress } from "../steps"
 import type { RemediationStep, StepKey } from "../types"
 import BackLink from "../../../components/common/BackLink"
 
@@ -169,22 +169,23 @@ const RemediationChapterPage = () => {
                 <Text>
                   Repassez le quiz : quand les questions ratées sont justes, le chapitre est consolidé.
                 </Text>
-                {step.quizzes.map((quiz) => (
-                  <HStack key={quiz.quizId} gap="3" wrap="wrap">
-                    {quiz.attemptsLeft > 0 ? (
-                      <Button asChild size="sm" variant={current ? "solid" : "outline"} {...WRAP}>
-                        <RouterLink to={`/courses/${data.courseId}/quizzes/${quiz.quizId}`}>{quiz.title}</RouterLink>
-                      </Button>
-                    ) : (
-                      <Text fontWeight="medium">{quiz.title}</Text>
-                    )}
-                    <Text fontSize="sm" color={quiz.attemptsLeft > 0 ? "fg.muted" : "red.600"}>
-                      {quiz.attemptsLeft > 0
-                        ? `${quiz.attemptsLeft} tentative${quiz.attemptsLeft > 1 ? "s" : ""} restante${quiz.attemptsLeft > 1 ? "s" : ""}`
-                        : "Plus de tentative : demande à ton enseignant."}
-                    </Text>
-                  </HStack>
-                ))}
+                {step.quizzes.map((quiz) => {
+                  const access = quizAccess(quiz)
+                  return (
+                    <HStack key={quiz.quizId} gap="3" wrap="wrap">
+                      {access.open ? (
+                        <Button asChild size="sm" variant={current ? "solid" : "outline"} {...WRAP}>
+                          <RouterLink to={`/courses/${data.courseId}/quizzes/${quiz.quizId}`}>{quiz.title}</RouterLink>
+                        </Button>
+                      ) : (
+                        <Text fontWeight="medium">{quiz.title}</Text>
+                      )}
+                      <Text fontSize="sm" color={access.open ? "fg.muted" : "red.600"}>
+                        {access.text}
+                      </Text>
+                    </HStack>
+                  )
+                })}
               </Stack>
             )}
           </StepCard>

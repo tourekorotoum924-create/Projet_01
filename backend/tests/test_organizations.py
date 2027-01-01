@@ -276,6 +276,32 @@ async def test_existing_account_is_attached_not_duplicated():
     assert "(mot de passe actuel)" in result["credentials_csv"]
 
 
+async def test_course_page_knows_when_the_licence_covers_the_course():
+    """La page du cours propose l'inscription (et non l'achat) quand la licence couvre le cours."""
+    _, director, org, ids = await _setup()
+    url = f"/api/enrollments/licence/{ids['course']}"
+    result = (await director.post("/api/organizations/mine/import", json={"csv": CSV})).json()
+    student = await _first_login(*_credentials(result)["Awa"])
+    assert (await student.get(url)).json() == {"covered": True}
+
+    outsider = new_client()
+    await login_with_role(outsider, "horsecole", "student")
+    assert (await outsider.get(url)).json() == {"covered": False}
+    assert (await new_client().get(url)).status_code == 401
+
+    # Cours retiré de la licence, puis licence expirée : l'achat redevient nécessaire
+    from bson import ObjectId
+
+    key = {"_id": ObjectId(org["id"])}
+    await organizations_collection.update_one(key, {"$set": {"course_ids": []}})
+    assert (await student.get(url)).json() == {"covered": False}
+    await organizations_collection.update_one(
+        key,
+        {"$set": {"course_ids": [ids["course"]], "licence_until": now() - timedelta(days=1)}},
+    )
+    assert (await student.get(url)).json() == {"covered": False}
+
+
 async def test_licence_expiry_closes_access_and_payment_is_required_again():
     _, director, org, ids = await _setup()
     result = (await director.post("/api/organizations/mine/import", json={"csv": CSV})).json()

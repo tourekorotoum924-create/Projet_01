@@ -17,6 +17,12 @@ export const enrollmentsApi = apiSlice.injectEndpoints({
       providesTags: invalidatesList("Enrollment"),
     }),
 
+    // Cours payant : la licence de l'école le couvre-t-elle ? (inscription sans paiement)
+    getCourseLicence: builder.query<{ covered: boolean }, string>({
+      query: (courseId) => `/enrollments/licence/${courseId}`,
+      providesTags: invalidatesList("Enrollment"),
+    }),
+
     enroll: builder.mutation<Enrollment, { courseId: string }>({
       query: (body) => ({ url: "/enrollments/", method: "POST", body }),
       invalidatesTags: invalidatesList("Enrollment"),
@@ -32,6 +38,7 @@ export const enrollmentsApi = apiSlice.injectEndpoints({
 export const {
   useGetMyEnrollmentsQuery,
   useGetResumeQuery,
+  useGetCourseLicenceQuery,
   useEnrollMutation,
   useCancelEnrollmentMutation,
 } = enrollmentsApi

@@ -8,6 +8,7 @@ from app.core.permissions import (
 )
 from app.core.security import get_current_user_payload
 from app.schemas.enrollment import (
+    CourseLicenceResponse,
     CourseStudentResponse,
     EnrollmentCreate,
     EnrollmentProgressUpdate,
@@ -25,6 +26,7 @@ from app.services.enrollment_service import (
     unenroll_user,
     update_progress,
 )
+from app.services.licence import licence_covers
 
 router = APIRouter(prefix="/enrollments", tags=["Enrollments"])
 
@@ -34,6 +36,12 @@ router = APIRouter(prefix="/enrollments", tags=["Enrollments"])
 @router.get("/me", response_model=list[EnrollmentResponse])
 async def my_enrollments(user_id: str = Depends(get_current_user_id)):
     return await get_user_enrollments(user_id)
+
+
+# Page d'un cours payant : proposer l'inscription, et non l'achat, à l'élève couvert par son école
+@router.get("/licence/{course_id}", response_model=CourseLicenceResponse)
+async def course_licence(course_id: str, user_id: str = Depends(get_current_user_id)):
+    return {"covered": await licence_covers(user_id, course_id)}
 
 
 @router.get("/stats/count", dependencies=[Depends(require_admin)])

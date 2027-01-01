@@ -36,3 +36,9 @@ class CourseStudentResponse(BaseSchema):
     email: str | None = None
     progress: int
     completed: bool
+
+
+class CourseLicenceResponse(BaseSchema):
+    """La licence de l'école, en cours, inclut-elle ce cours pour l'utilisateur connecté ?"""
+
+    covered: bool

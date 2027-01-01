@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react"
 import { Link as RouterLink, useNavigate, useParams } from "react-router-dom"
-import { Badge, Box, Button, Flex, Heading, HStack, Icon, Progress, Stack, Text } from "@chakra-ui/react"
+import { Badge, Box, Button, Flex, Heading, HStack, Icon, Progress, Spinner, Stack, Text } from "@chakra-ui/react"
 import type { IconType } from "react-icons"
 import { LuBookOpen, LuClock, LuGraduationCap } from "react-icons/lu"
 import ErrorAlert from "../../../components/common/ErrorAlert"
@@ -9,7 +9,7 @@ import { useCurrentUser } from "../../../hooks/useCurrentUser"
 import { formatPrice } from "../../../utils/format"
 import EnrollButton from "../../enrollments/components/EnrollButton"
 import ResumeButton from "../../enrollments/components/ResumeButton"
-import { useGetResumeQuery } from "../../enrollments/enrollmentsApi"
+import { useGetCourseLicenceQuery, useGetResumeQuery } from "../../enrollments/enrollmentsApi"
 import { useGetCourseOutlineQuery } from "../../lessons/lessonsApi"
 import LessonList from "../../lessons/components/LessonList"
 import ModuleList from "../../modules/components/ModuleList"
@@ -48,6 +48,11 @@ const CourseDetailPage = () => {
   const { data: subscription } = useGetSubscriptionQuery(undefined, { skip: !isAuthenticated })
   const { data: outline } = useGetCourseOutlineQuery(courseId, { skip: !isAuthenticated })
   const { data: resumes } = useGetResumeQuery(undefined, { skip: !isAuthenticated })
+  // Élève d'une école sous licence : il s'inscrit sans payer. On attend la réponse avant de proposer l'achat.
+  const { data: licence, isLoading: checkingLicence } = useGetCourseLicenceQuery(courseId, {
+    skip: !isAuthenticated || !course || course.price <= 0,
+    refetchOnMountOrArgChange: true,
+  })
   const [showGoals, setShowGoals] = useState(false)
 
   if (isLoading) return <PageLoader />
@@ -131,7 +136,11 @@ const CourseDetailPage = () => {
             <Text fontSize="xl" fontWeight="semibold">
               {formatPrice(course.price)}
             </Text>
-            {course.price > 0 && subscription?.active ? (
+            {course.price > 0 && checkingLicence ? (
+              <Spinner size="sm" aria-label="Vérification de ton accès" />
+            ) : course.price > 0 && licence?.covered ? (
+              <EnrollButton courseId={course.id} label="S'inscrire (inclus dans la licence de ton école)" />
+            ) : course.price > 0 && subscription?.active ? (
               <EnrollButton courseId={course.id} label="S'inscrire (inclus dans ton abonnement)" />
             ) : course.price > 0 ? (
               <CheckoutButton courseId={course.id} price={course.price} />

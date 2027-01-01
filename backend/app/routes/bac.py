@@ -31,6 +31,11 @@ async def start_exam(subject_id: str, payload: dict = Depends(get_current_user_p
     return await bac_service.start_exam(subject_id, payload)
 
 
+@router.post("/subjects/{subject_id}/exam/end")
+async def end_exam(subject_id: str, payload: dict = Depends(get_current_user_payload)) -> dict:
+    return await bac_service.end_exam(subject_id, payload)
+
+
 class QuestionScore(BaseModel):
     # question « partie.numéro » (ex. « 2.A.1 ») : une valeur, pas une clé, pour échapper à la conversion
     # automatique des clés camelCase/snake_case entre le site et l'API

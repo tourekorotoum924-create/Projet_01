@@ -72,6 +72,8 @@ export interface BacExam {
   subjectId: string
   startedAt: string
   deadline: string
+  /** copie rendue : chronomètre arrêté, auto-correction à faire */
+  endedAt: string | null
   finishedAt: string | null
   total: number | null
   late: boolean

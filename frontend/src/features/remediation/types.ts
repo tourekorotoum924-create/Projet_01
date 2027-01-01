@@ -2,6 +2,18 @@
 
 export type StepKey = "lesson" | "tutorial" | "practice" | "quiz"
 
+export interface RemediationQuiz {
+  quizId: string
+  title: string
+  attemptsLeft: number
+  maxAttempts: number
+  /**
+   * Sans tentative restante : « ready » (l'entraînement en a débloqué une), « practice » (il faut le finir),
+   * « teacher » (seul l'enseignant peut en rendre une). Null s'il reste des tentatives.
+   */
+  unlock: "ready" | "practice" | "teacher" | null
+}
+
 export type RemediationStep =
   | { key: "lesson"; done: boolean; lessons: { id: string; title: string }[] }
   | { key: "tutorial"; done: boolean; tutorials: string[] }
@@ -9,7 +21,7 @@ export type RemediationStep =
   | {
       key: "quiz"
       done: boolean
-      quizzes: { quizId: string; title: string; attemptsLeft: number; maxAttempts: number }[]
+      quizzes: RemediationQuiz[]
     }
 
 export interface RemediationPlan {

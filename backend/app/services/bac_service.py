@@ -157,6 +157,8 @@ def _exam_out(exam: dict, subject: dict) -> dict:
         "subject_id": exam["subject_id"],
         "started_at": exam["started_at"],
         "deadline": deadline,
+        # Copie rendue : le chronomètre est arrêté, il reste à la noter
+        "ended_at": exam.get("ended_at"),
         "finished_at": exam.get("finished_at"),
         "total": exam.get("total"),
         "late": exam.get("late", False),
@@ -177,6 +179,19 @@ async def start_exam(subject_id: str, payload: dict) -> dict:
     result = await bac_exams_collection.insert_one(doc)
     doc["_id"] = result.inserted_id
     return _exam_out(doc, subject)
+
+
+async def end_exam(subject_id: str, payload: dict) -> dict:
+    """L'élève pose son stylo : l'heure de fin est celle de ce clic, pas celle de l'auto-correction.
+    Un second appel ne change rien."""
+    subject = _require(subject_id)
+    await ensure_access(payload)
+    key = {"user_id": str(payload["sub"]), "subject_id": subject_id, "finished_at": None}
+    await bac_exams_collection.update_one({**key, "ended_at": None}, {"$set": {"ended_at": now()}})
+    exam = await bac_exams_collection.find_one(key)
+    if not exam:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Aucun examen en cours")
+    return _exam_out(exam, subject)
 
 
 async def finish_exam(subject_id: str, scores: dict[str, float], payload: dict) -> dict:
@@ -201,7 +216,9 @@ async def finish_exam(subject_id: str, scores: dict[str, float], payload: dict) 
         clean[key] = value
     total = round(sum(clean.values()) * 4) / 4  # au quart de point
     finished = now()
-    late = finished > exam["started_at"] + timedelta(minutes=subject["durationMin"]) + GRACE
+    # Le temps passé à se corriger ne compte pas dans l'épreuve
+    ended = exam.get("ended_at") or finished
+    late = ended > exam["started_at"] + timedelta(minutes=subject["durationMin"]) + GRACE
     await bac_exams_collection.update_one(
         {"_id": exam["_id"]},
         {"$set": {"finished_at": finished, "scores": clean, "total": total, "late": late}},

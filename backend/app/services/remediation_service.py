@@ -23,7 +23,7 @@ from app.core.database import (
 from app.services.common import now, to_list
 from app.services.grading import is_right
 from app.services.question_service import shuffled
-from app.services.quiz_grading_service import allowed_attempts
+from app.services.quiz_grading_service import allowed_attempts, unlock_state
 from app.services.remediation import (
     MANUAL_STEPS,
     build_steps,
@@ -187,6 +187,10 @@ async def _plans(ctx: dict, progress: dict[str, dict], user_id: str) -> list[dic
                     "title": quiz["title"],
                     "attempts_left": max(0, max_attempts - used),
                     "max_attempts": max_attempts,
+                    # Plus de tentative : l'entraînement en rend-il une, ou faut-il l'enseignant ?
+                    "unlock": await unlock_state(user_id, quiz, enrollment)
+                    if used >= max_attempts
+                    else None,
                 }
             )
         doc = progress.get(chapter_id, {})

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react"
 import { Link as RouterLink, useParams, useSearchParams } from "react-router-dom"
 import { Alert, Badge, Box, Button, Container, Heading, HStack, Stack, Text } from "@chakra-ui/react"
 import BackLink from "../../../components/common/BackLink"
-import { useAbandonBacExamMutation, useFinishBacExamMutation, useGetBacExamQuery, useGetBacSubjectQuery, useStartBacExamMutation } from "../bacApi"
+import ErrorAlert from "../../../components/common/ErrorAlert"
+import { useAbandonBacExamMutation, useEndBacExamMutation, useFinishBacExamMutation, useGetBacExamQuery, useGetBacSubjectQuery, useStartBacExamMutation } from "../bacApi"
 import SubjectView from "../components/SubjectView"
 import type { BacExam, BacSubject } from "../types"
 
@@ -30,7 +31,8 @@ function ExamMode({ subject, exam }: { subject: BacSubject; exam: BacExam | null
   const [start, { isLoading: starting }] = useStartBacExamMutation()
   const [finish, { data: result, isLoading: saving }] = useFinishBacExamMutation()
   const [abandon] = useAbandonBacExamMutation()
-  const [grading, setGrading] = useState(false)
+  const [end, { isLoading: ending, error: endError }] = useEndBacExamMutation()
+  const [confirmEnd, setConfirmEnd] = useState(false)
   const [confirmAbandon, setConfirmAbandon] = useState(false)
   const [scores, setScores] = useState<Record<string, number>>({})
   const remaining = useRemaining(exam?.deadline)
@@ -45,7 +47,7 @@ function ExamMode({ subject, exam }: { subject: BacSubject; exam: BacExam | null
           <Alert.Content>
             <Alert.Title>Ta note : {fr(result.total ?? 0)} / 20</Alert.Title>
             <Alert.Description>
-              {result.late ? "Copie rendue après les 4 heures : en conditions réelles, elle n'aurait pas été entièrement prise en compte. " : ""}
+              {result.late ? `Copie rendue après les ${subject.durationMin / 60} heures : en conditions réelles, elle n'aurait pas été entièrement prise en compte. ` : ""}
               Repasse les questions ratées en mode travail, avec les indices.
             </Alert.Description>
           </Alert.Content>
@@ -77,11 +79,32 @@ function ExamMode({ subject, exam }: { subject: BacSubject; exam: BacExam | null
     )
   }
 
-  if (grading) {
+  const abandonAction = (
+    <HStack>
+      {confirmAbandon ? (
+        <>
+          <Text fontSize="sm">Abandonner sans note ?</Text>
+          <Button size="sm" minH="11" colorPalette="red" variant="outline" onClick={() => abandon(subject.id)}>
+            Oui, abandonner
+          </Button>
+          <Button size="sm" minH="11" variant="ghost" onClick={() => setConfirmAbandon(false)}>
+            Annuler
+          </Button>
+        </>
+      ) : (
+        <Button size="sm" minH="11" variant="ghost" onClick={() => setConfirmAbandon(true)}>
+          Abandonner l'examen
+        </Button>
+      )}
+    </HStack>
+  )
+
+  if (exam.endedAt) {
     return (
       <Stack gap="5">
         <Text>Compare ta copie au corrigé et choisis ta note pour chaque question. Sois honnête : c'est ta préparation qui compte.</Text>
         <SubjectView subject={subject} mode="grade" scores={scores} onScore={(k, v) => setScores((s) => ({ ...s, [k]: v }))} />
+        {abandonAction}
         <Box position="sticky" bottom="0" bg="bg" borderTopWidth="1px" py="3" zIndex="docked">
           <HStack justify="space-between" gap="3" wrap="wrap">
             <Text fontWeight="semibold">Total : {fr(total)} / 20</Text>
@@ -101,29 +124,33 @@ function ExamMode({ subject, exam }: { subject: BacSubject; exam: BacExam | null
           <Text fontWeight="semibold" color={over ? "fg.error" : remaining < 15 * 60_000 ? "orange.fg" : undefined} aria-live="polite">
             {over ? "Temps écoulé : pose ton stylo." : `Temps restant : ${clock(remaining)}`}
           </Text>
-          <Button size="sm" minH="11" colorPalette="teal" onClick={() => setGrading(true)}>
-            J'ai fini : corriger ma copie
-          </Button>
+          {confirmEnd ? (
+            <HStack gap="2" wrap="wrap">
+              <Text fontSize="sm">Rendre ta copie ? Le corrigé va s'afficher.</Text>
+              <Button size="sm" minH="11" colorPalette="teal" loading={ending} onClick={() => end(subject.id)}>
+                Oui, rendre ma copie
+              </Button>
+              <Button size="sm" minH="11" variant="ghost" onClick={() => setConfirmEnd(false)}>
+                Continuer l'examen
+              </Button>
+            </HStack>
+          ) : (
+            <Button
+              size="sm"
+              minH="11"
+              colorPalette="teal"
+              loading={ending}
+              // Temps écoulé : rien à confirmer
+              onClick={() => (over ? end(subject.id) : setConfirmEnd(true))}
+            >
+              J'ai fini : corriger ma copie
+            </Button>
+          )}
         </HStack>
+        <ErrorAlert error={endError} title="Copie non rendue : réessaie" />
       </Box>
       <SubjectView subject={subject} mode="exam" />
-      <HStack>
-        {confirmAbandon ? (
-          <>
-            <Text fontSize="sm">Abandonner sans note ?</Text>
-            <Button size="sm" minH="11" colorPalette="red" variant="outline" onClick={() => abandon(subject.id)}>
-              Oui, abandonner
-            </Button>
-            <Button size="sm" minH="11" variant="ghost" onClick={() => setConfirmAbandon(false)}>
-              Continuer l'examen
-            </Button>
-          </>
-        ) : (
-          <Button size="sm" minH="11" variant="ghost" onClick={() => setConfirmAbandon(true)}>
-            Abandonner l'examen
-          </Button>
-        )}
-      </HStack>
+      {abandonAction}
     </Stack>
   )
 }

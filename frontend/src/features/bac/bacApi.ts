@@ -31,6 +31,12 @@ export const bacApi = apiSlice.injectEndpoints({
       invalidatesTags: (_r, _e, id) => [{ type: "Bac", id }, { type: "Bac", id: "LIST" }],
     }),
 
+    // « J'ai fini » : arrête le chronomètre avant l'auto-correction
+    endBacExam: builder.mutation<BacExam, string>({
+      query: (id) => ({ url: `/bac/subjects/${id}/exam/end`, method: "POST" }),
+      invalidatesTags: (_r, _e, id) => [{ type: "Bac", id }],
+    }),
+
     finishBacExam: builder.mutation<BacExam, { id: string; scores: Record<string, number> }>({
       // Liste (question, points) et non un objet : les clés « 2.A.1 » seraient réécrites par la conversion camelCase/snake_case
       query: ({ id, scores }) => ({
@@ -53,6 +59,7 @@ export const {
   useGetBacSubjectQuery,
   useGetBacExamQuery,
   useStartBacExamMutation,
+  useEndBacExamMutation,
   useFinishBacExamMutation,
   useAbandonBacExamMutation,
 } = bacApi

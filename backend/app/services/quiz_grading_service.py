@@ -1,3 +1,5 @@
+from typing import Literal
+
 from bson import ObjectId
 from fastapi import HTTPException, status
 
@@ -62,27 +64,35 @@ async def _chapter_of_quiz(quiz: dict) -> str | None:
     return lesson.get("module_id") if lesson else None
 
 
-async def _practice_unlocks(user_id: str, quiz: dict, enrollment: dict) -> dict | None:
+async def _unlock_state(
+    user_id: str, quiz: dict, enrollment: dict
+) -> tuple[Literal["ready", "practice", "teacher"], dict | None]:
     """
-    La dernière tentative ratée si l'élève a refait juste, dans « À retravailler », toutes les questions
-    qu'il y avait ratées, et qu'elle n'a pas déjà rendu une tentative ; sinon None. Ne modifie rien.
+    Comment obtenir une tentative de plus, d'après la dernière tentative corrigée. Ne modifie rien.
+    - ready : toutes les questions ratées ont été refaites juste dans « À retravailler » ;
+    - practice : il reste des questions ratées à refaire ;
+    - teacher : l'entraînement n'en rendra pas (quiz déjà réussi, ou tentative déjà rendue pour cet échec).
     """
     quiz_id = str(quiz["_id"])
     last = await quiz_attempts_collection.find_one(
         {"user_id": user_id, "quiz_id": quiz_id, "status": "graded"}, sort=[("submitted_at", -1)]
     )
     if not last or last.get("passed"):
-        return None
+        return "teacher", None
     if (enrollment.get("unlocked_by") or {}).get(quiz_id) == str(last["_id"]):
-        return None
+        return "teacher", None
     wrong = {a["question_id"] for a in last.get("answers", []) if not a.get("is_correct")}
     chapter_id = await _chapter_of_quiz(quiz)
     if not wrong or not chapter_id:
-        return None
+        return "teacher", None
     doc = await remediation_collection.find_one({"user_id": user_id, "chapter_id": chapter_id})
     if not doc or not wrong <= set(doc.get("practiced", [])):
-        return None
-    return last
+        return "practice", None
+    return "ready", last
+
+
+async def unlock_state(user_id: str, quiz: dict, enrollment: dict) -> str:
+    return (await _unlock_state(user_id, quiz, enrollment))[0]
 
 
 async def _unlock_after_practice(user_id: str, quiz: dict, enrollment: dict) -> bool:
@@ -91,7 +101,7 @@ async def _unlock_after_practice(user_id: str, quiz: dict, enrollment: dict) -> 
     Une seule par tentative ratée : un nouvel échec retire ces questions de l'entraînement
     (voir grade_quiz), il faut donc s'entraîner de nouveau.
     """
-    last = await _practice_unlocks(user_id, quiz, enrollment)
+    _, last = await _unlock_state(user_id, quiz, enrollment)
     if last is None:
         return False
     quiz_id = str(quiz["_id"])
@@ -123,7 +133,7 @@ async def quiz_status(*, user_id: str, quiz_id: str, enrollment_id: str) -> dict
         ).sort("submitted_at", 1)
     )
     practice_ready = (
-        used >= allowed and await _practice_unlocks(user_id, quiz, enrollment) is not None
+        used >= allowed and await unlock_state(user_id, quiz, enrollment) == "ready"
     )
     return {
         "attempts_used": used,
