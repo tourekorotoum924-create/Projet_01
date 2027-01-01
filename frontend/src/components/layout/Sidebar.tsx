@@ -21,6 +21,7 @@ import { useTheme } from "next-themes"
 import { useLogoutMutation } from "../../features/auth/authApi"
 import { useGetSiteSettingsQuery } from "../../features/site/siteApi"
 import { useCurrentUser } from "../../hooks/useCurrentUser"
+import { SiraLogo } from "../SiraLogo"
 import { sectionsDeNavigation, type NavItem } from "./navigation"
 
 const CLE_DEPLIE = "sira:bandeau-deplie"
@@ -35,25 +36,10 @@ const lirePreference = () => {
   }
 }
 
-/** Monogramme doré de Sira Mathlab (aucune image à télécharger). */
+/** Symbole de Sira MathLab sur une pastille blanche, lisible sur fond clair ou foncé. */
 export const Monogramme = ({ taille = "10" }: { taille?: string }) => (
-  <Flex
-    w={taille}
-    h={taille}
-    flex="none"
-    align="center"
-    justify="center"
-    borderRadius="xl"
-    bgGradient="to-br"
-    gradientFrom="xp.300"
-    gradientTo="xp.500"
-    color="xp.950"
-    fontWeight="black"
-    fontSize="xl"
-    boxShadow="0 4px 14px rgba(232, 181, 46, 0.35)"
-    aria-hidden="true"
-  >
-    ∑
+  <Flex w={taille} h={taille} flex="none" align="center" justify="center" borderRadius="xl" bg="white" aria-hidden="true">
+    <SiraLogo variant="symbole" style={{ width: "80%", height: "80%" }} />
   </Flex>
 )
 
