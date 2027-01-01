@@ -1,5 +1,6 @@
 import { Link as RouterLink, useParams, useSearchParams } from "react-router-dom"
 import { Box, Button, Heading, HStack, Stack, Text } from "@chakra-ui/react"
+import { SiraLogo } from "../../../components/SiraLogo"
 import { useGetBacSubjectQuery } from "../bacApi"
 import SubjectView from "../components/SubjectView"
 
@@ -38,9 +39,10 @@ export default function BacPrintPage() {
       {error && <Text>Ce sujet n'est pas accessible avec ton compte.</Text>}
       {subject && (
         <Stack gap="5">
-          <Stack gap="1" textAlign="center" borderBottomWidth="2px" borderColor="black" pb="3">
+          <Stack gap="1" align="center" textAlign="center" borderBottomWidth="2px" borderColor="black" pb="3">
+            <SiraLogo tone="noir" height={40} />
             <Text fontSize="xs" textTransform="uppercase" letterSpacing="wide">
-              Sira MathLab · Baccalauréat blanc · Série C · Mathématiques
+              Baccalauréat blanc · Série C · Mathématiques
             </Text>
             <Heading size="lg">
               Sujet n° {subject.number} : {subject.title}

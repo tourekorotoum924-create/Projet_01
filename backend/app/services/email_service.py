@@ -211,16 +211,31 @@ async def wait_for_emails() -> None:
 # ---------------------------------------------------------------- modèles de messages
 
 
+def _entete() -> str:
+    """Logo et nom. L'image n'est ajoutée que si le site est public (https) : sinon elle ne s'afficherait pas."""
+    image = ""
+    if settings.PUBLIC_URL.startswith("https://"):
+        adresse = html_lib.escape(f"{settings.PUBLIC_URL.rstrip('/')}/icon-192.png", quote=True)
+        image = (
+            f'<td style="padding-right:12px"><img src="{adresse}" width="44" height="44" alt="" '
+            'style="display:block;border:0;border-radius:10px"></td>'
+        )
+    return (
+        '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px"><tr>'
+        f'{image}<td style="font-size:20px;font-weight:bold;color:#232B7A">Sira MathLab</td></tr></table>'
+    )
+
+
 def _wrap(
     title: str, paragraphs: list[str], link: str | None = None, button: str | None = None
 ) -> str:
     body = "".join(f"<p>{html_lib.escape(p)}</p>" for p in paragraphs)
     if link and button:
-        body += f'<p><a href="{html_lib.escape(link, quote=True)}" style="background:#2b6cb0;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">{html_lib.escape(button)}</a></p>'
+        body += f'<p><a href="{html_lib.escape(link, quote=True)}" style="background:#232B7A;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">{html_lib.escape(button)}</a></p>'
         body += (
             f"<p style='color:#666;font-size:12px'>Ou copiez ce lien : {html_lib.escape(link)}</p>"
         )
-    return f"<div style='font-family:sans-serif;max-width:560px'><h2>{html_lib.escape(title)}</h2>{body}</div>"
+    return f"<div style='font-family:sans-serif;max-width:560px'>{_entete()}<h2>{html_lib.escape(title)}</h2>{body}</div>"
 
 
 def verification_email(username: str, link: str) -> tuple[str, str, str]:
