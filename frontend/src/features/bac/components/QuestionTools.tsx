@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Box, Button, HStack, Input, Stack, Text } from "@chakra-ui/react"
 import { MathText } from "../../lessons/components/RichContent"
+import { CalculatriceScientifique } from "../../tutorials/Guided/CalculatriceScientifique"
 import { checkExpr, checkNumbers, type Answer, type Verdict } from "../../tutorials/Guided/types"
 
 /** Indices dévoilés un par un : le suivant n'est proposé qu'une fois le précédent lu. */
@@ -47,6 +48,11 @@ export function AnswerCheck({ answer, exact = false }: { answer: Answer; exact?:
   const [texts, setTexts] = useState<string[]>(Array(fieldCount(answer)).fill(""))
   const [result, setResult] = useState<Verdict | null>(null)
   const check = (choice?: number) => setResult(verdict(answer, texts, exact, choice))
+  // Calculatrice : elle s'ouvre sur le champ de réponse touché (null = fermée), comme dans les exercices guidés
+  const fields = useRef<(HTMLInputElement | null)[]>([])
+  const [active, setActive] = useState<number | null>(null)
+  const [systemKeyboard, setSystemKeyboard] = useState(false)
+  const touch = useMemo(() => typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches, [])
   const edit = (i: number) => (value: string) => {
     setTexts((t) => t.map((x, j) => (j === i ? value : x)))
     setResult(null)
@@ -94,9 +100,20 @@ export function AnswerCheck({ answer, exact = false }: { answer: Answer; exact?:
                 </Box>
               )}
               <Input
+                ref={(el) => {
+                  fields.current[i] = el
+                }}
                 size="sm"
                 minH="11"
                 value={texts[i]}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                // Sur téléphone, la calculatrice remplace le clavier du système (touche ⌨ pour le rouvrir)
+                inputMode={touch && active !== null && !systemKeyboard ? "none" : undefined}
+                onFocus={() => setActive(i)}
+                onClick={() => setActive(i)}
                 aria-label={label || "Ta réponse"}
                 placeholder={answer.kind === "expr" ? "ex. 2x+1/x" : "ex. 3, -1/2, √2, ln 5"}
                 onChange={(e) => edit(i)(e.target.value)}
@@ -104,6 +121,21 @@ export function AnswerCheck({ answer, exact = false }: { answer: Answer; exact?:
               />
             </HStack>
           ))}
+          {active !== null && (
+            <CalculatriceScientifique
+              champ={{ current: fields.current[active] ?? null }}
+              valeur={texts[active] ?? ""}
+              onChange={edit(active)}
+              variable={answer.kind === "expr" ? answer.variable : undefined}
+              exact={exact}
+              clavierSysteme={systemKeyboard}
+              onClavierSysteme={setSystemKeyboard}
+              onFermer={() => {
+                setActive(null)
+                setSystemKeyboard(false)
+              }}
+            />
+          )}
           <Button size="sm" alignSelf="start" minH="11" colorPalette="teal" onClick={() => check()}>
             Vérifier
           </Button>
